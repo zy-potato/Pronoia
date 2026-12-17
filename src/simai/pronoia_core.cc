@@ -19,18 +19,20 @@
 	} pn;
 
 // ==== 2. Prior table and Pronoia members (declarations)
-// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.h, lines 194-201 after the patch
+// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.h, lines 195-204 after the patch
 	// prior: (sip, dip, sport) -> B, the bytes of the flow's wave into its receiver (this flow included; N S when the
 	// wave is N flows of S bytes); filled by the frontend before flows start
 	static std::map<std::tuple<uint32_t, uint32_t, uint16_t>, uint64_t> s_pnPrior;
 	uint32_t m_pn_kmin, m_pn_kmax;  // ECN thresholds of the receiver's switch port (bytes)
 	double m_pn_pmax;
+	static FILE *s_pnTrace;  // PRONOIA_TRACE 1: per-batch trace of the control law (pronoia_trace.txt), else null
+	uint32_t m_pn_wire;  // 1: whole data-packet header in the measured rate (stage 4); 0: the first patch's 44 B
 	uint32_t m_pn_fair;  // fair-convergence candidates (Pronoia stage 3): 0 the law as designed, 1 (b), 2 (c)
 	void HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader &ch);
 	double PronoiaEcnCap(Ptr<RdmaQueuePair> qp, double f, double C);
 
 // ==== 3. Start: rate from the prior, initial state (RdmaHw::AddQueuePair)
-// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 329-345 after the patch
+// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 334-350 after the patch
 	}else if (m_cc_mode == 12){
 		// Pronoia: start at this flow's share of the wave's bytes into the receiver, C S / B (C / N for N equal flows),
 		// so that the whole wave ends together at B / C; B = S (line rate) when the frontend gave no prior
@@ -39,7 +41,7 @@
 		double R0 = std::min((double)m_bps.GetBitRate(), std::max((double)m_minRate.GetBitRate(), m_bps.GetBitRate() / (B / S)));
 		qp->m_rate = DataRate((uint64_t)R0);
 		uint64_t now = Simulator::Now().GetTimeStep();
-		uint64_t gap = (uint64_t)((m_mtu + CustomHeader::GetStaticWholeHeaderSize() - 12) * 8e9 / qp->m_rate.GetBitRate());
+		uint64_t gap = (uint64_t)((m_mtu + CustomHeader::GetStaticWholeHeaderSize() - (m_pn_wire ? 0 : 12)) * 8e9 / qp->m_rate.GetBitRate());
 		qp->pn.b0 = now > gap ? now - gap : 0;  // the batch reference is one pacing gap before the first packet
 		qp->pn.t_upd = now;
 		qp->pn.una = qp->snd_una;
@@ -50,17 +52,17 @@
 		qp->pn.r_bar = qp->pn.rho_bar = 0;
 
 // ==== 4. Persistent QP: a message posted to a QP that had sent everything (RdmaHw::PostMessage)
-// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 369-370 after the patch
+// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 374-375 after the patch
 	if (m_cc_mode == 12 && qp->snd_nxt >= qp->m_size)  // Pronoia: the QP had nothing left to send
 		qp->pn.t_post = Simulator::Now().GetTimeStep();
 
 // ==== 5. ACK dispatch (RdmaHw::ReceiveAck)
-// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 631-632 after the patch
+// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 636-637 after the patch
 	}else if (m_cc_mode == 12){
 		HandleAckPronoia(qp, p, ch);
 
 // ==== 6. The control law (RdmaHw::PronoiaEcnCap, RdmaHw::HandleAckPronoia)
-// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 1405-1486 after the patch
+// ns-3-alibabacloud/simulation/src/point-to-point/model/rdma-hw.cc, lines 1412-1526 after the patch
 /******************************
  * Pronoia (CC_MODE 12). Notation follows Pronoia's design document:
  *   per batch (>= W of ACKs and >= 3 ACKs), from its first and last packet:
@@ -91,8 +93,13 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
 	double delay = std::max(0.0, (double)now - (double)ts - (double)qp->m_baseRtt);
 	uint64_t acked = qp->snd_una > s.una ? qp->snd_una - s.una : 0;
 	s.una = qp->snd_una;
-	// header bytes of a data packet as GetNxtPacket builds it: PPP (2 B, not Ethernet's 14 B) + IPv4 + UDP + SeqTs
-	uint32_t hdr = CustomHeader::GetStaticWholeHeaderSize() - 12;
+	// header bytes of a data packet as GetNxtPacket builds it: PPP + IPv4 + UDP + SeqTs. PronoiaWire 1: PppHeader is
+	// 14 B in this ns-3 (GetStaticWholeHeaderSize, 56 B in all); 0: the first patch's 44 B (r 0.29 % low at 4 KB)
+	uint32_t hdr = CustomHeader::GetStaticWholeHeaderSize() - (m_pn_wire ? 0 : 12);
+	if (m_pn_fair >= 4 && m_pn_fair != 8 && m_pn_fair != 10 && s.n == 0 && ts < s.t_upd){  // candidates 4-7, 9, 11, 12: a batch holds only packets sent
+		s.b0 = std::max(s.b0, ts);                                // after the last rate update (one update per loop)
+		return;
+	}
 	if (s.n == 0){
 		s.x1 = ts; s.y1 = delay; s.a1 = now;
 	}
@@ -113,12 +120,28 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
 	double d = std::min(s.y2, cap);
 	double r = s.wire * 8e9 / (double)(s.x2 - s.b0);
 	double rho = (s.y1 > cap || s.y2 > cap || s.x2 <= s.x1) ? 1.0 : 1.0 + (d - s.y1) / (double)(s.x2 - s.x1);
+	double D = m_pn_kmin * 8e9 / C;                              // target queue (ns)
+	double pkt = (m_mtu + hdr) * 8e9 / C;                        // one packet (ns)
+	if (m_pn_fair == 3 && std::fabs(d - s.y1) <= pkt)            // candidate (d): a change within one packet is not a measured slope
+		rho = 1.0;
 	rho = std::max(rho, r / C);
 	double T = (double)(now - s.b0);
 	// 2. decide the target load
-	double D = m_pn_kmin * 8e9 / C;                              // target queue (ns)
-	double pkt = (m_mtu + hdr) * 8e9 / C;                        // one packet (ns)
 	double u = (d > pkt && d <= D) ? 1.0 : 1.0 - (d - D) / T;
+	if (m_pn_fair == 12){                                        // candidate 12: up to D the target is the share point D (1 - s),
+		double Di = D * (1 - r / (rho * C));                    // both ways (no hold band); above D as before
+		if (d <= D)
+			u = 1.0 + (Di - d) / T;
+	}
+	if (m_pn_fair == 11){                                        // candidate 11: every queue below a flow's share point of
+		double Di = D * (1 - r / (rho * C));                    // the band (the empty-queue probe included) is probed towards
+		u = d < Di ? 1.0 + (Di - d) / T : (d <= D ? 1.0 : 1.0 - (d - D) / T);   // it; hold up to D; above D as before
+	}
+	if (m_pn_fair >= 7 && m_pn_fair <= 10 && d > pkt && d <= D){  // candidates 7-10: below its share's point D (1 - s)
+		double Di = D * (1 - r / (rho * C));                    // of the band a flow keeps probing towards that point
+		if (d < Di)
+			u = 1.0 + (Di - d) / T;
+	}
 	if (m_pn_fair == 1){                                         // candidate (b): EWMA of r and rho, gain g
 		if (s.rho_bar == 0){
 			s.r_bar = r; s.rho_bar = rho;
@@ -129,14 +152,26 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
 	}
 	// 3. set the rate
 	double ai = PN_A * C * std::min((double)(now - s.t_upd), T) / ((1 + PN_W) * qp->m_baseRtt);  // a C per loop
+	if (m_pn_fair >= 9)                                          // candidates 9-12: no additive term (the share point equalizes)
+		ai = 0;
+	if (m_pn_fair == 6)                                          // candidate 6: one packet per loop (TCP/DCTCP additive increase)
+		ai = (m_mtu + hdr) * 8e9 / ((1 + PN_W) * qp->m_baseRtt) * std::min((double)(now - s.t_upd), T) / ((1 + PN_W) * qp->m_baseRtt);
 	double R = u * r / rho;
 	if (u >= std::max(1.0, rho))
 		R = std::max((double)qp->m_rate.GetBitRate(), R) + ai;
 	else if (m_pn_fair == 1)
 		R = u * s.r_bar / s.rho_bar;
-	else if (m_pn_fair == 2)                                     // candidate (c): a C on every update (OSCAR Alg. 2 line 11)
+	else if (m_pn_fair == 2 || m_pn_fair == 5)                   // candidate (c): a C on every update (OSCAR Alg. 2 line 11)
 		R += ai;
 	R = std::min(C, std::max((double)m_minRate.GetBitRate(), R));
+	if (s_pnTrace){  // PRONOIA_TRACE 1: one line per batch (diagnosis only; writes nothing back into the simulation)
+		double rho_raw = s.x2 > s.x1 ? 1.0 + (s.y2 - s.y1) / (double)(s.x2 - s.x1) : 1.0;
+		int br = u >= std::max(1.0, rho) ? 1 : 0;
+		std::lock_guard<std::mutex> lk(s_pnTraceMutex);
+		fprintf(s_pnTrace, "%lu %u %u %u %u %u %lu %.1f %lu %.1f %lu %.1f %.1f %.6g %.6f %.6f %.1f %.6f %d %.6g %.6g %.6f %.6g\n",
+			now, m_node->GetId(), qp->dip.Get(), qp->sport, s.n, s.n_ecn, s.x1, s.y1, s.x2, s.y2, s.b0, cap > 1e17 ? -1.0 : cap, d,
+			r, rho_raw, rho, T, u, br, (double)qp->m_rate.GetBitRate(), R, s.p, ai);
+	}
 	ChangeRate(qp, DataRate((uint64_t)R));
 
 	s.t_upd = now;
@@ -145,11 +180,11 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
 	s.wire = 0;
 
 // ==== 7. Frontend: echo send timestamps in ACKs (as TIMELY)
-// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 886-886 after the patch
+// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 920-920 after the patch
   if (cc_mode == 7 || cc_mode == 12)  // Pronoia (12) also needs the send timestamp echoed in ACKs
 
-// ==== 8. Frontend: ECN configuration of the receiver's switch port and the PRONOIA_FAIR key -> RdmaHw
-// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 1195-1208 after the patch
+// ==== 8. Frontend: ECN configuration of the receiver's switch port and the PRONOIA_* keys -> RdmaHw
+// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 1229-1243 after the patch
       if (cc_mode == 12) {  // Pronoia: ECN config of a switch port at the NIC rate (the receiver's downlink)
         if (!rate2kmin.count(nic_rate) || !rate2kmax.count(nic_rate) || !rate2pmax.count(nic_rate)) {
           std::cerr << "CC_MODE 12 (Pronoia): KMIN_MAP/KMAX_MAP/PMAX_MAP have no entry for the NIC rate " << nic_rate << std::endl;
@@ -163,16 +198,29 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
         rdmaHw->SetAttribute("PronoiaKmax", UintegerValue(rate2kmax[nic_rate] * 1000));
         rdmaHw->SetAttribute("PronoiaPmax", DoubleValue(rate2pmax[nic_rate]));
         rdmaHw->SetAttribute("PronoiaFair", UintegerValue(pronoia_fair));
+        rdmaHw->SetAttribute("PronoiaWire", UintegerValue(pronoia_wire));
       }
 
-// ==== 8b. Frontend: the PRONOIA_FAIR key (stage 3 fair-convergence candidates; 0 = the law as designed)
-// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 859-864 after the patch
-  if (pronoia_fair > 2 || (pronoia_fair && cc_mode != 12)) {
-    std::cerr << "PRONOIA_FAIR must be 0-2 and needs CC_MODE 12" << std::endl;
+// ==== 8b. Frontend: the PRONOIA_* keys (stage 3-4: fair-convergence candidates, input fixes, trace; 0 = as first deployed)
+// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 881-898 after the patch
+  if (pronoia_wire > 1 || (pronoia_wire && cc_mode != 12)) {
+    std::cerr << "PRONOIA_WIRE must be 0 or 1 and needs CC_MODE 12" << std::endl;
     exit(-1);
   }
+  if (pronoia_pair_rtt) {
+    global_t = 0;
+    std::cout << "Pronoia: per-pair base RTT (PRONOIA_PAIR_RTT 1)" << std::endl;
+  }
+  if (pronoia_trace > 1 || (pronoia_trace && cc_mode != 12)) {
+    std::cerr << "PRONOIA_TRACE must be 0 or 1 and needs CC_MODE 12" << std::endl;
+    exit(-1);
+  }
+  if (pronoia_trace) {
+    RdmaHw::s_pnTrace = fopen("pronoia_trace.txt", "w");
+    fprintf(RdmaHw::s_pnTrace, "now node dip sport n n_ecn x1 y1 x2 y2 b0 cap d r rho_raw rho T u inc R_old R p ai\n");
+  }
   if (pronoia_fair)
-    std::cout << "Pronoia fair-convergence candidate " << (pronoia_fair == 1 ? "(b) smoothed r, rho" : "(c) a C on every update") << std::endl;
+    std::cout << "Pronoia fair-convergence candidate " << (pronoia_fair == 1 ? "(b) smoothed r, rho" : pronoia_fair == 2 ? "(c) a C on every update" : pronoia_fair == 3 ? "(d) slope within one packet taken as 0" : pronoia_fair == 4 ? "(e) batches of packets sent after the last update" : pronoia_fair == 5 ? "(e)+(c)" : pronoia_fair == 6 ? "(e) + one packet per loop" : pronoia_fair == 7 ? "(e) + share point in the band" : pronoia_fair == 8 ? "share point in the band" : pronoia_fair == 9 ? "(e) + share point, no a C" : pronoia_fair == 10 ? "share point, no a C" : pronoia_fair == 11 ? "(e) + share point for every queue below it, no a C" : "(e) + share point as the target below D, both ways, no a C") << std::endl;
 
 // ==== 9. Frontend: the prior B of each injected flow
 // astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h, lines 242-270 after the patch

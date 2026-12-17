@@ -1,0 +1,1935 @@
+id: rc1-pronoia-diag
+conf_template: configs/base.conf
+repeats: 1
+env:
+  AS_SEND_LAT: 3000
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 2
+timeout_s: 1800
+conf:
+  MON_START: 0
+  MON_END: 100000
+  QLEN_MON_INTERVAL: 1
+  BW_MON_INTERVAL: 10
+  QP_MON_INTERVAL: 10
+cases:
+- name: rtt-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: stagger0-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: join-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-join4-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: rtt-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: stagger0-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: join-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-join4-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 0
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: rtt-prtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: stagger0-prtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt-prtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: join-prtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-prtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-join4-prtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: rtt-prtt-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: stagger0-prtt-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt-prtt-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: join-prtt-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-prtt-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: tor-join4-prtt-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 0
+    PRONOIA_TRACE: 1
+- name: rtt-pw
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 0
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 1
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 2
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-d
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-d
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-d
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-d
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-d
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-d
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-d-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-d-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-d-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-d-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-d-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-d-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 3
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-e
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-e
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-e
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-e
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-e
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-e
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-e-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-e-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-e-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-e-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-e-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-e-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 4
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-ec
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-ec
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-ec
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-ec
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-ec
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-ec
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-ec-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-ec-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-ec-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-ec-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-ec-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-ec-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 5
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-f
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-f
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-f
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-f
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-f
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-f
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-f-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-f-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-f-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-f-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-f-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-f-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 6
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-g
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-g
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-g
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-g
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-g
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-g
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-g-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-g-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-g-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-g-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-g-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-g-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 7
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-h
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-h
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-h
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-h
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-h
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-h
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-h-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-h-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-h-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-h-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-h-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-h-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 8
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-i
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-i
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-i
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-i
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-i
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-i
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-i-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-i-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-i-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-i-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-i-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-i-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 9
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-j
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-j
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-j
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-j
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-j
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-j
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-j-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-j-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-j-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-j-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-j-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-j-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 10
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-k
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-k
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-k
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-k
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-k
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-k
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-k-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-k-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-k-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-k-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-k-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-k-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 11
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-l
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-l
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-l
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-l
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-l
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-l
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: rtt-pw-l-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: stagger0-pw-l-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt-pw-l-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: join-pw-l-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-rtt4-pw-l-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1
+- name: tor-join4-pw-l-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 12
+    PRONOIA_PAIR_RTT: 1
+    PRONOIA_WIRE: 1
+    PRONOIA_TRACE: 1

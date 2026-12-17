@@ -3,17 +3,20 @@
 
     python3 simai/analysis/fairness.py <batch dir> [--per-run]
 
-Two-flow cases (stagger*, rtt, join), throughput of each sender from bw.csv (10 us bins, as SimAI-E2E's S2 test C2):
-  window   from the later flow's start to 50 us before the earlier flow's end (both sending)
-  ratio    max / min of the two mean rates over the second half of the window
-  Jain     (a + b)^2 / (2 (a^2 + b^2)) of the same means
+Shared-bottleneck cases (stagger*, rtt*, join*: two or more long flows), throughput of each sender from bw.csv
+(10 us bins, as SimAI-E2E's S2 test C2):
+  window   from the last flow's start to 50 us before the first flow's end (all sending)
+  ratio    max / min of the mean rates over the second half of the window
+  Jain     (sum x)^2 / (N sum x^2) of the same means
   conv     time after the later start from which every 50 us window has max / min <= 1.1 to the end of the window
            (a metric threshold, not a control-law constant); "none" when that never holds
+Stability (second half of the window): rate CoV = coefficient of variation of each sender's 10 us rate (mean over
+senders); q KB, q sd = time-weighted mean and standard deviation of the busiest port's queue.
 Incast cases (ro51-n4-4m, tor-n16-4m, tor-n64-4m): makespan / ideal and peak queue from summary.json
 (simai/analysis/rc1_pronoia.py, S5 definitions), slowest / fastest FCT from fct.txt.
 Per case: mean, 95% CI half-width (t distribution), P50 and max over the SEEDs (5 SEEDs: P99 = max).
 """
-import collections, csv, json, math, statistics, sys
+import collections, csv, json, math, re, statistics, sys
 from pathlib import Path
 
 BIN = 10_000            # ns, BW_MON_INTERVAL 10 us
@@ -53,9 +56,32 @@ def mean_rate(r, t0, t1):
     return sum(r.get(t, 0.0) for t in bins) / max(1, len(bins))
 
 
+def queue_stats(run, t0, t1):
+    """time-weighted mean and standard deviation (KB) over [t0, t1) of the busiest port's bytes (qlen.csv rows are
+    written when the value changes and hold until the next row)"""
+    steps = collections.defaultdict(list)
+    with open(run / "raw" / "monitor" / "qlen.csv") as f:
+        rd = csv.reader(f)
+        next(rd)
+        for t, nd, pt, _, _, pb in rd:
+            steps[(nd, pt)].append((int(t), int(pb)))
+    if not steps:
+        return 0.0, 0.0
+    key = max(steps, key=lambda k: max(v for _, v in steps[k]))
+    pts = sorted(steps[key])
+    s1 = s2 = 0.0
+    for i, (t, v) in enumerate(pts):
+        a, b = max(t, t0), min(pts[i + 1][0] if i + 1 < len(pts) else t1, t1)
+        if b > a:
+            s1 += v * (b - a); s2 += v * v * (b - a)
+    first = pts[0][0]                                          # before the first row the queue is 0
+    mu = s1 / (t1 - t0)
+    return mu / 1e3, math.sqrt(max(0.0, s2 / (t1 - t0) - mu * mu)) / 1e3
+
+
 def two_flow(run):
     fl = flows(run)
-    assert len(fl) == 2, run
+    assert len(fl) >= 2, run
     t_from = max(f["start"] for f in fl)
     t_from = (t_from + BIN - 1) // BIN * BIN                  # first whole bin after the later start
     # the earlier flow's sender stops about an RTT before its FCT: leave out the last WIN before its end
@@ -72,10 +98,22 @@ def two_flow(run):
             conv = t - t_from
         t += WIN
     ratio = max(m) / min(m)
-    jain = sum(m) ** 2 / (2 * sum(x * x for x in m))
+    jain = sum(m) ** 2 / (len(m) * sum(x * x for x in m))
+    # stability over the second half: coefficient of variation of each sender's 10 us rate, mean over senders
+    cov = []
+    for f in fl:
+        xs = [rates[f["src"]].get(t, 0.0) for t in range(half + BIN, t_end + 1, BIN)]
+        cov.append(statistics.pstdev(xs) / statistics.fmean(xs) if xs and statistics.fmean(xs) > 0 else float("nan"))
+    q_mu, q_sd = queue_stats(run, half, t_end)
     s = json.loads((run / "summary.json").read_text())
     return dict(ratio=ratio, jain=jain, conv_us=None if conv is None else conv / 1e3, rates=m,
-                window_us=(t_end - t_from) / 1e3, peak_q_kb=s["peak_qlen_bytes"] / 1e3, pfc=s["pfc_pauses"])
+                window_us=(t_end - t_from) / 1e3, peak_q_kb=s["peak_qlen_bytes"] / 1e3, pfc=s["pfc_pauses"],
+                rate_cov=statistics.fmean(cov), q_mean_kb=q_mu, q_sd_kb=q_sd)
+
+
+def is_incast(case):
+    """S5 incast cases are named <topo>-n<N>-<size>... (ro51-n4-4m, tor-n16-4m-e05)"""
+    return re.match(r"(ro51|tor)-n\d+-", case) is not None
 
 
 def incast(run):
@@ -107,22 +145,24 @@ def main():
             print(f"skip {run} (no summary.json)")
             continue
         case = run.parent.name
-        res = incast(run) if case.startswith(("ro51-", "tor-")) else two_flow(run)
+        res = incast(run) if is_incast(case) else two_flow(run)
         rows[case].append(res)
         if per_run:
             print(run.relative_to(batch), {k: (round(v, 4) if isinstance(v, float) else v) for k, v in res.items()})
     print(f"# {batch}  (SimAI; 5 SEEDs per case unless noted; mean±95% CI, P50, max)")
-    print("== two flows into GPU 0 on T-RO51_128g (128 MiB each); throughput share while both send")
-    print(f"{'case':24} {'n':>2} {'max/min ratio':>36} {'Jain':>36}  {'converged (runs)':>16} {'conv us (mean of conv.)':>22} {'peak q KB':>10} {'PFC':>4}")
-    for case in sorted(c for c in rows if not c.startswith(("ro51-", "tor-"))):
+    print("== long flows into GPU 0 on T-RO51_128g (128 MiB each); throughput share while all send")
+    print(f"{'case':24} {'n':>2} {'max/min ratio':>36} {'Jain':>36}  {'converged (runs)':>16} {'conv us (mean of conv.)':>22} {'peak q KB':>10} {'PFC':>4} {'rate CoV':>8} {'q KB':>8} {'q sd':>7}")
+    for case in sorted(c for c in rows if not is_incast(c)):
         r = rows[case]
         conv = [x["conv_us"] for x in r if x["conv_us"] is not None]
         print(f"{case:24} {len(r):2d} {fmt([x['ratio'] for x in r]):>36} {fmt([x['jain'] for x in r], '{:.4f}'):>36}  "
               f"{len(conv):>9d}/{len(r):<6d} {statistics.fmean(conv) if conv else float('nan'):22.0f} "
-              f"{statistics.fmean(x['peak_q_kb'] for x in r):10.0f} {sum(x['pfc'] for x in r):4d}")
+              f"{statistics.fmean(x['peak_q_kb'] for x in r):10.0f} {sum(x['pfc'] for x in r):4d} "
+              f"{statistics.fmean(x['rate_cov'] for x in r):8.4f} {statistics.fmean(x['q_mean_kb'] for x in r):8.0f} "
+              f"{statistics.fmean(x['q_sd_kb'] for x in r):7.0f}")
     print("== incast (S5 flow files, 4 MiB per flow): makespan / ideal, peak queue, slowest/fastest FCT")
     print(f"{'case':24} {'n':>2} {'makespan/ideal':>36} {'peak q KB':>40} {'FCT max/min':>36} {'PFC':>4}")
-    for case in sorted(c for c in rows if c.startswith(("ro51-", "tor-"))):
+    for case in sorted(c for c in rows if is_incast(c)):
         r = rows[case]
         print(f"{case:24} {len(r):2d} {fmt([x['cct'] for x in r], '{:.4f}'):>36} {fmt([x['peak_q_kb'] for x in r], '{:.0f}'):>40} "
               f"{fmt([x['spread'] for x in r]):>36} {sum(x['pfc'] for x in r):4d}")

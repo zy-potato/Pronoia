@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-diag-v7/join-pw-g-e05/s1",
+ "exp_id": "rc1-pronoia-diag",
+ "case": "join-pw-g-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5453055,
+ "pfc_pauses": 0,
+ "cnps": 64,
+ "peak_qlen_bytes": 477940,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-diag-v7/tor-rtt4-pw-g/s1",
+ "exp_id": "rc1-pronoia-diag",
+ "case": "tor-rtt4-pw-g",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 10901794,
+ "pfc_pauses": 0,
+ "cnps": 429,
+ "peak_qlen_bytes": 5498388,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0,
+  "max_over_mean_mean": 1.0
+ }
+}

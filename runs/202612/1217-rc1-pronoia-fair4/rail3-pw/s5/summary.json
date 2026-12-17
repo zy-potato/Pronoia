@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair4/rail3-pw/s5",
+ "exp_id": "rc1-pronoia-fair4",
+ "case": "rail3-pw",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 8175113,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1296672,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

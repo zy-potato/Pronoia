@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair4-l/stagger1234-l/s2",
+ "exp_id": "rc1-pronoia-fair4",
+ "case": "stagger1234-l",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5452019,
+ "pfc_pauses": 0,
+ "cnps": 1,
+ "peak_qlen_bytes": 1774612,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

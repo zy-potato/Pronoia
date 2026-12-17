@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-diag-v5/stagger0-pw-h/s1",
+ "exp_id": "rc1-pronoia-diag",
+ "case": "stagger0-pw-h",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5451437,
+ "pfc_pauses": 0,
+ "cnps": 8,
+ "peak_qlen_bytes": 1799548,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

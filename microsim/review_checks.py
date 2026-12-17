@@ -26,6 +26,8 @@ PKT = 4096                  # bytes on the wire per packet
 GBPS = 1e9
 SEED = 1                    # RED marking and pacing jitter
 JITTER = 0.0                # harness only: each pacing gap is scaled by 1 + U(-JITTER, JITTER) (0: exact pacing, as SimAI)
+BASE_RTT = "pair"           # harness only: "pair" gives each flow its own path's RTT0; "max" gives every flow the largest
+                            # (what SimAI did before PRONOIA_PAIR_RTT: the platform forces GLOBAL_T 1, stage 4)
 
 
 class Link:
@@ -70,6 +72,10 @@ def simulate(links, flows, sim_ns, seed=None):
         f.R0 = f.ctl.start(f.start, *(f.prior or (f.size if f.size else 10 ** 12, f.B)))
         f.prop_back = prop
         push(f.start, "send", f)
+    if BASE_RTT == "max":
+        big = max(f.rtt0 for f in flows)
+        for f in flows:
+            f.ctl.rtt0, f.ctl.W = big, f.ctl.W_RTT * big
 
     def link_arrive(t, h, pkt):
         L = links[h]
@@ -244,6 +250,27 @@ FAIRS = {0: "law", 1: "b", 2: "c"}
 ECNS = (("HPCC 1.6MB", 1600e3, 6400e3), ("0.5BDP", 200e3, 800e3))
 WIN = 50e3                  # ns, window of the convergence-time metric
 CONV = 1.1                  # converged: max / min of the windowed mean rates <= CONV from then on (metric, not control law)
+
+
+def check_base_rtt():
+    """Stage 4: why the micro-model did not reproduce SimAI's RTT case. Two flows, RTT0 2.08 / 6.08 us, prior C / 2 each,
+    rate over the last half of 4 ms, with each flow's own RTT0 (as the micro-model always did) and with the largest RTT0
+    for both (SimAI before PRONOIA_PAIR_RTT)."""
+    global BASE_RTT
+    print("== RTT case, base RTT per pair vs. network max (micro-model); mean rate over the last half of 4 ms")
+    print(f"{'ECN':10} {'base RTT':>8} {'RTT0 a/b us':>12} {'rate a / b Gbps':>18} {'a/b':>7}")
+    for ecn_name, kmin, kmax in (("HPCC 1.6MB", 1600e3, 6400e3), ("0.5BDP", 200e3, 800e3)):
+        for mode in ("pair", "max"):
+            BASE_RTT = mode
+            C = 400 * GBPS
+            L = [Link(C, kmin, kmax, 0.2, 1000.0)]
+            fl = [Flow(0, [0], C, 0.0, None, None, kmin, kmax, 0.2, prior=(1, 2)),
+                  Flow(1, [0], C, 0.0, None, None, kmin, kmax, 0.2, extra_prop_ns=2000.0, prior=(1, 2))]
+            sim = 4e6
+            simulate(L, fl, sim)
+            ra, rb = rate_avg(fl[0], sim / 2, sim) / GBPS, rate_avg(fl[1], sim / 2, sim) / GBPS
+            print(f"{ecn_name:10} {mode:>8} {fl[0].rtt0/1e3:5.2f}/{fl[1].rtt0/1e3:5.2f} {ra:8.1f} / {rb:7.1f} {ra/rb:7.2f}")
+    BASE_RTT = "pair"
 
 
 def fairness_metrics(fl, t_from, sim):
@@ -447,6 +474,9 @@ if __name__ == "__main__":
         sys.exit(0)
     if which == "fair-diag":
         check_fair_diag(jobs)
+        sys.exit(0)
+    if which == "base-rtt":     # stage 4: the RTT case with per-pair vs. network-max base RTT (SimAI's forced GLOBAL_T 1)
+        check_base_rtt()
         sys.exit(0)
     for name, fn in (("stability", check_stability), ("rtt", check_rtt), ("multihop", check_multihop), ("ecn", check_ecn)):
         if which in (name, "all"):

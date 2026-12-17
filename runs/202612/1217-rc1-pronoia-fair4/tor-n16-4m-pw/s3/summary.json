@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair4/tor-n16-4m-pw/s3",
+ "exp_id": "rc1-pronoia-fair4",
+ "case": "tor-n16-4m-pw",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 1380283,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 718988,
+ "links": {
+  "switches": 8,
+  "max_over_mean_max": 2.5000000000000004,
+  "max_over_mean_mean": 2.0161055715690543
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 1380283,
+ "makespan_over_ideal": 1.021247053973383
+}

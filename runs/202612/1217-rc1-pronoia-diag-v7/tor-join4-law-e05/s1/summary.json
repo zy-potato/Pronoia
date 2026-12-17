@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-diag-v7/tor-join4-law-e05/s1",
+ "exp_id": "rc1-pronoia-diag",
+ "case": "tor-join4-law-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 11117222,
+ "pfc_pauses": 0,
+ "cnps": 2198,
+ "peak_qlen_bytes": 1051468,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0007788043063297,
+  "max_over_mean_mean": 1.0007788043063297
+ }
+}

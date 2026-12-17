@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-diag-v5/tor-rtt-law/s1",
+ "exp_id": "rc1-pronoia-diag",
+ "case": "tor-rtt-law",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5459648,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 477940,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

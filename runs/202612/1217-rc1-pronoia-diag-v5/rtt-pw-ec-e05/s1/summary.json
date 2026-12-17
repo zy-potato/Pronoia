@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-diag-v5/rtt-pw-ec-e05/s1",
+ "exp_id": "rc1-pronoia-diag",
+ "case": "rtt-pw-ec-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5459871,
+ "pfc_pauses": 0,
+ "cnps": 101,
+ "peak_qlen_bytes": 274296,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

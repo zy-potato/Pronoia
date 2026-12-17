@@ -1,0 +1,6 @@
+== RTT case, base RTT per pair vs. network max (micro-model); mean rate over the last half of 4 ms
+ECN        base RTT  RTT0 a/b us    rate a / b Gbps     a/b
+HPCC 1.6MB     pair  2.08/ 6.08    215.6 /   184.6    1.17
+HPCC 1.6MB      max  2.08/ 6.08    263.1 /   137.1    1.92
+0.5BDP         pair  2.08/ 6.08    213.7 /   186.4    1.15
+0.5BDP          max  2.08/ 6.08    397.4 /     2.5  157.96
