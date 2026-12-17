@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-convnw-incast/tor-n16-4m-pronoia-law-e05/s1",
+ "exp_id": "rc1-pronoia-convnw",
+ "case": "tor-n16-4m-pronoia-law-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 1399655,
+ "pfc_pauses": 0,
+ "cnps": 50,
+ "peak_qlen_bytes": 340792,
+ "links": {
+  "switches": 7,
+  "max_over_mean_max": 2.2509617145997436,
+  "max_over_mean_mean": 1.904764730698375
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 1399655,
+ "makespan_over_ideal": 1.0355800551981842
+}

@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-convnw-incast/tor-n32-4m-pronoia-law-e05-maxrtt/s1",
+ "exp_id": "rc1-pronoia-convnw",
+ "case": "tor-n32-4m-pronoia-law-e05-maxrtt",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 2769550,
+ "pfc_pauses": 0,
+ "cnps": 194,
+ "peak_qlen_bytes": 494564,
+ "links": {
+  "switches": 17,
+  "max_over_mean_max": 2.9714013346043853,
+  "max_over_mean_mean": 2.1051324080250122
+ },
+ "n": 32,
+ "size_bytes": 4194304,
+ "makespan_ns": 2769550,
+ "makespan_over_ideal": 1.0281416996691906
+}

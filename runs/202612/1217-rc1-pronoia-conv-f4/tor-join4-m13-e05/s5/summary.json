@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-f4/tor-join4-m13-e05/s5",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "tor-join4-m13-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 10946392,
+ "pfc_pauses": 0,
+ "cnps": 448,
+ "peak_qlen_bytes": 885228,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0006107243190423,
+  "max_over_mean_mean": 1.0006107243190423
+ }
+}

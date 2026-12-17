@@ -1,0 +1,122 @@
+# micro-model only. law = as designed; m17 = candidate 17; m21 = 17 + slope beyond one packet + share point on (one packet, D]; m22 = m21 + gain over the lag now - x2
+case      delay ns ECN        var  util|CCT   ratio peak q KB
+solo             0 HPCC 1.6MB law    1.0000     nan         8
+solo             0 HPCC 1.6MB m17    1.0000     nan         8
+solo             0 HPCC 1.6MB m21    1.0000     nan         8
+solo             0 HPCC 1.6MB m22    1.0000     nan         8
+solo            50 HPCC 1.6MB law    1.0000     nan         8
+solo            50 HPCC 1.6MB m17    0.9953     nan         8
+solo            50 HPCC 1.6MB m21    1.0000     nan         8
+solo            50 HPCC 1.6MB m22    1.0000     nan         8
+solo           100 HPCC 1.6MB law    1.0000     nan         8
+solo           100 HPCC 1.6MB m17    0.9908     nan         8
+solo           100 HPCC 1.6MB m21    0.9983     nan         8
+solo           100 HPCC 1.6MB m22    0.9988     nan         8
+solo           300 HPCC 1.6MB law    1.0000     nan         8
+solo           300 HPCC 1.6MB m17    0.9733     nan         8
+solo           300 HPCC 1.6MB m21    0.9804     nan         8
+solo           300 HPCC 1.6MB m22    0.9860     nan         8
+solo          1000 HPCC 1.6MB law    1.0000     nan         8
+solo          1000 HPCC 1.6MB m17    0.9241     nan         8
+solo          1000 HPCC 1.6MB m21    0.9304     nan         8
+solo          1000 HPCC 1.6MB m22    0.9504     nan         8
+pair             0 HPCC 1.6MB law    1.0003   1.603       287
+pair             0 HPCC 1.6MB m17    1.0000   1.000       844
+pair             0 HPCC 1.6MB m21    1.0000   1.000       860
+pair             0 HPCC 1.6MB m22    1.0000   1.000       840
+pair            50 HPCC 1.6MB law    1.0003   1.594       225
+pair            50 HPCC 1.6MB m17    1.0000   1.000       848
+pair            50 HPCC 1.6MB m21    0.9999   1.005       831
+pair            50 HPCC 1.6MB m22    1.0000   1.000       836
+pair           100 HPCC 1.6MB law    1.0004   1.600       254
+pair           100 HPCC 1.6MB m17    0.9999   1.006       885
+pair           100 HPCC 1.6MB m21    1.0000   1.004       860
+pair           100 HPCC 1.6MB m22    1.0000   1.003       823
+pair           300 HPCC 1.6MB law    1.0012   1.160       365
+pair           300 HPCC 1.6MB m17    1.0000   1.014       872
+pair           300 HPCC 1.6MB m21    1.0000   1.021       860
+pair           300 HPCC 1.6MB m22    1.0000   1.012       848
+pair          1000 HPCC 1.6MB law    1.0001   1.604       197
+pair          1000 HPCC 1.6MB m17    0.9998   1.078       856
+pair          1000 HPCC 1.6MB m21    1.0001   1.064       819
+pair          1000 HPCC 1.6MB m22    0.9999   1.070       831
+incast16         0 HPCC 1.6MB law    1.0024   1.971      1171
+incast16         0 HPCC 1.6MB m17    1.0015   1.333      1765
+incast16         0 HPCC 1.6MB m21    1.0015   1.236      1667
+incast16         0 HPCC 1.6MB m22    1.0037   1.352      1606
+incast16        50 HPCC 1.6MB law    1.0016   2.132      1372
+incast16        50 HPCC 1.6MB m17    1.0015   1.329      1741
+incast16        50 HPCC 1.6MB m21    1.0015   1.418      1692
+incast16        50 HPCC 1.6MB m22    1.0015   1.210      1626
+incast16       100 HPCC 1.6MB law    1.0019   1.892      1380
+incast16       100 HPCC 1.6MB m17    1.0016   1.195      1642
+incast16       100 HPCC 1.6MB m21    1.0019   1.236      1634
+incast16       100 HPCC 1.6MB m22    1.0025   1.161      1614
+incast16       300 HPCC 1.6MB law    1.0023   1.456      1352
+incast16       300 HPCC 1.6MB m17    1.0022   1.687      1671
+incast16       300 HPCC 1.6MB m21    1.0017   1.298      1688
+incast16       300 HPCC 1.6MB m22    1.0017   1.312      1614
+incast16      1000 HPCC 1.6MB law    1.0039   1.681      1167
+incast16      1000 HPCC 1.6MB m17    1.0022   1.275      1716
+incast16      1000 HPCC 1.6MB m21    1.0022   1.210      1573
+incast16      1000 HPCC 1.6MB m22    1.0032   1.298      1610
+solo             0 0.5BDP     law    1.0000     nan         8
+solo             0 0.5BDP     m17    1.0000     nan         8
+solo             0 0.5BDP     m21    1.0000     nan         8
+solo             0 0.5BDP     m22    1.0000     nan         8
+solo            50 0.5BDP     law    1.0000     nan         8
+solo            50 0.5BDP     m17    0.9875     nan         8
+solo            50 0.5BDP     m21    1.0000     nan         8
+solo            50 0.5BDP     m22    1.0000     nan         8
+solo           100 0.5BDP     law    1.0000     nan         8
+solo           100 0.5BDP     m17    0.9750     nan         8
+solo           100 0.5BDP     m21    0.9954     nan         8
+solo           100 0.5BDP     m22    0.9954     nan         8
+solo           300 0.5BDP     law    1.0000     nan         8
+solo           300 0.5BDP     m17    0.9250     nan         8
+solo           300 0.5BDP     m21    0.9443     nan         8
+solo           300 0.5BDP     m22    0.9443     nan         8
+solo          1000 0.5BDP     law    1.0000     nan         8
+solo          1000 0.5BDP     m17    0.7500     nan         8
+solo          1000 0.5BDP     m21    0.7657     nan         8
+solo          1000 0.5BDP     m22    0.7657     nan         8
+pair             0 0.5BDP     law    1.0002   1.556       242
+pair             0 0.5BDP     m17    1.0000   1.000       111
+pair             0 0.5BDP     m21    1.0000   1.000       127
+pair             0 0.5BDP     m22    1.0000   1.000       119
+pair            50 0.5BDP     law    1.0002   1.454       250
+pair            50 0.5BDP     m17    1.0000   1.000       111
+pair            50 0.5BDP     m21    1.0000   1.000       127
+pair            50 0.5BDP     m22    1.0000   1.000       119
+pair           100 0.5BDP     law    1.0002   1.595       246
+pair           100 0.5BDP     m17    1.0002   1.055       139
+pair           100 0.5BDP     m21    1.0000   1.017       115
+pair           100 0.5BDP     m22    1.0000   1.011       119
+pair           300 0.5BDP     law    1.0000   1.187       242
+pair           300 0.5BDP     m17    1.0000   1.167       115
+pair           300 0.5BDP     m21    1.0000   1.163       115
+pair           300 0.5BDP     m22    1.0000   1.165       119
+pair          1000 0.5BDP     law    1.0000   1.596       254
+pair          1000 0.5BDP     m17    1.0000   1.633       106
+pair          1000 0.5BDP     m21    1.0000   1.652        94
+pair          1000 0.5BDP     m22    1.0001   1.642       102
+incast16         0 0.5BDP     law    1.0021   1.684       430
+incast16         0 0.5BDP     m17    1.0015   1.297       258
+incast16         0 0.5BDP     m21    1.0128   1.294       250
+incast16         0 0.5BDP     m22    1.0048   1.352       246
+incast16        50 0.5BDP     law    1.0064   1.747       442
+incast16        50 0.5BDP     m17    1.0068   1.408       242
+incast16        50 0.5BDP     m21    1.0019   1.212       233
+incast16        50 0.5BDP     m22    1.0086   1.326       250
+incast16       100 0.5BDP     law    1.0555   1.809       467
+incast16       100 0.5BDP     m17    1.0038   1.417       254
+incast16       100 0.5BDP     m21    1.0049   1.292       303
+incast16       100 0.5BDP     m22    1.0048   1.129       242
+incast16       300 0.5BDP     law    1.0493   1.468       430
+incast16       300 0.5BDP     m17    1.0049   1.266       221
+incast16       300 0.5BDP     m21    1.0119   1.224       221
+incast16       300 0.5BDP     m22    1.0084   1.266       221
+incast16      1000 0.5BDP     law    1.0834   1.812       430
+incast16      1000 0.5BDP     m17    1.0115   1.625       209
+incast16      1000 0.5BDP     m21    1.0142   1.199       205
+incast16      1000 0.5BDP     m22    1.0107   1.150       193

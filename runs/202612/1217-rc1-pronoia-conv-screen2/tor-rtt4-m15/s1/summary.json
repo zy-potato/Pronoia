@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-screen2/tor-rtt4-m15/s1",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "tor-rtt4-m15",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 10903480,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1533564,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0000915611170456,
+  "max_over_mean_mean": 1.0000915611170456
+ }
+}

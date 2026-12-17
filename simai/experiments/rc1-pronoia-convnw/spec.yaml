@@ -1,0 +1,76 @@
+id: rc1-pronoia-convnw
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+topology: topo/s1/T-RO51_128g
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 2
+timeout_s: 7200
+conf:
+  MON_START: 0
+  MON_END: 1000000
+  QLEN_MON_INTERVAL: 10
+  BW_MON_INTERVAL: 100
+  QP_MON_INTERVAL: 1000
+cases:
+- name: mb2-rr-pronoia-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: mb2-rr-pronoia-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    PRONOIA_FAIR: 22
+- name: mb2-rr-pronoia-law-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    GLOBAL_T: 1
+    PRONOIA_FAIR: 0
+- name: mb2-rr-pronoia-m22-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    GLOBAL_T: 1
+    PRONOIA_FAIR: 22
+- name: mb2-rr-pronoia-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: mb2-rr-pronoia-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    PRONOIA_FAIR: 22
+- name: mb2-rr-pronoia-law-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    GLOBAL_T: 1
+    PRONOIA_FAIR: 0
+- name: mb2-rr-pronoia-m22-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    GLOBAL_T: 1
+    PRONOIA_FAIR: 22

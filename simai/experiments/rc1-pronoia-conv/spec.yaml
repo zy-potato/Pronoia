@@ -1,0 +1,221 @@
+id: rc1-pronoia-conv
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 2
+timeout_s: 1800
+conf:
+  MON_START: 0
+  MON_END: 100000
+  QLEN_MON_INTERVAL: 1
+  BW_MON_INTERVAL: 10
+  QP_MON_INTERVAL: 10
+cases:
+- name: stagger0-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/stagger0.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: stagger300-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/stagger300.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: stagger1234-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/stagger1234.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: rtt-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/rtt.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: join-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/join.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: rail3-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/rail3.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-3.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-rtt-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-rtt.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-rtt4-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-rtt4.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-join4-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: ro51-n4-4m-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-n16-4m-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-n64-4m-m22
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: stagger0-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/stagger0.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: stagger300-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/stagger300.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: stagger1234-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/stagger1234.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: rtt-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/rtt.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: join-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/join.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: rail3-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: ../rc1-pronoia-fair/flows/rail3.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-3.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-rtt-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-rtt.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-rtt4-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-rtt4.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-join4-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: ro51-n4-4m-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-n16-4m-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1
+- name: tor-n64-4m-m22-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 22
+    PRONOIA_WIRE: 1

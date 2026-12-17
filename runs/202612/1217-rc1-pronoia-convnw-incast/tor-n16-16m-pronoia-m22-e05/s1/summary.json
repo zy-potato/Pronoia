@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-convnw-incast/tor-n16-16m-pronoia-m22-e05/s1",
+ "exp_id": "rc1-pronoia-convnw",
+ "case": "tor-n16-16m-pronoia-m22-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5483069,
+ "pfc_pauses": 0,
+ "cnps": 24,
+ "peak_qlen_bytes": 232736,
+ "links": {
+  "switches": 7,
+  "max_over_mean_max": 2.25,
+  "max_over_mean_mean": 1.904376378154447
+ },
+ "n": 16,
+ "size_bytes": 16777216,
+ "makespan_ns": 5483069,
+ "makespan_over_ideal": 1.018912964557513
+}

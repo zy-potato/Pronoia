@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-m1920/stagger1234-m19-e05/s4",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "stagger1234-m19-e05",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 5452019,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 132992,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

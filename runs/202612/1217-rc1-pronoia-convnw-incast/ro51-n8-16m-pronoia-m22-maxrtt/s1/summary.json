@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-convnw-incast/ro51-n8-16m-pronoia-m22-maxrtt/s1",
+ "exp_id": "rc1-pronoia-convnw",
+ "case": "ro51-n8-16m-pronoia-m22-maxrtt",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 2729964,
+ "pfc_pauses": 0,
+ "cnps": 15,
+ "peak_qlen_bytes": 1716428,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 8,
+ "size_bytes": 16777216,
+ "makespan_ns": 2729964,
+ "makespan_over_ideal": 1.0138101931558932
+}

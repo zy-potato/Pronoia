@@ -1,0 +1,11 @@
+{
+ "pronoia_repo": "c6d33b47b53f5a8e4c035dca32ca31d012bdb521",
+ "pronoia_repo_dirty": true,
+ "patches_sha256": {
+  "ns-3-alibabacloud-e2e.patch": "a6e54788866356e359c511c540ad1b61c3bb724c83b148a04940b1a0939c1d7e",
+  "SimAI-Sender.patch": "7c8edd53896b991ffda053dc34700c6fd42ef00c076c0480a6353d1904a637b6"
+ },
+ "simai_e2e": "888f941173799d48745063a94c69ba20097380f2",
+ "simai": "8d4d8015b7ee81bc1b768d4e6ae5a8b1325471ad",
+ "ns3": "2d8419993fb513e01c51ad69059f8ae96b4980f4"
+}

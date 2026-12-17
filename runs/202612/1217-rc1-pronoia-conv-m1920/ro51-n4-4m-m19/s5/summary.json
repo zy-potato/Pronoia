@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-m1920/ro51-n4-4m-m19/s5",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "ro51-n4-4m-m19",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 344544,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1205240,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 4,
+ "size_bytes": 4194304,
+ "makespan_ns": 344544,
+ "makespan_over_ideal": 1.0110712394625792
+}

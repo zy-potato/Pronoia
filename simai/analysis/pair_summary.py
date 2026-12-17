@@ -2,7 +2,8 @@
 """Stage 4: <case> vs <case>-maxrtt in one batch (rc1-pronoia-incast / -infer): mean ± 95% CI over the SEEDs of each
 summary.json metric; -maxrtt = GLOBAL_T 1 (every QP's base RTT = the network's largest, before SimAI FIX-032).
 
-    python3 simai/analysis/pair_summary.py <batch dir>"""
+    python3 simai/analysis/pair_summary.py <batch dir>
+    python3 simai/analysis/pair_summary.py <batch dir> --vs law m22     (stage 4: case-law vs case-m22, same batch)"""
 import json, math, statistics, sys
 from pathlib import Path
 
@@ -33,12 +34,19 @@ def metrics(run):
 
 
 batch = Path(sys.argv[1])
+VS = sys.argv[sys.argv.index("--vs") + 1:sys.argv.index("--vs") + 3] if "--vs" in sys.argv else None
 cases = {}
 for run in sorted(p for p in batch.glob("*/s*") if p.name[1:].isdigit() and (p / "summary.json").exists()):
     cases.setdefault(run.parent.name, []).append(metrics(run))
-print(f"# {batch}: per-pair base RTT (after) vs -maxrtt (before); mean ± 95% CI over {max(len(v) for v in cases.values())} SEEDs")
-for c in sorted(k for k in cases if not k.endswith("-maxrtt")):
-    b = cases.get(c + "-maxrtt")
+n = max(len(v) for v in cases.values())
+if VS:
+    print(f"# {batch}: -{VS[0]} → -{VS[1]}; mean ± 95% CI over {n} SEEDs")
+    pairs = [(k.replace("-" + VS[1], "-" + VS[0]), k) for k in sorted(cases) if "-" + VS[1] in k]
+else:
+    print(f"# {batch}: per-pair base RTT (after) vs -maxrtt (before); mean ± 95% CI over {n} SEEDs")
+    pairs = [(k + "-maxrtt", k) for k in sorted(cases) if not k.endswith("-maxrtt")]
+for bname, c in pairs:
+    b = cases.get(bname)
     if not b:
         continue
     a = cases[c]

@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-convnw-incast/tor-n16-16m-pronoia-law-maxrtt/s2",
+ "exp_id": "rc1-pronoia-convnw",
+ "case": "tor-n16-16m-pronoia-law-maxrtt",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5458514,
+ "pfc_pauses": 0,
+ "cnps": 60,
+ "peak_qlen_bytes": 2198524,
+ "links": {
+  "switches": 9,
+  "max_over_mean_max": 1.9858715127770592,
+  "max_over_mean_mean": 1.8911743836294832
+ },
+ "n": 16,
+ "size_bytes": 16777216,
+ "makespan_ns": 5458514,
+ "makespan_over_ideal": 1.0143499346476743
+}

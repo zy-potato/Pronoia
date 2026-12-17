@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-f4/tor-rtt4-l-e05/s3",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "tor-rtt4-l-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 10917997,
+ "pfc_pauses": 0,
+ "cnps": 79,
+ "peak_qlen_bytes": 374040,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.9715669870088177,
+  "max_over_mean_mean": 1.486119412395266
+ }
+}

@@ -176,7 +176,7 @@ deploy/run.sh rc1-pronoia-train --jobs 1
   4. 结果变化时更新 `deploy/expected.txt` 并写明原因；
   5. 重新跑 `deploy/check.sh --infer`；
   6. 在报告里记录改了什么、为什么、影响哪些结果。
-- 微模型（`microsim/`）只用于检查逻辑或比较设计取舍，结论必须标明"微模型"。
+- 微模型（现 `archive/microsim/`）**已停用**（用户 2026-12-17）：结论一律来自 SimAI。
 
 ### 六、已知问题（不要重复踩）
 

@@ -36,6 +36,12 @@ class Pronoia:
         # fair (stage 3 candidates for fair convergence; 0 = the law as designed):
         #   1 (b): steps that are not increase steps use r and rho smoothed by an EWMA of gain G (no new constant)
         #   2 (c): every update adds the a C term, as OSCAR Alg. 2 line 11 adds U_AI after every estimate
+        #   12 (l, stage 4): a batch holds only packets sent after the last update; up to D the target is the share
+        #      point D (1 - s), s = r / (rho C), both ways (no hold band); no a C
+        #   17 (stage 4): l + the queue the new rate meets, d + (rho - 1)(now - x2), and the gain over the loop at the
+        #      larger of that queue and the target, T - d + max(target, queue)
+        #   21: 17 with the slope beyond one packet for that queue and the share point on the band (one packet, D]
+        #   22: 21 with the gain also over the lag now - x2 (SimAI PRONOIA_FAIR 22)
         self.fair = fair
 
     # ------------------------------------------------------------------ start
@@ -67,6 +73,9 @@ class Pronoia:
     def on_ack(self, now, send_time, rtt, ecn, acked_bytes):
         """Returns the new rate after a batch closes, else None (rate unchanged)."""
         y = max(0.0, rtt - self.rtt0)               # queueing delay seen by this packet
+        if self.fair >= 12 and self.first is None and send_time < self.t_upd:
+            self.b0 = max(self.b0, send_time)       # sent before the last update: not in this batch (one update per loop)
+            return None
         if self.first is None:
             self.first = (send_time, y, now)
         self.last = (send_time, y)
@@ -102,6 +111,26 @@ class Pronoia:
         T = now - self.b0                                       # this loop's length
         # 2. target load: bring the queue back to D within one loop; hold while full and not above target
         u = 1.0 if self.pkt < d <= self.D else 1.0 - (d - self.D) / T
+        if self.fair >= 12:
+            s_ = r / (rho * self.C)                             # my share of the arrivals
+            if self.fair >= 21:                                 # share point on the band (one packet, D]: up to one packet
+                Di = self.pkt + (self.D - self.pkt) * (1 - s_)  # counts as an empty queue, as in the law
+            else:
+                Di = self.D * (1 - s_)                          # share point
+            if self.fair == 12:
+                u = 1.0 + (Di - d) / T if d <= self.D else u
+            else:
+                slope = rho - 1                                 # 17: the measured slope
+                if self.fair >= 21 and not (y1 > cap or y2 > cap or x2 <= x1):
+                    dy = d - y1                                 # 21, 22: only the part beyond one packet is a measured slope
+                    dy = max(0.0, dy - self.pkt) if dy > 0 else min(0.0, dy + self.pkt)
+                    slope = max(1.0 + dy / (x2 - x1), r / self.C) - 1
+                dq = max(0.0, d + slope * (now - x2))           # the queue the new rate meets (slope over the ACK's way back)
+                Dt = Di if dq <= self.D else self.D
+                H = T - d + max(Dt, dq)                         # the loop at the larger of queue and target (> 0)
+                if self.fair == 22:
+                    H += now - x2                               # the other flows' updates since x2 are not seen yet
+                u = 1.0 + (Dt - dq) / H
         if self.fair == 1:
             if self.r_bar is None:
                 self.r_bar, self.rho_bar = r, rho
@@ -110,6 +139,8 @@ class Pronoia:
                 self.rho_bar += self.G * (rho - self.rho_bar)
         # 3. rate: my share r / rho of the arrivals, scaled to the target load u C
         ai = self.A * self.C * min(now - self.t_upd, T) / (self.rtt0 + self.W)   # a C per loop, common to all flows
+        if self.fair >= 12:
+            ai = 0.0                                            # the share point equalizes
         R = u * r / rho
         if u >= max(1.0, rho):                                  # increase step: never lower, plus a common a C per loop
             R = max(self.R, R) + ai

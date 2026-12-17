@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-f4/tor-n16-4m-m15/s5",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "tor-n16-4m-m15",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 1377329,
+ "pfc_pauses": 0,
+ "cnps": 1,
+ "peak_qlen_bytes": 1720584,
+ "links": {
+  "switches": 9,
+  "max_over_mean_max": 2.0659045057162073,
+  "max_over_mean_mean": 1.951138931817539
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 1377329,
+ "makespan_over_ideal": 1.0190614414595454
+}

@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-f4/rtt-m13-e05/s2",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "rtt-m13-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5454012,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 182864,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

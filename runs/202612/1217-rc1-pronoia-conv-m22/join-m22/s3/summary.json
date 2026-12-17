@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-conv-m22/join-m22/s3",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "join-m22",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 5451437,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 818732,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

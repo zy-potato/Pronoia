@@ -1,0 +1,137 @@
+# micro-model only. variants: law = as designed; l = candidate 12; m22 = candidate 22 (stage 4)
+== fairness: 2 long flows, one 400G link, 10 ms; rates = mean over 5-10 ms
+case             ECN        var     RTT0 us  rate 0 / 1 Gbps max/min   Jain  conv us peak q KB
+stagger 0ns      HPCC 1.6MB law  2.08/ 2.08   246.7/  153.7    1.606 0.9488     none       520
+stagger 0ns      HPCC 1.6MB   l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0      1700
+stagger 0ns      HPCC 1.6MB m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       840
+stagger 300ns    HPCC 1.6MB law  2.08/ 2.08   184.4/  215.9    1.171 0.9938     none       647
+stagger 300ns    HPCC 1.6MB   l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0      1704
+stagger 300ns    HPCC 1.6MB m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       856
+stagger 1234ns   HPCC 1.6MB law  2.08/ 2.08   202.7/  197.6    1.026 0.9998     5800       451
+stagger 1234ns   HPCC 1.6MB   l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0      1634
+stagger 1234ns   HPCC 1.6MB m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       852
+stagger 0ns      0.5BDP     law  2.08/ 2.08   219.5/  180.5    1.216 0.9906     none       242
+stagger 0ns      0.5BDP       l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       205
+stagger 0ns      0.5BDP     m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       119
+stagger 300ns    0.5BDP     law  2.08/ 2.08   184.6/  215.4    1.167 0.9941     none       254
+stagger 300ns    0.5BDP       l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       213
+stagger 300ns    0.5BDP     m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       123
+stagger 1234ns   0.5BDP     law  2.08/ 2.08   215.4/  184.6    1.167 0.9941     none       217
+stagger 1234ns   0.5BDP       l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       229
+stagger 1234ns   0.5BDP     m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       119
+rtt +0us         HPCC 1.6MB law  2.08/ 2.08   246.7/  153.7    1.606 0.9488     none       520
+rtt +0us         HPCC 1.6MB   l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0      1700
+rtt +0us         HPCC 1.6MB m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       840
+rtt +4us         HPCC 1.6MB law  2.08/ 6.08   216.4/  184.2    1.175 0.9936     none       676
+rtt +4us         HPCC 1.6MB   l  2.08/ 6.08   200.0/  200.0    1.000 1.0000      200      1749
+rtt +4us         HPCC 1.6MB m22  2.08/ 6.08   200.0/  200.0    1.000 1.0000      150       823
+rtt +12us        HPCC 1.6MB law  2.08/14.08   222.8/  177.9    1.252 0.9876     none       909
+rtt +12us        HPCC 1.6MB   l  2.08/14.08   200.0/  200.0    1.000 1.0000      200      1167
+rtt +12us        HPCC 1.6MB m22  2.08/14.08   200.0/  200.0    1.000 1.0000      350       811
+rtt +0us         0.5BDP     law  2.08/ 2.08   219.5/  180.5    1.216 0.9906     none       242
+rtt +0us         0.5BDP       l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       205
+rtt +0us         0.5BDP     m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       119
+rtt +4us         0.5BDP     law  2.08/ 6.08   213.6/  186.4    1.146 0.9954     none       242
+rtt +4us         0.5BDP       l  2.08/ 6.08   200.0/  200.0    1.000 1.0000       50       176
+rtt +4us         0.5BDP     m22  2.08/ 6.08   200.0/  200.0    1.000 1.0000      100       127
+rtt +12us        0.5BDP     law  2.08/14.08   215.1/  185.0    1.163 0.9944     none       246
+rtt +12us        0.5BDP       l  2.08/14.08   199.7/  200.3    1.003 1.0000     3950       233
+rtt +12us        0.5BDP     m22  2.08/14.08   200.0/  200.0    1.000 1.0000      700       123
+join @1ms        HPCC 1.6MB law  2.08/ 2.08   194.8/  206.2    1.059 0.9992     none      1147
+join @1ms        HPCC 1.6MB   l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0      1704
+join @1ms        HPCC 1.6MB m22  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       840
+join @1ms        0.5BDP     law  2.08/ 2.08   184.5/  215.5    1.168 0.9940     none       262
+join @1ms        0.5BDP       l  2.08/ 2.08   200.0/  200.0    1.000 1.0000        0       311
+join @1ms        0.5BDP     m22  2.08/ 2.08   187.5/  212.5    1.133 0.9961     none       172
+== reverse delay (constant extra ACK delay; solo/pair: utilization over the last half, pair: share ratio flow 0 / flow 1 (the delayed one); incast16: CCT/ideal, FCT max/min)
+case      delay ns ECN        var  util|CCT   ratio peak q KB
+solo             0 HPCC 1.6MB law    1.0000     nan         8
+solo             0 HPCC 1.6MB   l    1.0000     nan         8
+solo             0 HPCC 1.6MB m22    1.0000     nan         8
+solo           100 HPCC 1.6MB law    1.0000     nan         8
+solo           100 HPCC 1.6MB   l    0.9908     nan         8
+solo           100 HPCC 1.6MB m22    0.9988     nan         8
+solo           300 HPCC 1.6MB law    1.0000     nan         8
+solo           300 HPCC 1.6MB   l    0.9733     nan         8
+solo           300 HPCC 1.6MB m22    0.9860     nan         8
+solo          1000 HPCC 1.6MB law    1.0000     nan         8
+solo          1000 HPCC 1.6MB   l    0.9241     nan         8
+solo          1000 HPCC 1.6MB m22    0.9504     nan         8
+solo          4000 HPCC 1.6MB law    1.0000     nan         8
+solo          4000 HPCC 1.6MB   l    0.8061     nan         8
+solo          4000 HPCC 1.6MB m22    0.8772     nan         8
+pair             0 HPCC 1.6MB law    1.0003   1.603       287
+pair             0 HPCC 1.6MB   l    1.0000   1.000      1700
+pair             0 HPCC 1.6MB m22    1.0000   1.000       840
+pair           100 HPCC 1.6MB law    1.0004   1.600       254
+pair           100 HPCC 1.6MB   l    1.0000   1.004      1688
+pair           100 HPCC 1.6MB m22    1.0000   1.003       823
+pair           300 HPCC 1.6MB law    1.0012   1.160       365
+pair           300 HPCC 1.6MB   l    0.9999   1.021      1651
+pair           300 HPCC 1.6MB m22    1.0000   1.012       848
+pair          1000 HPCC 1.6MB law    1.0001   1.604       197
+pair          1000 HPCC 1.6MB   l    1.0002   1.066      1667
+pair          1000 HPCC 1.6MB m22    0.9999   1.070       831
+pair          4000 HPCC 1.6MB law    1.0008   1.166       344
+pair          4000 HPCC 1.6MB   l    1.0000   1.285      1610
+pair          4000 HPCC 1.6MB m22    1.0001   1.274       754
+incast16         0 HPCC 1.6MB law    1.0024   1.971      1171
+incast16         0 HPCC 1.6MB   l    1.0015   2.292      6935
+incast16         0 HPCC 1.6MB m22    1.0037   1.352      1606
+incast16       100 HPCC 1.6MB law    1.0019   1.892      1380
+incast16       100 HPCC 1.6MB   l    1.0019   1.755      6930
+incast16       100 HPCC 1.6MB m22    1.0025   1.161      1614
+incast16       300 HPCC 1.6MB law    1.0023   1.456      1352
+incast16       300 HPCC 1.6MB   l    1.0050   1.961      6316
+incast16       300 HPCC 1.6MB m22    1.0017   1.312      1614
+incast16      1000 HPCC 1.6MB law    1.0039   1.681      1167
+incast16      1000 HPCC 1.6MB   l    1.1053   2.194      6431
+incast16      1000 HPCC 1.6MB m22    1.0032   1.298      1610
+incast16      4000 HPCC 1.6MB law    1.0136   1.688      1397
+incast16      4000 HPCC 1.6MB   l    1.0290   2.100      6562
+incast16      4000 HPCC 1.6MB m22    1.0054   1.135      1393
+solo             0 0.5BDP     law    1.0000     nan         8
+solo             0 0.5BDP       l    1.0000     nan         8
+solo             0 0.5BDP     m22    1.0000     nan         8
+solo           100 0.5BDP     law    1.0000     nan         8
+solo           100 0.5BDP       l    0.9750     nan         8
+solo           100 0.5BDP     m22    0.9954     nan         8
+solo           300 0.5BDP     law    1.0000     nan         8
+solo           300 0.5BDP       l    0.9250     nan         8
+solo           300 0.5BDP     m22    0.9443     nan         8
+solo          1000 0.5BDP     law    1.0000     nan         8
+solo          1000 0.5BDP       l    0.7500     nan         8
+solo          1000 0.5BDP     m22    0.7657     nan         8
+solo          4000 0.5BDP     law    1.0000     nan         8
+solo          4000 0.5BDP       l    0.0182     nan         8
+solo          4000 0.5BDP     m22    0.0224     nan         8
+pair             0 0.5BDP     law    1.0002   1.556       242
+pair             0 0.5BDP       l    1.0000   1.000       205
+pair             0 0.5BDP     m22    1.0000   1.000       119
+pair           100 0.5BDP     law    1.0002   1.595       246
+pair           100 0.5BDP       l    1.0000   1.017       197
+pair           100 0.5BDP     m22    1.0000   1.011       119
+pair           300 0.5BDP     law    1.0000   1.187       242
+pair           300 0.5BDP       l    1.0000   1.164       197
+pair           300 0.5BDP     m22    1.0000   1.165       119
+pair          1000 0.5BDP     law    1.0000   1.596       254
+pair          1000 0.5BDP       l    1.0001   1.660       156
+pair          1000 0.5BDP     m22    1.0001   1.642       102
+pair          4000 0.5BDP     law    1.0005   1.277       270
+pair          4000 0.5BDP       l    0.9999  64.087       102
+pair          4000 0.5BDP     m22    0.9998  53.226        82
+incast16         0 0.5BDP     law    1.0021   1.684       430
+incast16         0 0.5BDP       l    1.0019   1.181       291
+incast16         0 0.5BDP     m22    1.0048   1.352       246
+incast16       100 0.5BDP     law    1.0555   1.809       467
+incast16       100 0.5BDP       l    1.0048   1.301       315
+incast16       100 0.5BDP     m22    1.0048   1.129       242
+incast16       300 0.5BDP     law    1.0493   1.468       430
+incast16       300 0.5BDP       l    1.0029   1.217       274
+incast16       300 0.5BDP     m22    1.0084   1.266       221
+incast16      1000 0.5BDP     law    1.0834   1.812       430
+incast16      1000 0.5BDP       l    1.0072   1.221       221
+incast16      1000 0.5BDP     m22    1.0107   1.150       193
+incast16      4000 0.5BDP     law    1.3593   1.905       487
+incast16      4000 0.5BDP       l    2.3587   1.004        70
+incast16      4000 0.5BDP     m22    1.8543   1.003        70
