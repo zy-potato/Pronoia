@@ -30,7 +30,7 @@
 		// so that the whole wave ends together at B / C; B = S (line rate) when the frontend gave no prior
 		auto it = s_pnPrior.find(std::make_tuple(sip.Get(), dip.Get(), sport));
 		double S = (double)size, B = (it == s_pnPrior.end() || it->second < size) ? S : (double)it->second;
-		double R0 = m_bps.GetBitRate() / (B / S);
+		double R0 = std::min((double)m_bps.GetBitRate(), std::max((double)m_minRate.GetBitRate(), m_bps.GetBitRate() / (B / S)));
 		qp->m_rate = DataRate((uint64_t)R0);
 		uint64_t now = Simulator::Now().GetTimeStep();
 		uint64_t gap = (uint64_t)((m_mtu + CustomHeader::GetStaticWholeHeaderSize() - 12) * 8e9 / qp->m_rate.GetBitRate());
@@ -99,7 +99,7 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
 	double C = qp->m_max_rate.GetBitRate();
 	// a message posted to a QP with nothing left to send (persistent QPs, FIX-025) leaves a send pause before this
 	// batch: the reference is then one mean sending interval of the batch before its first packet
-	if (s.t_post > s.b0 && s.x1 >= s.t_post)
+	if (s.t_post > s.b0 && s.x1 >= s.t_post && s.x2 > s.x1)
 		s.b0 = s.x1 - (s.x2 - s.x1) / (s.n - 1);
 	// 1. measure
 	double cap = PronoiaEcnCap(qp, (double)s.n_ecn / s.n, C);
@@ -129,8 +129,16 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
   if (cc_mode == 7 || cc_mode == 12)  // Pronoia (12) also needs the send timestamp echoed in ACKs
 
 // ==== 8. Frontend: ECN configuration of the receiver's switch port -> RdmaHw
-// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 1185-1189 after the patch
+// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 1185-1197 after the patch
       if (cc_mode == 12) {  // Pronoia: ECN config of a switch port at the NIC rate (the receiver's downlink)
+        if (!rate2kmin.count(nic_rate) || !rate2kmax.count(nic_rate) || !rate2pmax.count(nic_rate)) {
+          std::cerr << "CC_MODE 12 (Pronoia): KMIN_MAP/KMAX_MAP/PMAX_MAP have no entry for the NIC rate " << nic_rate << std::endl;
+          exit(1);
+        }
+        if (l2_ack_interval != 1) {
+          std::cerr << "CC_MODE 12 (Pronoia) needs L2_ACK_INTERVAL 1: the ACK echoes only the ECN mark of the packet it acknowledges" << std::endl;
+          exit(1);
+        }
         rdmaHw->SetAttribute("PronoiaKmin", UintegerValue(rate2kmin[nic_rate] * 1000));
         rdmaHw->SetAttribute("PronoiaKmax", UintegerValue(rate2kmax[nic_rate] * 1000));
         rdmaHw->SetAttribute("PronoiaPmax", DoubleValue(rate2pmax[nic_rate]));

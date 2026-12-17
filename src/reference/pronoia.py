@@ -40,7 +40,7 @@ class Pronoia:
         B = bytes of all flows into the same receiver released together (this one included); C / N for N equal flows.
         Every flow of the wave then ends at B / C, the wave's ideal completion time (Varys MADD)."""
         B = S if B is None or B < S else B
-        self.R = self.C / (B / S)
+        self.R = min(self.C, max(self.r_min, self.C / (B / S)))   # the NIC cannot pace below its minimum rate
         self.p_hat = 0.0                            # EWMA of the ECN fraction
         self.t_upd = now                            # time of the last rate update
         self.t_post = -INF                          # time a message was posted to the flow after it had sent everything
@@ -83,7 +83,7 @@ class Pronoia:
         (x1, y1, _), (x2, y2) = self.first, self.last
         # a message posted after the flow had sent everything leaves a send pause before this batch: measure from one
         # mean sending interval of the batch before its first packet, not from the end of the previous batch
-        if self.t_post > self.b0 and x1 >= self.t_post:
+        if self.t_post > self.b0 and x1 >= self.t_post and x2 > x1:
             self.b0 = x1 - (x2 - x1) / (self.n - 1)
         # 1. measure
         cap = self.ecn_cap(self.n_ecn / self.n)

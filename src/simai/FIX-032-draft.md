@@ -21,7 +21,7 @@ RC1 无法在 SimAI 中与基线对比。
 ### 5. 修改方案
 
 - **控制律**（`HandleAckPronoia`，每批：时长 ≥ RTT₀/2 且 ≥ 3 个 ACK）：由批首、批末两个被确认包的发送时间与排队时延，算出末包排队时延 $d$（由出队 RED 曲线的反函数截断）、总到达率与容量之比 $\rho$（时延斜率 + 1）、本 QP 实测发送速率 $r$、回路时延 $T$；目标负载 $u=1-(d-D)/T$（$0<d\le D$ 时保持为 1，$D=K_{min}/C$）；新速率 $R=u\,r/\rho$，增速步（$u\ge\max(1,\rho)$）取 $\max(R_{cur},R)$ 再加 $0.001\,C$ 每 $1.5\,\text{RTT}_0$。常数只有 4 个：RTT₀/2、3 个 ACK、0.001（OSCAR），ECN 比例 EWMA 增益 1/16（DCTCP）。
-- **起步**（`AddQueuePair`）：$R_0=C\cdot S/B$，$B$ = 该流所在波次流入同一接收端的总字节（含本流），由前端写入静态表 `RdmaHw::s_pnPrior[(sip, dip, sport)]`；没有条目时 $B=S$（线速）。等长 $N$ 条流时与 $C/N$ 在浮点上完全一致。
+- **起步**（`AddQueuePair`）：$R_0=C\cdot S/B$，$B$ = 该流所在波次流入同一接收端的总字节（含本流），由前端写入静态表 `RdmaHw::s_pnPrior[(sip, dip, sport)]`；没有条目时 $B=S$（线速）。$R_0$ 夹在 `[MIN_RATE, C]`（2026-12-17 本机审阅 F1）。`cc_mode 12` 时 ECN 映射缺网卡速率的条目、或 `L2_ACK_INTERVAL ≠ 1`，前端拒绝运行（F3）。等长 $N$ 条流时与 $C/N$ 在浮点上完全一致。
 - **先验**（`entry.h`，只对注入流）：有 `COFLOW_FILE` 时按 coflow 分组（独立于 `FW_SCHED` 读取），否则按"同一接收端 + 同一起始时刻、无依赖"分组；有依赖且无 coflow 的流不写先验。集合通信 QP 不写先验（线速起步，与基线相同）。
 - **持久 QP**（FIX-025）：`PostMessage` 在 QP 已发空时记录新消息时刻；若一批的首包发于该时刻之后，参考点改为批首包之前一个平均发送间隔，避免把空闲时间算进 $r$。
 - **平台键**：cc_mode 12 打开 IntHeader TS 模式（同 TIMELY）；按网卡速率把 `KMIN_MAP/KMAX_MAP/PMAX_MAP` 传给属性 `PronoiaKmin/PronoiaKmax/PronoiaPmax`。需要 `GLOBAL_T 0`（每对主机的基线 RTT）。线路字节 = 确认字节 + 包数 × 包头（PPP 2 B + IPv4 + UDP + SeqTs）。

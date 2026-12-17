@@ -1,5 +1,5 @@
 diff --git a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h
-index 49c3682..4bead99 100644
+index 49c3682..a2ff5bf 100644
 --- a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h
 +++ b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h
 @@ -873,7 +873,7 @@ void SetConfig() {
@@ -11,11 +11,19 @@ index 49c3682..4bead99 100644
      IntHeader::mode = IntHeader::TS;
    else if (cc_mode == 3) 
      IntHeader::mode = IntHeader::NORMAL;
-@@ -1182,6 +1182,11 @@ void SetupNetwork(void (*qp_finish)(FILE *, Ptr<RdmaQueuePair>),void (*send_fini
+@@ -1182,6 +1182,19 @@ void SetupNetwork(void (*qp_finish)(FILE *, Ptr<RdmaQueuePair>),void (*send_fini
        rdmaHw->SetAttribute("L2ChunkSize", UintegerValue(l2_chunk_size));
        rdmaHw->SetAttribute("L2AckInterval", UintegerValue(l2_ack_interval));
        rdmaHw->SetAttribute("CcMode", UintegerValue(cc_mode));
 +      if (cc_mode == 12) {  // Pronoia: ECN config of a switch port at the NIC rate (the receiver's downlink)
++        if (!rate2kmin.count(nic_rate) || !rate2kmax.count(nic_rate) || !rate2pmax.count(nic_rate)) {
++          std::cerr << "CC_MODE 12 (Pronoia): KMIN_MAP/KMAX_MAP/PMAX_MAP have no entry for the NIC rate " << nic_rate << std::endl;
++          exit(1);
++        }
++        if (l2_ack_interval != 1) {
++          std::cerr << "CC_MODE 12 (Pronoia) needs L2_ACK_INTERVAL 1: the ACK echoes only the ECN mark of the packet it acknowledges" << std::endl;
++          exit(1);
++        }
 +        rdmaHw->SetAttribute("PronoiaKmin", UintegerValue(rate2kmin[nic_rate] * 1000));
 +        rdmaHw->SetAttribute("PronoiaKmax", UintegerValue(rate2kmax[nic_rate] * 1000));
 +        rdmaHw->SetAttribute("PronoiaPmax", DoubleValue(rate2pmax[nic_rate]));
