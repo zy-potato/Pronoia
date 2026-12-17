@@ -3,22 +3,22 @@
 > **第一次启动**（在 Ubuntu 上，什么都不用提前准备，只要本仓库已推送到 GitHub）：
 >
 > ```bash
-> mkdir -p ~/SimAI-Pronoia && cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim
+> mkdir -p ~/research/projects/SimAI-Pronoia && cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim
 > ```
 >
 > 然后发给它下面这段"启动提示词"。它会自己克隆本仓库、读规则、建环境，再按"提示词正文"往下做。
 >
-> **以后每次启动**：`cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`。第一次会话会生成 `~/SimAI-Pronoia/CLAUDE.md`，以后自动加载本仓库的规则；新会话读 `Pronoia/HANDOFF.md` 即可接上进度，不用再发提示词。
+> **以后每次启动**：`cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim`。第一次会话会生成 `~/research/projects/SimAI-Pronoia/CLAUDE.md`，以后自动加载本仓库的规则；新会话读 `Pronoia/HANDOFF.md` 即可接上进度，不用再发提示词。
 
 ## 启动提示词（第一次，整段发送）
 
 ```
-你现在在 ~/SimAI-Pronoia（空文件夹）。这里是我的 RC1 拥塞控制算法 Pronoia 的推敲环境；我的课题主环境是 ~/SimAI/network-sim，对你只读。
+你现在在 ~/research/projects/SimAI-Pronoia（空文件夹）。这里是我的 RC1 拥塞控制算法 Pronoia 的推敲环境；我的课题主环境是 ~/research/projects/network-sim，对你只读。
 1. 克隆算法仓库：git clone https://github.com/zy-potato/Pronoia.git Pronoia
-2. 在 ~/SimAI-Pronoia 新建 CLAUDE.md，内容两行：
+2. 在 ~/research/projects/SimAI-Pronoia 新建 CLAUDE.md，内容两行：
    @Pronoia/CLAUDE.md
-   每次会话先读 Pronoia/HANDOFF.md；Pronoia 仓库里的路径以 ~/SimAI-Pronoia/Pronoia 为准。
-3. 依次读 Pronoia/CLAUDE.md、Pronoia/HANDOFF.md、Pronoia/docs/onsite-claude-prompt.md，把其中"提示词正文"当作你的任务，从阶段 0 开始执行（按 Pronoia/docs/deploy.md 第 0 节建立 ~/SimAI-Pronoia/network-sim）。
+   每次会话先读 Pronoia/HANDOFF.md；Pronoia 仓库里的路径以 ~/research/projects/SimAI-Pronoia/Pronoia 为准。
+3. 依次读 Pronoia/CLAUDE.md、Pronoia/HANDOFF.md、Pronoia/docs/onsite-claude-prompt.md，把其中"提示词正文"当作你的任务，从阶段 0 开始执行（按 Pronoia/docs/deploy.md 第 0 节建立 ~/research/projects/SimAI-Pronoia/network-sim）。
 4. 每个阶段结束向我汇报；遇到标【停】的地方停下等我。
 ```
 
@@ -60,10 +60,10 @@
 
 | 对象 | 位置 | 你可以做什么 |
 |---|---|---|
-| 课题主环境 | `~/SimAI/network-sim`（我的 S1–S5、RC2、RC3 实验都在这里） | **只读**：读文档、对照基线结果、复制 S5 推理流。不打补丁、不编译、不在这里跑任何东西 |
-| Pronoia 仓库 | `~/SimAI-Pronoia/Pronoia`（`github.com/zy-potato/Pronoia`） | 读写；所有产物都放这里；**不提交**，提交命令给我 |
-| 推敲用 SimAI-E2E | `~/SimAI-Pronoia/network-sim`：SimAI-E2E 的独立递归克隆，提交与已验证的一致，push 已禁用 | 只读，**唯一例外**是由 `deploy/deploy.sh` 把补丁打到 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的工作区；`deploy/` 脚本省略检出参数时默认用它 |
-| 已验证的提交 | SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`，SimCCL `c5a5538` | 不一致时，先报告差异再继续 |
+| 课题主环境 | `~/research/projects/network-sim`（我的 S1–S5、RC2、RC3 实验都在这里） | **只读**：读文档、对照基线结果、复制 S5 推理流。不打补丁、不编译、不在这里跑任何东西 |
+| Pronoia 仓库 | `~/research/projects/SimAI-Pronoia/Pronoia`（`github.com/zy-potato/Pronoia`） | 读写；所有产物都放这里；git 由 Claude 执行（2026-12-17 授权，保持干净） |
+| 推敲用 SimAI-E2E | `~/research/projects/SimAI-Pronoia/network-sim`：SimAI-E2E 的独立递归克隆，提交与已验证的一致，push 已禁用 | 只读，**唯一例外**是由 `deploy/deploy.sh` 把补丁打到 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的工作区；`deploy/` 脚本省略检出参数时默认用它 |
+| 提交 | 推敲检出用主环境的最新提交；补丁验证于 SimAI-Sender `d855c03`、ns-3-alibabacloud-e2e `2d84199`、SimCCL `c5a5538`（SimAI-E2E 当时为 `ce98963`） | 子模块与这些不一致时，先报告差异再继续 |
 
 不要整目录复制主环境来得到推敲用的检出：`bin/SimAI_simulator` 是绝对路径符号链接，RUNPATH 和 CMake 缓存也是绝对路径，复制品会调用主环境的二进制。
 
@@ -89,8 +89,8 @@ SimAI-E2E `CLAUDE.md` 的其余规则**照样遵守**：内存上限、先验证
 
 **阶段 0　环境准备与清点**
 
-- 若 `~/SimAI-Pronoia/network-sim` 还不存在，按 `docs/deploy.md` 第 0 节建立：独立克隆、对齐提交、禁用 push、从主环境复制 in-mb2 推理流并按 `SHA256SUMS` 校验。每一步的输出给我看。
-- 若 `~/SimAI-Pronoia/CLAUDE.md` 还不存在，按启动提示词第 2 步建立。
+- 若 `~/research/projects/SimAI-Pronoia/network-sim` 还不存在，按 `docs/deploy.md` 第 0 节建立：独立克隆、对齐提交、禁用 push、从主环境复制 in-mb2 推理流并按 `SHA256SUMS` 校验。每一步的输出给我看。
+- 若 `~/research/projects/SimAI-Pronoia/CLAUDE.md` 还不存在，按启动提示词第 2 步建立。
 - 汇报推敲检出中四个仓库各自的提交、是否干净；主环境的提交（只读查看）；编译器版本；可用内存与磁盘；`systemd-run --user` 能否用；`python3 -c "import yaml"` 能否用。
 - 汇报 p0-s5 基线批次（`SimAI-runs/*/*-p0-s5-{incast,train,infer}`）是否都在，这是对照组。
 
@@ -121,7 +121,7 @@ SimAI-E2E `CLAUDE.md` 的其余规则**照样遵守**：内存上限、先验证
 **阶段 3　部署与检查**
 
 ```bash
-cd ~/SimAI-Pronoia/Pronoia
+cd ~/research/projects/SimAI-Pronoia/Pronoia
 deploy/deploy.sh
 deploy/check.sh --infer
 ```
@@ -164,7 +164,7 @@ deploy/run.sh rc1-pronoia-train --jobs 1
 **阶段 8　收尾**
 
 - 问我是否保留部署；不保留就 `deploy/undeploy.sh --build`，并确认两个 SimAI 仓库的 `git status` 恢复原状。
-- 更新 `HANDOFF.md`，列出本仓库的未提交改动，给出提交命令，由我执行。
+- 更新 `HANDOFF.md`，提交并推送本仓库（2026-12-17 起 git 由 Claude 执行）。
 
 ### 五、改动算法或补丁的规则
 
@@ -184,7 +184,7 @@ deploy/run.sh rc1-pronoia-train --jobs 1
 - 推理 combine coflow 落后基线，原因未确认（Q4）。已排除"流起步不同时"与"发送端是瓶颈"两种原因。
 - ECN 配置：HPCC 论文配置下（$K_{min}=1.6$ MB），ECMP 训练场景有 PFC；0.5 BDP 下基本消失（Q1）。微模型显示 $K_{min}$ 越小，对反向时延越敏感。实验中 ACK 是高优先级，所以这一点没有暴露；可以建议加一组 `ACK_HIGH_PRIO 0` 的对照。
 - 持久 QP 上的新消息不重新起步，沿用闭环速率。
-- 部署期间推敲检出是"脏"的，运行器需要 `--allow-dirty`（`run.sh` 已加上，并在 `manifest.json` 中记录）。我的主环境 `~/SimAI/network-sim` 可能同时在跑仿真：开跑前用 `systemd-cgls --user` 或 `ps` 看一眼，两边内存加起来不要超出机器的 15 GB。
+- 部署期间推敲检出是"脏"的，运行器需要 `--allow-dirty`（`run.sh` 已加上，并在 `manifest.json` 中记录）。我的主环境 `~/research/projects/network-sim` 可能同时在跑仿真：开跑前用 `systemd-cgls --user` 或 `ps` 看一眼，两边内存加起来不要超出机器的 15 GB。
 - 推敲期结束、算法定型后是否并入课题主线（补丁提交进 SimAI 仓库、规格进 `SimAI-exp`、正式实验在主环境跑），由我决定，见 `docs/deploy.md` 第 7 节。在我明确说"定型"之前，不往主环境或任何 SimAI 仓库写东西。
 
 ### 七、汇报方式

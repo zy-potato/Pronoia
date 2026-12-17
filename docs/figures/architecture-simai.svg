@@ -8,7 +8,7 @@
 
   <!-- Pronoia repo -->
   <rect x="20" y="56" width="420" height="574" rx="10" fill="#FFF8EC" stroke="#C0782A" stroke-width="1.8"/>
-  <text x="38" y="82" font-size="16" font-weight="700" fill="#8A5216">~/SimAI-Pronoia/Pronoia（zy-potato/Pronoia）</text>
+  <text x="38" y="82" font-size="16" font-weight="700" fill="#8A5216">SimAI-Pronoia/Pronoia（zy-potato/Pronoia）</text>
   <g font-size="13" fill="#222">
     <rect x="40" y="100" width="380" height="62" rx="7" fill="#fff" stroke="#C0782A"/>
     <text x="56" y="124" font-weight="700">simai/experiments/</text><text x="56" y="146">rc1-pronoia-incast · train · infer 的规格</text>
@@ -32,7 +32,7 @@
 
   <!-- network-sim -->
   <rect x="520" y="56" width="740" height="574" rx="10" fill="#F3F6FA" stroke="#4A6C93" stroke-width="1.8"/>
-  <text x="538" y="82" font-size="16" font-weight="700" fill="#2C4A6E">~/SimAI-Pronoia/network-sim（SimAI-E2E 独立克隆）</text>
+  <text x="538" y="82" font-size="16" font-weight="700" fill="#2C4A6E">SimAI-Pronoia/network-sim（SimAI-E2E 独立克隆）</text>
   <rect x="540" y="100" width="340" height="80" rx="7" fill="#fff" stroke="#4A6C93"/>
   <text x="556" y="124" font-size="13" font-weight="700" fill="#222">SimAI-exp/（只读）</text>
   <text x="556" y="146" font-size="13" fill="#222">tools/run_experiment.py 运行器</text>

@@ -4,12 +4,12 @@
 
 **原则**：Pronoia 的代码、配置、实验规格、结果、文档全部在本仓库。SimAI-E2E 及其子模块只在工作区打补丁、**不提交**，用完由 `deploy/undeploy.sh` 还原。
 
-## 0. 准备：单独的推敲环境 `~/SimAI-Pronoia`
+## 0. 准备：单独的推敲环境 `~/research/projects/SimAI-Pronoia`
 
-你的课题主环境（`~/SimAI/network-sim`）不动。Pronoia 推敲期的一切都放在一个单独的文件夹里：
+你的课题主环境（`~/research/projects/network-sim`）不动。Pronoia 推敲期的一切都放在一个单独的文件夹里：
 
 ```
-~/SimAI-Pronoia/
+~/research/projects/SimAI-Pronoia/
 ├── Pronoia/        本仓库（补丁、脚本、规格、文档；实验输出写在 runs/）
 └── network-sim/    SimAI-E2E 的独立克隆，与主环境同一组提交，只在工作区打 Pronoia 补丁
 ```
@@ -22,38 +22,39 @@
 所以复制出的检出会悄悄调用主环境的二进制和库，重新编译时也可能出错。整目录复制还会带上主环境未提交的改动和 `SimAI-runs` 的原始数据。
 
 ```bash
-mkdir -p ~/SimAI-Pronoia && cd ~/SimAI-Pronoia
+mkdir -p ~/research/projects/SimAI-Pronoia && cd ~/research/projects/SimAI-Pronoia
 git clone https://github.com/zy-potato/Pronoia.git
 git clone --recursive https://github.com/zy-potato/SimAI-E2E.git network-sim
 
-# 1) 与已验证的提交对齐：子模块指针会带出 SimAI-Sender d855c03、ns-3 2d84199、SimCCL c5a5538
-cd network-sim && git checkout ce98963 && git submodule update --init --recursive
-git -C ~/SimAI/network-sim rev-parse --short HEAD     # 主环境若已更新到更新的提交，先在 ce98963 上通过 check.sh，再考虑跟进
+# 1) 用主环境的最新提交（用户 2026-12-17 决定）。核对子模块与主环境一致：两边的输出应逐行相同
+cd network-sim && git submodule status --recursive
+git -C ~/research/projects/network-sim submodule status --recursive
 
 # 2) 防止误推送：这份检出里的每个仓库都禁止 push（fetch 不受影响）
-for r in . SimAI SimAI/ns-3-alibabacloud SimAI/SimCCL; do
+for r in . SimAI SimAI/ns-3-alibabacloud SimAI/SimCCL SimAI/aicb SimAI/SimAI-CLEM; do
   for n in $(git -C $r remote); do git -C $r remote set-url --push $n DISABLED; done
 done
 
-# 3) S5 推理流不入库：从主环境复制（只需 in-mb2），再按 SHA256SUMS 校验
+# 3) S5 推理流不入库：从主环境复制全部被 git 忽略的流文件（约 1.2 GB，in-mb1*/in-mb2*/mxsep-*），再按 SHA256SUMS 校验
 G=SimAI-exp/workloads/generated/s5
-cp ~/SimAI/network-sim/$G/in-mb2/{flow.txt,flows.csv,coflows.txt} $G/in-mb2/
-(cd $G && grep ' ./in-mb2/' SHA256SUMS | sha256sum -c)   # 三行都应为 OK；主环境没有就运行 bash $G/make.sh
+(cd ~/research/projects/network-sim/$G && git ls-files --others --ignored --exclude-standard .) > /tmp/s5-flows.lst
+rsync -a --files-from=/tmp/s5-flows.lst ~/research/projects/network-sim/$G/ $G/
+(cd $G && sha256sum -c SHA256SUMS | grep -vc ': OK$')   # 应输出 0；主环境没有就运行 bash $G/make.sh
 ```
 
 | 项目 | 要求 |
 |---|---|
-| 已验证的提交 | SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`。其他提交上补丁能干净打上也可以用，但要看 `check.sh` 的结果再决定 |
+| 提交 | 用主环境的最新提交（2026-12-17 起为 SimAI-E2E `adeb7a2` 及以后）。补丁在 SimAI-Sender `d855c03`、ns-3-alibabacloud-e2e `2d84199`、SimCCL `c5a5538` 上做并验证（云端当时的 SimAI-E2E 为 `ce98963`；之后到 `adeb7a2` 只改了文档与 S5 数据，子模块指针不变）。子模块变了时，补丁能干净打上也可以用，但要看 `check.sh` 的结果再决定 |
 | 工具 | git、python3 + pyyaml（运行器本来就需要）、SimAI 的编译环境（与主环境相同） |
 | 内存限制 | 脚本自动加 `systemd-run --user --scope -p MemoryMax=… -p MemorySwapMax=0`：运行器 6G、编译 7G（SimAI-E2E CLAUDE.md 规则 4）。主环境同时在跑仿真时，两边加起来不要超出内存 |
-| 磁盘 | 约 1 GB（检出 + 编译 + in-mb2）；实验原始数据另计，`runs/**/raw/` 不入库 |
+| 磁盘 | 约 2 GB（检出 + 编译 + S5 推理流）；实验原始数据另计，`runs/**/raw/` 不入库 |
 
-脚本的第一个参数是 SimAI-E2E 检出，**可省略**：省略时依次用 `$SIMAI_E2E`、本仓库旁边的 `../network-sim`。下文的命令都在 `~/SimAI-Pronoia/Pronoia` 下执行，并省略这个参数。
+脚本的第一个参数是 SimAI-E2E 检出，**可省略**：省略时依次用 `$SIMAI_E2E`、本仓库旁边的 `../network-sim`。下文的命令都在 `~/research/projects/SimAI-Pronoia/Pronoia` 下执行，并省略这个参数。
 
 ## 1. 部署
 
 ```bash
-cd ~/SimAI-Pronoia/Pronoia
+cd ~/research/projects/SimAI-Pronoia/Pronoia
 deploy/deploy.sh                # 打补丁（工作区）+ 完整编译；--no-build 只打补丁
 ```
 
@@ -133,7 +134,7 @@ deploy/undeploy.sh --build      # 反向打补丁；--build 重新编译出不�
 
 ## 7. 推敲结束：并入课题主线（由你决定时机）
 
-`~/SimAI-Pronoia` 只服务推敲期：控制律可能还会改，所以放在主环境之外反复打补丁、编译、验证。你明确决定"定型"后，按课题平时的流程并入主环境 `~/SimAI/network-sim`：
+`~/research/projects/SimAI-Pronoia` 只服务推敲期：控制律可能还会改，所以放在主环境之外反复打补丁、编译、验证。你明确决定"定型"后，按课题平时的流程并入主环境 `~/research/projects/network-sim`：
 
 | 内容 | 去向 |
 |---|---|
@@ -142,4 +143,4 @@ deploy/undeploy.sh --build      # 反向打补丁；--build 重新编译出不�
 | 论文用的正式实验 | 在主环境跑，输出进 `SimAI-runs/`，与 DCQCN/TIMELY/HPCC 基线在同一套体系里对照 |
 | 推敲过程（设计取舍、微模型、初步验证、推敲期的运行记录） | 留在 Pronoia 仓库 |
 
-并入后在主环境重新做一次 `determinism.py --compare` 与基线逐项比对，然后删除 `~/SimAI-Pronoia/network-sim`。
+并入后在主环境重新做一次 `determinism.py --compare` 与基线逐项比对，然后删除 `~/research/projects/SimAI-Pronoia/network-sim`。

@@ -1,34 +1,85 @@
 # HANDOFF（Pronoia 仓库）
 
-## 当前状态（2026-12-17，云端会话）
+> 新会话先读本文件，再读 [CLAUDE.md](CLAUDE.md)（硬规则）。在 `~/research/projects/SimAI-Pronoia` 启动 Claude Code 时，那里的 `CLAUDE.md` 会自动引入本仓库的规则。
+> 维护：每个阶段结束更新"当前状态""阶段计划"的状态列与"会话日志"。
 
+## 1. 当前状态（2026-12-17，本机）
+
+- **阶段 0 完成**：推敲环境已建好并清点（第 4 节）。下一步：阶段 1（独立审阅设计）。
 - 算法：D1–D6 已定，最终控制律见 `docs/design-overview.md`；4 个文献常数。
-- SimAI 初步验证（云端，每配置 1 个 SEED）：见 `reports/2026-12-17-final-validation.md` 与 `results/simai/2026-12-17-simai.txt`。
-- 部署流程已在云端全新检出上测通（`results/simai/deploy-test-2026-12-17.txt`）：check 全部通过，undeploy 后三个仓库干净。
-- 尚未在用户的 Ubuntu 机器上部署过。
+- 云端初步验证（每配置 1 个 SEED）：`reports/2026-12-17-final-validation.md`、`results/simai/2026-12-17-simai.txt`。尚未在本机部署。
+- 参考文献 32 篇在 `references/`（`序号-简称.pdf`）；Varys 不在其中（$C\cdot S/B$ 的出处要用到，阶段 1 时请用户补或改引）。
 
-## 未提交的改动
+## 2. 目录布局与启动（用户 2026-12-17 确定）
 
-无（本仓库第一批提交由用户推送）。
+```
+~/research/projects/
+├── network-sim/              课题主环境（SimAI-E2E）：推敲期对 Pronoia 只读
+└── SimAI-Pronoia/
+    ├── CLAUDE.md             一行 @Pronoia/CLAUDE.md（不在任何 git 仓库中）
+    ├── Pronoia/              本仓库（github.com/zy-potato/Pronoia）
+    └── network-sim/          SimAI-E2E 的独立递归克隆：与主环境同一提交，6 个仓库的 push 都设为 DISABLED，
+                              只在 SimAI/ 与 ns-3 工作区打补丁（deploy.sh），永不提交
+```
 
-## 目录布局（用户 2026-12-17 确定）
+- 启动：`cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim`。
+- Claude 的自动记忆：`~/.claude/projects/-home-zy-research-projects-SimAI-Pronoia/memory` 是指向主环境记忆目录的符号链接，两处启动共用同一份记忆。
+- git：由 Claude 执行（用户 2026-12-17 授权），见 CLAUDE.md 规则 2。
 
-- `~/SimAI/network-sim`：课题主环境，Pronoia 推敲期只读。
-- `~/SimAI-Pronoia/Pronoia`：本仓库；`~/SimAI-Pronoia/network-sim`：SimAI-E2E 独立克隆（提交对齐、push 禁用），只给 Pronoia 用。
-- 启动：`cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`；`~/SimAI-Pronoia/CLAUDE.md` 引用本仓库的 CLAUDE.md。
+## 3. 阶段计划（0–9）与检查点
 
-## 下一步（现场 Claude 从这里开始）
+每个阶段过了"通过标准"才进下一阶段；【停】= 必须等用户回复。问题在出现的阶段解决，不带到下一阶段。
 
-按 `docs/onsite-claude-prompt.md` 的阶段 0–3 做：建立并清点推敲环境 → 独立审阅设计 → 审阅补丁 → 部署与 `check.sh --infer`。阶段 5 之前停下等用户定 `docs/open-questions.md` 的 Q1–Q4。
+| 阶段 | 内容 | 通过标准 / 产物 | 状态 |
+|---|---|---|---|
+| 0 | 建推敲环境、清点 | 第 4 节清点表 | **完成** 2026-12-17 |
+| 1 | 独立审阅设计：控制律三处一致（参考实现、`pronoia_core.cc`、设计概述）；稳定性（离散采样）、公平性、多跳下的 $d$/$\rho$/ECN 反推；常数出处按 `references/` 原文核对；先验 $B$ 的可得性 | `reports/<日期>-onsite-review.md`，每条"成立 / 有问题 / 无法判断"+证据 | 待做 |
+| 2 | 审阅补丁：`cc_mode≠12` 路径一行未改；无符号下溢、除零、NACK、ECN 回显间隔、包头字节、$R_0$ 未夹 `MIN_RATE`、`s_pnPrior` 的键冲突与 MTP 安全、平台键；编译警告 | 并入阶段 1 报告。**【停】** 汇报阶段 1–2 | 待做 |
+| 3 | `deploy/deploy.sh` → `deploy/check.sh --infer` | 全部通过；任何失败 **【停】**，不改 `expected.txt` | 待做 |
+| 4 | 复现云端初步验证（incast、infer、train） | `results/simai/<日期>-reproduce.md`：云端 / 本机 / 是否逐流相同 | 待做 |
+| 5 | **【停】** 用户定 `docs/open-questions.md` Q1–Q4 与补充消融（见第 5 节） | 决定写进 `open-questions.md` | 待做 |
+| 6 | 按决定修实现缺陷 / 打通 SimCCL → 先验通道（先写方案 **【停】**）；改动后四处同步（CLAUDE.md 规则 8），重过阶段 3 | 补丁、参考实现、文档、`expected.txt` 一致 | 待做 |
+| 7 | 正式实验：每组 ≥5 SEED，SEED 集合与 p0-s5 相同；先给运行计划（用例 × SEED × 时长 × `--jobs`） | `runs/` 批次，中断用 `--only`/`--date` 续跑 | 待做 |
+| 8 | 分析与报告：均值、P50、P99、95% CI；好坏结果都写；CCF 风格图 | `reports/<日期>-formal-results.md`、`results/`、图（PDF+PNG） | 待做 |
+| 9 | 定型（用户明确说"定型"后）：补丁按主环境流程提交进 ns-3 / SimAI（FIX-032，`src/simai/FIX-032-draft.md`）、规格进 `SimAI-exp`、主环境复跑与 `determinism.py --compare`；删除推敲检出 | 主环境 HANDOFF 与 `simai-fixes.md` 更新 | 待做 |
 
-## 待用户决定
+## 4. 阶段 0 清点（2026-12-17）
 
-- `docs/open-questions.md` Q1–Q4（ECN 配置、开题表述、SimCCL 先验通道、combine 差距）。
-- 推敲结束后的并入方式（`docs/deploy.md` 第 7 节的划分）待用户确认；定型前不往主环境或 SimAI 仓库写东西。
+| 项目 | 结果 |
+|---|---|
+| 主环境 | SimAI-E2E `adeb7a2`（tag `p0-done`，已推送、干净） |
+| 推敲检出 | SimAI-E2E `adeb7a2`；SimAI `d855c03`、ns-3 `2d84199`、SimCCL `c5a5538`、aicb `23eec3c`、SimAI-CLEM `4a91f8b`，与主环境逐个相同，全部干净；6 个仓库 push = DISABLED |
+| 补丁验证时的提交 | SimAI `d855c03`、ns-3 `2d84199`（云端 SimAI-E2E `ce98963`；到 `adeb7a2` 只改了文档与 S5 数据） |
+| S5 推理流 | 从主环境复制 33 个被忽略的文件（in-mb1*、in-mb2*、mxsep-*），`SHA256SUMS` 48/48 OK |
+| p0-s5 基线（检出中的 summary） | train 120、incast 180、infer 150、mixed 165、inferkv 75 |
+| 工具 | gcc/g++ 11.4.0，cmake 3.22.1，Python 3.10.12，PyYAML 5.4.1；`systemd-run --user` 可用；8 核 |
+| 内存 / 磁盘 | 15 GiB（清点时可用约 6.8 GiB）；磁盘可用 263 GB |
+| 模拟器 | 推敲检出尚未编译（阶段 3 的 `deploy.sh` 编译） |
+| 遗留进程 | 主环境旧会话（VS Code 中的 Claude，PID 17246）留下 4 个永不退出的等待循环（`until ! pgrep -f "build.sh -c ns3"` 匹配到自身）；只 sleep、不占资源，但会让 `pgrep -f build.sh` 一直为真。请用户关闭那个旧会话或 `kill 27937 28530 36976 822713` |
 
-## 会话日志
+## 5. 已知问题（按阶段，来自 2026-12-17 的初读，阶段 1–2 逐条核实）
+
+| 阶段 | 问题 | 初步看法 |
+|---|---|---|
+| 1 | 稳定性论证用连续时间时滞判据（$\Delta/T\le1<\pi/2$），实际是每回路一次、满增益的采样更新，且 $d$ 是批末包入队时的值 | 用离散模型重推；在 SimAI `rate.csv`/`qlen` 中检查振荡 |
+| 1 | 多跳：RTT 排队时延与 ECN 标记是路径累加，RED 反推假设单跳打标 | ECMP/多跳拥塞下实测 $d$、$\rho$ 偏差 |
+| 1 | 常数出处（OSCAR `7-OSCAR.pdf`、DCTCP `3-DCTCP.pdf`）；$C\cdot S/B$ 引 Varys（不在 references） | 按原文核对，注明页码 |
+| 1 | 先验在仿真中是精确的（前端从流文件算 $B$），Incast ≈1.01 部分来自构造 | 补消融：无先验（线速起步）、先验 ×0.5/×2、过期先验（`research-plan.md` 4.2 RC1 已列） |
+| 2 | $R_0$ 未夹 `MIN_RATE`；`s_pnPrior` 静态表的 MTP 安全与键冲突；NACK 路径；包头字节 | 只修实现缺陷，不改控制律 |
+| 5 | Q1 与 SimAI-E2E 规则 7 冲突：ECN 门限在 HPCC `run.py` 中，属于基线参数；"基线两种配置各取较好者"等于调参，"只给 Pronoia 换配置"使对照环境不同 | 建议：主结果全部用 HPCC 论文配置；另设"ECN 环境敏感性"实验，四种 CC 都在 0.5 BDP 下跑、单独报告。由用户定 |
+| 5 | Q3 集合通信 QP 无先验；Q4 combine 落后、逐流减速比更差（按字节占比起步的设计后果） | 两种口径都报告，论证 coflow 完成时间为主指标 |
+| 7 | 云端只有 1 个 SEED，且与基线 5 SEED 均值比较 | 正式实验 ≥5 SEED，同一 SEED 集合 |
+
+## 6. 待用户决定
+
+- `docs/open-questions.md` Q1–Q4（阶段 5）。
+- 补充消融的范围（第 5 节第 4 行）。
+- 定型后的并入方式（`docs/deploy.md` 第 7 节）。
+
+## 7. 会话日志
 
 | 日期 | 地点 | 内容 |
 |---|---|---|
 | 2026-12-16 | 云端 | v11 复核：v8 审计、稳定性/公平性推导、参数精简、微模型加 PFC |
 | 2026-12-17 | 云端 | D1–D6 取舍；最终控制律；SimAI 初步验证；起步先验由 C/N 改为 C·S/B；整理为本仓库；部署流程测试 |
+| 2026-12-17 | 本机 | 阶段 0：建 `~/research/projects/SimAI-Pronoia`（克隆、push 禁用、S5 推理流 48/48 校验）、清点；文档路径改为实际路径，推敲检出改用最新提交；git 改由 Claude 执行；加参考文献与绘图规则；写阶段 0–9 计划 |

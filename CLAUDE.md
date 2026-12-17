@@ -15,7 +15,7 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
    - Pronoia 的设计、代码、补丁、配置、实验规格、结果、报告、交接记录**只放本仓库**；
    - SimAI-E2E、SimAI-Sender、ns-3-alibabacloud-e2e、SimCCL **不提交、不新增文件、不改文档**（不写它们的 `docs/simai-fixes.md`、`HANDOFF.md`）。唯一例外：`deploy/deploy.sh` 把 `src/simai/patches/` 打到 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的**工作区**，`deploy/undeploy.sh` 还原；
    - 实验一律经 `deploy/run.sh`，输出写本仓库 `runs/`（不写 SimAI-E2E 的 `SimAI-runs/`）。
-2. **git 提交和推送由用户执行**（本仓库也一样），Claude 只给命令。
+2. **git（含提交、推送、tag）由 Claude 执行**（用户 2026-12-17 授权，适用于本仓库与主环境 SimAI-E2E 三层仓库）：每次提交前看 `git status`、只加相关文件、提交信息 `type(scope): 描述`；推送前确认工作树干净；不提交大文件与 `runs/**/raw/`；不改写已推送的历史、不 `--force`。推敲检出 `SimAI-Pronoia/network-sim` 的 push 保持禁用（`DISABLED`），它永远不提交。
 3. **内存上限**（SimAI-E2E 规则 4，本机 15 GB）：仿真 `systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0`，编译 `MemoryMax=7G`；`deploy/` 的脚本已自动加上。不要用 `ulimit -v`。不要同时运行超过内存允许的仿真。
 4. **先验证，发现错误立刻停下**；`deploy/check.sh` 不全部通过，就不使用该部署产生的任何结果。
 5. **基线**只有 DCQCN、TIMELY、HPCC，用 SimAI-E2E 中的实现与 HPCC 论文参数，**不改算法、不调参**（SimAI-E2E 规则 7）。
@@ -39,13 +39,18 @@ cd microsim && python3 exp_d.py D1          # 微模型取舍实验；python3 ch
 ## 目录布局
 
 ```
-~/SimAI/network-sim        课题主环境：只读（对照基线结果、复制推理流），不打补丁、不跑 Pronoia
-~/SimAI-Pronoia/CLAUDE.md  一行 @Pronoia/CLAUDE.md：在 ~/SimAI-Pronoia 启动时自动加载本文件
-~/SimAI-Pronoia/Pronoia    本仓库
-~/SimAI-Pronoia/network-sim  SimAI-E2E 的独立克隆（提交与已验证的一致，push 已禁用），只给 Pronoia 打补丁、编译、跑实验
+~/research/projects/network-sim        课题主环境：只读（对照基线结果、复制推理流），不打补丁、不跑 Pronoia
+~/research/projects/SimAI-Pronoia/CLAUDE.md  一行 @Pronoia/CLAUDE.md：在 ~/research/projects/SimAI-Pronoia 启动时自动加载本文件
+~/research/projects/SimAI-Pronoia/Pronoia    本仓库
+~/research/projects/SimAI-Pronoia/network-sim  SimAI-E2E 的独立递归克隆（与主环境同一最新提交，push 已禁用），只给 Pronoia 打补丁、编译、跑实验
 ```
 
-启动：`cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`（主环境只读）。`deploy/` 的脚本省略检出参数时默认用 Pronoia 旁边的 `network-sim`，在哪个目录调用都一样。不要整目录复制主环境：`bin/SimAI_simulator`、RUNPATH、CMake 缓存都是绝对路径，会调用到主环境的二进制。推敲期什么都不并入 SimAI 仓库；算法定型、并入课题主线要等用户明确决定（`docs/deploy.md` 第 7 节）。
+启动：`cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim`（主环境只读）。`deploy/` 的脚本省略检出参数时默认用 Pronoia 旁边的 `network-sim`，在哪个目录调用都一样。不要整目录复制主环境：`bin/SimAI_simulator`、RUNPATH、CMake 缓存都是绝对路径，会调用到主环境的二进制。推敲期什么都不并入 SimAI 仓库；算法定型、并入课题主线要等用户明确决定（`docs/deploy.md` 第 7 节）。
+
+## 参考文献与绘图
+
+- 参考文献在 `references/`（32 篇，`序号-简称.pdf`，如 `7-OSCAR.pdf`、`3-DCTCP.pdf`）。核对常数或引用出处时读原文并注明页码/节号，不凭记忆断言。
+- 图要达到 CCF 论文的水准：结果图浅色填充加阴影线（黑白打印可分辨）、白底、浅色横向网格、无上右边框，导出矢量 PDF 与 300 dpi PNG；架构图、流程图用 draw.io 画，不用临时手写 SVG。工具（2026-12-17 装好）：skill `drawio`（jgraph 官方，Mermaid 或 XML → `.drawio` → PDF/SVG/PNG，命令 `drawio`，即 `~/.local/bin/drawio`）；skill `scipilot-figure-skill`（matplotlib/seaborn 数据图，Python 用 `~/venvs/analysis/bin/python`）。图的源文件（`.drawio`、绘图脚本）与导出的 PDF/PNG 一起入库。
 
 ## 会话结束前
 

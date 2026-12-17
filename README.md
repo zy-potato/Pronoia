@@ -19,18 +19,18 @@
 
 ## 在你的机器上部署与验证
 
-详见 [docs/deploy.md](docs/deploy.md)。交给实验机上的 Claude Code 去做时，用 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md) 作为任务提示词（第一次：`mkdir -p ~/SimAI-Pronoia && cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`，再发提示词文件开头的"启动提示词"，它会自己克隆本仓库、建环境）；本仓库的 [CLAUDE.md](CLAUDE.md) 是它每次会话自动加载的硬规则，[HANDOFF.md](HANDOFF.md) 记录进度。
+详见 [docs/deploy.md](docs/deploy.md)。交给实验机上的 Claude Code 去做时，用 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md) 作为任务提示词（第一次：`mkdir -p ~/research/projects/SimAI-Pronoia && cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim`，再发提示词文件开头的"启动提示词"，它会自己克隆本仓库、建环境）；本仓库的 [CLAUDE.md](CLAUDE.md) 是它每次会话自动加载的硬规则，[HANDOFF.md](HANDOFF.md) 记录进度。
 
 ```bash
-# 推敲环境：~/SimAI-Pronoia/{Pronoia, network-sim}，与课题主环境 ~/SimAI 分开（准备步骤见 docs/deploy.md 第 0 节）
-cd ~/SimAI-Pronoia/Pronoia
+# 推敲环境：~/research/projects/SimAI-Pronoia/{Pronoia, network-sim}，与课题主环境 ~/research/projects/network-sim 同级、分开（准备步骤见 docs/deploy.md 第 0 节）
+cd ~/research/projects/SimAI-Pronoia/Pronoia
 deploy/deploy.sh                          # 补丁打到旁边 network-sim 的 SimAI 与 ns-3 工作区（不提交）+ 编译
 deploy/check.sh --infer                   # 确定性、基线不变、Pronoia 与已验证结果逐流相同
 deploy/run.sh rc1-pronoia-incast          # 也可以是 rc1-pronoia-train / rc1-pronoia-infer
 deploy/undeploy.sh --build                # 还原
 ```
 
-`network-sim` 是 SimAI-E2E 的独立递归克隆，与主环境提交一致而不是整目录复制（已验证的提交：SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`）。实验输出写到本仓库的 `runs/`。
+`network-sim` 是 SimAI-E2E 的独立递归克隆，与主环境的最新提交一致而不是整目录复制（补丁验证于 SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`）。实验输出写到本仓库的 `runs/`。
 
 ## 目录
 

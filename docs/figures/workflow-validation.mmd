@@ -1,6 +1,6 @@
 flowchart TB
     A["1 · 审阅<br/>docs/design-overview.md → architecture.md → workflow.md<br/>src/reference/pronoia.py ↔ src/simai/pronoia_core.cc"]
-    A --> B["2 · 准备推敲环境 ~/SimAI-Pronoia<br/>Pronoia/ + network-sim/（SimAI-E2E 独立克隆，提交对齐，禁用 push）<br/>从主环境复制 S5 推理流并校验"]
+    A --> B["2 · 准备推敲环境 SimAI-Pronoia<br/>Pronoia/ + network-sim/（SimAI-E2E 独立克隆，提交对齐，禁用 push）<br/>从主环境复制 S5 推理流并校验"]
     B --> C["3 · 部署<br/>deploy/deploy.sh<br/>补丁打到 SimAI 与 ns-3 工作区（不提交）→ 编译"]
     C --> D{{"4 · 检查<br/>deploy/check.sh --infer"}}
     D -- "有 FAIL" --> X["停下排查<br/>（docs/deploy.md 第 5 节）<br/>不使用该部署的任何结果"]
