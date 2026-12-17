@@ -1,0 +1,43 @@
+# CLAUDE.md（Pronoia 仓库）
+
+RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设计、参考实现、SimAI 补丁、部署脚本、验证结果与报告。用户：王志勇（GitHub zy-potato）。
+
+**每次会话先读 [HANDOFF.md](HANDOFF.md)**：当前进度、待决问题、下一步。本文件只放不常变的规则。任务说明见 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md)。
+
+## 回复
+
+- 用中文，先给结论；做了什么、改了哪里、影响是什么、怎么跑，说清楚。用户输入法出问题时会用拼音，照常理解。
+- 每个数字注明来源（文件路径或运行目录）。**微模型的数字只用来检查逻辑，不是实验结论**，必须标明"微模型"。
+
+## 硬规则
+
+1. **仓库边界**（用户 2026-12-17 决定，优先于 SimAI-E2E CLAUDE.md 第 1、5 条与 HANDOFF 规则）：
+   - Pronoia 的设计、代码、补丁、配置、实验规格、结果、报告、交接记录**只放本仓库**；
+   - SimAI-E2E、SimAI-Sender、ns-3-alibabacloud-e2e、SimCCL **不提交、不新增文件、不改文档**（不写它们的 `docs/simai-fixes.md`、`HANDOFF.md`）。唯一例外：`deploy/deploy.sh` 把 `src/simai/patches/` 打到 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的**工作区**，`deploy/undeploy.sh` 还原；
+   - 实验一律经 `deploy/run.sh`，输出写本仓库 `runs/`（不写 SimAI-E2E 的 `SimAI-runs/`）。
+2. **git 提交和推送由用户执行**（本仓库也一样），Claude 只给命令。
+3. **内存上限**（SimAI-E2E 规则 4，本机 15 GB）：仿真 `systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0`，编译 `MemoryMax=7G`；`deploy/` 的脚本已自动加上。不要用 `ulimit -v`。不要同时运行超过内存允许的仿真。
+4. **先验证，发现错误立刻停下**；`deploy/check.sh` 不全部通过，就不使用该部署产生的任何结果。
+5. **基线**只有 DCQCN、TIMELY、HPCC，用 SimAI-E2E 中的实现与 HPCC 论文参数，**不改算法、不调参**（SimAI-E2E 规则 7）。
+6. **不编造数据**：没有跑出来的数字不写；单个 SEED 不能下结论。正式结果每组 ≥5 个 SEED，报告均值、P50、P99 和置信区间，对照组的拓扑、负载、监控设置、SEED 集合必须相同。
+7. **算法的简洁性**：控制律只允许有文献出处的常数（现为 4 个：RTT₀/2、3 个 ACK、0.001 来自 OSCAR，1/16 来自 DCTCP）；不加无出处的经验值和额外变量。改控制律前先问用户。
+8. 改动算法或补丁时，下列几处必须**同时**更新并保持一致：`src/reference/pronoia.py`、SimAI 源码 → 重新生成 `src/simai/patches/` 与 `src/simai/pronoia_core.cc`、`docs/`、`deploy/expected.txt`（附原因），然后重跑 `deploy/check.sh`。
+
+## 常用命令
+
+```bash
+deploy/deploy.sh   <SimAI-E2E 检出>            # 补丁打到工作区 + 编译（约 6 分钟）
+deploy/check.sh    <SimAI-E2E 检出> --infer    # 确定性、基线不变、Pronoia 与已验证结果逐流相同
+deploy/run.sh      <SimAI-E2E 检出> rc1-pronoia-{incast|train|infer} [--only a,b] [--repeats 5] [--tag x] [--jobs n]
+deploy/undeploy.sh <SimAI-E2E 检出> --build    # 还原并重新编译
+python3 simai/analysis/rc1_pronoia.py --e2e <检出> <批目录> [--ref <p0-s5 批目录>]
+python3 simai/analysis/rc1_pronoia.py --e2e <检出> --coflows <s5/in-mb2 生成目录> <运行目录>...
+python3 simai/analysis/rc1_pronoia.py --e2e <检出> --fct-hash <运行目录>...
+cd microsim && python3 exp_d.py D1          # 微模型取舍实验；python3 check_reference.py 对照参考实现
+```
+
+建议为 Pronoia 单独克隆一份 SimAI-E2E（如 `~/network-sim-pronoia`），因为部署期间该检出是"脏"的，二进制也含 Pronoia，不能再用来跑 SimAI-E2E 自己的实验。
+
+## 会话结束前
+
+更新本仓库的 `HANDOFF.md`：做了什么、验证到哪一步、未提交的改动、下一步、待用户决定的事。

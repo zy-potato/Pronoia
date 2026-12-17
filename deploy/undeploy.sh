@@ -16,4 +16,4 @@ fi
 say "git status of the two checkouts (should list nothing that deploy.sh changed):"
 git -C "$NS3" status --short | sed 's/^/   ns-3  /'
 git -C "$SIMAI" status --short | grep -v ' ns-3-alibabacloud$' | sed 's/^/   SimAI /' || true
-if [ "${2:-}" = "--build" ]; then (cd "$SIMAI" && ./scripts/build.sh -c ns3); fi
+if [ "${2:-}" = "--build" ]; then (cd "$SIMAI" && capped_mem 7G ./scripts/build.sh -c ns3); fi

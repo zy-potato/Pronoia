@@ -8,14 +8,14 @@
 
 | 项目 | 要求 |
 |---|---|
-| SimAI-E2E 检出 | `git clone --recursive https://github.com/zy-potato/SimAI-E2E.git ~/network-sim`（已有就用已有的） |
+| SimAI-E2E 检出 | **建议为 Pronoia 单独克隆一份**：`git clone --recursive https://github.com/zy-potato/SimAI-E2E.git ~/network-sim-pronoia`。部署期间该检出带有未提交的补丁，二进制也含 Pronoia，不宜再跑 SimAI-E2E 自己的实验 |
 | 已验证的提交 | SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`。其他提交上补丁能干净打上也可以用，但要看 `check.sh` 的结果再决定 |
 | 工具 | git、python3 + pyyaml（运行器本来就需要）、SimAI 的编译环境（`SimAI/scripts/build.sh -c ns3` 能跑通） |
-| 内存限制 | 脚本自动用 `systemd-run --user --scope -p MemoryMax=6G -p MemorySwapMax=0` 包住运行器（你的 CLAUDE.md 规则）；没有 systemd 时会提示并照常运行 |
+| 内存限制 | 脚本自动加 `systemd-run --user --scope -p MemoryMax=… -p MemorySwapMax=0`：运行器 6G、编译 7G（SimAI-E2E CLAUDE.md 规则 4）；没有 systemd 时会提示并照常运行（不用 `ulimit -v`） |
 | 推理负载 | S5 推理流（`flow.txt`、`flows.csv`、`coflows.txt`）不入库，需先生成：`cd ~/network-sim && bash SimAI-exp/workloads/generated/s5/make.sh`（只生成缺的，并用 `SHA256SUMS` 校验） |
 | 本仓库 | `git clone https://github.com/zy-potato/Pronoia.git ~/Pronoia` |
 
-下文以 `~/network-sim` 和 `~/Pronoia` 为例；也可以 `export SIMAI_E2E=~/network-sim`，之后各脚本省略第一个参数。
+下文以 `~/network-sim`（换成你的 SimAI-E2E 检出，建议 `~/network-sim-pronoia`）和 `~/Pronoia` 为例；也可以 `export SIMAI_E2E=~/network-sim`，之后各脚本省略第一个参数。
 
 ## 1. 部署
 
@@ -31,7 +31,7 @@ deploy/deploy.sh ~/network-sim          # 打补丁（工作区）+ 完整编译
 3. 打上补丁，列出被改的 5 个文件（ns-3 3 个，SimAI 2 个），全部未提交；
 4. 运行 `SimAI/scripts/build.sh -c ns3`，确认 `SimAI/bin/SimAI_simulator` 比被改的源文件新。
 
-已部署时再运行只会跳过打补丁、重新编译。云端完整编译约 23 分钟（2 核）。整个流程在云端全新检出上的测试记录见 [`results/simai/deploy-test-2026-12-17.txt`](../results/simai/deploy-test-2026-12-17.txt)。
+已部署时再运行只会跳过打补丁、重新编译。完整编译在你的机器上约 6 分钟（云端 2 核约 23 分钟）。整个流程在云端全新检出上的测试记录见 [`results/simai/deploy-test-2026-12-17.txt`](../results/simai/deploy-test-2026-12-17.txt)。
 
 ## 2. 检查（使用任何结果之前必须通过）
 

@@ -19,23 +19,24 @@
 
 ## 在你的机器上部署与验证
 
-详见 [docs/deploy.md](docs/deploy.md)。
+详见 [docs/deploy.md](docs/deploy.md)。交给实验机上的 Claude Code 去做时，用 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md) 作为任务提示词（在本仓库中启动，`claude --add-dir <SimAI-E2E 检出>`）；本仓库的 [CLAUDE.md](CLAUDE.md) 是它每次会话自动加载的硬规则，[HANDOFF.md](HANDOFF.md) 记录进度。
 
 ```bash
 git clone https://github.com/zy-potato/Pronoia.git ~/Pronoia && cd ~/Pronoia
-deploy/deploy.sh ~/network-sim                           # 补丁打到 SimAI 与 ns-3 的工作区（不提交）+ 编译
-deploy/check.sh  ~/network-sim --infer                   # 确定性、基线不变、Pronoia 与已验证结果逐流相同
-deploy/run.sh    ~/network-sim rc1-pronoia-incast        # 也可以是 rc1-pronoia-train / rc1-pronoia-infer
-deploy/undeploy.sh ~/network-sim --build                 # 还原
+deploy/deploy.sh ~/network-sim-pronoia                           # 补丁打到 SimAI 与 ns-3 的工作区（不提交）+ 编译
+deploy/check.sh  ~/network-sim-pronoia --infer                   # 确定性、基线不变、Pronoia 与已验证结果逐流相同
+deploy/run.sh    ~/network-sim-pronoia rc1-pronoia-incast        # 也可以是 rc1-pronoia-train / rc1-pronoia-infer
+deploy/undeploy.sh ~/network-sim-pronoia --build                 # 还原
 ```
 
-`~/network-sim` 是 SimAI-E2E 的递归克隆（已验证的提交：SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`）。实验输出写到本仓库的 `runs/`。
+`~/network-sim-pronoia` 是为 Pronoia 单独准备的 SimAI-E2E 递归克隆（已验证的提交：SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`）。实验输出写到本仓库的 `runs/`。
 
 ## 目录
 
 | 路径 | 内容 |
 |---|---|
-| `docs/` | 设计概述、架构、流程、部署手册、待决问题；`figures/` 图（SVG，流程图另有 Mermaid 源） |
+| `CLAUDE.md`、`HANDOFF.md` | 现场 Claude 的硬规则；进度交接 |
+| `docs/` | 设计概述、架构、流程、部署手册、待决问题、现场 Claude 任务提示词；`figures/` 图（SVG，流程图另有 Mermaid 源） |
 | `src/reference/pronoia.py` | 参考实现（无依赖，约 110 行） |
 | `src/simai/patches/` | 可部署的 SimAI 实现：`ns-3-alibabacloud-e2e.patch`、`SimAI-Sender.patch` |
 | `src/simai/pronoia_core.cc` | 补丁中与算法有关的全部代码，汇总供阅读（不参与编译） |

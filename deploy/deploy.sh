@@ -25,8 +25,8 @@ else
 fi
 
 if [ "$BUILD" = 1 ]; then
-  say "building: SimAI/scripts/build.sh -c ns3"
-  (cd "$SIMAI" && ./scripts/build.sh -c ns3)
+  say "building: SimAI/scripts/build.sh -c ns3 (MemoryMax=7G)"
+  (cd "$SIMAI" && capped_mem 7G ./scripts/build.sh -c ns3)
   binary_current || die "build finished but $SIMAI/bin/SimAI_simulator is older than the patched sources"
   say "built $SIMAI/bin/SimAI_simulator"
 fi

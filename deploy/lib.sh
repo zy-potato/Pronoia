@@ -44,12 +44,14 @@ binary_current() {
   done
 }
 
-# your machine's rule: every simulation runs under a 6 GB memory cap
-capped() {
+# SimAI-E2E CLAUDE.md rule 4: simulations run under MemoryMax=6G, builds under 7G, swap off (never ulimit -v)
+capped_mem() {
+  local mem="$1"; shift
   if command -v systemd-run >/dev/null && systemd-run --user --scope -q true 2>/dev/null; then
-    systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0 "$@"
+    systemd-run --user --scope -q -p MemoryMax="$mem" -p MemorySwapMax=0 "$@"
   else
-    echo "warning: systemd-run --user is not available; running without the 6 GB memory cap" >&2
+    echo "warning: systemd-run --user is not available; running without the $mem memory cap" >&2
     "$@"
   fi
 }
+capped() { capped_mem 6G "$@"; }
