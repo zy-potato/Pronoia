@@ -12,7 +12,7 @@ switch ECN configuration as `p0-s5-incast`).
 Run from the Pronoia repository (the spec stays here, outputs go to `runs/`):
 
 ```bash
-deploy/run.sh ~/network-sim rc1-pronoia-incast [--only a,b] [--repeats 5] [--tag name]
+deploy/run.sh rc1-pronoia-incast [--only a,b] [--repeats 5] [--tag name]
 ```
 
 `configs/cc/pronoia*.conf` refers to `simai/configs/` in this repository (`deploy/run.sh` writes the absolute path);

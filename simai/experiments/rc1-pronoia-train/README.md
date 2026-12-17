@@ -5,7 +5,7 @@ RC1 initial validation of Pronoia on the S5 problem-two training windows (TR-D, 
 Run from the Pronoia repository (the spec stays here, outputs go to `runs/`):
 
 ```bash
-deploy/run.sh ~/network-sim rc1-pronoia-train [--only a,b] [--repeats 5] [--tag name]
+deploy/run.sh rc1-pronoia-train [--only a,b] [--repeats 5] [--tag name]
 ```
 
 `configs/cc/pronoia*.conf` refers to `simai/configs/` in this repository (`deploy/run.sh` writes the absolute path);

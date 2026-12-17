@@ -26,17 +26,25 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
 ## 常用命令
 
 ```bash
-deploy/deploy.sh   <SimAI-E2E 检出>            # 补丁打到工作区 + 编译（约 6 分钟）
-deploy/check.sh    <SimAI-E2E 检出> --infer    # 确定性、基线不变、Pronoia 与已验证结果逐流相同
-deploy/run.sh      <SimAI-E2E 检出> rc1-pronoia-{incast|train|infer} [--only a,b] [--repeats 5] [--tag x] [--jobs n]
-deploy/undeploy.sh <SimAI-E2E 检出> --build    # 还原并重新编译
-python3 simai/analysis/rc1_pronoia.py --e2e <检出> <批目录> [--ref <p0-s5 批目录>]
-python3 simai/analysis/rc1_pronoia.py --e2e <检出> --coflows <s5/in-mb2 生成目录> <运行目录>...
-python3 simai/analysis/rc1_pronoia.py --e2e <检出> --fct-hash <运行目录>...
+deploy/deploy.sh   [检出]            # 补丁打到工作区 + 编译（约 6 分钟）；检出默认 ../network-sim
+deploy/check.sh    [检出] --infer    # 确定性、基线不变、Pronoia 与已验证结果逐流相同
+deploy/run.sh      [检出] rc1-pronoia-{incast|train|infer} [--only a,b] [--repeats 5] [--tag x] [--jobs n]
+deploy/undeploy.sh [检出] --build    # 还原并重新编译
+python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim <批目录> [--ref <p0-s5 批目录>]
+python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --coflows <s5/in-mb2 生成目录> <运行目录>...
+python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --fct-hash <运行目录>...
 cd microsim && python3 exp_d.py D1          # 微模型取舍实验；python3 check_reference.py 对照参考实现
 ```
 
-建议为 Pronoia 单独克隆一份 SimAI-E2E（如 `~/network-sim-pronoia`），因为部署期间该检出是"脏"的，二进制也含 Pronoia，不能再用来跑 SimAI-E2E 自己的实验。
+## 目录布局
+
+```
+~/SimAI/network-sim        课题主环境：只读（对照基线结果、复制推理流），不打补丁、不跑 Pronoia
+~/SimAI-Pronoia/Pronoia    本仓库（在这里启动 Claude Code：claude --add-dir ../network-sim）
+~/SimAI-Pronoia/network-sim  SimAI-E2E 的独立克隆（提交与已验证的一致，push 已禁用），只给 Pronoia 打补丁、编译、跑实验
+```
+
+`deploy/` 的脚本省略检出参数时默认用 `../network-sim`。不要整目录复制主环境：`bin/SimAI_simulator`、RUNPATH、CMake 缓存都是绝对路径，会调用到主环境的二进制。推敲期什么都不并入 SimAI 仓库；算法定型、并入课题主线要等用户明确决定（`docs/deploy.md` 第 7 节）。
 
 ## 会话结束前
 

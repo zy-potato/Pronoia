@@ -11,13 +11,19 @@
 
 无（本仓库第一批提交由用户推送）。
 
+## 目录布局（用户 2026-12-17 确定）
+
+- `~/SimAI/network-sim`：课题主环境，Pronoia 推敲期只读。
+- `~/SimAI-Pronoia/Pronoia`：本仓库；`~/SimAI-Pronoia/network-sim`：SimAI-E2E 独立克隆（提交对齐、push 禁用），只给 Pronoia 用。
+
 ## 下一步（现场 Claude 从这里开始）
 
-按 `docs/onsite-claude-prompt.md` 的阶段 0–3 做：环境清点 → 独立审阅设计 → 审阅补丁 → 部署与 `check.sh --infer`。阶段 5 之前停下等用户定 `docs/open-questions.md` 的 Q1–Q4。
+按 `docs/onsite-claude-prompt.md` 的阶段 0–3 做：建立并清点推敲环境 → 独立审阅设计 → 审阅补丁 → 部署与 `check.sh --infer`。阶段 5 之前停下等用户定 `docs/open-questions.md` 的 Q1–Q4。
 
 ## 待用户决定
 
 - `docs/open-questions.md` Q1–Q4（ECN 配置、开题表述、SimCCL 先验通道、combine 差距）。
+- 推敲结束后的并入方式（`docs/deploy.md` 第 7 节的划分）待用户确认；定型前不往主环境或 SimAI 仓库写东西。
 
 ## 会话日志
 

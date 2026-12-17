@@ -1,7 +1,8 @@
 # 现场 Claude 任务提示词：审阅 Pronoia、部署补丁、跑通实验
 
-> 用法：在 Ubuntu 实验机上，进入 Pronoia 仓库，让 Claude Code 同时能访问 SimAI-E2E 检出，例如
-> `cd ~/Pronoia && claude --add-dir ~/network-sim-pronoia`，然后把下面"提示词正文"整段发给它。
+> 用法：先按 `docs/deploy.md` 第 0 节在 Ubuntu 上建好推敲环境 `~/SimAI-Pronoia/{Pronoia, network-sim}`，然后
+> `cd ~/SimAI-Pronoia/Pronoia && claude --add-dir ../network-sim`，把下面"提示词正文"整段发给它。
+> 也可以只建 `~/SimAI-Pronoia`、克隆好 Pronoia，把第 0 节的其余准备交给它做（提示词阶段 0 已包含）。
 > 本仓库的 `CLAUDE.md` 会自动加载（硬规则），`HANDOFF.md` 记录进度；会话中断后，新会话读这两个文件即可接上。
 
 ---
@@ -36,11 +37,14 @@
 
 ### 二、环境与仓库
 
-| 对象 | 位置（以实际为准，先确认） | 你可以做什么 |
+| 对象 | 位置 | 你可以做什么 |
 |---|---|---|
-| Pronoia 仓库 | `~/Pronoia`（`github.com/zy-potato/Pronoia`） | 读写；所有产物都放这里；**不提交**，提交命令给我 |
-| SimAI-E2E 检出 | 建议单独克隆为 `~/network-sim-pronoia`（`git clone --recursive https://github.com/zy-potato/SimAI-E2E.git`）；若只能用 `~/network-sim`，先问我 | 只读，**唯一例外**是由 `deploy/deploy.sh` 把补丁打到 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的工作区 |
+| 课题主环境 | `~/SimAI/network-sim`（我的 S1–S5、RC2、RC3 实验都在这里） | **只读**：读文档、对照基线结果、复制 S5 推理流。不打补丁、不编译、不在这里跑任何东西 |
+| Pronoia 仓库 | `~/SimAI-Pronoia/Pronoia`（`github.com/zy-potato/Pronoia`） | 读写；所有产物都放这里；**不提交**，提交命令给我 |
+| 推敲用 SimAI-E2E | `~/SimAI-Pronoia/network-sim`：SimAI-E2E 的独立递归克隆，提交与已验证的一致，push 已禁用 | 只读，**唯一例外**是由 `deploy/deploy.sh` 把补丁打到 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的工作区；`deploy/` 脚本省略检出参数时默认用它 |
 | 已验证的提交 | SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`，SimCCL `c5a5538` | 不一致时，先报告差异再继续 |
+
+不要整目录复制主环境来得到推敲用的检出：`bin/SimAI_simulator` 是绝对路径符号链接，RUNPATH 和 CMake 缓存也是绝对路径，复制品会调用主环境的二进制。
 
 **规则冲突时以本仓库 `CLAUDE.md` 为准**。我已决定：Pronoia 的验证、结论、文档不进入其他 git 仓库。因此 SimAI-E2E 的 `CLAUDE.md` 中以下几条对 Pronoia 的工作**不适用**：
 
@@ -62,10 +66,10 @@ SimAI-E2E `CLAUDE.md` 的其余规则**照样遵守**：内存上限、先验证
 
 每个阶段结束时，向我汇报并更新 `HANDOFF.md`。标有 **【停】** 的地方必须等我回复再继续。
 
-**阶段 0　环境清点**（只读）
+**阶段 0　环境准备与清点**
 
-- 汇报四个仓库各自的提交、是否干净；编译器版本；可用内存与磁盘；`systemd-run --user` 能否用；`python3 -c "import yaml"` 能否用。
-- 汇报 S5 推理流是否已生成：`SimAI-exp/workloads/generated/s5/in-mb2/` 下的 `flow.txt`、`flows.csv`、`coflows.txt`。没有的话，用 `bash SimAI-exp/workloads/generated/s5/make.sh` 生成（它会用 `SHA256SUMS` 校验）。
+- 若 `~/SimAI-Pronoia/network-sim` 还不存在，按 `docs/deploy.md` 第 0 节建立：独立克隆、对齐提交、禁用 push、从主环境复制 in-mb2 推理流并按 `SHA256SUMS` 校验。每一步的输出给我看。
+- 汇报推敲检出中四个仓库各自的提交、是否干净；主环境的提交（只读查看）；编译器版本；可用内存与磁盘；`systemd-run --user` 能否用；`python3 -c "import yaml"` 能否用。
 - 汇报 p0-s5 基线批次（`SimAI-runs/*/*-p0-s5-{incast,train,infer}`）是否都在，这是对照组。
 
 **阶段 1　独立审阅设计**（产物：`reports/<日期>-onsite-review.md`）
@@ -95,9 +99,9 @@ SimAI-E2E `CLAUDE.md` 的其余规则**照样遵守**：内存上限、先验证
 **阶段 3　部署与检查**
 
 ```bash
-cd ~/Pronoia
-deploy/deploy.sh ~/network-sim-pronoia
-deploy/check.sh  ~/network-sim-pronoia --infer
+cd ~/SimAI-Pronoia/Pronoia
+deploy/deploy.sh
+deploy/check.sh --infer
 ```
 
 - `check.sh` 必须**全部通过**：确定性测试 PASS；三个基线与 p0-s5 逐项相同；三个 Pronoia 用例与 `deploy/expected.txt` 逐流相同。
@@ -106,9 +110,9 @@ deploy/check.sh  ~/network-sim-pronoia --infer
 **阶段 4　复现初步验证**（每配置按规格的 SEED 数，产物：`results/simai/<日期>-reproduce.md`）
 
 ```bash
-deploy/run.sh ~/network-sim-pronoia rc1-pronoia-incast
-deploy/run.sh ~/network-sim-pronoia rc1-pronoia-infer
-deploy/run.sh ~/network-sim-pronoia rc1-pronoia-train --jobs 1
+deploy/run.sh rc1-pronoia-incast
+deploy/run.sh rc1-pronoia-infer
+deploy/run.sh rc1-pronoia-train --jobs 1
 ```
 
 - 逐项与 `results/simai/2026-12-17-simai.txt` 对照，写一张"云端 / 本机 / 是否相同"的表；推理的逐 coflow 指标用 `rc1_pronoia.py --coflows`。
@@ -137,7 +141,7 @@ deploy/run.sh ~/network-sim-pronoia rc1-pronoia-train --jobs 1
 
 **阶段 8　收尾**
 
-- 问我是否保留部署；不保留就 `deploy/undeploy.sh ~/network-sim-pronoia --build`，并确认两个 SimAI 仓库的 `git status` 恢复原状。
+- 问我是否保留部署；不保留就 `deploy/undeploy.sh --build`，并确认两个 SimAI 仓库的 `git status` 恢复原状。
 - 更新 `HANDOFF.md`，列出本仓库的未提交改动，给出提交命令，由我执行。
 
 ### 五、改动算法或补丁的规则
@@ -158,7 +162,8 @@ deploy/run.sh ~/network-sim-pronoia rc1-pronoia-train --jobs 1
 - 推理 combine coflow 落后基线，原因未确认（Q4）。已排除"流起步不同时"与"发送端是瓶颈"两种原因。
 - ECN 配置：HPCC 论文配置下（$K_{min}=1.6$ MB），ECMP 训练场景有 PFC；0.5 BDP 下基本消失（Q1）。微模型显示 $K_{min}$ 越小，对反向时延越敏感。实验中 ACK 是高优先级，所以这一点没有暴露；可以建议加一组 `ACK_HIGH_PRIO 0` 的对照。
 - 持久 QP 上的新消息不重新起步，沿用闭环速率。
-- 部署期间的 SimAI-E2E 检出是"脏"的，运行器需要 `--allow-dirty`（`run.sh` 已加上，并在 `manifest.json` 中记录）。该检出不要再用来跑 SimAI-E2E 自己的实验。
+- 部署期间推敲检出是"脏"的，运行器需要 `--allow-dirty`（`run.sh` 已加上，并在 `manifest.json` 中记录）。我的主环境 `~/SimAI/network-sim` 可能同时在跑仿真：开跑前用 `systemd-cgls --user` 或 `ps` 看一眼，两边内存加起来不要超出机器的 15 GB。
+- 推敲期结束、算法定型后是否并入课题主线（补丁提交进 SimAI 仓库、规格进 `SimAI-exp`、正式实验在主环境跑），由我决定，见 `docs/deploy.md` 第 7 节。在我明确说"定型"之前，不往主环境或任何 SimAI 仓库写东西。
 
 ### 七、汇报方式
 

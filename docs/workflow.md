@@ -19,7 +19,7 @@
 7. **③ 速率**：$R_{new}=u\cdot r/\rho$；若 $u\ge\max(1,\rho)$，则 $R_{new}\leftarrow\max(R,R_{new})+aC\cdot\min(t_{now}-t_{upd},T)/(\text{RTT}_0+W)$。
 8. **收尾**：$R\leftarrow\text{clip}(R_{new},R_{min},C)$，$t_{upd}\leftarrow t_{now}$，$b_0\leftarrow x_2$，清空本批，回到第 2 步。
 
-## 图 4　验证与实验流程（在你的 Ubuntu 机器上）
+## 图 4　验证与实验流程（在你的 Ubuntu 机器上，`~/SimAI-Pronoia`）
 
 ![验证流程](figures/workflow-validation.svg)
 
@@ -28,7 +28,7 @@
 | 步骤 | 做什么 | 通过标准 | 产物位置 |
 |---|---|---|---|
 | 1 审阅 | 读 design-overview → architecture → workflow；对照参考实现与 `pronoia_core.cc` | 能逐行对上 | — |
-| 2 准备检出 | `network-sim`（SimAI-E2E 递归克隆）；生成 S5 推理流 | 三个仓库都在已验证的提交上（或补丁能干净打上） | — |
+| 2 准备推敲环境 | `~/SimAI-Pronoia/{Pronoia, network-sim}`：独立克隆、对齐提交、禁用 push、复制 S5 推理流（deploy.md 第 0 节） | 三个仓库都在已验证的提交上（或补丁能干净打上） | — |
 | 3 部署 | `deploy/deploy.sh` | 补丁打上、编译成功 | network-sim 工作区（不提交） |
 | 4 检查 | `deploy/check.sh --infer` | 确定性测试 PASS；基线与 p0-s5 逐项相同；Pronoia 与已验证的运行逐流相同 | 本仓库 `runs/` |
 | 5 复现初步验证 | `deploy/run.sh` 跑三个实验（每配置 1 个 SEED） | 与 [`results/simai/2026-12-17-simai.txt`](../results/simai/2026-12-17-simai.txt) 一致 | 本仓库 `runs/` |

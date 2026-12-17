@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run a Pronoia experiment with SimAI-E2E's runner:  deploy/run.sh <SimAI-E2E root> <experiment> [runner options]
+# Run a Pronoia experiment with SimAI-E2E's runner:  deploy/run.sh [<SimAI-E2E root>] <experiment> [runner options]
 #   <experiment>: rc1-pronoia-incast | rc1-pronoia-train | rc1-pronoia-infer   (simai/experiments/<experiment>/spec.yaml)
 #   runner options are passed on: --only a,b  --repeats 5  --tag name  --jobs 2  --dry-run ...
 # The spec, the Pronoia configs and every output stay in this repository: the runner reads the spec with --spec and
@@ -7,9 +7,10 @@
 # baseline configs, reference summaries). --allow-dirty is always given because SimAI carries the uncommitted patches;
 # the runner records that, with the changed files, in each manifest.json, and run.sh adds pronoia-deploy.json.
 source "$(dirname "$0")/lib.sh"
-e2e_root "${1:-}"; EXP="${2:-}"; shift 2 || true
+if [ -d "${1:-}" ]; then e2e_root "$1"; shift; else e2e_root ""; fi   # optional first argument: the SimAI-E2E checkout
+EXP="${1:-}"; shift || true
 SPEC="$REPO/simai/experiments/$EXP/spec.yaml"
-[ -n "$EXP" ] && [ -f "$SPEC" ] || die "usage: deploy/run.sh <SimAI-E2E root> <$(ls "$REPO/simai/experiments" | paste -sd'|')> [runner options]"
+[ -n "$EXP" ] && [ -f "$SPEC" ] || die "usage: deploy/run.sh [<SimAI-E2E root>] <$(ls "$REPO/simai/experiments" | paste -sd'|')> [runner options]"
 is_deployed || die "Pronoia is not deployed in $E2E; run deploy/deploy.sh $E2E first"
 binary_current || die "$SIMAI/bin/SimAI_simulator is older than the patched sources; run deploy/deploy.sh $E2E (it builds)"
 

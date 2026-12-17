@@ -13,8 +13,10 @@ say() { echo "== $*"; }
 
 # usage: e2e_root <arg or empty>  -> sets E2E, SIMAI, NS3
 e2e_root() {
+  # SimAI-E2E checkout: the argument, else $SIMAI_E2E, else network-sim beside this repository (~/SimAI-Pronoia/network-sim)
   E2E="${1:-${SIMAI_E2E:-}}"
-  [ -n "$E2E" ] || die "give the SimAI-E2E root (e.g. ~/network-sim) as the first argument, or set SIMAI_E2E"
+  if [ -z "$E2E" ] && [ -d "$(dirname "$REPO")/network-sim" ]; then E2E="$(dirname "$REPO")/network-sim"; fi
+  [ -n "$E2E" ] || die "no SimAI-E2E checkout: put it at $(dirname "$REPO")/network-sim, give it as the first argument, or set SIMAI_E2E"
   E2E="$(cd "$E2E" && pwd)" || die "no such directory: $1"
   SIMAI="$E2E/SimAI"; NS3="$SIMAI/ns-3-alibabacloud"
   [ -f "$E2E/SimAI-exp/tools/run_experiment.py" ] || die "$E2E is not a SimAI-E2E checkout (no SimAI-exp/tools/run_experiment.py)"

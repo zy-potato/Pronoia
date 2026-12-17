@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Put Pronoia into a SimAI-E2E checkout and build it:  deploy/deploy.sh <SimAI-E2E root> [--no-build]
+# Put Pronoia into a SimAI-E2E checkout and build it:  deploy/deploy.sh [<SimAI-E2E root>] [--no-build]
 # Applies the two patches to the working trees of SimAI (SimAI-Sender) and SimAI/ns-3-alibabacloud. Nothing is
 # committed and nothing is added to SimAI-E2E itself; deploy/undeploy.sh takes the patches out again.
 source "$(dirname "$0")/lib.sh"
-e2e_root "${1:-}"; BUILD=1; [ "${2:-}" = "--no-build" ] && BUILD=0
+if [ -d "${1:-}" ]; then e2e_root "$1"; shift; else e2e_root ""; fi   # optional first argument: the SimAI-E2E checkout
+BUILD=1; [ "${1:-}" = "--no-build" ] && BUILD=0
 
 say "checkouts: $(commits)"
 say "patches validated on: SimAI-E2E $TESTED_E2E  SimAI-Sender $TESTED_SIMAI  ns-3 $TESTED_NS3"

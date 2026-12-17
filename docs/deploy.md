@@ -4,24 +4,57 @@
 
 **原则**：Pronoia 的代码、配置、实验规格、结果、文档全部在本仓库。SimAI-E2E 及其子模块只在工作区打补丁、**不提交**，用完由 `deploy/undeploy.sh` 还原。
 
-## 0. 前提
+## 0. 准备：单独的推敲环境 `~/SimAI-Pronoia`
+
+你的课题主环境（`~/SimAI/network-sim`）不动。Pronoia 推敲期的一切都放在一个单独的文件夹里：
+
+```
+~/SimAI-Pronoia/
+├── Pronoia/        本仓库（补丁、脚本、规格、文档；实验输出写在 runs/）
+└── network-sim/    SimAI-E2E 的独立克隆，与主环境同一组提交，只在工作区打 Pronoia 补丁
+```
+
+**`network-sim` 要"提交一致"，不要"整目录复制"**。整目录复制（`cp -a`）会出问题：
+
+- `SimAI/bin/SimAI_simulator` 是指向原目录编译产物的绝对路径符号链接；
+- 二进制的库搜索路径（RUNPATH）和 CMake 缓存都写死了原目录。
+
+所以复制出的检出会悄悄调用主环境的二进制和库，重新编译时也可能出错。整目录复制还会带上主环境未提交的改动和 `SimAI-runs` 的原始数据。
+
+```bash
+mkdir -p ~/SimAI-Pronoia && cd ~/SimAI-Pronoia
+git clone https://github.com/zy-potato/Pronoia.git
+git clone --recursive https://github.com/zy-potato/SimAI-E2E.git network-sim
+
+# 1) 与已验证的提交对齐：子模块指针会带出 SimAI-Sender d855c03、ns-3 2d84199、SimCCL c5a5538
+cd network-sim && git checkout ce98963 && git submodule update --init --recursive
+git -C ~/SimAI/network-sim rev-parse --short HEAD     # 主环境若已更新到更新的提交，先在 ce98963 上通过 check.sh，再考虑跟进
+
+# 2) 防止误推送：这份检出里的每个仓库都禁止 push（fetch 不受影响）
+for r in . SimAI SimAI/ns-3-alibabacloud SimAI/SimCCL; do
+  for n in $(git -C $r remote); do git -C $r remote set-url --push $n DISABLED; done
+done
+
+# 3) S5 推理流不入库：从主环境复制（只需 in-mb2），再按 SHA256SUMS 校验
+G=SimAI-exp/workloads/generated/s5
+cp ~/SimAI/network-sim/$G/in-mb2/{flow.txt,flows.csv,coflows.txt} $G/in-mb2/
+(cd $G && grep ' ./in-mb2/' SHA256SUMS | sha256sum -c)   # 三行都应为 OK；主环境没有就运行 bash $G/make.sh
+```
 
 | 项目 | 要求 |
 |---|---|
-| SimAI-E2E 检出 | **建议为 Pronoia 单独克隆一份**：`git clone --recursive https://github.com/zy-potato/SimAI-E2E.git ~/network-sim-pronoia`。部署期间该检出带有未提交的补丁，二进制也含 Pronoia，不宜再跑 SimAI-E2E 自己的实验 |
 | 已验证的提交 | SimAI-E2E `ce98963`，SimAI-Sender `d855c03`，ns-3-alibabacloud-e2e `2d84199`。其他提交上补丁能干净打上也可以用，但要看 `check.sh` 的结果再决定 |
-| 工具 | git、python3 + pyyaml（运行器本来就需要）、SimAI 的编译环境（`SimAI/scripts/build.sh -c ns3` 能跑通） |
-| 内存限制 | 脚本自动加 `systemd-run --user --scope -p MemoryMax=… -p MemorySwapMax=0`：运行器 6G、编译 7G（SimAI-E2E CLAUDE.md 规则 4）；没有 systemd 时会提示并照常运行（不用 `ulimit -v`） |
-| 推理负载 | S5 推理流（`flow.txt`、`flows.csv`、`coflows.txt`）不入库，需先生成：`cd ~/network-sim && bash SimAI-exp/workloads/generated/s5/make.sh`（只生成缺的，并用 `SHA256SUMS` 校验） |
-| 本仓库 | `git clone https://github.com/zy-potato/Pronoia.git ~/Pronoia` |
+| 工具 | git、python3 + pyyaml（运行器本来就需要）、SimAI 的编译环境（与主环境相同） |
+| 内存限制 | 脚本自动加 `systemd-run --user --scope -p MemoryMax=… -p MemorySwapMax=0`：运行器 6G、编译 7G（SimAI-E2E CLAUDE.md 规则 4）。主环境同时在跑仿真时，两边加起来不要超出内存 |
+| 磁盘 | 约 1 GB（检出 + 编译 + in-mb2）；实验原始数据另计，`runs/**/raw/` 不入库 |
 
-下文以 `~/network-sim`（换成你的 SimAI-E2E 检出，建议 `~/network-sim-pronoia`）和 `~/Pronoia` 为例；也可以 `export SIMAI_E2E=~/network-sim`，之后各脚本省略第一个参数。
+脚本的第一个参数是 SimAI-E2E 检出，**可省略**：省略时依次用 `$SIMAI_E2E`、本仓库旁边的 `../network-sim`。下文的命令都在 `~/SimAI-Pronoia/Pronoia` 下执行，并省略这个参数。
 
 ## 1. 部署
 
 ```bash
-cd ~/Pronoia
-deploy/deploy.sh ~/network-sim          # 打补丁（工作区）+ 完整编译；--no-build 只打补丁
+cd ~/SimAI-Pronoia/Pronoia
+deploy/deploy.sh                # 打补丁（工作区）+ 完整编译；--no-build 只打补丁
 ```
 
 它会：
@@ -36,7 +69,7 @@ deploy/deploy.sh ~/network-sim          # 打补丁（工作区）+ 完整编译
 ## 2. 检查（使用任何结果之前必须通过）
 
 ```bash
-deploy/check.sh ~/network-sim --infer   # 不加 --infer 则跳过推理那一项（省约 3 分钟）
+deploy/check.sh --infer         # 不加 --infer 则跳过推理那一项（省约 3 分钟）
 ```
 
 | 项 | 内容 | 失败说明什么 |
@@ -51,9 +84,9 @@ deploy/check.sh ~/network-sim --infer   # 不加 --infer 则跳过推理那一�
 ## 3. 复现初步验证（每配置 1 个 SEED）
 
 ```bash
-deploy/run.sh ~/network-sim rc1-pronoia-incast                 # 12 组 × 2 种 ECN + 3 个基线，每组 2 个 SEED，几分钟
-deploy/run.sh ~/network-sim rc1-pronoia-infer --repeats 1      # 2 个 Pronoia + 3 个基线重跑，各约 3 分钟
-deploy/run.sh ~/network-sim rc1-pronoia-train --repeats 1      # 5 个 Pronoia 用例，各 15–20 分钟（云端 2 线程）
+deploy/run.sh rc1-pronoia-incast                 # 12 组 × 2 种 ECN + 3 个基线，每组 2 个 SEED，几分钟
+deploy/run.sh rc1-pronoia-infer --repeats 1      # 2 个 Pronoia + 3 个基线重跑，各约 3 分钟
+deploy/run.sh rc1-pronoia-train --repeats 1      # 5 个 Pronoia 用例，各 15–20 分钟（云端 2 线程）
 ```
 
 - 运行器参数原样传下去：`--only a,b`、`--repeats 5`、`--tag 名字`、`--jobs 2`、`--dry-run` 等。
@@ -61,8 +94,8 @@ deploy/run.sh ~/network-sim rc1-pronoia-train --repeats 1      # 5 个 Pronoia �
 - 推理的逐 coflow 指标：
 
 ```bash
-python3 simai/analysis/rc1_pronoia.py --e2e ~/network-sim \
-    --coflows ~/network-sim/SimAI-exp/workloads/generated/s5/in-mb2 runs/<批目录>/mb2-rr-pronoia/s1 …
+python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim \
+    --coflows ../network-sim/SimAI-exp/workloads/generated/s5/in-mb2 runs/<批目录>/mb2-rr-pronoia/s1 …
 ```
 
 对照 [`results/simai/2026-12-17-simai.txt`](../results/simai/2026-12-17-simai.txt)。确定性的 SimAI 上，同一提交应得到相同的数字。
@@ -72,9 +105,9 @@ python3 simai/analysis/rc1_pronoia.py --e2e ~/network-sim \
 先在 [open-questions.md](open-questions.md) 中定下 Q1–Q4，再：
 
 ```bash
-deploy/run.sh ~/network-sim rc1-pronoia-incast --repeats 5 --tag formal
-deploy/run.sh ~/network-sim rc1-pronoia-train  --repeats 5 --tag formal --jobs 2
-deploy/run.sh ~/network-sim rc1-pronoia-infer  --repeats 5 --tag formal
+deploy/run.sh rc1-pronoia-incast --repeats 5 --tag formal
+deploy/run.sh rc1-pronoia-train  --repeats 5 --tag formal --jobs 2
+deploy/run.sh rc1-pronoia-infer  --repeats 5 --tag formal
 ```
 
 - 基线对照用 SimAI-E2E 已有的 p0-s5 批次（5 个 SEED，HPCC 论文参数，未调）。若 Q1 选择让基线也在 0.5 BDP 配置下跑，再在 `simai/experiments/` 中加对应用例（配置文件放 `simai/configs/`）。
@@ -85,7 +118,7 @@ deploy/run.sh ~/network-sim rc1-pronoia-infer  --repeats 5 --tag formal
 
 | 现象 | 可能原因 | 怎么查 |
 |---|---|---|
-| `deploy.sh`：补丁打不上 | SimAI 或 ns-3 不在已验证的提交，或同一文件有未提交改动 | `git -C ~/network-sim/SimAI status`；`git -C … diff`；必要时在 `2d84199`/`d855c03` 上另建工作树 |
+| `deploy.sh`：补丁打不上 | SimAI 或 ns-3 不在已验证的提交，或同一文件有未提交改动 | `git -C ../network-sim/SimAI status`；`git -C … diff`；必要时在 `2d84199`/`d855c03` 上另建工作树 |
 | 第 2 项失败 | 平台层（编译器、依赖、SimAI-E2E 本身）变化 | 与 Pronoia 无关；在未部署的检出上先跑一次 `determinism.py` 确认 |
 | 第 3 项 DIFFERENT | 补丁影响了其他 CC（不应发生），或平台已变 | 看是哪个字段；在撤销部署（`undeploy.sh --build`）后重跑同一基线对比 |
 | 第 4 项 DIFFERENT，第 2、3 项通过 | 编译器或数学库不同，导致 Pronoia 的浮点计算有细微差异；或补丁版本不同 | 对比 `pronoia-deploy.json` 中的补丁 sha256；比较两边 summary 的数值，若只是细微差异，记录编译器版本后可继续，但正式结果要在同一台机器上全部重跑 |
@@ -93,11 +126,20 @@ deploy/run.sh ~/network-sim rc1-pronoia-infer  --repeats 5 --tag formal
 ## 6. 撤销
 
 ```bash
-deploy/undeploy.sh ~/network-sim --build   # 反向打补丁；--build 重新编译出不含 Pronoia 的模拟器
+deploy/undeploy.sh --build      # 反向打补丁；--build 重新编译出不含 Pronoia 的模拟器
 ```
 
-之后 `git -C ~/network-sim/SimAI status` 与 `git -C ~/network-sim/SimAI/ns-3-alibabacloud status` 应恢复到部署前的样子（编译产物本来就被 `.gitignore` 忽略）。
+之后 `git -C ../network-sim/SimAI status` 与 `git -C ../network-sim/SimAI/ns-3-alibabacloud status` 应恢复到部署前的样子（编译产物本来就被 `.gitignore` 忽略）。
 
-## 7. 若以后决定把算法并入 SimAI 仓库
+## 7. 推敲结束：并入课题主线（由你决定时机）
 
-不在本次范围内。需要时：在 SimAI-Sender 与 ns-3 上按 SimAI-E2E 中 `docs/git-guide.md` 的顺序提交补丁，并把 [`src/simai/FIX-032-draft.md`](../src/simai/FIX-032-draft.md) 登记到 SimAI-E2E 的 `docs/simai-fixes.md`。实验规格、结果、文档仍留在本仓库。
+`~/SimAI-Pronoia` 只服务推敲期：控制律可能还会改，所以放在主环境之外反复打补丁、编译、验证。你明确决定"定型"后，按课题平时的流程并入主环境 `~/SimAI/network-sim`：
+
+| 内容 | 去向 |
+|---|---|
+| 补丁 | 在主环境按 ns-3 → SimAI → 根仓库的顺序提交（SimAI-E2E `docs/git-guide.md`），并把 [`src/simai/FIX-032-draft.md`](../src/simai/FIX-032-draft.md) 整理后登记到 SimAI-E2E 的 `docs/simai-fixes.md` |
+| 实验规格、Pronoia 配置 | 移到 `SimAI-exp/experiments/`、`SimAI-exp/configs/cc/` |
+| 论文用的正式实验 | 在主环境跑，输出进 `SimAI-runs/`，与 DCQCN/TIMELY/HPCC 基线在同一套体系里对照 |
+| 推敲过程（设计取舍、微模型、初步验证、推敲期的运行记录） | 留在 Pronoia 仓库 |
+
+并入后在主环境重新做一次 `determinism.py --compare` 与基线逐项比对，然后删除 `~/SimAI-Pronoia/network-sim`。
