@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair/tor-n64-4m-b/s3",
+ "exp_id": "rc1-pronoia-fair",
+ "case": "tor-n64-4m-b",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 5483495,
+ "pfc_pauses": 0,
+ "cnps": 564,
+ "peak_qlen_bytes": 4467700,
+ "links": {
+  "switches": 20,
+  "max_over_mean_max": 4.911368470810682,
+  "max_over_mean_mean": 3.2438905567761855
+ },
+ "n": 64,
+ "size_bytes": 4194304,
+ "makespan_ns": 5483495,
+ "makespan_over_ideal": 1.0195974411801536
+}

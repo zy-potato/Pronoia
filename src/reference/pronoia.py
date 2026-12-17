@@ -15,7 +15,7 @@ The four constants, each from the literature:
   W_RTT = 0.5      a batch spans at least RTT0 / 2         OSCAR (NSDI'26) Table 4: tau = 0.5 RTT_base
   N_MIN = 3        a batch holds at least 3 ACKs           OSCAR Alg. 1: no estimate from fewer than 3 ACKs
   A     = 0.001    additive increase, a fraction of C      OSCAR U_AI = 0.001
-  G     = 1/16     EWMA gain of the ECN fraction           DCTCP (SIGCOMM'10) Eq. (1); DCQCN uses the same
+  G     = 1/16     EWMA gain of the ECN fraction           DCTCP (SIGCOMM'10) Eq. (1) (DCQCN uses 1/256)
 """
 
 INF = float("inf")
@@ -24,7 +24,7 @@ INF = float("inf")
 class Pronoia:
     W_RTT, N_MIN, A, G = 0.5, 3, 0.001, 1 / 16
 
-    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9):
+    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9, fair=0):
         self.C = C                                  # bit/s, the receiver NIC rate (the bottleneck the prior refers to)
         self.rtt0 = rtt0                            # ns
         self.W = self.W_RTT * rtt0                  # ns, shortest batch
@@ -33,6 +33,10 @@ class Pronoia:
         self.p_max = p_max
         self.pkt = mtu * 8e9 / C                    # ns, one packet (on the wire, headers included) at line rate
         self.r_min = r_min
+        # fair (stage 3 candidates for fair convergence; 0 = the law as designed):
+        #   1 (b): steps that are not increase steps use r and rho smoothed by an EWMA of gain G (no new constant)
+        #   2 (c): every update adds the a C term, as OSCAR Alg. 2 line 11 adds U_AI after every estimate
+        self.fair = fair
 
     # ------------------------------------------------------------------ start
     def start(self, now, S, B=None):
@@ -44,6 +48,7 @@ class Pronoia:
         self.p_hat = 0.0                            # EWMA of the ECN fraction
         self.t_upd = now                            # time of the last rate update
         self.t_post = -INF                          # time a message was posted to the flow after it had sent everything
+        self.r_bar = self.rho_bar = None            # fair = 1: EWMA of r and rho, set by the first batch
         self.b0 = now - self.pkt * self.C / self.R  # reference send time: one packet gap before the first packet
         self._new_batch()
         return self.R
@@ -97,10 +102,21 @@ class Pronoia:
         T = now - self.b0                                       # this loop's length
         # 2. target load: bring the queue back to D within one loop; hold while full and not above target
         u = 1.0 if self.pkt < d <= self.D else 1.0 - (d - self.D) / T
+        if self.fair == 1:
+            if self.r_bar is None:
+                self.r_bar, self.rho_bar = r, rho
+            else:
+                self.r_bar += self.G * (r - self.r_bar)
+                self.rho_bar += self.G * (rho - self.rho_bar)
         # 3. rate: my share r / rho of the arrivals, scaled to the target load u C
+        ai = self.A * self.C * min(now - self.t_upd, T) / (self.rtt0 + self.W)   # a C per loop, common to all flows
         R = u * r / rho
         if u >= max(1.0, rho):                                  # increase step: never lower, plus a common a C per loop
-            R = max(self.R, R) + self.A * self.C * min(now - self.t_upd, T) / (self.rtt0 + self.W)
+            R = max(self.R, R) + ai
+        elif self.fair == 1:
+            R = u * self.r_bar / self.rho_bar
+        elif self.fair == 2:
+            R += ai
         self.R = min(self.C, max(self.r_min, R))           # r_min: the NIC's minimum rate (SimAI MIN_RATE)
         self.t_upd, self.b0 = now, x2
         self._new_batch()

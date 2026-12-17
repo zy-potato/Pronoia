@@ -21,19 +21,21 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
 5. **基线**只有 DCQCN、TIMELY、HPCC，用 SimAI-E2E 中的实现与 HPCC 论文参数，**不改算法、不调参**（SimAI-E2E 规则 7）。
 6. **不编造数据**：没有跑出来的数字不写；单个 SEED 不能下结论。正式结果每组 ≥5 个 SEED，报告均值、P50、P99 和置信区间，对照组的拓扑、负载、监控设置、SEED 集合必须相同。
 7. **算法的简洁性**：控制律中的**数值常数**（如 $x=0.2y$ 的 0.2）必须有文献出处（现为 4 个：RTT₀/2、3 个 ACK、0.001 来自 OSCAR，1/16 来自 DCTCP）；不加无出处的经验值和额外变量。**结构性设计**（如 $R_0=C\cdot S/B$、$u=1-(d-D)/T$）是 Pronoia 自己的贡献，不需要出处，审阅时也不要因为"找出处"而把它们说成别人的方法、降低创新性（用户 2026-12-17）。改控制律前先问用户。
-8. 改动算法或补丁时，下列几处必须**同时**更新并保持一致：`src/reference/pronoia.py`、SimAI 源码 → 重新生成 `src/simai/patches/` 与 `src/simai/pronoia_core.cc`、`docs/`、`deploy/expected.txt`（附原因），然后重跑 `deploy/check.sh`。
+8. 改动算法或补丁时，下列几处必须**同时**更新并保持一致：`src/reference/pronoia.py`、SimAI 源码 → 重新生成 `src/simai/patches/`（工作区 `git diff`）与 `src/simai/pronoia_core.cc`（`make_core.py`）、`docs/`、`deploy/expected.txt`（附原因），然后重跑 `deploy/check.sh`。
 
 ## 常用命令
 
 ```bash
 deploy/deploy.sh   [检出]            # 补丁打到工作区 + 编译（约 6 分钟）；检出默认 ../network-sim
 deploy/check.sh    [检出] --infer    # 确定性、基线不变、Pronoia 与已验证结果逐流相同
-deploy/run.sh      [检出] rc1-pronoia-{incast|train|infer} [--only a,b] [--repeats 5] [--tag x] [--jobs n]
+deploy/run.sh      [检出] rc1-pronoia-{incast|train|infer|fair} [--only a,b] [--repeats 5] [--tag x] [--jobs n]
 deploy/undeploy.sh [检出] --build    # 还原并重新编译
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim <批目录> [--ref <p0-s5 批目录>]
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --coflows <s5/in-mb2 生成目录> <运行目录>...
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --fct-hash <运行目录>...
 cd microsim && python3 exp_d.py D1          # 微模型取舍实验；python3 check_reference.py 对照参考实现
+python3 simai/analysis/fairness.py <rc1-pronoia-fair 批目录>   # 两流份额比、Jain、收敛时间；Incast 指标
+python3 src/simai/make_core.py [检出]       # 从补丁后的源码重新生成 src/simai/pronoia_core.cc（规则 8）
 ```
 
 ## 目录布局

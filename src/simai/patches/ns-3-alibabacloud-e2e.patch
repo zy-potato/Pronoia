@@ -1,8 +1,8 @@
 diff --git a/simulation/src/point-to-point/model/rdma-hw.cc b/simulation/src/point-to-point/model/rdma-hw.cc
-index 46ddba3..9db508c 100644
+index 46ddba3..39e9c8a 100644
 --- a/simulation/src/point-to-point/model/rdma-hw.cc
 +++ b/simulation/src/point-to-point/model/rdma-hw.cc
-@@ -29,6 +29,12 @@ TypeId RdmaHw::GetTypeId (void)
+@@ -29,6 +29,14 @@ TypeId RdmaHw::GetTypeId (void)
  				DataRateValue(DataRate("100Mb/s")),
  				MakeDataRateAccessor(&RdmaHw::m_minRate),
  				MakeDataRateChecker())
@@ -12,10 +12,12 @@ index 46ddba3..9db508c 100644
 +				UintegerValue(0), MakeUintegerAccessor(&RdmaHw::m_pn_kmax), MakeUintegerChecker<uint32_t>())
 +		.AddAttribute("PronoiaPmax", "ECN P_max of the receiver's switch port, for Pronoia",
 +				DoubleValue(0.2), MakeDoubleAccessor(&RdmaHw::m_pn_pmax), MakeDoubleChecker<double>())
++		.AddAttribute("PronoiaFair", "Pronoia fair-convergence candidate: 0 the law as designed, 1 smoothed r and rho outside increase steps, 2 a C on every update",
++				UintegerValue(0), MakeUintegerAccessor(&RdmaHw::m_pn_fair), MakeUintegerChecker<uint32_t>(0, 2))
  		.AddAttribute("Mtu",
  				"Mtu.",
  				UintegerValue(1000),
-@@ -318,6 +324,22 @@ void RdmaHw::AddQueuePair(uint32_t src, uint32_t dest, uint64_t tag, uint64_t si
+@@ -318,6 +326,23 @@ void RdmaHw::AddQueuePair(uint32_t src, uint32_t dest, uint64_t tag, uint64_t si
  		qp->tmly.m_curRate = m_bps;
  	}else if (m_cc_mode == 10){
  		qp->hpccPint.m_curRate = m_bps;
@@ -35,10 +37,11 @@ index 46ddba3..9db508c 100644
 +		qp->pn.t_post = 0;
 +		qp->pn.n = qp->pn.n_ecn = 0;
 +		qp->pn.wire = 0;
++		qp->pn.r_bar = qp->pn.rho_bar = 0;
  	}
  	// NVLS settings
  	if(nvls_enable == 1) qp->nvls_enable = 1;
-@@ -341,6 +363,8 @@ void RdmaHw::PostMessage(uint32_t src, uint32_t dest, uint64_t size, uint16_t pg
+@@ -341,6 +366,8 @@ void RdmaHw::PostMessage(uint32_t src, uint32_t dest, uint64_t size, uint16_t pg
  	}
  	// a qp in m_qpMap has unacknowledged data, so it is still in its NIC's qp group
  	NS_ASSERT(!qp->IsFinished() && qp->m_src == src && qp->m_dest == dest);
@@ -47,7 +50,7 @@ index 46ddba3..9db508c 100644
  	qp->m_size += size;
  	qp->m_init_size += size;
  	qp->m_msgs.push_back({qp->m_size, size, Simulator::Now(), notifyFinish});
-@@ -601,6 +625,8 @@ int RdmaHw::ReceiveAck(Ptr<Packet> p, CustomHeader &ch){
+@@ -601,6 +628,8 @@ int RdmaHw::ReceiveAck(Ptr<Packet> p, CustomHeader &ch){
  		HandleAckDctcp(qp, p, ch);
  	}else if (m_cc_mode == 10){
  		HandleAckHpPint(qp, p, ch);
@@ -56,7 +59,7 @@ index 46ddba3..9db508c 100644
  	}
  	uint32_t sip = ch.sip;
  	uint32_t sid = (sip >> 8) & 0xffff;
-@@ -790,6 +816,7 @@ Ptr<Packet> RdmaHw::GetNxtPacket(Ptr<RdmaQueuePair> qp){
+@@ -790,6 +819,7 @@ Ptr<Packet> RdmaHw::GetNxtPacket(Ptr<RdmaQueuePair> qp){
  }
  
  bool RdmaHw::s_tokenBucket = true; // FIX-031
@@ -64,7 +67,7 @@ index 46ddba3..9db508c 100644
  
  void RdmaHw::PktSent(Ptr<RdmaQueuePair> qp, Ptr<Packet> pkt, Time interframeGap){
  	qp->lastPktSize = pkt->GetSize();
-@@ -1372,4 +1399,75 @@ void RdmaHw::UpdateRateHpPint(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
+@@ -1372,4 +1402,88 @@ void RdmaHw::UpdateRateHpPint(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
         }
  }
  
@@ -126,10 +129,23 @@ index 46ddba3..9db508c 100644
 +	double D = m_pn_kmin * 8e9 / C;                              // target queue (ns)
 +	double pkt = (m_mtu + hdr) * 8e9 / C;                        // one packet (ns)
 +	double u = (d > pkt && d <= D) ? 1.0 : 1.0 - (d - D) / T;
++	if (m_pn_fair == 1){                                         // candidate (b): EWMA of r and rho, gain g
++		if (s.rho_bar == 0){
++			s.r_bar = r; s.rho_bar = rho;
++		}else{
++			s.r_bar += PN_G * (r - s.r_bar);
++			s.rho_bar += PN_G * (rho - s.rho_bar);
++		}
++	}
 +	// 3. set the rate
++	double ai = PN_A * C * std::min((double)(now - s.t_upd), T) / ((1 + PN_W) * qp->m_baseRtt);  // a C per loop
 +	double R = u * r / rho;
 +	if (u >= std::max(1.0, rho))
-+		R = std::max((double)qp->m_rate.GetBitRate(), R) + PN_A * C * std::min((double)(now - s.t_upd), T) / ((1 + PN_W) * qp->m_baseRtt);
++		R = std::max((double)qp->m_rate.GetBitRate(), R) + ai;
++	else if (m_pn_fair == 1)
++		R = u * s.r_bar / s.rho_bar;
++	else if (m_pn_fair == 2)                                     // candidate (c): a C on every update (OSCAR Alg. 2 line 11)
++		R += ai;
 +	R = std::min(C, std::max((double)m_minRate.GetBitRate(), R));
 +	ChangeRate(qp, DataRate((uint64_t)R));
 +
@@ -141,7 +157,7 @@ index 46ddba3..9db508c 100644
 +
  }
 diff --git a/simulation/src/point-to-point/model/rdma-hw.h b/simulation/src/point-to-point/model/rdma-hw.h
-index 60a4081..0a04e70 100644
+index 60a4081..17b24e8 100644
 --- a/simulation/src/point-to-point/model/rdma-hw.h
 +++ b/simulation/src/point-to-point/model/rdma-hw.h
 @@ -9,6 +9,8 @@
@@ -153,7 +169,7 @@ index 60a4081..0a04e70 100644
  #include "pint.h"
  
  namespace ns3 {
-@@ -186,6 +188,17 @@ public:
+@@ -186,6 +188,18 @@ public:
  	DataRate m_dctcp_rai;
  	void HandleAckDctcp(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader &ch);
  
@@ -165,6 +181,7 @@ index 60a4081..0a04e70 100644
 +	static std::map<std::tuple<uint32_t, uint32_t, uint16_t>, uint64_t> s_pnPrior;
 +	uint32_t m_pn_kmin, m_pn_kmax;  // ECN thresholds of the receiver's switch port (bytes)
 +	double m_pn_pmax;
++	uint32_t m_pn_fair;  // fair-convergence candidates (Pronoia stage 3): 0 the law as designed, 1 (b), 2 (c)
 +	void HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader &ch);
 +	double PronoiaEcnCap(Ptr<RdmaQueuePair> qp, double f, double C);
 +
@@ -172,10 +189,10 @@ index 60a4081..0a04e70 100644
  	 * HPCC-PINT
  	 ********************/
 diff --git a/simulation/src/point-to-point/model/rdma-queue-pair.h b/simulation/src/point-to-point/model/rdma-queue-pair.h
-index 0c0f1e4..e5e3c51 100644
+index 0c0f1e4..a04533c 100644
 --- a/simulation/src/point-to-point/model/rdma-queue-pair.h
 +++ b/simulation/src/point-to-point/model/rdma-queue-pair.h
-@@ -90,6 +90,17 @@ public:
+@@ -90,6 +90,18 @@ public:
  		uint64_t lastRtt;
  		double rttDiff;
  	} tmly;
@@ -189,6 +206,7 @@ index 0c0f1e4..e5e3c51 100644
 +		uint64_t wire;         // bytes acknowledged in this batch, as sent on the wire (payload + headers)
 +		uint64_t x1, x2, a1;   // send time of the first and last packet, arrival of the first ACK (ns)
 +		double y1, y2;         // queueing delay of the first and last packet (ns)
++		double r_bar, rho_bar; // PronoiaFair 1: EWMA of r and rho (0 until the first batch)
 +	} pn;
  	struct{
  		uint64_t m_lastUpdateSeq;

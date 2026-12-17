@@ -1,0 +1,375 @@
+id: rc1-pronoia-fair
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 2
+timeout_s: 1800
+conf:
+  MON_START: 0
+  MON_END: 100000
+  QLEN_MON_INTERVAL: 1
+  BW_MON_INTERVAL: 10
+  QP_MON_INTERVAL: 10
+cases:
+- name: stagger0-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: stagger300-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger300.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: stagger1234-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger1234.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: rtt-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: join-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: ro51-n4-4m-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: tor-n16-4m-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: tor-n64-4m-law
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: stagger0-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: stagger300-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger300.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: stagger1234-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger1234.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: rtt-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: join-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: ro51-n4-4m-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: tor-n16-4m-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: tor-n64-4m-law-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 0
+- name: stagger0-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: stagger300-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger300.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: stagger1234-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger1234.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: rtt-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: join-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: ro51-n4-4m-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: tor-n16-4m-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: tor-n64-4m-b
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: stagger0-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: stagger300-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger300.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: stagger1234-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger1234.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: rtt-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: join-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: ro51-n4-4m-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: tor-n16-4m-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: tor-n64-4m-b-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 1
+- name: stagger0-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: stagger300-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger300.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: stagger1234-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger1234.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: rtt-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: join-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: ro51-n4-4m-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: tor-n16-4m-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: tor-n64-4m-c
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: stagger0-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: stagger300-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger300.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: stagger1234-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger1234.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: rtt-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: join-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: ro51-n4-4m-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: tor-n16-4m-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 2
+- name: tor-n64-4m-c-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 2

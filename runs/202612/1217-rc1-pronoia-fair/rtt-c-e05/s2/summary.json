@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair/rtt-c-e05/s2",
+ "exp_id": "rc1-pronoia-fair",
+ "case": "rtt-c-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5599792,
+ "pfc_pauses": 0,
+ "cnps": 450,
+ "peak_qlen_bytes": 494564,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

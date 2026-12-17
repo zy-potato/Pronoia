@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair/join-b-e05/s3",
+ "exp_id": "rc1-pronoia-fair",
+ "case": "join-b-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 5455194,
+ "pfc_pauses": 0,
+ "cnps": 3127,
+ "peak_qlen_bytes": 1350700,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

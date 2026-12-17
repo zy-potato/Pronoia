@@ -121,7 +121,7 @@ def main():
         return
     bad = 0
     for batch in a.paths:
-        for run in sorted(batch.glob("*/s*")):
+        for run in sorted(p for p in batch.glob("*/s*") if p.name[1:].isdigit()):  # not s<N>.old-<time> (runner --force)
             if not (run / "manifest.json").exists():
                 continue
             m = metrics(run)

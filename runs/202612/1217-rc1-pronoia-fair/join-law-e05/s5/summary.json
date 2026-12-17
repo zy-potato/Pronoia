@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair/join-law-e05/s5",
+ "exp_id": "rc1-pronoia-fair",
+ "case": "join-law-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 5455434,
+ "pfc_pauses": 0,
+ "cnps": 1415,
+ "peak_qlen_bytes": 810420,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

@@ -6,10 +6,13 @@ RED/ECN marked at dequeue from the bytes still queued, as SimAI SwitchNotifyDequ
 ACKs return on an uncongested reverse path (ACK_HIGH_PRIO 1). Unlike pronoia_microsim.py, each flow has its own
 propagation delay (RTT fairness) and path (several bottlenecks in series). No PFC, infinite buffers.
 
-  python3 microsim/review_checks.py stability | rtt | multihop | ecn | all
+  python3 microsim/review_checks.py stability | rtt | multihop | ecn | all          (stage 1, law as designed)
+  python3 microsim/review_checks.py fair [--jobs n]                                  (stage 3: candidates b, c vs. the law)
+  python3 microsim/review_checks.py fair-diag [--jobs n]     (stage 3 diagnostics: pacing jitter; (c) with a C per estimate)
 
 All numbers are micro-model outputs (logic checks), never SimAI results.
 """
+import collections
 import heapq
 import math
 import os
@@ -21,6 +24,8 @@ from pronoia import Pronoia  # noqa: E402
 
 PKT = 4096                  # bytes on the wire per packet
 GBPS = 1e9
+SEED = 1                    # RED marking and pacing jitter
+JITTER = 0.0                # harness only: each pacing gap is scaled by 1 + U(-JITTER, JITTER) (0: exact pacing, as SimAI)
 
 
 class Link:
@@ -34,9 +39,11 @@ class Link:
 
 
 class Flow:
-    def __init__(self, fid, path, C, start_ns, size, B, kmin, kmax, pmax, extra_prop_ns=0.0):
+    def __init__(self, fid, path, C, start_ns, size, B, kmin, kmax, pmax, extra_prop_ns=0.0, prior=None, fair=0):
         self.fid, self.path, self.start, self.size = fid, path, start_ns, size
         self.extra = extra_prop_ns
+        self.prior = prior      # (S, B) given to start(), overriding (size, B); for long-lived flows
+        self.fair = fair        # Pronoia(fair=...): 0 the law as designed, 1 candidate (b), 2 candidate (c)
         self.sent = self.acked = 0
         self.fct = None
         self.B = B
@@ -44,8 +51,8 @@ class Flow:
         self.updates = []       # (t, R, batch size n)
 
 
-def simulate(links, flows, sim_ns, seed=1):
-    rng = random.Random(seed)
+def simulate(links, flows, sim_ns, seed=None):
+    rng = random.Random(SEED if seed is None else seed)
     ev = []
     seq = 0
 
@@ -59,8 +66,8 @@ def simulate(links, flows, sim_ns, seed=1):
         prop = sum(links[h].prop for h in f.path) + f.extra
         f.rtt0 = ser + 2 * prop
         C, kmin, kmax, pmax = f.ctl_args
-        f.ctl = Pronoia(C, f.rtt0, kmin, kmax, pmax, PKT)
-        f.R0 = f.ctl.start(f.start, f.size if f.size else 10 ** 12, f.B)
+        f.ctl = Pronoia(C, f.rtt0, kmin, kmax, pmax, PKT, fair=f.fair)
+        f.R0 = f.ctl.start(f.start, *(f.prior or (f.size if f.size else 10 ** 12, f.B)))
         f.prop_back = prop
         push(f.start, "send", f)
 
@@ -83,7 +90,8 @@ def simulate(links, flows, sim_ns, seed=1):
             f.sent += PKT
             pkt = dict(f=f, ts=t, hop=0, ecn=False)
             push(t + links[f.path[0]].prop + (f.extra if len(f.path) == 1 else 0), "arr", pkt)
-            push(t + PKT * 8e9 / f.ctl.R, "send", f)
+            gap = PKT * 8e9 / f.ctl.R
+            push(t + (gap * (1 + JITTER * (2 * rng.random() - 1)) if JITTER else gap), "send", f)
         elif kind == "arr":
             pkt = a[0]
             link_arrive(t, pkt["f"].path[pkt["hop"]], pkt)
@@ -231,8 +239,215 @@ def check_ecn():
             print(f"{ecn_name:10} {N:3d} {len(seen):8d} {n3:6.1f} {f0:6.1f} {mid:11.1f} {hi:10.1f}")
 
 
+# ------------------------------------------------------------------ stage 3: fair convergence, candidates (b) and (c)
+FAIRS = {0: "law", 1: "b", 2: "c"}
+ECNS = (("HPCC 1.6MB", 1600e3, 6400e3), ("0.5BDP", 200e3, 800e3))
+WIN = 50e3                  # ns, window of the convergence-time metric
+CONV = 1.1                  # converged: max / min of the windowed mean rates <= CONV from then on (metric, not control law)
+
+
+def fairness_metrics(fl, t_from, sim):
+    """mean rates over the last half, max/min ratio, Jain index; convergence time after the last flow starts"""
+    rates = [rate_avg(f, sim / 2, sim) for f in fl]
+    jain = sum(rates) ** 2 / (len(rates) * sum(x * x for x in rates))
+    conv = None
+    t = t_from
+    while t + WIN <= sim:
+        w = [rate_avg(f, t, t + WIN) for f in fl]
+        if max(w) / min(w) > CONV:
+            conv = None
+        elif conv is None:
+            conv = t - t_from
+        t += WIN
+    return rates, max(rates) / min(rates), jain, conv
+
+
+def fair_case(args):
+    """one fairness scenario; returns a printable row"""
+    kind, x, fair, ecn = args
+    ecn_name, kmin, kmax = ecn
+    C = 400 * GBPS
+    sim = 10e6
+    L = [Link(C, kmin, kmax, 0.2, 1000.0)]
+    if kind == "stagger":       # same RTT, prior C/2 each, second flow starts x ns later
+        fl = [Flow(0, [0], C, 0.0, None, None, kmin, kmax, 0.2, prior=(1, 2), fair=fair),
+              Flow(1, [0], C, x, None, None, kmin, kmax, 0.2, prior=(1, 2), fair=fair)]
+    elif kind == "rtt":         # RTT0 2.08 vs. 2.08 + 2x ns, prior C/2 each, both start at 0
+        fl = [Flow(0, [0], C, 0.0, None, None, kmin, kmax, 0.2, prior=(1, 2), fair=fair),
+              Flow(1, [0], C, 0.0, None, None, kmin, kmax, 0.2, extra_prop_ns=x, prior=(1, 2), fair=fair)]
+    else:                       # join: flow 0 alone from 0 at line rate; flow 1 joins at x ns knowing nothing (line rate)
+        fl = [Flow(0, [0], C, 0.0, None, None, kmin, kmax, 0.2, prior=(1, 1), fair=fair),
+              Flow(1, [0], C, x, None, None, kmin, kmax, 0.2, prior=(1, 1), fair=fair)]
+    simulate(L, fl, sim)
+    rates, ratio, jain, conv = fairness_metrics(fl, max(f.start for f in fl), sim)
+    return (kind, x, ecn_name, fair, rates, ratio, jain, conv, fl[0].rtt0, fl[1].rtt0, L[0].maxq)
+
+
+def incast_case(args):
+    """N-to-1 incast, 4 MiB per flow, prior C/N: completion time over the ideal N S / C, peak queue"""
+    N, fair, ecn = args
+    ecn_name, kmin, kmax = ecn
+    C = 400 * GBPS
+    S = 4 << 20
+    L = [Link(C, kmin, kmax, 0.2, 1000.0)]
+    fl = [Flow(i, [0], C, 0.0, S, N, kmin, kmax, 0.2, fair=fair) for i in range(N)]
+    ideal = N * S * 8e9 / C
+    simulate(L, fl, 3 * ideal + 100e3)
+    done = all(f.fct is not None for f in fl)
+    cct = max(f.fct for f in fl) if done else float("inf")
+    return (N, ecn_name, fair, cct / ideal, L[0].maxq, max(f.fct for f in fl if f.fct) / min(f.fct for f in fl if f.fct))
+
+
+def stability_case(args):
+    """as check_stability: k flows start at C (prior over-estimate x k); queue per window"""
+    k, prop, fair, ecn = args
+    ecn_name, kmin, kmax = ecn
+    C = 400 * GBPS
+    L = [Link(C, kmin, kmax, 0.2, prop)]
+    fl = [Flow(i, [0], C, 0.0, None, None, kmin, kmax, 0.2, fair=fair) for i in range(k)]
+    simulate(L, fl, 600e3)
+    cols = []
+    for w0, w1 in ((50e3, 150e3), (150e3, 350e3), (350e3, 600e3)):
+        qs = [q for t, q in L[0].trace if w0 <= t < w1]
+        cols.append((min(qs), sum(qs) / len(qs), max(qs)) if qs else None)
+    rates = [rate_avg(f, 350e3, 600e3) for f in fl]
+    return (k, prop, ecn_name, fair, fl[0].rtt0, L[0].maxq, kmin, cols, sum(rates) / C)
+
+
+def multihop_case(args):
+    fair, ecn = args
+    ecn_name, kmin, kmax = ecn
+    C = 400 * GBPS
+    L = [Link(C, kmin, kmax, 0.2, 1000.0), Link(C, kmin, kmax, 0.2, 1000.0)]
+    fl = [Flow(0, [0, 1], C, 0.0, None, None, kmin, kmax, 0.2, prior=(1, 2), fair=fair),
+          Flow(1, [0], C, 0.0, None, None, kmin, kmax, 0.2, extra_prop_ns=1000.0, prior=(1, 2), fair=fair),
+          Flow(2, [1], C, 0.0, None, None, kmin, kmax, 0.2, extra_prop_ns=1000.0, prior=(1, 2), fair=fair)]
+    sim = 10e6
+    simulate(L, fl, sim)
+    r = [rate_avg(f, sim / 2, sim) / GBPS for f in fl]
+    return (ecn_name, fair, r, L[0].maxq, L[1].maxq)
+
+
+def check_fair(jobs):
+    from multiprocessing import Pool
+    F = list(FAIRS)
+    fair_args = ([("stagger", x, v, e) for e in ECNS for x in (0.0, 300.0, 1234.0) for v in F]
+                 + [("rtt", x, v, e) for e in ECNS for x in (0.0, 2000.0, 6000.0) for v in F]
+                 + [("join", x, v, e) for e in ECNS for x in (1e6,) for v in F])
+    inc_args = [(N, v, e) for e in ECNS for N in (4, 16, 64) for v in F]
+    stab_args = [(k, p, v, e) for e in ECNS for k in (4, 16) for p in (1000.0, 3000.0) for v in F]
+    mh_args = [(v, e) for e in ECNS for v in F]
+    with Pool(jobs) as pool:
+        fr = pool.map_async(fair_case, fair_args, chunksize=1)
+        ir = pool.map_async(incast_case, inc_args, chunksize=1)
+        sr = pool.map_async(stability_case, stab_args, chunksize=1)
+        mr = pool.map_async(multihop_case, mh_args, chunksize=1)
+        fr, ir, sr, mr = fr.get(), ir.get(), sr.get(), mr.get()
+    print("# variants: law = as designed; b = smoothed r, rho (g = 1/16) outside increase steps; c = a C on every update")
+    print(f"== fairness: 2 long flows, one 400G link, 10 ms; rates = mean over 5-10 ms; conv = time after the later start "
+          f"from which every {WIN/1e3:.0f} us window has max/min <= {CONV}")
+    print(f"{'case':16} {'ECN':10} {'var':>3} {'RTT0 us':>11} {'rate 0 / 1 Gbps':>16} {'max/min':>7} {'Jain':>6} {'conv us':>8} {'peak q KB':>9}")
+    for kind, x, en, v, rates, ratio, jain, conv, r0, r1, mq in fr:
+        tag = {"stagger": f"stagger {x:.0f}ns", "rtt": f"rtt +{2*x/1e3:.0f}us", "join": f"join @{x/1e6:.0f}ms"}[kind]
+        cs = f"{conv/1e3:8.0f}" if conv is not None else "    none"
+        print(f"{tag:16} {en:10} {FAIRS[v]:>3} {r0/1e3:5.2f}/{r1/1e3:5.2f} {rates[0]/GBPS:7.1f}/{rates[1]/GBPS:7.1f}  {ratio:7.3f} {jain:6.4f} {cs} {mq/1e3:9.0f}")
+    print("== incast: N-to-1, 4 MiB each, prior C/N; CCT / (N S / C), peak queue, slowest/fastest FCT")
+    print(f"{'ECN':10} {'N':>3} {'var':>3} {'CCT/ideal':>9} {'peak q KB':>9} {'FCT max/min':>11}")
+    for N, en, v, ci, mq, spread in ir:
+        print(f"{en:10} {N:3d} {FAIRS[v]:>3} {ci:9.4f} {mq/1e3:9.0f} {spread:11.4f}")
+    print("== stability: k flows start at C (prior over-estimate x k); queue KB per window min/mean/max; util = sum of rates / C over 350-600 us")
+    print(f"{'ECN':10} {'k':>3} {'var':>3} {'RTT0 us':>8} {'peak MB':>8} {'D KB':>6}  " + "  ".join(w.rjust(17) for w in ("50-150us", "150-350us", "350-600us")) + f" {'util':>6}")
+    for k, p, en, v, rtt0, mq, kmin, cols, util in sr:
+        cs = "  ".join((f"{a/1e3:5.0f}/{b/1e3:5.0f}/{c/1e3:5.0f}" if a is not None else "-").rjust(17) for a, b, c in (c_ or (None, None, None) for c_ in cols))
+        print(f"{en:10} {k:3d} {FAIRS[v]:>3} {rtt0/1e3:8.2f} {mq/1e6:8.2f} {kmin/1e3:6.0f}  {cs} {util:6.3f}")
+    print("== multi-hop (parking lot, 10 ms, mean over 5-10 ms): A on links 1+2, B on 1, C on 2; max-min fair = 200 Gbps each")
+    print(f"{'ECN':10} {'var':>3} {'A':>7} {'B':>7} {'C':>7} {'util1 %':>8} {'util2 %':>8} {'peak q1/q2 KB':>14}")
+    for en, v, r, q1, q2 in mr:
+        print(f"{en:10} {FAIRS[v]:>3} {r[0]:7.1f} {r[1]:7.1f} {r[2]:7.1f} {(r[0]+r[1])/400*100:8.1f} {(r[0]+r[2])/400*100:8.1f} {q1/1e3:6.0f}/{q2/1e3:6.0f}")
+
+
+def diag_case(args):
+    """fair_case under a harness setting: pacing jitter j, RED/jitter seed, and for 'c-lit' candidate (c) with the
+    OSCAR-literal term a C per estimate (no time normalization: min(now - t_upd, T) / (RTT0 + W) replaced by 1)"""
+    global JITTER, SEED
+    var, j, seed, kind, x, e = args
+    JITTER, SEED = j, seed
+    orig = Pronoia._update
+    if var == "c-lit":
+        def upd(self, now):
+            save = (self.rtt0, self.W)
+            self.rtt0, self.W = min(now - self.t_upd, now - self.b0), 0.0
+            try:
+                return orig(self, now)
+            finally:
+                self.rtt0, self.W = save
+        Pronoia._update = upd
+    try:
+        r = fair_case((kind, x, {"law": 0, "b": 1, "c": 2, "c-lit": 2}[var], ECNS[e]))
+    finally:
+        Pronoia._update = orig
+    return (var, j, seed, kind, x, ECNS[e][0], r[5], r[7])
+
+
+def diag_updates():
+    """per-flow update breakdown of the law (fair = 0), same RTT, both start at 0 with C/2, HPCC ECN, 4 ms; updates
+    after 2 ms: increase / decrease steps, mean increase, mean decrease factor, ACKs per batch"""
+    rec = collections.defaultdict(list)
+    orig = Pronoia._update
+
+    def upd(self, now):
+        R_old, n = self.R, self.n
+        R = orig(self, now)
+        rec[id(self)].append((now, R_old, R, n))
+        return R
+    Pronoia._update = upd
+    try:
+        e = ECNS[0]
+        L = [Link(400 * GBPS, e[1], e[2], 0.2, 1000.0)]
+        fl = [Flow(i, [0], 400 * GBPS, 0.0, None, None, e[1], e[2], 0.2, prior=(1, 2)) for i in range(2)]
+        simulate(L, fl, 4e6)
+    finally:
+        Pronoia._update = orig
+    print("# law, same RTT, both at C/2 from 0, HPCC ECN, 4 ms; updates after 2 ms")
+    for f in fl:
+        u = [x for x in rec[id(f.ctl)] if x[0] > 2e6]
+        inc = [x for x in u if x[2] > x[1]]
+        dec = [x for x in u if x[2] < x[1]]
+        print(f"flow {f.fid}: rate {rate_avg(f, 2e6, 4e6)/GBPS:.1f} Gbps, updates {len(u)}, increase {len(inc)} "
+              f"(mean +{sum(x[2]-x[1] for x in inc)/len(inc)/GBPS:.3f} G; a C = {Pronoia.A*400:.1f} G per loop), "
+              f"decrease {len(dec)} (mean factor {sum(x[2]/x[1] for x in dec)/len(dec):.4f}), "
+              f"ACKs per batch {sum(x[3] for x in u)/len(u):.2f}")
+
+
+def check_fair_diag(jobs):
+    from multiprocessing import Pool
+    diag_updates()
+    cases = (("stagger", 0.0), ("stagger", 300.0), ("rtt", 6000.0), ("join", 1e6))
+    args = [(v, j, s, k, x, e) for j in (0.0, 0.1, 0.5) for v in ("law", "b", "c", "c-lit") for k, x in cases
+            for e in (0, 1) for s in (1, 2)]
+    with Pool(jobs) as pool:
+        res = pool.map(diag_case, args, chunksize=1)
+    print("# diagnostics: harness pacing jitter (each gap x (1 + U(-j, j)), seeded) and candidate (c) read literally "
+          "(c-lit: a C per estimate, as OSCAR adds U_AI per estimate); 10 ms, max/min of the mean rates over 5-10 ms")
+    print(f"{'jitter':>6} {'var':>5} {'case':14} {'ECN':10} {'seed 1':>14} {'seed 2':>14}")
+    by = collections.defaultdict(dict)
+    for var, j, seed, kind, x, en, ratio, conv in res:
+        by[(j, var, kind, x, en)][seed] = f"{ratio:.3f}" + ("" if conv is None else f" c{conv/1e3:.0f}")
+    for (j, var, kind, x, en), d in by.items():
+        tag = {"stagger": f"stagger {x:.0f}ns", "rtt": f"rtt +{2*x/1e3:.0f}us", "join": "join @1ms"}[kind]
+        print(f"{j:6.1f} {var:>5} {tag:14} {en:10} {d[1]:>14} {d[2]:>14}")
+    print("(cNNNN: converged after NNNN us by the same criterion as above; no suffix: never)")
+
+
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
+    jobs = int(sys.argv[sys.argv.index("--jobs") + 1]) if "--jobs" in sys.argv else os.cpu_count()
+    if which == "fair":
+        check_fair(jobs)
+        sys.exit(0)
+    if which == "fair-diag":
+        check_fair_diag(jobs)
+        sys.exit(0)
     for name, fn in (("stability", check_stability), ("rtt", check_rtt), ("multihop", check_multihop), ("ecn", check_ecn)):
         if which in (name, "all"):
             fn()

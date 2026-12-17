@@ -1,0 +1,202 @@
+# Stage-3 fair convergence, 2026-12-17, micro-model ONLY (microsim/review_checks.py fair / fair-diag driving src/reference/pronoia.py with fair = 0, 1, 2). Not SimAI results.
+# variants: law = as designed; b = smoothed r, rho (g = 1/16) outside increase steps; c = a C on every update
+== fairness: 2 long flows, one 400G link, 10 ms; rates = mean over 5-10 ms; conv = time after the later start from which every 50 us window has max/min <= 1.1
+case             ECN        var     RTT0 us  rate 0 / 1 Gbps max/min   Jain  conv us peak q KB
+stagger 0ns      HPCC 1.6MB law  2.08/ 2.08   246.7/  153.7    1.606 0.9488     none       520
+stagger 0ns      HPCC 1.6MB   b  2.08/ 2.08   216.2/  184.9    1.169 0.9940     none      1708
+stagger 0ns      HPCC 1.6MB   c  2.08/ 2.08   246.2/  154.1    1.597 0.9498     none       500
+stagger 300ns    HPCC 1.6MB law  2.08/ 2.08   184.4/  215.9    1.171 0.9938     none       647
+stagger 300ns    HPCC 1.6MB   b  2.08/ 2.08   184.6/  216.1    1.171 0.9939     none      1319
+stagger 300ns    HPCC 1.6MB   c  2.08/ 2.08   184.9/  215.5    1.166 0.9942     none       537
+stagger 1234ns   HPCC 1.6MB law  2.08/ 2.08   202.7/  197.6    1.026 0.9998     5800       451
+stagger 1234ns   HPCC 1.6MB   b  2.08/ 2.08   216.7/  184.4    1.175 0.9936     none      1413
+stagger 1234ns   HPCC 1.6MB   c  2.08/ 2.08   215.3/  185.0    1.164 0.9943     none       483
+stagger 0ns      0.5BDP     law  2.08/ 2.08   219.5/  180.5    1.216 0.9906     none       242
+stagger 0ns      0.5BDP       b  2.08/ 2.08   215.7/  184.3    1.170 0.9939     none       262
+stagger 0ns      0.5BDP       c  2.08/ 2.08   245.9/  154.1    1.595 0.9500     none       229
+stagger 300ns    0.5BDP     law  2.08/ 2.08   184.6/  215.4    1.167 0.9941     none       254
+stagger 300ns    0.5BDP       b  2.08/ 2.08   183.5/  216.5    1.179 0.9933     none       270
+stagger 300ns    0.5BDP       c  2.08/ 2.08   202.8/  197.2    1.028 0.9998     none       233
+stagger 1234ns   0.5BDP     law  2.08/ 2.08   215.4/  184.6    1.167 0.9941     none       217
+stagger 1234ns   0.5BDP       b  2.08/ 2.08   214.5/  185.5    1.156 0.9948     none       250
+stagger 1234ns   0.5BDP       c  2.08/ 2.08   220.1/  180.0    1.223 0.9900     none       266
+rtt +0us         HPCC 1.6MB law  2.08/ 2.08   246.7/  153.7    1.606 0.9488     none       520
+rtt +0us         HPCC 1.6MB   b  2.08/ 2.08   216.2/  184.9    1.169 0.9940     none      1708
+rtt +0us         HPCC 1.6MB   c  2.08/ 2.08   246.2/  154.1    1.597 0.9498     none       500
+rtt +4us         HPCC 1.6MB law  2.08/ 6.08   216.4/  184.2    1.175 0.9936     none       676
+rtt +4us         HPCC 1.6MB   b  2.08/ 6.08   215.6/  185.4    1.163 0.9944     none      1606
+rtt +4us         HPCC 1.6MB   c  2.08/ 6.08   215.5/  184.8    1.166 0.9941     none       406
+rtt +12us        HPCC 1.6MB law  2.08/14.08   222.8/  177.9    1.252 0.9876     none       909
+rtt +12us        HPCC 1.6MB   b  2.08/14.08   246.6/  153.8    1.604 0.9490     none       754
+rtt +12us        HPCC 1.6MB   c  2.08/14.08   215.0/  185.5    1.159 0.9946     none       754
+rtt +0us         0.5BDP     law  2.08/ 2.08   219.5/  180.5    1.216 0.9906     none       242
+rtt +0us         0.5BDP       b  2.08/ 2.08   215.7/  184.3    1.170 0.9939     none       262
+rtt +0us         0.5BDP       c  2.08/ 2.08   245.9/  154.1    1.595 0.9500     none       229
+rtt +4us         0.5BDP     law  2.08/ 6.08   213.6/  186.4    1.146 0.9954     none       242
+rtt +4us         0.5BDP       b  2.08/ 6.08   225.6/  174.4    1.294 0.9839     none       242
+rtt +4us         0.5BDP       c  2.08/ 6.08   216.4/  183.6    1.179 0.9933     none       233
+rtt +12us        0.5BDP     law  2.08/14.08   215.1/  185.0    1.163 0.9944     none       246
+rtt +12us        0.5BDP       b  2.08/14.08   246.1/  153.9    1.598 0.9496     none       225
+rtt +12us        0.5BDP       c  2.08/14.08   211.0/  189.0    1.117 0.9970     9950       262
+join @1ms        HPCC 1.6MB law  2.08/ 2.08   194.8/  206.2    1.059 0.9992     none      1147
+join @1ms        HPCC 1.6MB   b  2.08/ 2.08   246.4/  154.4    1.596 0.9499     none      1393
+join @1ms        HPCC 1.6MB   c  2.08/ 2.08   200.2/  200.2    1.000 1.0000        0       561
+join @1ms        0.5BDP     law  2.08/ 2.08   184.5/  215.5    1.168 0.9940     none       262
+join @1ms        0.5BDP       b  2.08/ 2.08   215.5/  184.5    1.168 0.9940     none       385
+join @1ms        0.5BDP       c  2.08/ 2.08   186.2/  213.8    1.148 0.9953     none       238
+== incast: N-to-1, 4 MiB each, prior C/N; CCT / (N S / C), peak queue, slowest/fastest FCT
+ECN          N var CCT/ideal peak q KB FCT max/min
+HPCC 1.6MB   4 law    1.0060       795      1.1263
+HPCC 1.6MB   4   b    1.0060       807      1.0774
+HPCC 1.6MB   4   c    1.0060       651      1.0483
+HPCC 1.6MB  16 law    1.0015      6808      2.8569
+HPCC 1.6MB  16   b    1.0015      4243      1.4908
+HPCC 1.6MB  16   c    1.0015      6857      1.7800
+HPCC 1.6MB  64 law    1.0007     48001      1.2526
+HPCC 1.6MB  64   b    1.0006     48001      1.2245
+HPCC 1.6MB  64   c    1.0005     48620      1.0766
+0.5BDP       4 law    1.0141       852      1.4431
+0.5BDP       4   b    1.0111       549      1.0996
+0.5BDP       4   c    1.0134       856      1.2619
+0.5BDP      16 law    1.0058      4063      1.8802
+0.5BDP      16   b    1.0081      4063      1.0780
+0.5BDP      16   c    1.0038      4067      1.3156
+0.5BDP      64 law    1.0018     48001      1.1440
+0.5BDP      64   b    1.0042     48001      1.2010
+0.5BDP      64   c    1.0021     48001      1.0379
+== stability: k flows start at C (prior over-estimate x k); queue KB per window min/mean/max; util = sum of rates / C over 350-600 us
+ECN          k var  RTT0 us  peak MB   D KB           50-150us          150-350us          350-600us   util
+HPCC 1.6MB   4 law     2.08     1.01   1600    631/  676/  713    705/  754/  819    811/  921/ 1012  1.017
+HPCC 1.6MB   4   b     2.08     1.04   1600    602/  641/  684    680/  768/  852    848/  942/ 1036  1.015
+HPCC 1.6MB   4   c     2.08     0.82   1600    561/  579/  598    590/  626/  680    676/  762/  815  1.011
+HPCC 1.6MB   4 law     6.08     1.77   1600   1446/ 1519/ 1544   1532/ 1566/ 1593   1581/ 1667/ 1769  1.001
+HPCC 1.6MB   4   b     6.08     1.57   1600   1442/ 1462/ 1479   1475/ 1500/ 1516   1511/ 1541/ 1569  1.004
+HPCC 1.6MB   4   c     6.08     1.54   1600   1450/ 1460/ 1470   1462/ 1481/ 1503   1499/ 1516/ 1536  1.003
+HPCC 1.6MB  16 law     2.08     6.81   1600   4358/ 5653/ 6808   1053/ 2487/ 4739   1536/ 1734/ 1896  1.020
+HPCC 1.6MB  16   b     2.08     4.24   1600   3084/ 3564/ 4186   1556/ 2066/ 3092   1573/ 1666/ 1753  1.000
+HPCC 1.6MB  16   c     2.08     6.86   1600   4362/ 5717/ 6857   1417/ 3050/ 4997   1298/ 2127/ 2851  1.007
+HPCC 1.6MB  16 law     6.08     8.06   1600   5489/ 7240/ 8045    569/ 1471/ 5468    725/  841/  938  1.016
+HPCC 1.6MB  16   b     6.08     8.06   1600   5489/ 7240/ 8045    680/ 1501/ 5468    741/  844/  930  1.014
+HPCC 1.6MB  16   c     6.08     8.07   1600   5546/ 7268/ 8065    639/ 1574/ 5538    807/  912/ 1024  1.017
+0.5BDP       4 law     2.08     0.85    200     78/  177/  201    188/  211/  242    180/  206/  242  0.999
+0.5BDP       4   b     2.08     0.55    200    184/  209/  225    201/  209/  221    201/  210/  221  1.001
+0.5BDP       4   c     2.08     0.86    200     61/  166/  184    160/  192/  258    176/  206/  270  0.995
+0.5BDP       4 law     6.08     1.45    200     16/   54/  631     37/   70/   90     82/  111/  139  1.004
+0.5BDP       4   b     6.08     1.45    200     12/   51/  631     29/   53/   86     78/  128/  180  1.008
+0.5BDP       4   c     6.08     1.45    200     16/   56/  635     29/   52/   82     74/   97/  119  1.003
+0.5BDP      16 law     2.08     4.06    200      4/  288/ 2654    135/  209/  262    176/  219/  262  1.002
+0.5BDP      16   b     2.08     4.06    200      4/  263/ 2654     98/  200/  238    193/  212/  233  1.001
+0.5BDP      16   c     2.08     4.07    200     12/  313/ 2789     45/  181/  242    201/  223/  250  1.000
+0.5BDP      16 law     6.08     8.06    200   2933/ 5508/ 7143      4/  109/ 2834     78/  152/  217  1.010
+0.5BDP      16   b     6.08     8.06    200   2933/ 5508/ 7143      4/  131/ 2834    143/  202/  233  1.005
+0.5BDP      16   c     6.08     8.06    200   3011/ 5473/ 7172      4/  107/ 2695     86/  177/  233  1.009
+== multi-hop (parking lot, 10 ms, mean over 5-10 ms): A on links 1+2, B on 1, C on 2; max-min fair = 200 Gbps each
+ECN        var       A       B       C  util1 %  util2 %  peak q1/q2 KB
+HPCC 1.6MB law   189.9   210.8   210.7    100.2    100.1    573/   422
+HPCC 1.6MB   b   184.4   217.0   217.7    100.4    100.5   1057/  1712
+HPCC 1.6MB   c   174.8   225.4   225.2    100.1    100.0    467/   242
+0.5BDP     law   150.4   249.6   249.5    100.0    100.0    283/   238
+0.5BDP       b   142.5   257.6   257.4    100.0    100.0    315/   250
+0.5BDP       c   149.8   250.1   250.2    100.0    100.0    283/   217
+# law, same RTT, both at C/2 from 0, HPCC ECN, 4 ms; updates after 2 ms
+flow 0: rate 246.3 Gbps, updates 1663, increase 1135 (mean +1.053 G; a C = 0.4 G per loop), decrease 519 (mean factor 0.9908), ACKs per batch 9.03
+flow 1: rate 153.9 Gbps, updates 1553, increase 915 (mean +1.141 G; a C = 0.4 G per loop), decrease 636 (mean factor 0.9896), ACKs per batch 6.05
+# diagnostics: harness pacing jitter (each gap x (1 + U(-j, j)), seeded) and candidate (c) read literally (c-lit: a C per estimate, as OSCAR adds U_AI per estimate); 10 ms, max/min of the mean rates over 5-10 ms
+jitter   var case           ECN                seed 1         seed 2
+   0.0   law stagger 0ns    HPCC 1.6MB          1.606          1.606
+   0.0   law stagger 0ns    0.5BDP              1.216          1.603
+   0.0   law stagger 300ns  HPCC 1.6MB          1.171          1.171
+   0.0   law stagger 300ns  0.5BDP              1.167          1.169
+   0.0   law rtt +12us      HPCC 1.6MB          1.252          1.252
+   0.0   law rtt +12us      0.5BDP              1.163          1.241
+   0.0   law join @1ms      HPCC 1.6MB          1.059          1.059
+   0.0   law join @1ms      0.5BDP              1.168          1.090
+   0.0     b stagger 0ns    HPCC 1.6MB          1.169          1.177
+   0.0     b stagger 0ns    0.5BDP              1.170          1.167
+   0.0     b stagger 300ns  HPCC 1.6MB          1.171          1.171
+   0.0     b stagger 300ns  0.5BDP              1.179          1.155
+   0.0     b rtt +12us      HPCC 1.6MB          1.604          1.604
+   0.0     b rtt +12us      0.5BDP              1.598          1.598
+   0.0     b join @1ms      HPCC 1.6MB          1.596          1.596
+   0.0     b join @1ms      0.5BDP              1.168          1.606
+   0.0     c stagger 0ns    HPCC 1.6MB          1.597          1.597
+   0.0     c stagger 0ns    0.5BDP              1.595          1.594
+   0.0     c stagger 300ns  HPCC 1.6MB          1.166          1.166
+   0.0     c stagger 300ns  0.5BDP              1.028          1.142
+   0.0     c rtt +12us      HPCC 1.6MB          1.159          1.159
+   0.0     c rtt +12us      0.5BDP        1.117 c9950    1.029 c7500
+   0.0     c join @1ms      HPCC 1.6MB       1.000 c0       1.000 c0
+   0.0     c join @1ms      0.5BDP              1.148          1.046
+   0.0 c-lit stagger 0ns    HPCC 1.6MB          1.164          1.164
+   0.0 c-lit stagger 0ns    0.5BDP              1.146          1.230
+   0.0 c-lit stagger 300ns  HPCC 1.6MB          1.166          1.166
+   0.0 c-lit stagger 300ns  0.5BDP              1.014          1.057
+   0.0 c-lit rtt +12us      HPCC 1.6MB          1.161          1.161
+   0.0 c-lit rtt +12us      0.5BDP              1.652          1.650
+   0.0 c-lit join @1ms      HPCC 1.6MB       1.000 c0       1.000 c0
+   0.0 c-lit join @1ms      0.5BDP              1.110          1.537
+   0.1   law stagger 0ns    HPCC 1.6MB    1.096 c8650          1.223
+   0.1   law stagger 0ns    0.5BDP              1.044          1.033
+   0.1   law stagger 300ns  HPCC 1.6MB    1.080 c9300    1.029 c8400
+   0.1   law stagger 300ns  0.5BDP              1.113    1.005 c9850
+   0.1   law rtt +12us      HPCC 1.6MB          1.259          1.235
+   0.1   law rtt +12us      0.5BDP              1.206    1.050 c9950
+   0.1   law join @1ms      HPCC 1.6MB          1.289          1.067
+   0.1   law join @1ms      0.5BDP              1.015          1.212
+   0.1     b stagger 0ns    HPCC 1.6MB          1.120          1.165
+   0.1     b stagger 0ns    0.5BDP              1.590          1.122
+   0.1     b stagger 300ns  HPCC 1.6MB    1.177 c9650          1.155
+   0.1     b stagger 300ns  0.5BDP              1.203          1.185
+   0.1     b rtt +12us      HPCC 1.6MB          1.629          1.655
+   0.1     b rtt +12us      0.5BDP              1.596          1.587
+   0.1     b join @1ms      HPCC 1.6MB          1.258          1.188
+   0.1     b join @1ms      0.5BDP              1.590          1.181
+   0.1     c stagger 0ns    HPCC 1.6MB    1.165 c9150    1.149 c9550
+   0.1     c stagger 0ns    0.5BDP              1.099          1.560
+   0.1     c stagger 300ns  HPCC 1.6MB          1.055          1.026
+   0.1     c stagger 300ns  0.5BDP        1.043 c9500    1.314 c9800
+   0.1     c rtt +12us      HPCC 1.6MB          1.253          1.630
+   0.1     c rtt +12us      0.5BDP              1.147          1.129
+   0.1     c join @1ms      HPCC 1.6MB    1.031 c8350          1.238
+   0.1     c join @1ms      0.5BDP              1.321          1.318
+   0.1 c-lit stagger 0ns    HPCC 1.6MB    1.098 c9850          1.252
+   0.1 c-lit stagger 0ns    0.5BDP              1.043          1.033
+   0.1 c-lit stagger 300ns  HPCC 1.6MB          1.191    1.157 c9250
+   0.1 c-lit stagger 300ns  0.5BDP              1.414          1.066
+   0.1 c-lit rtt +12us      HPCC 1.6MB    1.139 c8600          1.330
+   0.1 c-lit rtt +12us      0.5BDP              1.218          1.480
+   0.1 c-lit join @1ms      HPCC 1.6MB          1.009    1.187 c8550
+   0.1 c-lit join @1ms      0.5BDP              1.183          1.501
+   0.5   law stagger 0ns    HPCC 1.6MB    1.009 c9850    1.216 c9900
+   0.5   law stagger 0ns    0.5BDP        1.191 c9950          1.017
+   0.5   law stagger 300ns  HPCC 1.6MB          1.144          1.027
+   0.5   law stagger 300ns  0.5BDP              1.056    1.075 c9800
+   0.5   law rtt +12us      HPCC 1.6MB          1.258          1.783
+   0.5   law rtt +12us      0.5BDP              1.138          1.495
+   0.5   law join @1ms      HPCC 1.6MB          1.019    1.123 c8600
+   0.5   law join @1ms      0.5BDP              1.004          1.393
+   0.5     b stagger 0ns    HPCC 1.6MB    1.050 c9850    1.207 c9000
+   0.5     b stagger 0ns    0.5BDP        1.070 c9750          1.318
+   0.5     b stagger 300ns  HPCC 1.6MB          1.300          1.075
+   0.5     b stagger 300ns  0.5BDP        1.125 c9350          1.030
+   0.5     b rtt +12us      HPCC 1.6MB          1.752          1.816
+   0.5     b rtt +12us      0.5BDP              1.441          1.431
+   0.5     b join @1ms      HPCC 1.6MB    1.056 c7600          1.088
+   0.5     b join @1ms      0.5BDP        1.284 c8950          1.202
+   0.5     c stagger 0ns    HPCC 1.6MB          1.040          1.138
+   0.5     c stagger 0ns    0.5BDP              1.260    1.227 c9900
+   0.5     c stagger 300ns  HPCC 1.6MB          1.144          1.166
+   0.5     c stagger 300ns  0.5BDP        1.119 c9900    1.198 c9900
+   0.5     c rtt +12us      HPCC 1.6MB          1.128          1.541
+   0.5     c rtt +12us      0.5BDP              1.421          1.364
+   0.5     c join @1ms      HPCC 1.6MB    1.096 c8700          1.093
+   0.5     c join @1ms      0.5BDP              1.190          1.063
+   0.5 c-lit stagger 0ns    HPCC 1.6MB          1.060    1.170 c9900
+   0.5 c-lit stagger 0ns    0.5BDP        1.160 c9950    1.023 c9900
+   0.5 c-lit stagger 300ns  HPCC 1.6MB          1.412    1.178 c9850
+   0.5 c-lit stagger 300ns  0.5BDP        1.006 c9900          1.052
+   0.5 c-lit rtt +12us      HPCC 1.6MB          1.525          1.403
+   0.5 c-lit rtt +12us      0.5BDP              1.655          1.061
+   0.5 c-lit join @1ms      HPCC 1.6MB          1.149          1.275
+   0.5 c-lit join @1ms      0.5BDP              1.092    1.104 c8950
+(cNNNN: converged after NNNN us by the same criterion as above; no suffix: never)
