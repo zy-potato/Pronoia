@@ -1,0 +1,31 @@
+# Stage-1 review checks, 2026-12-17, micro-model ONLY (microsim/review_checks.py driving src/reference/pronoia.py). Not SimAI results.
+== stability: k flows start at C on one 400G link (prior over-estimate x k); queue KB per window min/mean/max
+ECN          k  RTT0 us  peak MB   D KB           50-150us          150-350us          350-600us
+HPCC 1.6MB   4     2.08     1.01   1600    631/  676/  713    705/  754/  819    811/  921/ 1012
+HPCC 1.6MB   4     6.08     1.77   1600   1446/ 1519/ 1544   1532/ 1566/ 1593   1581/ 1667/ 1769
+HPCC 1.6MB  16     2.08     6.81   1600   4358/ 5653/ 6808   1053/ 2487/ 4739   1536/ 1734/ 1896
+HPCC 1.6MB  16     6.08     8.06   1600   5489/ 7240/ 8045    569/ 1471/ 5468    725/  841/  938
+0.5BDP       4     2.08     0.85    200     78/  177/  201    188/  211/  242    180/  206/  242
+0.5BDP       4     6.08     1.45    200     16/   54/  631     37/   70/   90     82/  111/  139
+0.5BDP      16     2.08     4.06    200      4/  288/ 2654    135/  209/  262    176/  219/  262
+0.5BDP      16     6.08     8.06    200   2933/ 5508/ 7143      4/  109/ 2834     78/  152/  217
+== RTT fairness: 2 flows, one 400G link, prior C/2 each; mean rate over the last half of 4 ms
+ECN         RTT0 a/b us    rate a / b Gbps    a/b
+HPCC 1.6MB  2.08/ 2.08    246.3 /   153.9   1.60
+HPCC 1.6MB  2.08/ 6.08    215.6 /   184.6   1.17
+HPCC 1.6MB  2.08/14.08    222.9 /   177.5   1.26
+0.5BDP      2.08/ 2.08    246.3 /   153.8   1.60
+0.5BDP      2.08/ 6.08    213.7 /   186.4   1.15
+0.5BDP      2.08/14.08    215.1 /   184.9   1.16
+== multi-hop (parking lot): A on links 1+2, B on 1, C on 2; max-min fair = 200 Gbps each
+ECN              A       B       C  util1 %  util2 %
+HPCC 1.6MB   182.1   217.8   218.0    100.0    100.0
+0.5BDP       135.0   265.1   265.1    100.0    100.0
+== ECN cap: N-to-1 incast on one 400G link, prior C/N; batches where the cap is finite / infinite
+ECN          N  batches  n=3 %  f=0 %  0<f<Pmax %  f>=Pmax %
+HPCC 1.6MB   4      769   12.2  100.0         0.0        0.0
+HPCC 1.6MB  16     5354   96.9  100.0         0.0        0.0
+HPCC 1.6MB  64    12158   99.7   91.2         0.0        8.8
+0.5BDP       4      860    0.0  100.0         0.0        0.0
+0.5BDP      16     5371   97.3   98.5         0.0        1.5
+0.5BDP      64    12177  100.0   89.2         0.0       10.8
