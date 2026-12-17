@@ -1,0 +1,155 @@
+# D1-D6 decision experiments, 2026-12-17. LOCAL MICRO-MODEL (calibrated to SimAI Spectrum-X 400G: RTT0 4.3us, MTU 4KB, RED 800/3200KB Pmax 0.2). NOT SimAI.
+# Reproduce: python3 sim/exp_d.py {E0|D1|D1b|D1j|D2|D2b|D3|D4|D5|D6}  (variants run with the ablation class 'pronoia_abl')
+
+## E0
+E0 est=ls   T1-moe16                         maxq=336 util=48.1 paused=0 peak_us=65 drain_rtt=0 drain_bound_rtt=0 cct=342 slow=1.02
+E0 est=ends T1-moe16                         maxq=376 util=48.1 paused=0 peak_us=261 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+E0 est=ls   T2-ecmp4                         maxq=1.66e+03 util=42.1 paused=0 peak_us=43.2 drain_rtt=18.5 drain_bound_rtt=4.15 cct=338 slow=1.01
+E0 est=ends T2-ecmp4                         maxq=1.65e+03 util=42.1 paused=0 peak_us=43.1 drain_rtt=17.5 drain_bound_rtt=4.11 cct=338 slow=1.01
+E0 est=ls   T3-pd                            maxq=1.06e+03 util=79.1 paused=0 peak_us=474 drain_rtt=15.3 drain_bound_rtt=1.31 cctkv=715 slowkv=1.07 dec_mean_us=16.9 dec_max_us=24.9 dec_done=1
+E0 est=ends T3-pd                            maxq=1.1e+03 util=79.1 paused=0 peak_us=574 drain_rtt=6.58 drain_bound_rtt=1.48 cctkv=716 slowkv=1.07 dec_mean_us=16.3 dec_max_us=25.5 dec_done=1
+E0 est=ls   T4-under                         maxq=564 util=48.1 paused=0 peak_us=208 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+E0 est=ends T4-under                         maxq=548 util=48.1 paused=0 peak_us=160 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+E0 est=ls   T5-cross                         maxq=1.23e+03 util=67.3 paused=0 peak_us=312 drain_rtt=6.79 drain_bound_rtt=2.13 cctA=675 slowA=675 cctB=348 slowB=348
+E0 est=ends T5-cross                         maxq=752 util=67.3 paused=0 peak_us=297 drain_rtt=0 drain_bound_rtt=0 cctA=676 slowA=676 cctB=317 slowB=317
+E0 est=ls   T7-small-16                      maxq=64 util=2.65 paused=0 peak_us=2.2 drain_rtt=0 drain_bound_rtt=0 cct=7.39 slow=1.41
+E0 est=ends T7-small-16                      maxq=64 util=2.65 paused=0 peak_us=2.2 drain_rtt=0 drain_bound_rtt=0 cct=7.39 slow=1.41
+E0 est=ls   T7-small-256                     maxq=256 util=42.4 paused=0 peak_us=19.2 drain_rtt=0 drain_bound_rtt=0 cct=88 slow=1.05
+E0 est=ends T7-small-256                     maxq=248 util=42.4 paused=0 peak_us=19.2 drain_rtt=0 drain_bound_rtt=0 cct=88.7 slow=1.06
+E0 est=ls   T1-moe128                        maxq=3.49e+03 util=67.2 paused=0 peak_us=268 drain_rtt=35.3 drain_bound_rtt=12.9 cct=1.36e+03 slow=1.01
+E0 est=ends T1-moe128                        maxq=3.45e+03 util=67.2 paused=0 peak_us=282 drain_rtt=34.3 drain_bound_rtt=12.7 cct=1.37e+03 slow=1.02
+
+## D1
+D1 ai=prior T1-moe16                         maxq=376 util=48.1 paused=0 peak_us=261 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D1 ai=16    T1-moe16                         maxq=376 util=48.1 paused=0 peak_us=261 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D1 ai=128   T1-moe16                         maxq=372 util=48.1 paused=0 peak_us=63.5 drain_rtt=0 drain_bound_rtt=0 cct=342 slow=1.02
+D1 ai=prior T1-moe128                        maxq=3.45e+03 util=67.2 paused=0 peak_us=282 drain_rtt=34.3 drain_bound_rtt=12.7 cct=1.37e+03 slow=1.02
+D1 ai=16    T1-moe128                        maxq=4.77e+03 util=67.2 paused=0 peak_us=108 drain_rtt=37.5 drain_bound_rtt=19 cct=1.47e+03 slow=1.09
+D1 ai=128   T1-moe128                        maxq=3.45e+03 util=67.2 paused=0 peak_us=282 drain_rtt=34.3 drain_bound_rtt=12.7 cct=1.37e+03 slow=1.02
+D1 ai=prior T3-pd                            maxq=1.1e+03 util=79.1 paused=0 peak_us=574 drain_rtt=6.58 drain_bound_rtt=1.48 cctkv=716 slowkv=1.07 dec_mean_us=16.3 dec_max_us=25.5 dec_done=1
+D1 ai=16    T3-pd                            maxq=1.12e+03 util=79.1 paused=0 peak_us=554 drain_rtt=10.1 drain_bound_rtt=1.61 cctkv=714 slowkv=1.06 dec_mean_us=16.3 dec_max_us=26.2 dec_done=1
+D1 ai=128   T3-pd                            maxq=792 util=79.1 paused=0 peak_us=593 drain_rtt=0.0698 drain_bound_rtt=0.0512 cctkv=715 slowkv=1.07 dec_mean_us=13.6 dec_max_us=19.7 dec_done=1
+D1 ai=prior T4-under                         maxq=548 util=48.1 paused=0 peak_us=160 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+D1 ai=16    T4-under                         maxq=548 util=48.1 paused=0 peak_us=160 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+D1 ai=128   T4-under                         maxq=324 util=48.1 paused=0 peak_us=205 drain_rtt=0 drain_bound_rtt=0 cct=347 slow=1.04
+D1 ai=prior T5-cross                         maxq=752 util=67.3 paused=0 peak_us=297 drain_rtt=0 drain_bound_rtt=0 cctA=676 slowA=676 cctB=317 slowB=317
+D1 ai=16    T5-cross                         maxq=680 util=67.3 paused=0 peak_us=299 drain_rtt=0 drain_bound_rtt=0 cctA=678 slowA=678 cctB=326 slowB=326
+D1 ai=128   T5-cross                         maxq=588 util=67.3 paused=0 peak_us=277 drain_rtt=0 drain_bound_rtt=0 cctA=676 slowA=676 cctB=315 slowB=315
+
+## D1b
+D1b ai=prior T1-moe16                        maxq=468 util=48.1 paused=0 peak_us=263 drain_rtt=0 drain_bound_rtt=0 cct=344 slow=1.02
+D1b ai=128   T1-moe16                        maxq=296 util=48.1 paused=0 peak_us=301 drain_rtt=0 drain_bound_rtt=0 cct=343 slow=1.02
+D1b ai=0.001 T1-moe16                        maxq=276 util=48.1 paused=0 peak_us=297 drain_rtt=0 drain_bound_rtt=0 cct=342 slow=1.02
+D1b ai=prior T1-moe128                       maxq=3.51e+03 util=67.2 paused=0 peak_us=279 drain_rtt=37.7 drain_bound_rtt=13 cct=1.36e+03 slow=1.02
+D1b ai=128   T1-moe128                       maxq=3.51e+03 util=67.2 paused=0 peak_us=279 drain_rtt=37.7 drain_bound_rtt=13 cct=1.36e+03 slow=1.02
+D1b ai=0.001 T1-moe128                       maxq=4.12e+03 util=67.2 paused=0 peak_us=166 drain_rtt=36.7 drain_bound_rtt=15.9 cct=1.37e+03 slow=1.02
+D1b ai=prior T3-pd                           maxq=1.24e+03 util=79.1 paused=0 peak_us=438 drain_rtt=15.7 drain_bound_rtt=2.2 cctkv=714 slowkv=1.06 dec_mean_us=16 dec_max_us=28.8 dec_done=1
+D1b ai=128   T3-pd                           maxq=752 util=79.1 paused=0 peak_us=594 drain_rtt=0 drain_bound_rtt=0 cctkv=717 slowkv=1.07 dec_mean_us=12.8 dec_max_us=18.7 dec_done=1
+D1b ai=0.001 T3-pd                           maxq=756 util=79.1 paused=0 peak_us=593 drain_rtt=0 drain_bound_rtt=0 cctkv=716 slowkv=1.07 dec_mean_us=13.3 dec_max_us=18.9 dec_done=1
+D1b ai=prior T4-under                        maxq=272 util=48.1 paused=0 peak_us=331 drain_rtt=0 drain_bound_rtt=0 cct=353 slow=1.05
+D1b ai=128   T4-under                        maxq=264 util=48.1 paused=0 peak_us=320 drain_rtt=0 drain_bound_rtt=0 cct=355 slow=1.06
+D1b ai=0.001 T4-under                        maxq=316 util=48.1 paused=0 peak_us=170 drain_rtt=0 drain_bound_rtt=0 cct=351 slow=1.05
+D1b ai=prior T5-cross                        maxq=752 util=67.3 paused=0 peak_us=297 drain_rtt=0 drain_bound_rtt=0 cctA=676 slowA=676 cctB=317 slowB=317
+D1b ai=128   T5-cross                        maxq=588 util=67.3 paused=0 peak_us=277 drain_rtt=0 drain_bound_rtt=0 cctA=679 slowA=679 cctB=315 slowB=315
+D1b ai=0.001 T5-cross                        maxq=620 util=67.3 paused=0 peak_us=289 drain_rtt=0 drain_bound_rtt=0 cctA=676 slowA=676 cctB=319 slowB=319
+D1b ai=prior T2-ecmp8                        maxq=2.96e+03 util=56 paused=0 peak_us=67.9 drain_rtt=21.9 drain_bound_rtt=10.4 cct=673 slow=1
+D1b ai=128   T2-ecmp8                        maxq=2.96e+03 util=56 paused=0 peak_us=67.9 drain_rtt=21.9 drain_bound_rtt=10.4 cct=677 slow=1.01
+D1b ai=0.001 T2-ecmp8                        maxq=2.96e+03 util=56 paused=0 peak_us=67.9 drain_rtt=21.9 drain_bound_rtt=10.4 cct=675 slow=1.01
+
+## D1j
+D1j ai=prior join                            jain2=0.921 util=100 maxq=880 rates=[273.1, 128.2]
+D1j ai=128   join                            jain2=0.939 util=100 maxq=212 rates=[243.0, 151.3]
+D1j ai=0.001 join                            jain2=0.937 util=100 maxq=220 rates=[252.0, 148.1]
+
+## D2
+D2 target=kmin     T1-moe16                  maxq=376 util=48.1 paused=0 peak_us=261 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D2 target=half_bdp T1-moe16                  maxq=1.79e+03 util=48.1 paused=0 peak_us=95.6 drain_rtt=15.1 drain_bound_rtt=4.78 cct=356 slow=1.06
+D2 target=kmin     T3-pd                     maxq=1.1e+03 util=79.1 paused=0 peak_us=574 drain_rtt=6.58 drain_bound_rtt=1.48 cctkv=716 slowkv=1.07 dec_mean_us=16.3 dec_max_us=25.5 dec_done=1
+D2 target=half_bdp T3-pd                     maxq=540 util=79.1 paused=0 peak_us=656 drain_rtt=0 drain_bound_rtt=0 cctkv=719 slowkv=1.07 dec_mean_us=6.39 dec_max_us=11.4 dec_done=1
+D2 target=kmin     T4-under                  maxq=548 util=48.1 paused=0 peak_us=160 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+D2 target=half_bdp T4-under                  maxq=372 util=48.1 paused=0 peak_us=26.4 drain_rtt=0 drain_bound_rtt=0 cct=350 slow=1.04
+D2 target=kmin     T1-moe16+rev10us          maxq=476 util=48.1 paused=0 peak_us=270 drain_rtt=0 drain_bound_rtt=0 cct=344 slow=1.02
+D2 target=half_bdp T1-moe16+rev10us          maxq=1.9e+03 util=48.1 paused=0 peak_us=146 drain_rtt=14.1 drain_bound_rtt=5.35 cct=380 slow=1.13
+D2 target=kmin     T1-moe16+rev40us          maxq=3.07e+03 util=48.1 paused=0 peak_us=248 drain_rtt=16.9 drain_bound_rtt=10.9 cct=344 slow=1.02
+D2 target=half_bdp T1-moe16+rev40us          maxq=1.79e+03 util=48.1 paused=0 peak_us=95.6 drain_rtt=8.07 drain_bound_rtt=4.78 cct=373 slow=1.11
+D2 target=kmin     T2-ecmp2+rev10us          maxq=1.12e+03 util=28.1 paused=0 peak_us=145 drain_rtt=1.98 drain_bound_rtt=1.59 cct=170 slow=1.01
+D2 target=half_bdp T2-ecmp2+rev10us          maxq=336 util=28.1 paused=0 peak_us=8.9 drain_rtt=0 drain_bound_rtt=0 cct=307 slow=1.83
+
+## D2b
+D2b K_min=800KB T1-moe16                     maxq=296 util=48.1 paused=0 peak_us=301 drain_rtt=0 drain_bound_rtt=0 cct=343 slow=1.02
+D2b K_min=800KB T1-moe128                    maxq=3.51e+03 util=67.2 paused=0 peak_us=279 drain_rtt=37.7 drain_bound_rtt=13 cct=1.36e+03 slow=1.02
+D2b K_min=800KB T3-pd                        maxq=752 util=79.1 paused=0 peak_us=594 drain_rtt=0 drain_bound_rtt=0 cctkv=717 slowkv=1.07 dec_mean_us=12.8 dec_max_us=18.7 dec_done=1
+D2b K_min=800KB T4-under                     maxq=264 util=48.1 paused=0 peak_us=320 drain_rtt=0 drain_bound_rtt=0 cct=355 slow=1.06
+D2b K_min=800KB T2-ecmp8                     maxq=2.96e+03 util=56 paused=0 peak_us=67.9 drain_rtt=21.9 drain_bound_rtt=10.4 cct=677 slow=1.01
+D2b K_min=800KB T1-moe16+rev10us             maxq=556 util=48.1 paused=0 peak_us=273 drain_rtt=0 drain_bound_rtt=0 cct=345 slow=1.03
+D2b K_min=800KB T2-ecmp2+rev10us             maxq=424 util=28.1 paused=0 peak_us=156 drain_rtt=0 drain_bound_rtt=0 cct=170 slow=1.01
+D2b K_min=400KB T1-moe16                     maxq=256 util=48.1 paused=0 peak_us=287 drain_rtt=0 drain_bound_rtt=0 cct=344 slow=1.02
+D2b K_min=400KB T1-moe128                    maxq=1.97e+03 util=67.2 paused=0 peak_us=144 drain_rtt=22.5 drain_bound_rtt=7.51 cct=1.4e+03 slow=1.04
+D2b K_min=400KB T3-pd                        maxq=604 util=79.1 paused=0 peak_us=296 drain_rtt=11 drain_bound_rtt=0.997 cctkv=719 slowkv=1.07 dec_mean_us=10.1 dec_max_us=15.6 dec_done=1
+D2b K_min=400KB T4-under                     maxq=268 util=48.1 paused=0 peak_us=178 drain_rtt=0 drain_bound_rtt=0 cct=358 slow=1.07
+D2b K_min=400KB T2-ecmp8                     maxq=2.52e+03 util=56 paused=0 peak_us=9.7 drain_rtt=18.5 drain_bound_rtt=10.1 cct=676 slow=1.01
+D2b K_min=400KB T1-moe16+rev10us             maxq=648 util=48.1 paused=0 peak_us=217 drain_rtt=11.8 drain_bound_rtt=1.23 cct=345 slow=1.03
+D2b K_min=400KB T2-ecmp2+rev10us             maxq=424 util=28.1 paused=0 peak_us=156 drain_rtt=0.791 drain_bound_rtt=0.159 cct=170 slow=1.01
+D2b K_min=200KB T1-moe16                     maxq=348 util=48.1 paused=0 peak_us=227 drain_rtt=4.63 drain_bound_rtt=0.708 cct=353 slow=1.05
+D2b K_min=200KB T1-moe128                    maxq=1.22e+03 util=67.2 paused=0 peak_us=97.2 drain_rtt=15.2 drain_bound_rtt=4.88 cct=1.45e+03 slow=1.08
+D2b K_min=200KB T3-pd                        maxq=380 util=79.1 paused=0 peak_us=233 drain_rtt=7.42 drain_bound_rtt=0.88 cctkv=717 slowkv=1.07 dec_mean_us=7.55 dec_max_us=11.1 dec_done=1
+D2b K_min=200KB T4-under                     maxq=96 util=48.1 paused=0 peak_us=276 drain_rtt=0 drain_bound_rtt=0 cct=372 slow=1.11
+D2b K_min=200KB T2-ecmp8                     maxq=2.52e+03 util=56 paused=0 peak_us=9.7 drain_rtt=17 drain_bound_rtt=11.1 cct=685 slow=1.02
+D2b K_min=200KB T1-moe16+rev10us             maxq=376 util=48.1 paused=0 peak_us=168 drain_rtt=9.6 drain_bound_rtt=0.842 cct=369 slow=1.1
+D2b K_min=200KB T2-ecmp2+rev10us             maxq=408 util=28.1 paused=0 peak_us=23.6 drain_rtt=6.35 drain_bound_rtt=1.01 cct=208 slow=1.24
+
+## D3
+D3 ecmp k= 2 pfc=0                           maxq=544 util=28.1 paused=0 peak_us=156 drain_rtt=0 drain_bound_rtt=0 cct=170 slow=1.01
+D3 ecmp k= 2 pfc=1536                        maxq=544 util=28.1 paused=0 peak_us=156 drain_rtt=0 drain_bound_rtt=0 cct=170 slow=1.01
+D3 ecmp k= 4 pfc=0                           maxq=1.65e+03 util=42.1 paused=0 peak_us=43.1 drain_rtt=17.5 drain_bound_rtt=4.11 cct=338 slow=1.01
+D3 ecmp k= 4 pfc=1536                        maxq=1.63e+03 util=42.1 paused=0.514 peak_us=42.7 drain_rtt=17.5 drain_bound_rtt=4.03 cct=338 slow=1.01
+D3 ecmp k= 8 pfc=0                           maxq=2.96e+03 util=56 paused=0 peak_us=67.9 drain_rtt=21.9 drain_bound_rtt=10.4 cct=673 slow=1
+D3 ecmp k= 8 pfc=1536                        maxq=2.23e+03 util=56 paused=4.44 peak_us=15.7 drain_rtt=32.6 drain_bound_rtt=6.89 cct=673 slow=1
+D3 ecmp k=16 pfc=0                           maxq=5.64e+03 util=67.2 paused=0 peak_us=10.4 drain_rtt=38 drain_bound_rtt=23.1 cct=1.34e+03 slow=1
+D3 ecmp k=16 pfc=1536                        maxq=3.15e+03 util=67.2 paused=13.5 peak_us=21.6 drain_rtt=60.8 drain_bound_rtt=11.3 cct=1.35e+03 slow=1
+
+## D4
+D4 floor=None       T2-ecmp4                 maxq=1.65e+03 util=42.1 paused=0 peak_us=43.1 drain_rtt=17.5 drain_bound_rtt=4.11 cct=338 slow=1.01
+D4 floor=first_loop T2-ecmp4                 maxq=1.23e+04 util=42.1 paused=0 peak_us=86 drain_rtt=54.8 drain_bound_rtt=54.8 cct=338 slow=1.01
+D4 floor=always     T2-ecmp4                 maxq=1.23e+04 util=42.1 paused=0 peak_us=86 drain_rtt=54.8 drain_bound_rtt=54.8 cct=338 slow=1.01
+D4 floor=None       T2-ecmp8                 maxq=2.96e+03 util=56 paused=0 peak_us=67.9 drain_rtt=21.9 drain_bound_rtt=10.4 cct=673 slow=1
+D4 floor=first_loop T2-ecmp8                 maxq=2.87e+04 util=56 paused=0 peak_us=86 drain_rtt=133 drain_bound_rtt=133 cct=673 slow=1
+D4 floor=always     T2-ecmp8                 maxq=2.87e+04 util=56 paused=0 peak_us=86 drain_rtt=133 drain_bound_rtt=133 cct=673 slow=1
+D4 floor=None       T4-under                 maxq=548 util=48.1 paused=0 peak_us=160 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+D4 floor=first_loop T4-under                 maxq=548 util=48.1 paused=0 peak_us=160 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+D4 floor=always     T4-under                 maxq=580 util=48.1 paused=0 peak_us=162 drain_rtt=0 drain_bound_rtt=0 cct=347 slow=1.03
+D4 floor=None       T1-moe16                 maxq=376 util=48.1 paused=0 peak_us=261 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D4 floor=first_loop T1-moe16                 maxq=516 util=48.1 paused=0 peak_us=252 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D4 floor=always     T1-moe16                 maxq=1.54e+03 util=48.1 paused=0 peak_us=254 drain_rtt=14.8 drain_bound_rtt=3.59 cct=338 slow=1.01
+
+## D5
+D5 start=A T7-small-4                        maxq=64 util=0.662 paused=0 peak_us=2.2 drain_rtt=0 drain_bound_rtt=0 cct=3.46 slow=2.64
+D5 start=B T7-small-4                        maxq=64 util=0.662 paused=0 peak_us=2.2 drain_rtt=0 drain_bound_rtt=0 cct=3.46 slow=2.64
+D5 start=C T7-small-4                        maxq=64 util=0.662 paused=0 peak_us=2.2 drain_rtt=0 drain_bound_rtt=0 cct=3.46 slow=2.64
+D5 start=A T7-small-16                       maxq=64 util=2.65 paused=0 peak_us=2.2 drain_rtt=0 drain_bound_rtt=0 cct=7.39 slow=1.41
+D5 start=B T7-small-16                       maxq=64 util=2.65 paused=0 peak_us=2.2 drain_rtt=0 drain_bound_rtt=0 cct=7.59 slow=1.45
+D5 start=C T7-small-16                       maxq=244 util=2.65 paused=0 peak_us=2.4 drain_rtt=0 drain_bound_rtt=0 cct=7.39 slow=1.41
+D5 start=A T7-small-64                       maxq=92 util=10.6 paused=0 peak_us=11.4 drain_rtt=0 drain_bound_rtt=0 cct=23.6 slow=1.13
+D5 start=B T7-small-64                       maxq=88 util=10.6 paused=0 peak_us=13.1 drain_rtt=0 drain_bound_rtt=0 cct=23.6 slow=1.13
+D5 start=C T7-small-64                       maxq=796 util=10.6 paused=0 peak_us=6.9 drain_rtt=0.0465 drain_bound_rtt=0.0512 cct=23.1 slow=1.1
+D5 start=A T7-small-256                      maxq=248 util=42.4 paused=0 peak_us=19.2 drain_rtt=0 drain_bound_rtt=0 cct=88.7 slow=1.06
+D5 start=B T7-small-256                      maxq=244 util=42.4 paused=0 peak_us=19.4 drain_rtt=0 drain_bound_rtt=0 cct=91.3 slow=1.09
+D5 start=C T7-small-256                      maxq=268 util=42.4 paused=0 peak_us=73.8 drain_rtt=0 drain_bound_rtt=0 cct=90.8 slow=1.08
+D5 start=A T1-moe16                          maxq=376 util=48.1 paused=0 peak_us=261 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D5 start=B T1-moe16                          maxq=416 util=48.1 paused=0 peak_us=253 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D5 start=C T1-moe16                          maxq=460 util=48.1 paused=0 peak_us=297 drain_rtt=0 drain_bound_rtt=0 cct=341 slow=1.02
+D5 start=A T3-pd                             maxq=1.1e+03 util=79.1 paused=0 peak_us=574 drain_rtt=6.58 drain_bound_rtt=1.48 cctkv=716 slowkv=1.07 dec_mean_us=16.3 dec_max_us=25.5 dec_done=1
+D5 start=B T3-pd                             maxq=1.14e+03 util=79.1 paused=0 peak_us=215 drain_rtt=15.3 drain_bound_rtt=1.67 cctkv=714 slowkv=1.06 dec_mean_us=18.9 dec_max_us=26.5 dec_done=1
+D5 start=C T3-pd                             maxq=1.22e+03 util=79.1 paused=0 peak_us=514 drain_rtt=12.5 drain_bound_rtt=2.07 cctkv=713 slowkv=1.06 dec_mean_us=17.7 dec_max_us=28.1 dec_done=1
+
+## D6
+D6 probe=kmax T4-under                       maxq=548 util=48.1 paused=0 peak_us=160 drain_rtt=0 drain_bound_rtt=0 cct=348 slow=1.04
+D6 probe=kmin T4-under                       maxq=272 util=48.1 paused=0 peak_us=331 drain_rtt=0 drain_bound_rtt=0 cct=353 slow=1.05
+D6 probe=kmax T1-moe16                       maxq=376 util=48.1 paused=0 peak_us=261 drain_rtt=0 drain_bound_rtt=0 cct=340 slow=1.01
+D6 probe=kmin T1-moe16                       maxq=468 util=48.1 paused=0 peak_us=263 drain_rtt=0 drain_bound_rtt=0 cct=344 slow=1.02
+D6 probe=kmax T1-moe128                      maxq=3.45e+03 util=67.2 paused=0 peak_us=282 drain_rtt=34.3 drain_bound_rtt=12.7 cct=1.37e+03 slow=1.02
+D6 probe=kmin T1-moe128                      maxq=3.51e+03 util=67.2 paused=0 peak_us=279 drain_rtt=37.7 drain_bound_rtt=13 cct=1.36e+03 slow=1.02
+D6 probe=kmax T3-pd                          maxq=1.1e+03 util=79.1 paused=0 peak_us=574 drain_rtt=6.58 drain_bound_rtt=1.48 cctkv=716 slowkv=1.07 dec_mean_us=16.3 dec_max_us=25.5 dec_done=1
+D6 probe=kmin T3-pd                          maxq=1.24e+03 util=79.1 paused=0 peak_us=438 drain_rtt=15.7 drain_bound_rtt=2.2 cctkv=714 slowkv=1.06 dec_mean_us=16 dec_max_us=28.8 dec_done=1
+D6 probe=kmax T7-small-64                    maxq=92 util=10.6 paused=0 peak_us=11.4 drain_rtt=0 drain_bound_rtt=0 cct=23.6 slow=1.13
+D6 probe=kmin T7-small-64                    maxq=84 util=10.6 paused=0 peak_us=14 drain_rtt=0 drain_bound_rtt=0 cct=23.3 slow=1.11

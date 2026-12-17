@@ -1,0 +1,67 @@
+diff --git a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h
+index 49c3682..4bead99 100644
+--- a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h
++++ b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h
+@@ -873,7 +873,7 @@ void SetConfig() {
+                      BooleanValue(dynamicth));
+ 
+   IntHop::multi = int_multi;
+-  if (cc_mode == 7) 
++  if (cc_mode == 7 || cc_mode == 12)  // Pronoia (12) also needs the send timestamp echoed in ACKs
+     IntHeader::mode = IntHeader::TS;
+   else if (cc_mode == 3) 
+     IntHeader::mode = IntHeader::NORMAL;
+@@ -1182,6 +1182,11 @@ void SetupNetwork(void (*qp_finish)(FILE *, Ptr<RdmaQueuePair>),void (*send_fini
+       rdmaHw->SetAttribute("L2ChunkSize", UintegerValue(l2_chunk_size));
+       rdmaHw->SetAttribute("L2AckInterval", UintegerValue(l2_ack_interval));
+       rdmaHw->SetAttribute("CcMode", UintegerValue(cc_mode));
++      if (cc_mode == 12) {  // Pronoia: ECN config of a switch port at the NIC rate (the receiver's downlink)
++        rdmaHw->SetAttribute("PronoiaKmin", UintegerValue(rate2kmin[nic_rate] * 1000));
++        rdmaHw->SetAttribute("PronoiaKmax", UintegerValue(rate2kmax[nic_rate] * 1000));
++        rdmaHw->SetAttribute("PronoiaPmax", DoubleValue(rate2pmax[nic_rate]));
++      }
+       rdmaHw->SetAttribute("RateDecreaseInterval",
+                            DoubleValue(rate_decrease_interval));
+       rdmaHw->SetAttribute("MinRate", DataRateValue(DataRate(min_rate)));
+diff --git a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h
+index b7bde52..71cda98 100644
+--- a/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h
++++ b/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h
+@@ -239,6 +239,37 @@ void start_injected_flows() {
+     ApplicationContainer appCon = clientHelper.Install(n.Get(f.src));
+     appCon.Start(Seconds(f.start_s));
+   }
++  // Pronoia prior for injected flows: B = bytes of the flows into the same receiver released together, i.e. in the same
++  // coflow when COFLOW_FILE is given (an All-to-All step, a KV transfer), otherwise with the same start time (flows
++  // without dependencies); B = the flow's own size when unknown. Collective QPs get no entry (line-rate start).
++  if (cc_mode == 12) {
++    std::vector<int64_t> group(injected_flows.size(), -1);
++    if (!coflow_file.empty()) {
++      std::ifstream cf(coflow_file);
++      uint64_t idx, co;
++      while (cf >> idx >> co)
++        if (idx < group.size())
++          group[idx] = (int64_t)co;
++    }
++    std::map<std::pair<uint32_t, int64_t>, uint64_t> wave;  // (receiver, wave) -> bytes
++    auto key = [&](uint32_t i) -> std::pair<uint32_t, int64_t> {
++      const InjectedFlow &f = injected_flows[i];
++      if (group[i] >= 0) return {f.dst, group[i]};
++      if (f.deps.empty()) return {f.dst, -1 - llround(f.start_s * 1e9)};
++      return {f.dst, INT64_MIN};  // unknown
++    };
++    for (uint32_t i = 0; i < injected_flows.size(); i++)
++      if (!is_barrier(injected_flows[i]))
++        wave[key(i)] += injected_flows[i].size;
++    for (uint32_t i = 0; i < injected_flows.size(); i++) {
++      const InjectedFlow &f = injected_flows[i];
++      if (is_barrier(f))
++        continue;
++      auto k = key(i);
++      RdmaHw::s_pnPrior[std::make_tuple(serverAddress[f.src].Get(), serverAddress[f.dst].Get(), injected_ports[i])] =
++          k.second == INT64_MIN ? f.size : wave[k];
++    }
++  }
+   if (injected_keys.size() != injected_flows.size() - barriers) {
+     std::cerr << "FLOW_FILE has more than 65536 flows between one pair" << std::endl;
+     exit(-1);

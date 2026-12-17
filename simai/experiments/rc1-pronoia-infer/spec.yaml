@@ -1,0 +1,38 @@
+id: rc1-pronoia-infer
+conf_template: configs/base.conf
+repeats: 1
+env:
+  AS_SEND_LAT: 3000
+topology: topo/s1/T-RO51_128g
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 2
+timeout_s: 7200
+conf:
+  MON_START: 0
+  MON_END: 1000000
+  QLEN_MON_INTERVAL: 10
+  BW_MON_INTERVAL: 100
+  QP_MON_INTERVAL: 1000
+cases:
+- name: mb2-rr-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+- name: mb2-rr-pronoia-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+- name: mb2-rr-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+- name: mb2-rr-timely
+  conf_files:
+  - configs/cc/timely.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+- name: mb2-rr-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt

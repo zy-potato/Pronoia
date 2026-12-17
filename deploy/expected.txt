@@ -1,0 +1,5 @@
+# case  sha256 of sorted fct.txt (16 hex), SEED 1, from the validated build (2026-12-17; SimAI-Sender d855c03,
+# ns-3 2d84199 + src/simai/patches). Equal hashes mean the run is identical flow by flow.
+tor-n64-4m-pronoia        ecdc597387319ea7
+ro51-n8-16m-pronoia-e05   cfd23d4bf714ac52
+mb2-rr-pronoia-e05        0d6682f5642cf0e6

@@ -1,0 +1,9 @@
+# simulation outputs: raw traces are large and regenerable; manifest.json, summary.json, pronoia-deploy.json are kept
+runs/**/raw/
+runs/**/*.log
+runs/**/*.tr
+runs/**/*.old-*/
+runs/.specs/
+__pycache__/
+*.pyc
+.DS_Store

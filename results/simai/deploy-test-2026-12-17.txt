@@ -1,0 +1,22 @@
+# Deployment test of this repository, 2026-12-17, cloud workspace (2 cores, GCC 13.3.0).
+# Fresh checkouts at the validated commits, laid out as on the Ubuntu machine:
+#   network-sim (SimAI-E2E ce98963) / SimAI (SimAI-Sender d855c03) / ns-3-alibabacloud (2d84199), SimCCL (c5a5538)
+# The S5 inference flows (in-mb2) were copied in; on a fresh machine they come from make.sh.
+
+deploy/deploy.sh network-sim
+  patches applied to the working trees (ns-3: rdma-hw.cc, rdma-hw.h, rdma-queue-pair.h; SimAI: common.h, entry.h)
+  full build (SimAI/scripts/build.sh -c ns3): 22 min 41 s
+
+deploy/check.sh network-sim --infer: all checks passed (4 min 55 s)
+  determinism.py --compare determinism-ref.txt: PASS dcqcn / timely / hpcc, 1 and 8 threads (same hashes as the reference)
+  baselines vs p0-s5-incast: ro51-n8-4m-hpcc, tor-n16-4m-dcqcn, tor-n32-4m-timely IDENTICAL
+  Pronoia vs deploy/expected.txt: tor-n64-4m-pronoia, ro51-n8-16m-pronoia-e05, mb2-rr-pronoia-e05 identical
+
+deploy/run.sh network-sim rc1-pronoia-train --only trm-ro51-pronoia --repeats 1 (9 min 35 s)
+  window 119.626110 ms, PFC 0, peak queue 25056 B, CNP 0: same as the 2026-12-16 run
+  (end_ns 119626209 vs 119626210: the meta.csv end-time quirk noted in the report; traces identical)
+
+deploy/undeploy.sh network-sim
+  git status of SimAI, ns-3 and SimAI-E2E: empty, as before deploy.sh
+deploy/deploy.sh network-sim --no-build, then run.sh
+  refused: "the simulator is older than the patched sources" (as intended: reapplying the patches needs a rebuild)

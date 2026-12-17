@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 650" width="1280" height="650" font-family="Noto Sans CJK SC, PingFang SC, Microsoft YaHei, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker>
+    <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C0782A"/></marker>
+  </defs>
+  <rect width="1280" height="650" fill="#fff"/>
+  <text x="640" y="32" text-anchor="middle" font-size="21" font-weight="700" fill="#222">部署关系：算法代码以补丁进入 SimAI 工作区，其余全部留在 Pronoia 仓库</text>
+
+  <!-- Pronoia repo -->
+  <rect x="20" y="56" width="420" height="574" rx="10" fill="#FFF8EC" stroke="#C0782A" stroke-width="1.8"/>
+  <text x="38" y="82" font-size="16" font-weight="700" fill="#8A5216">Pronoia 仓库（zy-potato/Pronoia）</text>
+  <g font-size="13" fill="#222">
+    <rect x="40" y="100" width="380" height="62" rx="7" fill="#fff" stroke="#C0782A"/>
+    <text x="56" y="124" font-weight="700">simai/experiments/</text><text x="56" y="146">rc1-pronoia-incast · train · infer 的规格</text>
+    <rect x="40" y="176" width="380" height="62" rx="7" fill="#fff" stroke="#C0782A"/>
+    <text x="56" y="200" font-weight="700">simai/configs/</text><text x="56" y="222">pronoia.conf · pronoia-ecn-halfbdp.conf</text>
+    <rect x="40" y="252" width="380" height="62" rx="7" fill="#fff" stroke="#C0782A"/>
+    <text x="56" y="276" font-weight="700">runs/（输出）</text><text x="56" y="298">manifest · summary · 部署指纹；raw 不入库</text>
+    <rect x="40" y="328" width="380" height="62" rx="7" fill="#fff" stroke="#C0782A"/>
+    <text x="56" y="352" font-weight="700">simai/analysis/rc1_pronoia.py</text><text x="56" y="374">指标沿用 SimAI-E2E 的 s5.py 定义 → results/</text>
+    <rect x="40" y="420" width="380" height="62" rx="7" fill="#fff" stroke="#C0782A"/>
+    <text x="56" y="444" font-weight="700">src/simai/patches/</text><text x="56" y="466">ns-3 补丁 · SimAI 补丁（算法实现）</text>
+    <rect x="40" y="496" width="380" height="62" rx="7" fill="#fff" stroke="#C0782A"/>
+    <text x="56" y="520" font-weight="700">deploy/</text><text x="56" y="542">deploy.sh · check.sh · run.sh · undeploy.sh</text>
+    <text x="40" y="590" fill="#666" font-size="12.5">另有：docs/ 设计文档 · src/reference/ 参考实现</text>
+    <text x="40" y="610" fill="#666" font-size="12.5">microsim/ 微模型 · reports/ 报告</text>
+  </g>
+  <line x1="230" y1="314" x2="230" y2="324" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <line x1="230" y1="482" x2="230" y2="492" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <path d="M420,207 C440,207 440,150 426,148" fill="none" stroke="#888" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="446" y="182" font-size="11.5" fill="#777">绝对路径</text>
+
+  <!-- network-sim -->
+  <rect x="520" y="56" width="740" height="574" rx="10" fill="#F3F6FA" stroke="#4A6C93" stroke-width="1.8"/>
+  <text x="538" y="82" font-size="16" font-weight="700" fill="#2C4A6E">你的 network-sim（SimAI-E2E 检出）</text>
+  <rect x="540" y="100" width="340" height="80" rx="7" fill="#fff" stroke="#4A6C93"/>
+  <text x="556" y="124" font-size="13" font-weight="700" fill="#222">SimAI-exp/（只读）</text>
+  <text x="556" y="146" font-size="13" fill="#222">tools/run_experiment.py 运行器</text>
+  <text x="556" y="166" font-size="13" fill="#555">拓扑 · 负载 · 基线配置</text>
+  <rect x="900" y="100" width="340" height="80" rx="7" fill="#fff" stroke="#4A6C93"/>
+  <text x="916" y="124" font-size="13" font-weight="700" fill="#222">SimAI-runs/（只读）</text>
+  <text x="916" y="146" font-size="13" fill="#222">analysis/s5.py 指标定义</text>
+  <text x="916" y="166" font-size="13" fill="#555">p0-s5 基线结果（用作对照）</text>
+
+  <rect x="540" y="204" width="700" height="404" rx="9" fill="#fff" stroke="#4A6C93" stroke-width="1.4" stroke-dasharray="6 4"/>
+  <text x="556" y="228" font-size="14.5" font-weight="700" fill="#2C4A6E">SimAI/（SimAI-Sender）与 ns-3：补丁只在工作区，不提交；undeploy.sh 完全还原</text>
+  <rect x="560" y="244" width="660" height="78" rx="7" fill="#EAF1F9" stroke="#4A6C93"/>
+  <text x="576" y="268" font-size="13" font-weight="700" fill="#222">前端 astra-sim/network_frontend/ns3</text>
+  <text x="576" y="290" font-size="13" fill="#222">entry.h：每条注入流的先验 B（同一 coflow / 同一时刻流入同一接收端的字节）→ RdmaHw::s_pnPrior</text>
+  <text x="576" y="310" font-size="13" fill="#222">common.h：CC_MODE 12 · ACK 回显发送时间戳 · 把 ECN 配置（K_min, K_max, P_max）交给 RdmaHw</text>
+
+  <rect x="560" y="340" width="660" height="168" rx="7" fill="#EAF1F9" stroke="#4A6C93"/>
+  <text x="800" y="364" font-size="13" font-weight="700" fill="#222">ns-3-alibabacloud · RdmaHw（rdma-hw.cc / .h、rdma-queue-pair.h）</text>
+  <g font-size="12.5" fill="#222">
+    <rect x="576" y="378" width="200" height="114" rx="6" fill="#fff" stroke="#4A6C93"/>
+    <text x="676" y="402" text-anchor="middle" font-weight="700">AddQueuePair</text>
+    <text x="676" y="426" text-anchor="middle">模块一：R₀ = C·S / B</text>
+    <text x="676" y="448" text-anchor="middle">初始化 13 个状态量</text>
+    <rect x="790" y="378" width="200" height="114" rx="6" fill="#fff" stroke="#4A6C93"/>
+    <text x="890" y="402" text-anchor="middle" font-weight="700">PostMessage</text>
+    <text x="890" y="426" text-anchor="middle">持久 QP 发空后的</text>
+    <text x="890" y="448" text-anchor="middle">新消息时刻 t_post</text>
+    <rect x="1004" y="378" width="200" height="114" rx="6" fill="#fff" stroke="#4A6C93"/>
+    <text x="1104" y="402" text-anchor="middle" font-weight="700">ReceiveAck</text>
+    <text x="1104" y="426" text-anchor="middle">→ HandleAckPronoia</text>
+    <text x="1104" y="448" text-anchor="middle">模块二：①②③</text>
+    <text x="1104" y="470" text-anchor="middle">→ ChangeRate</text>
+  </g>
+  <line x1="676" y1="322" x2="676" y2="374" stroke="#333" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="684" y="352" font-size="12" fill="#444">先验</text>
+
+  <rect x="560" y="526" width="660" height="66" rx="7" fill="#F4F4F4" stroke="#888"/>
+  <text x="576" y="552" font-size="13" font-weight="700" fill="#333">qbb 网卡队列 · 交换机（未改动）</text>
+  <text x="576" y="574" font-size="13" fill="#333">RED/ECN 出队标记 · PFC · 静态 ECMP · ACK 高优先级</text>
+  <line x1="1104" y1="492" x2="1104" y2="522" stroke="#333" stroke-width="1.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="1112" y="512" font-size="12" fill="#444">数据包 / ACK</text>
+
+  <!-- cross arrows -->
+  <line x1="420" y1="131" x2="536" y2="131" stroke="#C0782A" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="478" y="124" text-anchor="middle" font-size="12" fill="#8A5216">run.sh --spec</text>
+  <path d="M560,180 C500,240 470,283 424,283" fill="none" stroke="#C0782A" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="452" y="300" font-size="12" fill="#8A5216">--runs-root</text>
+  <path d="M420,527 C480,527 490,440 556,430" fill="none" stroke="#C0782A" stroke-width="2" marker-end="url(#ao)"/>
+  <text x="452" y="580" font-size="12" fill="#8A5216">git apply</text>
+  <text x="452" y="596" font-size="12" fill="#8A5216">+ 编译</text>
+</svg>

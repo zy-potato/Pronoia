@@ -1,0 +1,107 @@
+"""Pronoia: sender-side, per-QP rate control for RoCEv2 in AI training and inference networks.
+
+Reference implementation of the control law, with no simulator attached. It is the readable form of the algorithm;
+the SimAI implementation (`src/simai/pronoia_core.cc`, applied by `src/simai/patches/`) follows it line by line.
+
+Inputs, all available to a sender without switch changes:
+  per flow, once, before it starts (the prior):  C, S, B
+  per ACK:  send time of the acked packet, its RTT, its ECN echo, the bytes it acknowledges
+  per path: RTT0 (base RTT, one MTU serialization included)
+  per switch configuration: K_min, K_max, P_max of RED/ECN
+
+Units: time in ns, rates in bit/s, sizes in bytes.
+
+The four constants, each from the literature:
+  W_RTT = 0.5      a batch spans at least RTT0 / 2         OSCAR (NSDI'26) Table 4: tau = 0.5 RTT_base
+  N_MIN = 3        a batch holds at least 3 ACKs           OSCAR Alg. 1: no estimate from fewer than 3 ACKs
+  A     = 0.001    additive increase, a fraction of C      OSCAR U_AI = 0.001
+  G     = 1/16     EWMA gain of the ECN fraction           DCTCP (SIGCOMM'10) Eq. (1); DCQCN uses the same
+"""
+
+INF = float("inf")
+
+
+class Pronoia:
+    W_RTT, N_MIN, A, G = 0.5, 3, 0.001, 1 / 16
+
+    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9):
+        self.C = C                                  # bit/s, the receiver NIC rate (the bottleneck the prior refers to)
+        self.rtt0 = rtt0                            # ns
+        self.W = self.W_RTT * rtt0                  # ns, shortest batch
+        self.D = k_min * 8e9 / C                    # ns, target queueing delay = K_min / C
+        self.D_max = k_max * 8e9 / C                # ns, queueing delay at which marking reaches P_max
+        self.p_max = p_max
+        self.pkt = mtu * 8e9 / C                    # ns, one packet (on the wire, headers included) at line rate
+        self.r_min = r_min
+
+    # ------------------------------------------------------------------ start
+    def start(self, now, S, B=None):
+        """Start rate from the prior: this flow's share of its wave's bytes into the receiver, C S / B.
+        B = bytes of all flows into the same receiver released together (this one included); C / N for N equal flows.
+        Every flow of the wave then ends at B / C, the wave's ideal completion time (Varys MADD)."""
+        B = S if B is None or B < S else B
+        self.R = self.C / (B / S)
+        self.p_hat = 0.0                            # EWMA of the ECN fraction
+        self.t_upd = now                            # time of the last rate update
+        self.t_post = -INF                          # time a message was posted to the flow after it had sent everything
+        self.b0 = now - self.pkt * self.C / self.R  # reference send time: one packet gap before the first packet
+        self._new_batch()
+        return self.R
+
+    def _new_batch(self):
+        self.first = None                           # (send time x1, delay y1, arrival a1) of the batch's first ACK
+        self.last = None                            # (send time x2, delay y2) of its last ACK
+        self.n = self.n_ecn = self.bytes = 0
+
+    def on_post(self, now, idle):
+        """A new message on a long-lived flow (a persistent QP). idle: the flow had nothing left to send."""
+        if idle:
+            self.t_post = now
+
+    # ------------------------------------------------------------------ per ACK
+    def on_ack(self, now, send_time, rtt, ecn, acked_bytes):
+        """Returns the new rate after a batch closes, else None (rate unchanged)."""
+        y = max(0.0, rtt - self.rtt0)               # queueing delay seen by this packet
+        if self.first is None:
+            self.first = (send_time, y, now)
+        self.last = (send_time, y)
+        self.n += 1
+        self.n_ecn += bool(ecn)
+        self.bytes += acked_bytes
+        if now - self.first[2] < self.W or self.n < self.N_MIN or send_time <= self.b0:
+            return None
+        return self._update(now)
+
+    def ecn_cap(self, f):
+        """Largest forward queueing delay that the ECN marks can confirm: the RED curve read backwards.
+        Reverse-path delay brings no marks, so delay above this cap is not counted as queue."""
+        self.p_hat += self.G * (f - self.p_hat)
+        p = 1.0 if f >= self.p_max else max(f, self.p_hat)
+        return INF if p >= self.p_max else self.D + p / self.p_max * (self.D_max - self.D)
+
+    def _update(self, now):
+        (x1, y1, _), (x2, y2) = self.first, self.last
+        # a message posted after the flow had sent everything leaves a send pause before this batch: measure from one
+        # mean sending interval of the batch before its first packet, not from the end of the previous batch
+        if self.t_post > self.b0 and x1 >= self.t_post:
+            self.b0 = x1 - (x2 - x1) / (self.n - 1)
+        # 1. measure
+        cap = self.ecn_cap(self.n_ecn / self.n)
+        d = min(y2, cap)                                        # queueing delay now
+        r = self.bytes * 8e9 / (x2 - self.b0)                   # my send rate over the batch
+        if y1 > cap or y2 > cap or x2 <= x1:
+            rho = 1.0
+        else:
+            rho = 1.0 + (d - y1) / (x2 - x1)                    # total arrival rate / C = delay slope + 1
+        rho = max(rho, r / self.C)
+        T = now - self.b0                                       # this loop's length
+        # 2. target load: bring the queue back to D within one loop; hold while full and not above target
+        u = 1.0 if self.pkt < d <= self.D else 1.0 - (d - self.D) / T
+        # 3. rate: my share r / rho of the arrivals, scaled to the target load u C
+        R = u * r / rho
+        if u >= max(1.0, rho):                                  # increase step: never lower, plus a common a C per loop
+            R = max(self.R, R) + self.A * self.C * min(now - self.t_upd, T) / (self.rtt0 + self.W)
+        self.R = min(self.C, max(self.r_min, R))           # r_min: the NIC's minimum rate (SimAI MIN_RATE)
+        self.t_upd, self.b0 = now, x2
+        self._new_batch()
+        return self.R

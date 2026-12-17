@@ -1,0 +1,14 @@
+T1-moe16 pronoia                             maxq=276 util=48.1 paused=0 peak_us=297 drain_rtt=0 drain_bound_rtt=0 cct=342 slow=1.02
+T1-moe16 pronoia_ref                         maxq=292 util=48.1 paused=0 peak_us=282 drain_rtt=0 drain_bound_rtt=0 cct=343 slow=1.02
+T1-moe128 pronoia                            maxq=4.12e+03 util=67.2 paused=0 peak_us=166 drain_rtt=36.7 drain_bound_rtt=15.9 cct=1.42e+03 slow=1.06
+T1-moe128 pronoia_ref                        maxq=4e+03 util=67.2 paused=0 peak_us=164 drain_rtt=36.6 drain_bound_rtt=15.3 cct=1.36e+03 slow=1.01
+T2-ecmp4 pronoia                             maxq=1.65e+03 util=42.1 paused=0 peak_us=43.1 drain_rtt=17.5 drain_bound_rtt=4.11 cct=341 slow=1.02
+T2-ecmp4 pronoia_ref                         maxq=1.65e+03 util=42.1 paused=0 peak_us=43.1 drain_rtt=17.5 drain_bound_rtt=4.11 cct=341 slow=1.02
+T3-pd pronoia                                maxq=756 util=79.1 paused=0 peak_us=593 drain_rtt=0 drain_bound_rtt=0 cctkv=716 slowkv=1.07 dec_mean_us=13.3 dec_max_us=18.9 dec_done=1
+T3-pd pronoia_ref                            maxq=740 util=79.1 paused=0 peak_us=593 drain_rtt=0 drain_bound_rtt=0 cctkv=715 slowkv=1.06 dec_mean_us=12.7 dec_max_us=18.6 dec_done=1
+T4-under pronoia                             maxq=284 util=48.1 paused=0 peak_us=130 drain_rtt=0 drain_bound_rtt=0 cct=355 slow=1.06
+T4-under pronoia_ref                         maxq=312 util=48.1 paused=0 peak_us=178 drain_rtt=0 drain_bound_rtt=0 cct=357 slow=1.06
+T5-cross pronoia                             maxq=620 util=67.3 paused=0 peak_us=289 drain_rtt=0 drain_bound_rtt=0 cctA=676 slowA=676 cctB=319 slowB=319
+T5-cross pronoia_ref                         maxq=560 util=67.3 paused=0 peak_us=282 drain_rtt=0 drain_bound_rtt=0 cctA=678 slowA=678 cctB=316 slowB=316
+T7-small-64 pronoia                          maxq=84 util=10.6 paused=0 peak_us=14 drain_rtt=0 drain_bound_rtt=0 cct=23.3 slow=1.11
+T7-small-64 pronoia_ref                      maxq=84 util=10.6 paused=0 peak_us=14 drain_rtt=0 drain_bound_rtt=0 cct=23.3 slow=1.11

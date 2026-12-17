@@ -1,0 +1,74 @@
+# Pronoia SimAI initial validation, 2026-12-17. SimAI-Sender d855c03 + ns-3 2d84199 + simai-patch (final binary). SimAI-E2E ce98963 inputs.
+# Pronoia: 1 SEED per config (incast 2-4); baselines: p0-s5 batches (5 SEEDs mean) unless noted. INITIAL results, not the formal experiment.
+# pronoia = baselines' switch ECN (HPCC paper: 400G K_min 1.6 MB, K_max 6.4 MB); pronoia-e05 = K_min 0.5 BDP (400G 200 KB), K_max 4 K_min.
+
+## Incast (makespan/ideal, max peak queue, max PFC pauses, runs)
+case          pronoia                    pronoia-e05                dcqcn                      timely                     hpcc                       
+ro51-n4-16m   1.011  2.56MB pfc0      n4 1.013  0.88MB pfc0      n2 1.429  4.46MB pfc0      n5 1.269 12.65MB pfc5      n5 1.102  1.11MB pfc0      n5 
+ro51-n4-4m    1.011  2.56MB pfc0      n4 1.021  0.88MB pfc0      n2 1.784  4.46MB pfc0      n5 1.011 12.65MB pfc4      n5 1.165  1.11MB pfc0      n5 
+ro51-n8-16m   1.013  3.86MB pfc0      n4 1.013  0.83MB pfc0      n2 1.357  8.48MB pfc0      n5 1.261 19.29MB pfc115    n5 1.090  2.36MB pfc0      n5 
+ro51-n8-4m    1.014  3.86MB pfc0      n4 1.029  0.83MB pfc0      n2 1.730  8.48MB pfc0      n5 1.013 19.29MB pfc104    n5 1.121  2.36MB pfc0      n6 
+ro51-n15-16m  1.014  5.06MB pfc0      n4 1.014  0.87MB pfc0      n2 1.278 22.47MB pfc55     n5 1.355 25.68MB pfc28     n5 1.084  4.73MB pfc0      n5 
+ro51-n15-4m   1.015  5.06MB pfc0      n4 1.029  0.87MB pfc0      n2 1.433 22.47MB pfc55     n5 1.342 25.68MB pfc28     n5 1.113  4.73MB pfc0      n5 
+tor-n16-16m   1.015  2.08MB pfc0      n4 1.019  0.54MB pfc0      n2 1.278 18.18MB pfc413    n5 1.316 21.58MB pfc592    n5 1.087  5.61MB pfc0      n5 
+tor-n16-4m    1.020  0.57MB pfc0      n4 1.036  0.54MB pfc0      n2 1.318 18.05MB pfc172    n6 1.202 21.58MB pfc558    n5 1.129  5.61MB pfc0      n5 
+tor-n32-16m   1.015  2.67MB pfc0      n4 1.019  0.91MB pfc0      n2 1.267 24.91MB pfc1954   n5 1.178 25.70MB pfc4336   n5 1.077 12.08MB pfc0      n5 
+tor-n32-4m    1.018  2.67MB pfc0      n4 1.029  0.91MB pfc0      n2 1.126 24.91MB pfc799    n5 1.086 25.70MB pfc1437   n6 1.090 12.08MB pfc0      n5 
+tor-n64-16m   1.015  4.58MB pfc0      n4 1.016  1.12MB pfc0      n2 1.146 26.94MB pfc8840   n5 1.069 26.34MB pfc15495  n5 1.065 23.37MB pfc32     n5 
+tor-n64-4m    1.017  4.58MB pfc0      n4 1.024  1.12MB pfc0      n2 1.064 26.94MB pfc2432   n5 1.036 26.34MB pfc3805   n5 1.071 23.37MB pfc32     n5 
+
+## Training (window = train_end_ns; exposed comm = sum of exposed collective time)
+== trd-tor-ecmp
+  pronoia  n=1  window  180.410 ms  exposed comm  82.693 ms  PFC     5062  peakQ   2.83 MB  CNP     4129
+  timely   n=5  window  205.121 ms  exposed comm 118.843 ms  PFC      122  peakQ   8.85 MB  CNP   113477
+  hpcc     n=5  window  181.429 ms  exposed comm  81.516 ms  PFC        0  peakQ   0.75 MB  CNP        0
+  dcqcn    n=5  window  179.811 ms  exposed comm  93.281 ms  PFC        9  peakQ   3.82 MB  CNP    29684
+  pron-e05 n=1  window  180.123 ms  exposed comm 103.788 ms  PFC        0  peakQ   1.42 MB  CNP   117348
+== trm-ro51
+  pronoia  n=1  window  119.626 ms  exposed comm  34.419 ms  PFC        0  peakQ   0.03 MB  CNP        0
+  timely   n=5  window  119.626 ms  exposed comm  34.419 ms  PFC        0  peakQ   0.03 MB  CNP        0
+  hpcc     n=5  window  123.635 ms  exposed comm  38.378 ms  PFC        0  peakQ   0.32 MB  CNP        0
+  dcqcn    n=5  window  119.561 ms  exposed comm  34.354 ms  PFC        0  peakQ   0.03 MB  CNP        0
+== trm-tor-ecmp
+  pronoia  n=1  window  184.334 ms  exposed comm  93.734 ms  PFC    29407  peakQ   7.59 MB  CNP    44602
+  timely   n=5  window  214.858 ms  exposed comm 111.951 ms  PFC    41419  peakQ   9.24 MB  CNP   254112
+  hpcc     n=5  window  203.252 ms  exposed comm 107.914 ms  PFC        0  peakQ   1.12 MB  CNP        0
+  dcqcn    n=5  window  230.693 ms  exposed comm 128.044 ms  PFC   240347  peakQ  13.08 MB  CNP  1422454
+  pron-e05 n=1  window  185.774 ms  exposed comm  97.601 ms  PFC        9  peakQ   1.74 MB  CNP   144167
+
+## Inference mb2-rr: TPOT, KV slowdown, PFC, peak queue (all SEED 1 on the final binary; baselines rerun = p0-s5-infer SEED 1, identical summaries)
+pronoia                      TPOT mean 47.617 p99 47.626 ms | KV slowdown mean 1.177 p99 1.220 | PFC 0 | peakQ 2.77 MB
+pronoia-e05                  TPOT mean 47.617 p99 47.630 ms | KV slowdown mean 1.213 p99 1.265 | PFC 0 | peakQ 1.28 MB
+pronoia C/N start (before)   TPOT mean 47.618 p99 47.636 ms | KV slowdown mean 1.177 p99 1.220 | PFC 0 | peakQ 2.75 MB
+dcqcn                        TPOT mean 47.618 p99 47.623 ms | KV slowdown mean 1.503 p99 2.160 | PFC 0 | peakQ 2.95 MB
+timely                       TPOT mean 47.618 p99 47.624 ms | KV slowdown mean 1.709 p99 2.569 | PFC 0 | peakQ 4.29 MB
+hpcc                         TPOT mean 47.618 p99 47.624 ms | KV slowdown mean 1.680 p99 2.758 | PFC 0 | peakQ 0.73 MB
+
+## Inference mb2-rr: per-coflow completion (coflow = one All-to-All step x layer x micro-batch; slowdown vs busiest NIC's bytes at line rate)
+mb2-rr-pronoia               combine  n= 232  cct_us mean     81.5 p99    122.3  | slowdown mean  1.59 p50  1.44 p99  2.37
+mb2-rr-pronoia               dispatch n= 232  cct_us mean     47.6 p99     83.9  | slowdown mean  1.80 p50  1.57 p99  3.15
+mb2-rr-pronoia-e05           combine  n= 232  cct_us mean     82.1 p99    112.0  | slowdown mean  1.60 p50  1.56 p99  2.16
+mb2-rr-pronoia-e05           dispatch n= 232  cct_us mean     43.2 p99     56.8  | slowdown mean  1.64 p50  1.56 p99  2.19
+mb2-rr-pronoia C/N             combine  n= 232  cct_us mean    117.4 p99    183.4  | slowdown mean  2.29 p50  1.96 p99  3.43
+mb2-rr-pronoia C/N             dispatch n= 232  cct_us mean     75.6 p99    115.0  | slowdown mean  2.86 p50  2.53 p99  4.34
+mb2-rr-dcqcn                 combine  n= 232  cct_us mean     72.5 p99    125.6  | slowdown mean  1.42 p50  1.14 p99  2.52
+mb2-rr-dcqcn                 dispatch n= 232  cct_us mean     45.2 p99     95.6  | slowdown mean  1.71 p50  1.37 p99  3.58
+mb2-rr-timely                combine  n= 232  cct_us mean     70.7 p99    129.1  | slowdown mean  1.38 p50  1.22 p99  2.52
+mb2-rr-timely                dispatch n= 232  cct_us mean     41.3 p99     88.7  | slowdown mean  1.57 p50  1.36 p99  3.23
+mb2-rr-hpcc                  combine  n= 232  cct_us mean     58.7 p99     63.9  | slowdown mean  1.15 p50  1.13 p99  1.27
+mb2-rr-hpcc                  dispatch n= 232  cct_us mean     37.2 p99     42.4  | slowdown mean  1.41 p50  1.39 p99  1.63
+(rows 'mb2-rr-pronoia C/N': batch 1216-rc1-pronoia-infer, C/N start before the byte-share prior; the others: final binary)
+
+## Platform checks
+determinism.py --compare determinism-ref.txt (final binary): PASS dcqcn/timely/hpcc, 1 and 8 threads
+baseline reruns identical to p0-s5 summaries: tor-n16-4m-dcqcn, ro51-n8-4m-hpcc, tor-n32-4m-timely, mb2-rr-{dcqcn,timely,hpcc}
+final binary vs earlier builds (sorted fct.txt): incast tor-n64-4m-pronoia, ro51-n8-16m-pronoia-e05, infer mb2-rr-pronoia-e05: identical
+
+## Start-rate variants tried in SimAI and dropped (inference mb2-rr, SEED 1; coflow completion mean / p99 us)
+C/N start (equal share)                         pronoia: dispatch 75.6/115.0 combine 117.4/183.4 | e05: dispatch 93.6/117.9 combine 133.7/190.6
+C/N + wave envelope min(C, C S/max(S, N S-K_min)) pronoia: dispatch 56.1/83.7  combine 98.3/151.7  | e05: dispatch 85.1/111.4 combine 127.7/186.4
+C S / B, B = bytes into the receiver (KEPT)     pronoia: dispatch 47.6/83.9  combine 81.5/122.3  | e05: dispatch 43.2/56.8  combine 82.1/112.0
+C S / B + envelope                              pronoia: dispatch 48.3/80.1  combine 90.4/127.2  | e05: dispatch 47.6/58.0  combine 87.9/138.0
+C S / B, B = max(sender bytes, receiver bytes)  pronoia: dispatch 48.0/85.1  combine 80.4/122.5  | e05: dispatch 44.4/57.1  combine 78.7/111.8
+All variants: PFC 0, TPOT 47.617-47.618 ms, KV slowdown 1.18-1.24. Equal-size waves (incast) give byte-identical runs for every variant.
+Training: collective QPs carry no prior (line-rate start), so start variants do not change training runs (checked: trd-tor-ecmp e05 identical).
