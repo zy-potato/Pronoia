@@ -1,5 +1,26 @@
 # rc1-pronoia-fair
 
+**Stage 4 rerun (2026-12-17, `reports/2026-12-17-stage4.md`).** Every SimAI number of stage 3 (batch
+`runs/202612/1217-rc1-pronoia-fair`) was obtained with the platform forcing `GLOBAL_T 1`: every QP's base RTT was the
+network's largest (8.32 µs), not its pair's. After SimAI FIX-032 `pronoia.conf`'s `GLOBAL_T 0` is in effect; the spec is
+now written by `gen_spec.py` and reruns law, b, c with two stage-4 variants (`w`: `PRONOIA_WIRE 1`, the whole 56-byte
+header in $r$; `l`: `PRONOIA_FAIR 12` + `w`) and adds `rail3` and the T-ToR RTT cases.
+
+Scenario mapping (CLAUDE.md rule 9): SimAI-E2E `scenario-plan.md` 4.4 row RC1 (TR-μ N-to-1; T-RO51, T-ToR; CCT, peak
+queue, PFC); inputs as `p0-s5-incast` (`AS_SEND_LAT 3000`, monitors QLEN 1 / BW 10 / QP 10 µs, `MON_END 100000`).
+`rtt` (GPU 9 cross rail on T-RO51) only appears with PXN off or DeepEP low-latency mode: mechanism only. The main
+RTT-fairness cases are on T-ToR: `tor-rtt` (GPU 8 same rack, 4.17 µs + GPU 16 other rack, 8.32 µs → GPU 0, prior C/2),
+`tor-rtt4` (GPU 8, 9 + 16, 32 → 0, prior C/4), `tor-join4` (8, 16, 9, 32 joining at 0 / 300 / 600 / 900 µs, line-rate
+start). `rail3`: GPU 8, 16, 24 → 0 on T-RO51 (same rail), prior C/3.
+
+```bash
+python3 simai/experiments/rc1-pronoia-fair/gen_spec.py
+deploy/run.sh rc1-pronoia-fair --repeats 5 --jobs 4 --tag gt0
+python3 simai/analysis/fairness.py runs/<YYYYMM>/<MMDD>-rc1-pronoia-fair-gt0
+```
+
+## Stage 3 (original text)
+
 Stage 3 (fair convergence): Pronoia as designed (`law`, `PRONOIA_FAIR 0`) against the two candidates of
 `reports/2026-12-17-onsite-review.md` section 9, selected by the config key `PRONOIA_FAIR` (patch, stage 3):
 

@@ -5,6 +5,7 @@
 
 ## 1. 当前状态（2026-12-17，本机）
 
+- **阶段 4 补充（用户 2026-12-17 的四点要求，已完成）**：`GLOBAL_T` 强制为 1 作为平台缺陷在**主环境**修复（SimAI `8d4d801` FIX-032，根仓库 `888f941`；`determinism.py --compare` 基线逐字节相同；`simai-fixes.md` 新增"待提交上游的修复"）。推敲检出已快进到 `888f941` 并重新部署（`PRONOIA_PAIR_RTT` 删除，`GLOBAL_T 0` 生效；`expected.txt` 更新，`GLOBAL_T 1` 时复现旧指纹）。重跑：rc1-pronoia-fair 600 次、Incast 240 次、mb2-rr 20 次（`reports/2026-12-17-stage4.md` 第 7 节）：原控制律 RTT 用例 86–154 → 1.27–1.93（仍不收敛），同 RTT 两流慢收敛（约 3 ms），多流不收敛；b、c 不解决；l 全部 ≤ 1.07；Incast、mb2-rr 不变差。旧报告文字已更正；Pronoia 并入草稿改名 `FIX-033-draft.md`。**仍待用户决定**：`PRONOIA_WIRE` 是否默认、是否沿候选 l 继续（Q6）。
 - **阶段 4 第一部分停在决定点**（2026-12-17）：`reports/2026-12-17-stage4.md`。逐批插桩（`PRONOIA_TRACE`、`simai/analysis/trace.py`）查清机理：**RTT 不公平的根因是平台强制 `GLOBAL_T 1`**（`pronoia.conf` 的 `GLOBAL_T 0` 从未生效，所有 QP 的基线 RTT = 全网最大 8.32 µs，短路径流把队列少算 4.16 µs）；另有**补丁包头少算 12 B**（PPP 头实际 14 B），实测速率偏低 0.29%。两处修正为配置键 `PRONOIA_PAIR_RTT`、`PRONOIA_WIRE`（默认 0）：T-ToR 上 RTT 用例 0.5 BDP 从 86–154 : 1 降到 1.2–1.7 : 1，Incast 不变差。修后同 RTT/多流仍冻结（保持区份额中性，$aC$ 被滞后重置抹掉，ρ 量化与停时偏差，起步探测平局，$D$ 边界 ECN 随机）。试了 10 种候选（`PRONOIA_FAIR` 3–12）；**候选 l**（新鲜批 + 低于 $D$ 以份额点 $D(1-s)$ 为双向目标 + 去掉 $aC$）使所有用例份额比 ≤ 1.07，但 HPCC ECN 下起步过冲（Incast 峰值 5–8 MB）、三流以上振荡、tor-n64 FCT 离散 3.7、反向时延鲁棒性未量化。**等用户决定**：(1) 两处输入修正是否成为默认（建议是）；(2) 是否沿 l 的方向继续。默认值未改、参考实现未改、`expected.txt` 不变；`check.sh --infer` 在新补丁（默认值）下全部通过。推敲检出处于部署状态（含 `PRONOIA_FAIR` 0–12）。微模型解释：它一直按每流 RTT，改成最大 RTT 后复现 158 : 1。
 - **阶段 3 停在决定点**（2026-12-17）：`reports/2026-12-17-fairness.md`。候选 (b)、(c) 在参考实现与 SimAI 中都实现了（开关 `fair` / 配置键 `PRONOIA_FAIR`，默认 0 = 原控制律），微模型与 SimAI（240 次运行，每用例 5 SEED）对比后**都没有解决公平收敛**：(c) 基本无效；(b) 改善同 RTT（0.5 BDP 下 1.10–1.23 → 1.00–1.03）与 RTT 不同（0.5 BDP 下 86 : 1 → 9.5 : 1），但峰值队列升高（最多 3.2 倍）。按任务约束停下，没有设计第三种方案、没有改默认值。**新发现**：SimAI 中 RTT 不同（4 / 8 µs）时长 RTT 流持续被压低（HPCC ECN 1.47 : 1，0.5 BDP 86 : 1），比同 RTT 的问题严重得多，微模型没有复现（1.15 : 1）。**用户已定 Q5（2026-12-17）**：收敛问题必须解决才往后走；与阶段 4 合并，在 SimAI-Pronoia 中诊断并试验修正候选（配置键形式，成为默认前先汇报）。推敲检出处于部署状态（新补丁已编译，`check.sh --infer` 通过，`expected.txt` 不变）。
 - **阶段 2 完成**（2026-12-17）：`reports/2026-12-17-patch-review.md`。补丁审阅 9 项；修 3 处实现缺陷（F1 $R_0$ 夹到 `[MIN_RATE, C]`，F2 持久 QP 规则的无符号下溢，F3 ECN 映射缺项与 `L2_ACK_INTERVAL ≠ 1` 时拒绝运行）；编译警告无一来自补丁；修复前后 `check.sh --infer` 都全部通过（确定性、基线与 p0-s5 逐项相同、Pronoia 与云端逐流相同）。**推敲检出处于部署状态**（补丁 + F1–F3 已编译），可直接试验。
@@ -48,7 +49,7 @@
 | 6 | 消融（用户 2026-12-17 同意补）：noprior、$B\times0.5/\times2$、过期先验；按 Q3 决定打通 SimCCL → 先验通道（先写方案 **【停】**） | 配置键与实验规格 | 待做 |
 | 7 | 正式实验：每组 ≥5 SEED，SEED 集合与 p0-s5 相同；先给运行计划（用例 × SEED × 时长 × `--jobs`） | `runs/` 批次 | 待做 |
 | 8 | 分析与报告：均值、P50、P99、95% CI；好坏结果都写；CCF 风格图 | `reports/<日期>-formal-results.md`、图（PDF+PNG） | 待做 |
-| 9 | 定型（用户明确说"定型"后）：并入主环境（FIX-032）、主环境复跑与 `determinism.py --compare`；删除推敲检出 | 主环境 HANDOFF 与 `simai-fixes.md` 更新 | 待做 |
+| 9 | 定型（用户明确说"定型"后）：并入主环境（FIX-033；FIX-032 已被平台修复"GLOBAL_T 按配置使用"占用）、主环境复跑与 `determinism.py --compare`；删除推敲检出 | 主环境 HANDOFF 与 `simai-fixes.md` 更新 | 待做 |
 
 ## 4. 阶段 0 清点（2026-12-17）
 
@@ -73,7 +74,7 @@
 | 3 | **RTT 不公平**（SimAI，T-RO51 GPU 8 / 9 → 0，基线 RTT 4.2 / 8.3 µs）：长 RTT 流持续下滑，HPCC ECN 1.47 : 1，0.5 BDP 86 : 1（约 5 Gbps） | **阶段 4 查清**：平台强制 `GLOBAL_T 1`（所有 QP 用 maxRtt）；`PRONOIA_PAIR_RTT 1` 修正，T-ToR 上降到 1.2–1.7 : 1；剩余部分与同 RTT 冻结同一机理 |
 | 4 | 补丁包头 44 B（实际 56 B，`PppHeader` 14 B），实测速率低 0.29%；阶段 2 审阅漏掉 | `PRONOIA_WIRE 1` 修正，等用户同意后成为默认 |
 | 4 | 候选 l 的四个遗留问题：HPCC ECN 起步过冲、三流以上振荡、tor-n64 FCT 离散、反向时延鲁棒性 | 等用户定方向 |
-| 4 | 定型并入主环境时需在 `simai-fixes.md` 登记"平台强制 GLOBAL_T 1"（本仓库规则 1：推敲期不写主环境） | 阶段 9 |
+| 4 | "平台强制 GLOBAL_T 1" | **已修**：主环境 FIX-032（2026-12-17），列入待提交上游的修复 |
 | 3 | 场景合规（对照 SimAI-E2E `docs/scenario-plan.md` 4.4 节 RC1：TR-M、TR-μ、IN；T-RO51、T-ToR；CCT、队列峰值、PFC、TTFT）：阶段 3 的 `rtt` 用例用了 T-RO51 跨 rail 流（真实栈因 PXN 通常避开，只在 DeepEP 低时延模式出现）；推理未报告 TTFT；T-HPN"不依赖单 ToR"未验证 | 阶段 4：RTT 公平改在 T-ToR（机架内 vs 跨机架）上验证；正式实验补 TTFT 与 T-HPN。设计实验前先对照 scenario-plan |
 | 3 | MTP 偶发挂起：240 次中 1 次（2 线程）在最后一条流完成前挂起，重跑正常 | 平台问题（同 FIX-027 类），未改平台；再出现时在主环境登记 |
 | 1 | 多跳：跨两瓶颈的流比 max-min 低 9%（HPCC ECN）/ 33%（0.5 BDP）（微模型） | 阶段 4 在 T-ToR 训练中量化，再定是否作为局限 |
@@ -103,6 +104,7 @@
 | 2026-12-17 | 本机 | 阶段 1：独立审阅（`reports/2026-12-17-onsite-review.md`）；新增 `microsim/review_checks.py`（驱动参考实现，每流 RTT、多跳）；按原文核对 OSCAR/DCTCP/DCQCN/Varys；发现公平收敛问题与多跳压低；修正设计概述 3 处 |
 | 2026-12-17 | 本机 | 阶段 2：补丁审阅；F1–F3；两次完整编译与 `check.sh --infer` 全部通过；阶段计划按用户决定调整 |
 | 2026-12-17 | 本机 | 阶段 3：候选 (b)、(c) 进参考实现与补丁（`PRONOIA_FAIR`，默认不变，`check.sh --infer` 通过）；微模型 `review_checks.py fair/fair-diag`；SimAI `rc1-pronoia-fair` 240 次；两候选都不成立，按约束停下；发现 SimAI 中 RTT 不公平（0.5 BDP 86 : 1）；新增 `make_core.py`、`fairness.py`。用户定 Q5：收敛必须解决，并入阶段 4 在 SimAI 中做 |
+| 2026-12-17 | 本机 | 阶段 4 补充：用户要求平台缺陷在主环境修复——FIX-032（SimAI `8d4d801`、根 `888f941`），检出快进与重新部署，`expected.txt` 更新；重跑 fair 600 + Incast 240 + mb2-rr 20 次；更正阶段 2/3 报告、FIX 草稿改 033、design-overview、Q5/Q6；CLAUDE.md 规则 1 加平台缺陷例外 |
 | 2026-12-17 | 本机 | 阶段 4 第一部分：插桩键 `PRONOIA_TRACE` 与 `trace.py`；查出平台强制 `GLOBAL_T 1`（RTT 不公平根因）与补丁包头少 12 B，修正键 `PRONOIA_PAIR_RTT`、`PRONOIA_WIRE`；微模型 `base-rtt` 复现；候选 `PRONOIA_FAIR` 3–12（诊断约 150 次）；正式 `rc1-pronoia-fair4`（law/pw/k 330 次 + l 220 次，规则 9 场景对应）；候选 l 解决所有用例份额收敛但有四个遗留问题；`check.sh --infer` 通过、默认不变；停下等用户决定 |
 
 ## 8. 新会话提示词（模板；换会话时 Claude 按当前进度填好发给用户）

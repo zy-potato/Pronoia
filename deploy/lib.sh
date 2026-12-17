@@ -4,8 +4,8 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PATCH_NS3="$REPO/src/simai/patches/ns-3-alibabacloud-e2e.patch"
 PATCH_SIMAI="$REPO/src/simai/patches/SimAI-Sender.patch"
 # commits the patches were made and validated on (2026-12-17)
-TESTED_E2E=ce98963
-TESTED_SIMAI=d855c03
+TESTED_E2E=888f941
+TESTED_SIMAI=8d4d801
 TESTED_NS3=2d84199
 
 die() { echo "error: $*" >&2; exit 1; }

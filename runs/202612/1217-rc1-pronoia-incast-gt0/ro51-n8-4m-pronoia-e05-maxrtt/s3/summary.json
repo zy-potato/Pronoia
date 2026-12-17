@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-incast-gt0/ro51-n8-4m-pronoia-e05-maxrtt/s3",
+ "exp_id": "rc1-pronoia-incast",
+ "case": "ro51-n8-4m-pronoia-e05-maxrtt",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 692612,
+ "pfc_pauses": 0,
+ "cnps": 486,
+ "peak_qlen_bytes": 781328,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 8,
+ "size_bytes": 4194304,
+ "makespan_ns": 692612,
+ "makespan_over_ideal": 1.0240959116776789
+}

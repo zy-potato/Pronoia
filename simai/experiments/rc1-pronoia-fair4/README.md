@@ -3,7 +3,7 @@
 Stage 4 (fair convergence, `reports/2026-12-17-stage4.md`). Three variants, all selected by config keys of the patch
 (defaults 0 = Pronoia as first deployed):
 
-| variant | `PRONOIA_PAIR_RTT` | `PRONOIA_WIRE` | `PRONOIA_FAIR` | meaning |
+| variant | per-pair RTT (ran as `PRONOIA_PAIR_RTT`; now `GLOBAL_T 0`, SimAI FIX-032) | `PRONOIA_WIRE` | `PRONOIA_FAIR` | meaning |
 |---|---|---|---|---|
 | `law` | 0 | 0 | 0 | as deployed: every QP's base RTT is the network's max (the platform forces `GLOBAL_T 1`), 44-byte header in r |
 | `pw` | 1 | 1 | 0 | the two input defects fixed: per-pair base RTT, 56-byte header |

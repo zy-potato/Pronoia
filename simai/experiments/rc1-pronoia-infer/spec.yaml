@@ -19,11 +19,25 @@ cases:
   - configs/cc/pronoia.conf
   flow_file: workloads/generated/s5/in-mb2/flow.txt
   coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+- name: mb2-rr-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    GLOBAL_T: 1
 - name: mb2-rr-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   flow_file: workloads/generated/s5/in-mb2/flow.txt
   coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+- name: mb2-rr-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  conf:
+    GLOBAL_T: 1
 - name: mb2-rr-dcqcn
   conf_files:
   - configs/cc/dcqcn.conf

@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair-gt0/ro51-n4-4m-l/s4",
+ "exp_id": "rc1-pronoia-fair",
+ "case": "ro51-n4-4m-l",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 355818,
+ "pfc_pauses": 0,
+ "cnps": 429,
+ "peak_qlen_bytes": 5515012,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 4,
+ "size_bytes": 4194304,
+ "makespan_ns": 355818,
+ "makespan_over_ideal": 1.0441550173072118
+}

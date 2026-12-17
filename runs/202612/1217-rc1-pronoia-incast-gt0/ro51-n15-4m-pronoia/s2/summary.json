@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-incast-gt0/ro51-n15-4m-pronoia/s2",
+ "exp_id": "rc1-pronoia-incast",
+ "case": "ro51-n15-4m-pronoia",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 1282703,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1130432,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 15,
+ "size_bytes": 4194304,
+ "makespan_ns": 1282703,
+ "makespan_over_ideal": 1.015183699937758
+}

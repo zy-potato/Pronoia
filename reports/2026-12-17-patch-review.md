@@ -86,7 +86,7 @@ SimAI-Sender 补丁改 2 个文件：`common.h` 中 `IntHeader::TS` 的条件加
 | 键 | 值 | 与算法假设 |
 |---|---|---|
 | `CC_MODE` | 12 | — |
-| `GLOBAL_T` | 0 | 每对主机各自的基线 RTT（`m_baseRtt`），排队时延 = RTT − 本对的基线，正确 |
+| `GLOBAL_T` | 0 | 每对主机各自的基线 RTT（`m_baseRtt`），排队时延 = RTT − 本对的基线，~~正确~~ **更正（阶段 4）：配置意图正确，但平台读入后强制改为 1，从未生效；本次审阅只看了配置与公式，没核对 QP 实际的 `m_baseRtt`。SimAI FIX-032 修复，见 `reports/2026-12-17-stage4.md` 第 2.1 节** |
 | `HAS_WIN`、`VAR_WIN` | 0 | 纯速率控制，与设计一致 |
 | `RATE_BOUND` | 1 | 按速率发包（令牌桶，FIX-031） |
 | `ACK_HIGH_PRIO` | 1 | 与 DCQCN、TIMELY 的配置相同；反向时延小，是 ECN 门控"未证实的时延被截掉"的前提之一 |

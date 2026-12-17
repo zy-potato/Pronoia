@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair-gt0/tor-join4-l/s5",
+ "exp_id": "rc1-pronoia-fair",
+ "case": "tor-join4-l",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 10902808,
+ "pfc_pauses": 0,
+ "cnps": 137,
+ "peak_qlen_bytes": 2826080,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0000000000000002,
+  "max_over_mean_mean": 1.0000000000000002
+ }
+}

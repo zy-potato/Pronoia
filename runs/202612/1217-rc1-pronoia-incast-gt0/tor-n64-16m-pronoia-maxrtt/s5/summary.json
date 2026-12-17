@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-incast-gt0/tor-n64-16m-pronoia-maxrtt/s5",
+ "exp_id": "rc1-pronoia-incast",
+ "case": "tor-n64-16m-pronoia-maxrtt",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 21806571,
+ "pfc_pauses": 0,
+ "cnps": 2076,
+ "peak_qlen_bytes": 4106128,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.900943396226415,
+  "max_over_mean_mean": 3.1682242408187746
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 21806571,
+ "makespan_over_ideal": 1.0148529156885067
+}

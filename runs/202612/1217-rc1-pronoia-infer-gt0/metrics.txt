@@ -1,0 +1,21 @@
+mb2-rr-pronoia               s1 finished  TPOT 47.617/47.627 ms  KV slowdown 1.177/1.220  PFC       0  peakQ   2.64 MB  CNP 690
+mb2-rr-pronoia               s2 finished  TPOT 47.617/47.625 ms  KV slowdown 1.177/1.220  PFC       0  peakQ   2.84 MB  CNP 824
+mb2-rr-pronoia               s3 finished  TPOT 47.617/47.626 ms  KV slowdown 1.239/2.616  PFC      16  peakQ   2.92 MB  CNP 737
+mb2-rr-pronoia               s4 finished  TPOT 47.617/47.626 ms  KV slowdown 1.229/2.247  PFC       0  peakQ   2.77 MB  CNP 866
+mb2-rr-pronoia               s5 finished  TPOT 47.617/47.625 ms  KV slowdown 1.177/1.220  PFC       0  peakQ   2.76 MB  CNP 773
+mb2-rr-pronoia-e05           s1 finished  TPOT 47.617/47.632 ms  KV slowdown 1.217/1.253  PFC       0  peakQ   1.26 MB  CNP 55362
+mb2-rr-pronoia-e05           s2 finished  TPOT 47.617/47.625 ms  KV slowdown 1.213/1.262  PFC       0  peakQ   1.25 MB  CNP 55941
+mb2-rr-pronoia-e05           s3 finished  TPOT 47.617/47.627 ms  KV slowdown 1.267/2.400  PFC       0  peakQ   1.29 MB  CNP 54287
+mb2-rr-pronoia-e05           s4 finished  TPOT 47.617/47.627 ms  KV slowdown 1.260/2.003  PFC       0  peakQ   1.29 MB  CNP 53551
+mb2-rr-pronoia-e05           s5 finished  TPOT 47.617/47.627 ms  KV slowdown 1.216/1.284  PFC       0  peakQ   1.20 MB  CNP 55443
+mb2-rr-pronoia-e05-maxrtt    s1 finished  TPOT 47.617/47.630 ms  KV slowdown 1.213/1.265  PFC       0  peakQ   1.28 MB  CNP 62205
+mb2-rr-pronoia-e05-maxrtt    s2 finished  TPOT 47.617/47.628 ms  KV slowdown 1.213/1.277  PFC       0  peakQ   1.22 MB  CNP 62379
+mb2-rr-pronoia-e05-maxrtt    s3 finished  TPOT 47.617/47.628 ms  KV slowdown 1.241/1.800  PFC       0  peakQ   1.21 MB  CNP 62333
+mb2-rr-pronoia-e05-maxrtt    s4 finished  TPOT 47.617/47.628 ms  KV slowdown 1.257/2.027  PFC       0  peakQ   1.50 MB  CNP 60367
+mb2-rr-pronoia-e05-maxrtt    s5 finished  TPOT 47.617/47.632 ms  KV slowdown 1.214/1.265  PFC       0  peakQ   1.28 MB  CNP 62180
+mb2-rr-pronoia-maxrtt        s1 finished  TPOT 47.617/47.626 ms  KV slowdown 1.177/1.220  PFC       0  peakQ   2.77 MB  CNP 733
+mb2-rr-pronoia-maxrtt        s2 finished  TPOT 47.616/47.626 ms  KV slowdown 1.177/1.220  PFC       0  peakQ   2.74 MB  CNP 737
+mb2-rr-pronoia-maxrtt        s3 finished  TPOT 47.616/47.625 ms  KV slowdown 1.239/2.624  PFC      39  peakQ   2.75 MB  CNP 828
+mb2-rr-pronoia-maxrtt        s4 finished  TPOT 47.618/47.627 ms  KV slowdown 1.219/1.858  PFC       0  peakQ   2.72 MB  CNP 750
+mb2-rr-pronoia-maxrtt        s5 finished  TPOT 47.617/47.626 ms  KV slowdown 1.177/1.220  PFC       0  peakQ   2.68 MB  CNP 655
+EXIT 0

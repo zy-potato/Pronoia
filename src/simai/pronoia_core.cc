@@ -1,6 +1,6 @@
 // Pronoia in SimAI: every line the patches add that belongs to the algorithm, gathered here for reading.
 // Generated from the patched sources by src/simai/make_core.py; the authoritative, deployable form is
-// src/simai/patches/*.patch (ns-3-alibabacloud-e2e 2d84199, SimAI-Sender d855c03). This file is not compiled.
+// src/simai/patches/*.patch (ns-3-alibabacloud-e2e 2d84199, SimAI-Sender 8d4d801). This file is not compiled.
 // Same structure in Python: src/reference/pronoia.py
 
 // ==== 1. Per-QP state
@@ -180,11 +180,11 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
 	s.wire = 0;
 
 // ==== 7. Frontend: echo send timestamps in ACKs (as TIMELY)
-// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 920-920 after the patch
+// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 908-908 after the patch
   if (cc_mode == 7 || cc_mode == 12)  // Pronoia (12) also needs the send timestamp echoed in ACKs
 
 // ==== 8. Frontend: ECN configuration of the receiver's switch port and the PRONOIA_* keys -> RdmaHw
-// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 1229-1243 after the patch
+// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 1217-1231 after the patch
       if (cc_mode == 12) {  // Pronoia: ECN config of a switch port at the NIC rate (the receiver's downlink)
         if (!rate2kmin.count(nic_rate) || !rate2kmax.count(nic_rate) || !rate2pmax.count(nic_rate)) {
           std::cerr << "CC_MODE 12 (Pronoia): KMIN_MAP/KMAX_MAP/PMAX_MAP have no entry for the NIC rate " << nic_rate << std::endl;
@@ -202,15 +202,14 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
       }
 
 // ==== 8b. Frontend: the PRONOIA_* keys (stage 3-4: fair-convergence candidates, input fixes, trace; 0 = as first deployed)
-// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 881-898 after the patch
+// astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h, lines 870-886 after the patch
   if (pronoia_wire > 1 || (pronoia_wire && cc_mode != 12)) {
     std::cerr << "PRONOIA_WIRE must be 0 or 1 and needs CC_MODE 12" << std::endl;
     exit(-1);
   }
-  if (pronoia_pair_rtt) {
-    global_t = 0;
-    std::cout << "Pronoia: per-pair base RTT (PRONOIA_PAIR_RTT 1)" << std::endl;
-  }
+  if (cc_mode == 12 && global_t == 1)  // Pronoia's queueing delay is RTT minus the host pair's base RTT (FIX-032)
+    std::cerr << "warning: CC_MODE 12 (Pronoia) with GLOBAL_T 1: every QP's base RTT is the network's largest (maxRtt), "
+                 "so flows on shorter paths underestimate their queueing delay; pronoia.conf sets GLOBAL_T 0" << std::endl;
   if (pronoia_trace > 1 || (pronoia_trace && cc_mode != 12)) {
     std::cerr << "PRONOIA_TRACE must be 0 or 1 and needs CC_MODE 12" << std::endl;
     exit(-1);

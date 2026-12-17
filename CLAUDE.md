@@ -14,6 +14,8 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
 1. **仓库边界**（用户 2026-12-17 决定，优先于 SimAI-E2E CLAUDE.md 第 1、5 条与 HANDOFF 规则）：
    - Pronoia 的设计、代码、补丁、配置、实验规格、结果、报告、交接记录**只放本仓库**；
    - SimAI-E2E、SimAI-Sender、ns-3-alibabacloud-e2e、SimCCL **不提交、不新增文件、不改文档**（不写它们的 `docs/simai-fixes.md`、`HANDOFF.md`）。唯一例外：`deploy/deploy.sh` 把 `src/simai/patches/` 打到 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的**工作区**，`deploy/undeploy.sh` 还原；
+   - **平台缺陷例外**（用户 2026-12-17）：推敲中发现的 SimAI **平台**问题（不属于 Pronoia 算法的、主仓库以后也会遇到的），审阅确认需要修改的，按 SimAI-E2E 的规则在**主环境**修复：先确认不影响基线（`determinism.py --compare` 等），登记 `docs/simai-fixes.md`（`FIX-NNN` 六段格式，上游缺陷另记入文末"待提交上游的修复"，以后统一提 PR），按 ns-3/SimCCL → SimAI → 根仓库提交推送；再把推敲检出快进到新提交、重新部署补丁、`check.sh --infer`。首例：FIX-032（`GLOBAL_T` 被强制为 1）；
+
    - 实验一律经 `deploy/run.sh`，输出写本仓库 `runs/`（不写 SimAI-E2E 的 `SimAI-runs/`）。
 2. **git（含提交、推送、tag）由 Claude 执行**（用户 2026-12-17 授权，适用于本仓库与主环境 SimAI-E2E 三层仓库）：每次提交前看 `git status`、只加相关文件、提交信息 `type(scope): 描述`；推送前确认工作树干净；不提交大文件与 `runs/**/raw/`；不改写已推送的历史、不 `--force`。推敲检出 `SimAI-Pronoia/network-sim` 的 push 保持禁用（`DISABLED`），它永远不提交。
 3. **内存上限**（SimAI-E2E 规则 4，本机 15 GB）：仿真 `systemd-run --user --scope -q -p MemoryMax=6G -p MemorySwapMax=0`，编译 `MemoryMax=7G`；`deploy/` 的脚本已自动加上。不要用 `ulimit -v`。不要同时运行超过内存允许的仿真。

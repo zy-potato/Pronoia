@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-incast-gt0/tor-n16-4m-pronoia-e05-maxrtt/s4",
+ "exp_id": "rc1-pronoia-incast",
+ "case": "tor-n16-4m-pronoia-e05-maxrtt",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 1422813,
+ "pfc_pauses": 0,
+ "cnps": 85,
+ "peak_qlen_bytes": 531968,
+ "links": {
+  "switches": 7,
+  "max_over_mean_max": 2.5,
+  "max_over_mean_mean": 2.013608434099776
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 1422813,
+ "makespan_over_ideal": 1.0527142510666514
+}

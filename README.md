@@ -41,7 +41,7 @@ deploy/undeploy.sh --build                # 还原
 | `src/reference/pronoia.py` | 参考实现（无依赖，约 110 行） |
 | `src/simai/patches/` | 可部署的 SimAI 实现：`ns-3-alibabacloud-e2e.patch`、`SimAI-Sender.patch` |
 | `src/simai/pronoia_core.cc` | 补丁中与算法有关的全部代码，汇总供阅读（不参与编译） |
-| `src/simai/FIX-032-draft.md` | 若以后并入 SimAI，SimAI-E2E 中 `docs/simai-fixes.md` 的登记草稿 |
+| `src/simai/FIX-033-draft.md` | 若以后并入 SimAI，SimAI-E2E 中 `docs/simai-fixes.md` 的登记草稿 |
 | `simai/configs/` | `pronoia.conf`（ECN 同基线）、`pronoia-ecn-halfbdp.conf`（$K_{min}=0.5$ BDP） |
 | `simai/experiments/` | 三个实验的规格：`rc1-pronoia-incast`、`rc1-pronoia-train`、`rc1-pronoia-infer` |
 | `simai/analysis/rc1_pronoia.py` | 指标（沿用 SimAI-E2E 的 S5 定义）、逐 coflow 完成时间、结果指纹 |

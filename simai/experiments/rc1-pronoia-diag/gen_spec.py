@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Writes spec.yaml of rc1-pronoia-diag: two-flow cases with PRONOIA_TRACE 1, one SEED, for diagnosis (stage 4).
+"""(SimAI FIX-032, 2026-12-17: the former key PRONOIA_PAIR_RTT x is now GLOBAL_T 1 - x; the batches of stage 4
+part 1 ran with PRONOIA_PAIR_RTT, whose effect is identical.)
+Writes spec.yaml of rc1-pronoia-diag: two-flow cases with PRONOIA_TRACE 1, one SEED, for diagnosis (stage 4).
 Variants: <name> = PRONOIA_PAIR_RTT / PRONOIA_WIRE / PRONOIA_FAIR."""
 import yaml
 from pathlib import Path
@@ -14,7 +16,7 @@ for v, (prtt, wire, fair) in VARIANTS.items():
             cases.append({"name": f"{name}-{v}{ecn}", "conf_files": [conf], "topology": f"topo/s1/{topo}",
                           "flow_file": f"flows/{name}.txt",
                           **({"coflow_file": f"flows/{COFLOW[name]}.txt"} if name in COFLOW else {}),
-                          "conf": {"PRONOIA_FAIR": fair, "PRONOIA_PAIR_RTT": prtt, "PRONOIA_WIRE": wire, "PRONOIA_TRACE": 1}})
+                          "conf": {"PRONOIA_FAIR": fair, "GLOBAL_T": 1 - prtt, "PRONOIA_WIRE": wire, "PRONOIA_TRACE": 1}})
 d = {"id": "rc1-pronoia-diag", "conf_template": "configs/base.conf", "repeats": 1, "env": {"AS_SEND_LAT": 3000},
      "workload": "workloads/generated/s5/idle_128g/workload.txt", "threads": 2, "timeout_s": 1800,
      "conf": {"MON_START": 0, "MON_END": 100000, "QLEN_MON_INTERVAL": 1, "BW_MON_INTERVAL": 10, "QP_MON_INTERVAL": 10},

@@ -6,6 +6,8 @@
 > - **微模型**（`microsim/pronoia_microsim.py` + `microsim/exp_d.py`，按 SimAI Spectrum-X 400G 校准：RTT₀ 4.3 µs、MTU 4 KB、RED 800/3200 KB、$P_{max}$ 0.2）：只用来检查逻辑、做 D1–D6 的取舍，**不是实验结论**；
 > - **SimAI**（你的 SimAI-Sender e2e-main `d855c03` + ns-3 `2d84199` + 本文的补丁，SimAI-E2E 的拓扑与负载）：Pronoia 每个配置 1 个 SEED（Incast 2 个），基线为你 S5 批次的 5 个 SEED 均值（推理的逐 coflow 数据为本次重跑的 SEED 1）。**仍是初步结果**。
 
+>
+> **更正（阶段 4，2026-12-17）**：本文的全部 SimAI 结果都是在平台强制 `GLOBAL_T 1`（所有 QP 的基线 RTT = 全网最大）下得到的；T-ToR 的跨机架流不受影响（其 `pairRtt` 就是最大值），T-RO51 同 rail 流与推理流受影响。修正（SimAI FIX-032）后的复核见 `reports/2026-12-17-stage4.md` 第 7 节。
 ---
 
 ## 1. 结论摘要
@@ -51,7 +53,7 @@
 | 符号 | 含义 | 来源 |
 |---|---|---|
 | $C$ | 瓶颈（接收端网卡）速率 | 拓扑 |
-| $\text{RTT}_0$ | 该主机对的基线 RTT（含一个 MTU 串行化；SimAI `GLOBAL_T 0` 的 `m_baseRtt`） | 拓扑 |
+| $\text{RTT}_0$ | 该主机对的基线 RTT（含一个 MTU 串行化；SimAI `GLOBAL_T 0` 的 `m_baseRtt`。**更正（阶段 4）**：本报告的 SimAI 结果运行时平台强制 `GLOBAL_T 1`，实际用的是全网最大 RTT，见 SimAI FIX-032 与 `reports/2026-12-17-stage4.md`） | 拓扑 |
 | $K_{min},K_{max},P_{max}$ | 交换机 RED/ECN 配置；$D=K_{min}/C$ 为目标排队时延 | 交换机配置 |
 | $S$；$B$ | 本流字节数；同一波次流入该接收端的总字节（$N$ 条等长流时 $B=NS$） | 先验（流启动前一次） |
 | $x_1,y_1$；$x_2,y_2$ | 批内第一个、最后一个被确认包的发送时间与排队时延 $\max(0,\text{RTT}-\text{RTT}_0)$ | 测量 |

@@ -69,7 +69,7 @@
 
 **规则冲突时以本仓库 `CLAUDE.md` 为准**。我已决定：Pronoia 的验证、结论、文档不进入其他 git 仓库。因此 SimAI-E2E 的 `CLAUDE.md` 中以下几条对 Pronoia 的工作**不适用**：
 
-- "改 SimAI 要登记 `docs/simai-fixes.md`"：补丁只在工作区、不提交，登记草稿留在 `src/simai/FIX-032-draft.md`；
+- "改 SimAI 要登记 `docs/simai-fixes.md`"：补丁只在工作区、不提交，登记草稿留在 `src/simai/FIX-033-draft.md`；
 - "输出放 `SimAI-runs/`"：输出放本仓库 `runs/`；
 - "更新 SimAI-E2E 的 `HANDOFF.md`"：改为更新本仓库的 `HANDOFF.md`。
 

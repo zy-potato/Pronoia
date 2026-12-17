@@ -18,61 +18,145 @@ cases:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+- name: ro51-n4-4m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n4-16m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+- name: ro51-n4-16m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n8-4m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+- name: ro51-n8-4m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n8-16m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+- name: ro51-n8-16m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n15-4m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+- name: ro51-n15-4m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n15-16m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+- name: ro51-n15-16m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n16-4m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+- name: tor-n16-4m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n16-16m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+- name: tor-n16-16m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n32-4m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+- name: tor-n32-4m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n32-16m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+- name: tor-n32-16m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n64-4m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+- name: tor-n64-4m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n64-16m-pronoia
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+- name: tor-n64-16m-pronoia-maxrtt
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n8-4m-hpcc
   conf_files:
   - configs/cc/hpcc.conf
@@ -93,58 +177,142 @@ cases:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+- name: ro51-n4-4m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n4-16m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+- name: ro51-n4-16m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n8-4m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+- name: ro51-n8-4m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n8-16m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+- name: ro51-n8-16m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n15-4m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+- name: ro51-n15-4m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: ro51-n15-16m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+- name: ro51-n15-16m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n16-4m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+- name: tor-n16-4m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n16-16m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+- name: tor-n16-16m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n32-4m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+- name: tor-n32-4m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n32-16m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+- name: tor-n32-16m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n64-4m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+- name: tor-n64-4m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  conf:
+    GLOBAL_T: 1
 - name: tor-n64-16m-pronoia-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-ToR_128g
   flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+- name: tor-n64-16m-pronoia-e05-maxrtt
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+  conf:
+    GLOBAL_T: 1

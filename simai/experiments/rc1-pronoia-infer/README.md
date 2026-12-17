@@ -10,3 +10,5 @@ deploy/run.sh rc1-pronoia-infer [--only a,b] [--repeats 5] [--tag name]
 
 `configs/cc/pronoia*.conf` refers to `simai/configs/` in this repository (`deploy/run.sh` writes the absolute path);
 every other path is relative to SimAI-E2E's `SimAI-exp/`, as in its own specs.
+
+`<case>-maxrtt` (stage 4, 2026-12-17): the same Pronoia case with `GLOBAL_T 1`, i.e. every QP's base RTT = the network's largest, as the platform forced before SimAI FIX-032. Only for the before/after comparison of `reports/2026-12-17-stage4.md`; the Pronoia default is `GLOBAL_T 0` (`pronoia.conf`).

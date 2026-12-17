@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1217-rc1-pronoia-fair-gt0/stagger0-w-e05/s2",
+ "exp_id": "rc1-pronoia-fair",
+ "case": "stagger0-w-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5454293,
+ "pfc_pauses": 0,
+ "cnps": 12,
+ "peak_qlen_bytes": 228580,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}
