@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand1/tor-n32-4m-m23-e05/s5",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-n32-4m-m23-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 2807318,
+ "pfc_pauses": 0,
+ "cnps": 23,
+ "peak_qlen_bytes": 257672,
+ "links": {
+  "switches": 16,
+  "max_over_mean_max": 2.95753842390413,
+  "max_over_mean_mean": 2.319633631739727
+ },
+ "n": 32,
+ "size_bytes": 4194304,
+ "makespan_ns": 2807318,
+ "makespan_over_ideal": 1.0421623368532478,
+ "ideal_wire_ns": 2731836.28
+}

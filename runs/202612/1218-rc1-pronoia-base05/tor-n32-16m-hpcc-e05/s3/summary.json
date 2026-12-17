@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/tor-n32-16m-hpcc-e05/s3",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "tor-n32-16m-hpcc-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 11577225,
+ "pfc_pauses": 0,
+ "cnps": 3534,
+ "peak_qlen_bytes": 11220820,
+ "links": {
+  "switches": 16,
+  "max_over_mean_max": 2.935544138253153,
+  "max_over_mean_mean": 2.2054229779233894
+ },
+ "n": 32,
+ "size_bytes": 16777216,
+ "makespan_ns": 11577225,
+ "makespan_over_ideal": 1.0769509704422453,
+ "ideal_wire_ns": 10902373.12
+}

@@ -1,0 +1,17 @@
+# step 3 (2026-12-18): mb2-rr (IN-128, dual micro-batch, round robin), 5 SEEDs. Batches: runs/202612/1218-rc1-pronoia-step3-mb2final (m27, m28), runs/202612/1217-rc1-pronoia-convnw-infer (law, m22), runs/202612/1218-rc1-pronoia-base05 (baselines 0.5 BDP), SimAI-E2E 1213-p0-s5-infer (baselines HPCC-paper ECN).
+# KV ms = KV transfer time per run, mean and P99 over the 26 KV flows, then mean±CI over SEEDs; ideal = wire bytes at 400G + base RTT
+mb2-rr-dcqcn                       n=5  KV ms mean 2.681±0.087 (2.667/2.798) p99 7.824±0.110 (7.844/7.937) (ideal mean 1.858)  TPOT 47.618/47.623 ms  peak MB 3.07±0.09 (3.11/3.13)  PFC 28.8  CNP 1601  [KV slowdown 1.549]
+mb2-rr-dcqcn-e05                   n=5  KV ms mean 8.038±0.059 (8.030/8.113) p99 26.534±1.045 (26.452/27.842) (ideal mean 1.858)  TPOT 47.616/47.622 ms  peak MB 1.28±0.09 (1.27/1.38)  PFC 0.0  CNP 18932  [KV slowdown 4.016]
+mb2-rr-hpcc                        n=5  KV ms mean 3.106±0.107 (3.068/3.222) p99 9.631±0.088 (9.614/9.754) (ideal mean 1.858)  TPOT 47.618/47.624 ms  peak MB 0.74±0.02 (0.74/0.76)  PFC 0.0  CNP 0  [KV slowdown 1.663]
+mb2-rr-hpcc-e05                    n=5  KV ms mean 3.106±0.107 (3.068/3.222) p99 9.631±0.088 (9.614/9.754) (ideal mean 1.858)  TPOT 47.618/47.624 ms  peak MB 0.74±0.02 (0.74/0.76)  PFC 0.0  CNP 13335  [KV slowdown 1.663]
+mb2-rr-m27                         n=5  KV ms mean 2.388±0.072 (2.369/2.491) p99 7.453±0.225 (7.477/7.669) (ideal mean 1.858)  TPOT 47.616/47.630 ms  peak MB 1.24±0.05 (1.23/1.28)  PFC 0.0  CNP 0  [KV slowdown 1.273]
+mb2-rr-m27-e05                     n=5  KV ms mean 2.791±0.093 (2.799/2.897) p99 8.807±0.170 (8.870/8.936) (ideal mean 1.858)  TPOT 47.615/47.630 ms  peak MB 1.40±0.06 (1.39/1.46)  PFC 0.0  CNP 99102  [KV slowdown 1.480]
+mb2-rr-m28                         n=5  KV ms mean 2.306±0.064 (2.279/2.394) p99 7.156±0.076 (7.162/7.244) (ideal mean 1.858)  TPOT 47.616/47.629 ms  peak MB 1.34±0.18 (1.28/1.60)  PFC 0.0  CNP 0  [KV slowdown 1.244]
+mb2-rr-m28-e05                     n=5  KV ms mean 2.539±0.067 (2.510/2.630) p99 7.927±0.129 (7.925/8.087) (ideal mean 1.858)  TPOT 47.617/47.630 ms  peak MB 1.47±0.07 (1.50/1.52)  PFC 0.0  CNP 106974  [KV slowdown 1.350]
+mb2-rr-pronoia-law                 n=5  KV ms mean 2.214±0.069 (2.183/2.310) p99 6.855±0.000 (6.855/6.855) (ideal mean 1.858)  TPOT 47.617/47.626 ms  peak MB 2.85±0.17 (2.83/3.00)  PFC 25.8  CNP 1012  [KV slowdown 1.201]
+mb2-rr-pronoia-law-e05             n=5  KV ms mean 2.288±0.079 (2.258/2.401) p99 7.063±0.010 (7.063/7.072) (ideal mean 1.858)  TPOT 47.617/47.628 ms  peak MB 1.25±0.03 (1.25/1.26)  PFC 0.0  CNP 55639  [KV slowdown 1.230]
+mb2-rr-pronoia-m22                 n=5  KV ms mean 2.265±0.076 (2.235/2.374) p99 7.046±0.049 (7.035/7.105) (ideal mean 1.858)  TPOT 47.618/47.626 ms  peak MB 1.37±0.20 (1.31/1.66)  PFC 0.0  CNP 0  [KV slowdown 1.218]
+mb2-rr-pronoia-m22-e05             n=5  KV ms mean 3.503±0.047 (3.511/3.554) p99 11.130±0.842 (11.167/12.118) (ideal mean 1.858)  TPOT 47.618/47.639 ms  peak MB 1.56±0.44 (1.38/2.18)  PFC 0.0  CNP 69880  [KV slowdown 1.814]
+mb2-rr-timely                      n=5  KV ms mean 3.221±0.082 (3.202/3.317) p99 10.116±0.722 (10.306/10.869) (ideal mean 1.858)  TPOT 47.618/47.624 ms  peak MB 4.34±0.14 (4.29/4.53)  PFC 7.2  CNP 1578  [KV slowdown 1.688]
+mb2-rr-timely-e05                  n=5  KV ms mean 3.221±0.082 (3.202/3.317) p99 10.116±0.722 (10.306/10.869) (ideal mean 1.858)  TPOT 47.618/47.624 ms  peak MB 4.34±0.14 (4.29/4.53)  PFC 7.2  CNP 250433  [KV slowdown 1.688]
+

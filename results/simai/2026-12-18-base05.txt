@@ -1,0 +1,435 @@
+join-dcqcn                   s1 finished  PFC       0  peakQ   2.99 MB  CNP 261
+join-dcqcn                   s2 finished  PFC       0  peakQ   2.75 MB  CNP 250
+join-dcqcn                   s3 finished  PFC       0  peakQ   3.15 MB  CNP 282
+join-dcqcn                   s4 finished  PFC       0  peakQ   2.35 MB  CNP 142
+join-dcqcn                   s5 finished  PFC       0  peakQ   2.53 MB  CNP 110
+join-dcqcn-e05               s1 finished  PFC       0  peakQ   0.78 MB  CNP 303
+join-dcqcn-e05               s2 finished  PFC       0  peakQ   0.85 MB  CNP 415
+join-dcqcn-e05               s3 finished  PFC       0  peakQ   0.86 MB  CNP 422
+join-dcqcn-e05               s4 finished  PFC       0  peakQ   0.88 MB  CNP 616
+join-dcqcn-e05               s5 finished  PFC       0  peakQ   0.73 MB  CNP 99
+join-hpcc                    s1 finished  PFC       0  peakQ   0.44 MB  CNP 0
+join-hpcc                    s2 finished  PFC       0  peakQ   0.44 MB  CNP 0
+join-hpcc                    s3 finished  PFC       0  peakQ   0.44 MB  CNP 0
+join-hpcc                    s4 finished  PFC       0  peakQ   0.44 MB  CNP 0
+join-hpcc                    s5 finished  PFC       0  peakQ   0.44 MB  CNP 0
+join-hpcc-e05                s1 finished  PFC       0  peakQ   0.44 MB  CNP 9
+join-hpcc-e05                s2 finished  PFC       0  peakQ   0.44 MB  CNP 7
+join-hpcc-e05                s3 finished  PFC       0  peakQ   0.44 MB  CNP 8
+join-hpcc-e05                s4 finished  PFC       0  peakQ   0.44 MB  CNP 6
+join-hpcc-e05                s5 finished  PFC       0  peakQ   0.44 MB  CNP 11
+join-timely                  s1 finished  PFC       0  peakQ   6.57 MB  CNP 935
+join-timely                  s2 finished  PFC       0  peakQ   6.57 MB  CNP 951
+join-timely                  s3 finished  PFC       0  peakQ   6.57 MB  CNP 915
+join-timely                  s4 finished  PFC       0  peakQ   6.57 MB  CNP 943
+join-timely                  s5 finished  PFC       0  peakQ   6.57 MB  CNP 967
+join-timely-e05              s1 finished  PFC       0  peakQ   6.57 MB  CNP 27707
+join-timely-e05              s2 finished  PFC       0  peakQ   6.57 MB  CNP 27769
+join-timely-e05              s3 finished  PFC       0  peakQ   6.57 MB  CNP 27740
+join-timely-e05              s4 finished  PFC       0  peakQ   6.57 MB  CNP 27719
+join-timely-e05              s5 finished  PFC       0  peakQ   6.57 MB  CNP 27768
+mb2-rr-dcqcn-e05             s1 finished  TPOT 47.616/47.622 ms  KV slowdown 4.031/5.684  PFC       0  peakQ   1.27 MB  CNP 18480
+mb2-rr-dcqcn-e05             s2 finished  TPOT 47.616/47.622 ms  KV slowdown 4.026/6.022  PFC       0  peakQ   1.21 MB  CNP 19141
+mb2-rr-dcqcn-e05             s3 finished  TPOT 47.616/47.622 ms  KV slowdown 3.996/5.928  PFC       0  peakQ   1.38 MB  CNP 18760
+mb2-rr-dcqcn-e05             s4 finished  TPOT 47.616/47.622 ms  KV slowdown 4.010/5.736  PFC       0  peakQ   1.22 MB  CNP 19181
+mb2-rr-dcqcn-e05             s5 finished  TPOT 47.616/47.622 ms  KV slowdown 4.018/5.606  PFC       0  peakQ   1.32 MB  CNP 19096
+mb2-rr-hpcc-e05              s1 finished  TPOT 47.618/47.624 ms  KV slowdown 1.680/2.758  PFC       0  peakQ   0.73 MB  CNP 13343
+mb2-rr-hpcc-e05              s2 finished  TPOT 47.618/47.624 ms  KV slowdown 1.623/1.711  PFC       0  peakQ   0.75 MB  CNP 13609
+mb2-rr-hpcc-e05              s3 finished  TPOT 47.618/47.624 ms  KV slowdown 1.693/3.128  PFC       0  peakQ   0.76 MB  CNP 13170
+mb2-rr-hpcc-e05              s4 finished  TPOT 47.618/47.624 ms  KV slowdown 1.693/2.885  PFC       0  peakQ   0.73 MB  CNP 13094
+mb2-rr-hpcc-e05              s5 finished  TPOT 47.618/47.624 ms  KV slowdown 1.624/1.717  PFC       0  peakQ   0.74 MB  CNP 13460
+mb2-rr-timely-e05            s1 finished  TPOT 47.618/47.624 ms  KV slowdown 1.709/2.569  PFC       0  peakQ   4.29 MB  CNP 249256
+mb2-rr-timely-e05            s2 finished  TPOT 47.618/47.624 ms  KV slowdown 1.629/2.776  PFC       0  peakQ   4.29 MB  CNP 248934
+mb2-rr-timely-e05            s3 finished  TPOT 47.618/47.624 ms  KV slowdown 1.750/3.712  PFC      36  peakQ   4.29 MB  CNP 256939
+mb2-rr-timely-e05            s4 finished  TPOT 47.618/47.623 ms  KV slowdown 1.695/2.678  PFC       0  peakQ   4.53 MB  CNP 250724
+mb2-rr-timely-e05            s5 finished  TPOT 47.618/47.623 ms  KV slowdown 1.657/2.766  PFC       0  peakQ   4.29 MB  CNP 246312
+rail3-dcqcn                  s1 finished  PFC       0  peakQ   3.29 MB  CNP 478
+rail3-dcqcn                  s2 finished  PFC       0  peakQ   3.36 MB  CNP 487
+rail3-dcqcn                  s3 finished  PFC       0  peakQ   3.63 MB  CNP 476
+rail3-dcqcn                  s4 finished  PFC       0  peakQ   3.20 MB  CNP 529
+rail3-dcqcn                  s5 finished  PFC       0  peakQ   3.10 MB  CNP 519
+rail3-dcqcn-e05              s1 finished  PFC       0  peakQ   1.44 MB  CNP 705
+rail3-dcqcn-e05              s2 finished  PFC       0  peakQ   1.49 MB  CNP 725
+rail3-dcqcn-e05              s3 finished  PFC       0  peakQ   1.45 MB  CNP 729
+rail3-dcqcn-e05              s4 finished  PFC       0  peakQ   1.43 MB  CNP 681
+rail3-dcqcn-e05              s5 finished  PFC       0  peakQ   1.32 MB  CNP 685
+rail3-hpcc                   s1 finished  PFC       0  peakQ   0.78 MB  CNP 0
+rail3-hpcc                   s2 finished  PFC       0  peakQ   0.78 MB  CNP 0
+rail3-hpcc                   s3 finished  PFC       0  peakQ   0.78 MB  CNP 0
+rail3-hpcc                   s4 finished  PFC       0  peakQ   0.78 MB  CNP 0
+rail3-hpcc                   s5 finished  PFC       0  peakQ   0.78 MB  CNP 0
+rail3-hpcc-e05               s1 finished  PFC       0  peakQ   0.78 MB  CNP 28
+rail3-hpcc-e05               s2 finished  PFC       0  peakQ   0.78 MB  CNP 18
+rail3-hpcc-e05               s3 finished  PFC       0  peakQ   0.78 MB  CNP 24
+rail3-hpcc-e05               s4 finished  PFC       0  peakQ   0.78 MB  CNP 22
+rail3-hpcc-e05               s5 finished  PFC       0  peakQ   0.78 MB  CNP 30
+rail3-timely                 s1 finished  PFC      27  peakQ  10.31 MB  CNP 3879
+rail3-timely                 s2 finished  PFC      27  peakQ  10.31 MB  CNP 3879
+rail3-timely                 s3 finished  PFC      27  peakQ  10.31 MB  CNP 3920
+rail3-timely                 s4 finished  PFC      27  peakQ  10.31 MB  CNP 3851
+rail3-timely                 s5 finished  PFC      27  peakQ  10.31 MB  CNP 3987
+rail3-timely-e05             s1 finished  PFC      27  peakQ  10.31 MB  CNP 54869
+rail3-timely-e05             s2 finished  PFC      27  peakQ  10.31 MB  CNP 54907
+rail3-timely-e05             s3 finished  PFC      27  peakQ  10.31 MB  CNP 54866
+rail3-timely-e05             s4 finished  PFC      27  peakQ  10.31 MB  CNP 54868
+rail3-timely-e05             s5 finished  PFC      27  peakQ  10.31 MB  CNP 54882
+ro51-n15-16m-dcqcn-e05       s1 finished  makespan 6.5467 ms (ideal 5.1104)  PFC       5  peakQ  14.82 MB  CNP 11727
+ro51-n15-16m-dcqcn-e05       s2 finished  makespan 6.5228 ms (ideal 5.1104)  PFC       0  peakQ  14.51 MB  CNP 11897
+ro51-n15-16m-dcqcn-e05       s3 finished  makespan 6.5608 ms (ideal 5.1104)  PFC       0  peakQ  15.69 MB  CNP 11478
+ro51-n15-16m-dcqcn-e05       s4 finished  makespan 6.4670 ms (ideal 5.1104)  PFC       0  peakQ  16.13 MB  CNP 11723
+ro51-n15-16m-dcqcn-e05       s5 finished  makespan 6.6641 ms (ideal 5.1104)  PFC       0  peakQ  15.77 MB  CNP 11951
+ro51-n15-16m-hpcc-e05        s1 finished  makespan 5.4638 ms (ideal 5.1104)  PFC       0  peakQ   4.73 MB  CNP 1060
+ro51-n15-16m-hpcc-e05        s2 finished  makespan 5.4638 ms (ideal 5.1104)  PFC       0  peakQ   4.73 MB  CNP 1055
+ro51-n15-16m-hpcc-e05        s3 finished  makespan 5.4638 ms (ideal 5.1104)  PFC       0  peakQ   4.73 MB  CNP 1058
+ro51-n15-16m-hpcc-e05        s4 finished  makespan 5.4638 ms (ideal 5.1104)  PFC       0  peakQ   4.73 MB  CNP 1058
+ro51-n15-16m-hpcc-e05        s5 finished  makespan 5.4638 ms (ideal 5.1104)  PFC       0  peakQ   4.73 MB  CNP 1058
+ro51-n15-16m-timely-e05      s1 finished  makespan 6.8296 ms (ideal 5.1104)  PFC      28  peakQ  25.68 MB  CNP 43280
+ro51-n15-16m-timely-e05      s2 finished  makespan 6.8296 ms (ideal 5.1104)  PFC      28  peakQ  25.68 MB  CNP 43281
+ro51-n15-16m-timely-e05      s3 finished  makespan 6.8296 ms (ideal 5.1104)  PFC      28  peakQ  25.68 MB  CNP 43291
+ro51-n15-16m-timely-e05      s4 finished  makespan 6.8296 ms (ideal 5.1104)  PFC      28  peakQ  25.68 MB  CNP 43229
+ro51-n15-16m-timely-e05      s5 finished  makespan 6.8296 ms (ideal 5.1104)  PFC      28  peakQ  25.68 MB  CNP 43275
+ro51-n15-4m-dcqcn-e05        s1 finished  makespan 2.3355 ms (ideal 1.2807)  PFC       5  peakQ  14.82 MB  CNP 10040
+ro51-n15-4m-dcqcn-e05        s2 finished  makespan 2.3080 ms (ideal 1.2807)  PFC       0  peakQ  14.51 MB  CNP 10161
+ro51-n15-4m-dcqcn-e05        s3 finished  makespan 2.5557 ms (ideal 1.2807)  PFC       0  peakQ  15.69 MB  CNP 10960
+ro51-n15-4m-dcqcn-e05        s4 finished  makespan 2.5559 ms (ideal 1.2807)  PFC       0  peakQ  16.13 MB  CNP 11324
+ro51-n15-4m-dcqcn-e05        s5 finished  makespan 2.4432 ms (ideal 1.2807)  PFC       0  peakQ  15.77 MB  CNP 11009
+ro51-n15-4m-hpcc-e05         s1 finished  makespan 1.4064 ms (ideal 1.2807)  PFC       0  peakQ   4.73 MB  CNP 1060
+ro51-n15-4m-hpcc-e05         s2 finished  makespan 1.4064 ms (ideal 1.2807)  PFC       0  peakQ   4.73 MB  CNP 1055
+ro51-n15-4m-hpcc-e05         s3 finished  makespan 1.4064 ms (ideal 1.2807)  PFC       0  peakQ   4.73 MB  CNP 1058
+ro51-n15-4m-hpcc-e05         s4 finished  makespan 1.4064 ms (ideal 1.2807)  PFC       0  peakQ   4.73 MB  CNP 1058
+ro51-n15-4m-hpcc-e05         s5 finished  makespan 1.4064 ms (ideal 1.2807)  PFC       0  peakQ   4.73 MB  CNP 1058
+ro51-n15-4m-timely-e05       s1 finished  makespan 1.6960 ms (ideal 1.2807)  PFC      28  peakQ  25.68 MB  CNP 12543
+ro51-n15-4m-timely-e05       s2 finished  makespan 1.6960 ms (ideal 1.2807)  PFC      28  peakQ  25.68 MB  CNP 12528
+ro51-n15-4m-timely-e05       s3 finished  makespan 1.6960 ms (ideal 1.2807)  PFC      28  peakQ  25.68 MB  CNP 12550
+ro51-n15-4m-timely-e05       s4 finished  makespan 1.6960 ms (ideal 1.2807)  PFC      28  peakQ  25.68 MB  CNP 12537
+ro51-n15-4m-timely-e05       s5 finished  makespan 1.6960 ms (ideal 1.2807)  PFC      28  peakQ  25.68 MB  CNP 12547
+ro51-n4-16m-dcqcn-e05        s1 finished  makespan 2.0019 ms (ideal 1.3653)  PFC       0  peakQ   2.03 MB  CNP 1095
+ro51-n4-16m-dcqcn-e05        s2 finished  makespan 2.0472 ms (ideal 1.3653)  PFC       0  peakQ   2.14 MB  CNP 1063
+ro51-n4-16m-dcqcn-e05        s3 finished  makespan 2.0224 ms (ideal 1.3653)  PFC       0  peakQ   2.12 MB  CNP 1076
+ro51-n4-16m-dcqcn-e05        s4 finished  makespan 2.0348 ms (ideal 1.3653)  PFC       0  peakQ   2.02 MB  CNP 1151
+ro51-n4-16m-dcqcn-e05        s5 finished  makespan 2.0732 ms (ideal 1.3653)  PFC       0  peakQ   2.04 MB  CNP 1090
+ro51-n4-16m-hpcc-e05         s1 finished  makespan 1.4890 ms (ideal 1.3653)  PFC       0  peakQ   1.11 MB  CNP 130
+ro51-n4-16m-hpcc-e05         s2 finished  makespan 1.4890 ms (ideal 1.3653)  PFC       0  peakQ   1.11 MB  CNP 122
+ro51-n4-16m-hpcc-e05         s3 finished  makespan 1.4890 ms (ideal 1.3653)  PFC       0  peakQ   1.11 MB  CNP 124
+ro51-n4-16m-hpcc-e05         s4 finished  makespan 1.4890 ms (ideal 1.3653)  PFC       0  peakQ   1.11 MB  CNP 127
+ro51-n4-16m-hpcc-e05         s5 finished  makespan 1.4890 ms (ideal 1.3653)  PFC       0  peakQ   1.11 MB  CNP 135
+ro51-n4-16m-timely-e05       s1 finished  makespan 1.7141 ms (ideal 1.3653)  PFC       5  peakQ  12.65 MB  CNP 10655
+ro51-n4-16m-timely-e05       s2 finished  makespan 1.7141 ms (ideal 1.3653)  PFC       5  peakQ  12.65 MB  CNP 10639
+ro51-n4-16m-timely-e05       s3 finished  makespan 1.7141 ms (ideal 1.3653)  PFC       5  peakQ  12.65 MB  CNP 10633
+ro51-n4-16m-timely-e05       s4 finished  makespan 1.7141 ms (ideal 1.3653)  PFC       5  peakQ  12.65 MB  CNP 10624
+ro51-n4-16m-timely-e05       s5 finished  makespan 1.7141 ms (ideal 1.3653)  PFC       5  peakQ  12.65 MB  CNP 10657
+ro51-n4-4m-dcqcn-e05         s1 finished  makespan 0.9293 ms (ideal 0.3445)  PFC       0  peakQ   2.03 MB  CNP 1058
+ro51-n4-4m-dcqcn-e05         s2 finished  makespan 0.9242 ms (ideal 0.3445)  PFC       0  peakQ   2.14 MB  CNP 1019
+ro51-n4-4m-dcqcn-e05         s3 finished  makespan 0.9101 ms (ideal 0.3445)  PFC       0  peakQ   2.12 MB  CNP 1019
+ro51-n4-4m-dcqcn-e05         s4 finished  makespan 0.9274 ms (ideal 0.3445)  PFC       0  peakQ   2.02 MB  CNP 1097
+ro51-n4-4m-dcqcn-e05         s5 finished  makespan 0.9330 ms (ideal 0.3445)  PFC       0  peakQ   2.04 MB  CNP 1046
+ro51-n4-4m-hpcc-e05          s1 finished  makespan 0.3969 ms (ideal 0.3445)  PFC       0  peakQ   1.11 MB  CNP 130
+ro51-n4-4m-hpcc-e05          s2 finished  makespan 0.3969 ms (ideal 0.3445)  PFC       0  peakQ   1.11 MB  CNP 122
+ro51-n4-4m-hpcc-e05          s3 finished  makespan 0.3969 ms (ideal 0.3445)  PFC       0  peakQ   1.11 MB  CNP 124
+ro51-n4-4m-hpcc-e05          s4 finished  makespan 0.3969 ms (ideal 0.3445)  PFC       0  peakQ   1.11 MB  CNP 127
+ro51-n4-4m-hpcc-e05          s5 finished  makespan 0.3969 ms (ideal 0.3445)  PFC       0  peakQ   1.11 MB  CNP 135
+ro51-n4-4m-timely-e05        s1 finished  makespan 0.3445 ms (ideal 0.3445)  PFC       4  peakQ  12.65 MB  CNP 3862
+ro51-n4-4m-timely-e05        s2 finished  makespan 0.3445 ms (ideal 0.3445)  PFC       4  peakQ  12.65 MB  CNP 3854
+ro51-n4-4m-timely-e05        s3 finished  makespan 0.3445 ms (ideal 0.3445)  PFC       4  peakQ  12.65 MB  CNP 3856
+ro51-n4-4m-timely-e05        s4 finished  makespan 0.3445 ms (ideal 0.3445)  PFC       4  peakQ  12.65 MB  CNP 3858
+ro51-n4-4m-timely-e05        s5 finished  makespan 0.3445 ms (ideal 0.3445)  PFC       4  peakQ  12.65 MB  CNP 3866
+ro51-n8-16m-dcqcn-e05        s1 finished  makespan 3.6654 ms (ideal 2.7272)  PFC       0  peakQ   4.57 MB  CNP 3821
+ro51-n8-16m-dcqcn-e05        s2 finished  makespan 3.7930 ms (ideal 2.7272)  PFC       0  peakQ   4.60 MB  CNP 3589
+ro51-n8-16m-dcqcn-e05        s3 finished  makespan 3.7248 ms (ideal 2.7272)  PFC       0  peakQ   4.49 MB  CNP 3608
+ro51-n8-16m-dcqcn-e05        s4 finished  makespan 3.7008 ms (ideal 2.7272)  PFC       0  peakQ   4.57 MB  CNP 4131
+ro51-n8-16m-dcqcn-e05        s5 finished  makespan 3.7351 ms (ideal 2.7272)  PFC       0  peakQ   4.54 MB  CNP 3633
+ro51-n8-16m-hpcc-e05         s1 finished  makespan 2.9361 ms (ideal 2.7272)  PFC       0  peakQ   2.36 MB  CNP 455
+ro51-n8-16m-hpcc-e05         s2 finished  makespan 2.9361 ms (ideal 2.7272)  PFC       0  peakQ   2.36 MB  CNP 452
+ro51-n8-16m-hpcc-e05         s3 finished  makespan 2.9361 ms (ideal 2.7272)  PFC       0  peakQ   2.36 MB  CNP 457
+ro51-n8-16m-hpcc-e05         s4 finished  makespan 2.9361 ms (ideal 2.7272)  PFC       0  peakQ   2.36 MB  CNP 456
+ro51-n8-16m-hpcc-e05         s5 finished  makespan 2.9361 ms (ideal 2.7272)  PFC       0  peakQ   2.36 MB  CNP 458
+ro51-n8-16m-timely-e05       s1 finished  makespan 3.3951 ms (ideal 2.7272)  PFC     115  peakQ  19.29 MB  CNP 22974
+ro51-n8-16m-timely-e05       s2 finished  makespan 3.3951 ms (ideal 2.7272)  PFC     115  peakQ  19.29 MB  CNP 22977
+ro51-n8-16m-timely-e05       s3 finished  makespan 3.3951 ms (ideal 2.7272)  PFC     115  peakQ  19.29 MB  CNP 22974
+ro51-n8-16m-timely-e05       s4 finished  makespan 3.3951 ms (ideal 2.7272)  PFC     115  peakQ  19.29 MB  CNP 22976
+ro51-n8-16m-timely-e05       s5 finished  makespan 3.3951 ms (ideal 2.7272)  PFC     115  peakQ  19.29 MB  CNP 22980
+ro51-n8-4m-dcqcn-e05         s1 finished  makespan 1.5347 ms (ideal 0.6849)  PFC       0  peakQ   4.57 MB  CNP 3669
+ro51-n8-4m-dcqcn-e05         s2 finished  makespan 1.5876 ms (ideal 0.6849)  PFC       0  peakQ   4.60 MB  CNP 3418
+ro51-n8-4m-dcqcn-e05         s3 finished  makespan 1.5718 ms (ideal 0.6849)  PFC       0  peakQ   4.49 MB  CNP 3448
+ro51-n8-4m-dcqcn-e05         s4 finished  makespan 1.5638 ms (ideal 0.6849)  PFC       0  peakQ   4.57 MB  CNP 3964
+ro51-n8-4m-dcqcn-e05         s5 finished  makespan 1.5671 ms (ideal 0.6849)  PFC       0  peakQ   4.54 MB  CNP 3488
+ro51-n8-4m-hpcc-e05          s1 finished  makespan 0.7584 ms (ideal 0.6849)  PFC       0  peakQ   2.36 MB  CNP 455
+ro51-n8-4m-hpcc-e05          s2 finished  makespan 0.7584 ms (ideal 0.6849)  PFC       0  peakQ   2.36 MB  CNP 452
+ro51-n8-4m-hpcc-e05          s3 finished  makespan 0.7584 ms (ideal 0.6849)  PFC       0  peakQ   2.36 MB  CNP 457
+ro51-n8-4m-hpcc-e05          s4 finished  makespan 0.7584 ms (ideal 0.6849)  PFC       0  peakQ   2.36 MB  CNP 456
+ro51-n8-4m-hpcc-e05          s5 finished  makespan 0.7584 ms (ideal 0.6849)  PFC       0  peakQ   2.36 MB  CNP 458
+ro51-n8-4m-timely-e05        s1 finished  makespan 0.6850 ms (ideal 0.6849)  PFC     104  peakQ  19.29 MB  CNP 7986
+ro51-n8-4m-timely-e05        s2 finished  makespan 0.6850 ms (ideal 0.6849)  PFC     104  peakQ  19.29 MB  CNP 7984
+ro51-n8-4m-timely-e05        s3 finished  makespan 0.6850 ms (ideal 0.6849)  PFC     104  peakQ  19.29 MB  CNP 7989
+ro51-n8-4m-timely-e05        s4 finished  makespan 0.6850 ms (ideal 0.6849)  PFC     104  peakQ  19.29 MB  CNP 7987
+ro51-n8-4m-timely-e05        s5 finished  makespan 0.6850 ms (ideal 0.6849)  PFC     104  peakQ  19.29 MB  CNP 7989
+stagger0-dcqcn               s1 finished  PFC       0  peakQ   2.97 MB  CNP 297
+stagger0-dcqcn               s2 finished  PFC       0  peakQ   2.81 MB  CNP 305
+stagger0-dcqcn               s3 finished  PFC       0  peakQ   3.14 MB  CNP 324
+stagger0-dcqcn               s4 finished  PFC       0  peakQ   2.36 MB  CNP 155
+stagger0-dcqcn               s5 finished  PFC       0  peakQ   2.54 MB  CNP 155
+stagger0-dcqcn-e05           s1 finished  PFC       0  peakQ   0.74 MB  CNP 87
+stagger0-dcqcn-e05           s2 finished  PFC       0  peakQ   0.85 MB  CNP 423
+stagger0-dcqcn-e05           s3 finished  PFC       0  peakQ   0.87 MB  CNP 457
+stagger0-dcqcn-e05           s4 finished  PFC       0  peakQ   0.83 MB  CNP 377
+stagger0-dcqcn-e05           s5 finished  PFC       0  peakQ   0.73 MB  CNP 114
+stagger0-hpcc                s1 finished  PFC       0  peakQ   0.45 MB  CNP 0
+stagger0-hpcc                s2 finished  PFC       0  peakQ   0.45 MB  CNP 0
+stagger0-hpcc                s3 finished  PFC       0  peakQ   0.45 MB  CNP 0
+stagger0-hpcc                s4 finished  PFC       0  peakQ   0.45 MB  CNP 0
+stagger0-hpcc                s5 finished  PFC       0  peakQ   0.45 MB  CNP 0
+stagger0-hpcc-e05            s1 finished  PFC       0  peakQ   0.45 MB  CNP 9
+stagger0-hpcc-e05            s2 finished  PFC       0  peakQ   0.45 MB  CNP 7
+stagger0-hpcc-e05            s3 finished  PFC       0  peakQ   0.45 MB  CNP 8
+stagger0-hpcc-e05            s4 finished  PFC       0  peakQ   0.45 MB  CNP 6
+stagger0-hpcc-e05            s5 finished  PFC       0  peakQ   0.45 MB  CNP 11
+stagger0-timely              s1 finished  PFC       0  peakQ   6.57 MB  CNP 1049
+stagger0-timely              s2 finished  PFC       0  peakQ   6.57 MB  CNP 1105
+stagger0-timely              s3 finished  PFC       0  peakQ   6.57 MB  CNP 1051
+stagger0-timely              s4 finished  PFC       0  peakQ   6.57 MB  CNP 1058
+stagger0-timely              s5 finished  PFC       0  peakQ   6.57 MB  CNP 1076
+stagger0-timely-e05          s1 finished  PFC       0  peakQ   6.57 MB  CNP 32648
+stagger0-timely-e05          s2 finished  PFC       0  peakQ   6.57 MB  CNP 32712
+stagger0-timely-e05          s3 finished  PFC       0  peakQ   6.57 MB  CNP 32689
+stagger0-timely-e05          s4 finished  PFC       0  peakQ   6.57 MB  CNP 32679
+stagger0-timely-e05          s5 finished  PFC       0  peakQ   6.57 MB  CNP 32712
+stagger1234-dcqcn            s1 finished  PFC       0  peakQ   2.99 MB  CNP 293
+stagger1234-dcqcn            s2 finished  PFC       0  peakQ   2.79 MB  CNP 291
+stagger1234-dcqcn            s3 finished  PFC       0  peakQ   3.04 MB  CNP 306
+stagger1234-dcqcn            s4 finished  PFC       0  peakQ   2.36 MB  CNP 158
+stagger1234-dcqcn            s5 finished  PFC       0  peakQ   2.53 MB  CNP 148
+stagger1234-dcqcn-e05        s1 finished  PFC       0  peakQ   0.73 MB  CNP 192
+stagger1234-dcqcn-e05        s2 finished  PFC       0  peakQ   0.85 MB  CNP 418
+stagger1234-dcqcn-e05        s3 finished  PFC       0  peakQ   0.85 MB  CNP 617
+stagger1234-dcqcn-e05        s4 finished  PFC       0  peakQ   0.88 MB  CNP 625
+stagger1234-dcqcn-e05        s5 finished  PFC       0  peakQ   0.86 MB  CNP 597
+stagger1234-hpcc             s1 finished  PFC       0  peakQ   0.44 MB  CNP 0
+stagger1234-hpcc             s2 finished  PFC       0  peakQ   0.44 MB  CNP 0
+stagger1234-hpcc             s3 finished  PFC       0  peakQ   0.44 MB  CNP 0
+stagger1234-hpcc             s4 finished  PFC       0  peakQ   0.44 MB  CNP 0
+stagger1234-hpcc             s5 finished  PFC       0  peakQ   0.44 MB  CNP 0
+stagger1234-hpcc-e05         s1 finished  PFC       0  peakQ   0.44 MB  CNP 9
+stagger1234-hpcc-e05         s2 finished  PFC       0  peakQ   0.44 MB  CNP 7
+stagger1234-hpcc-e05         s3 finished  PFC       0  peakQ   0.44 MB  CNP 8
+stagger1234-hpcc-e05         s4 finished  PFC       0  peakQ   0.44 MB  CNP 6
+stagger1234-hpcc-e05         s5 finished  PFC       0  peakQ   0.44 MB  CNP 11
+stagger1234-timely           s1 finished  PFC       0  peakQ   5.64 MB  CNP 925
+stagger1234-timely           s2 finished  PFC       0  peakQ   5.64 MB  CNP 983
+stagger1234-timely           s3 finished  PFC       0  peakQ   5.64 MB  CNP 911
+stagger1234-timely           s4 finished  PFC       0  peakQ   5.64 MB  CNP 935
+stagger1234-timely           s5 finished  PFC       0  peakQ   5.64 MB  CNP 980
+stagger1234-timely-e05       s1 finished  PFC       0  peakQ   5.64 MB  CNP 32829
+stagger1234-timely-e05       s2 finished  PFC       0  peakQ   5.64 MB  CNP 32902
+stagger1234-timely-e05       s3 finished  PFC       0  peakQ   5.64 MB  CNP 32863
+stagger1234-timely-e05       s4 finished  PFC       0  peakQ   5.64 MB  CNP 32858
+stagger1234-timely-e05       s5 finished  PFC       0  peakQ   5.64 MB  CNP 32906
+stagger300-dcqcn             s1 finished  PFC       0  peakQ   2.99 MB  CNP 296
+stagger300-dcqcn             s2 finished  PFC       0  peakQ   2.78 MB  CNP 289
+stagger300-dcqcn             s3 finished  PFC       0  peakQ   3.09 MB  CNP 310
+stagger300-dcqcn             s4 finished  PFC       0  peakQ   2.36 MB  CNP 164
+stagger300-dcqcn             s5 finished  PFC       0  peakQ   2.54 MB  CNP 149
+stagger300-dcqcn-e05         s1 finished  PFC       0  peakQ   0.73 MB  CNP 186
+stagger300-dcqcn-e05         s2 finished  PFC       0  peakQ   0.85 MB  CNP 442
+stagger300-dcqcn-e05         s3 finished  PFC       0  peakQ   0.86 MB  CNP 563
+stagger300-dcqcn-e05         s4 finished  PFC       0  peakQ   0.83 MB  CNP 539
+stagger300-dcqcn-e05         s5 finished  PFC       0  peakQ   0.86 MB  CNP 590
+stagger300-hpcc              s1 finished  PFC       0  peakQ   0.46 MB  CNP 0
+stagger300-hpcc              s2 finished  PFC       0  peakQ   0.46 MB  CNP 0
+stagger300-hpcc              s3 finished  PFC       0  peakQ   0.46 MB  CNP 0
+stagger300-hpcc              s4 finished  PFC       0  peakQ   0.46 MB  CNP 0
+stagger300-hpcc              s5 finished  PFC       0  peakQ   0.46 MB  CNP 0
+stagger300-hpcc-e05          s1 finished  PFC       0  peakQ   0.46 MB  CNP 9
+stagger300-hpcc-e05          s2 finished  PFC       0  peakQ   0.46 MB  CNP 7
+stagger300-hpcc-e05          s3 finished  PFC       0  peakQ   0.46 MB  CNP 8
+stagger300-hpcc-e05          s4 finished  PFC       0  peakQ   0.46 MB  CNP 6
+stagger300-hpcc-e05          s5 finished  PFC       0  peakQ   0.46 MB  CNP 11
+stagger300-timely            s1 finished  PFC       0  peakQ   6.38 MB  CNP 937
+stagger300-timely            s2 finished  PFC       0  peakQ   6.38 MB  CNP 1007
+stagger300-timely            s3 finished  PFC       0  peakQ   6.38 MB  CNP 938
+stagger300-timely            s4 finished  PFC       0  peakQ   6.38 MB  CNP 958
+stagger300-timely            s5 finished  PFC       0  peakQ   6.38 MB  CNP 979
+stagger300-timely-e05        s1 finished  PFC       0  peakQ   6.38 MB  CNP 32237
+stagger300-timely-e05        s2 finished  PFC       0  peakQ   6.38 MB  CNP 32273
+stagger300-timely-e05        s3 finished  PFC       0  peakQ   6.38 MB  CNP 32273
+stagger300-timely-e05        s4 finished  PFC       0  peakQ   6.38 MB  CNP 32257
+stagger300-timely-e05        s5 finished  PFC       0  peakQ   6.38 MB  CNP 32278
+tor-join4-dcqcn              s1 finished  PFC       0  peakQ   4.20 MB  CNP 722
+tor-join4-dcqcn              s2 finished  PFC       0  peakQ   3.81 MB  CNP 898
+tor-join4-dcqcn              s3 finished  PFC       0  peakQ   3.89 MB  CNP 894
+tor-join4-dcqcn              s4 finished  PFC       0  peakQ   4.38 MB  CNP 865
+tor-join4-dcqcn              s5 finished  PFC       0  peakQ   4.49 MB  CNP 854
+tor-join4-dcqcn-e05          s1 finished  PFC       0  peakQ   1.04 MB  CNP 1594
+tor-join4-dcqcn-e05          s2 finished  PFC       0  peakQ   1.01 MB  CNP 1342
+tor-join4-dcqcn-e05          s3 finished  PFC       0  peakQ   1.13 MB  CNP 1544
+tor-join4-dcqcn-e05          s4 finished  PFC       0  peakQ   0.92 MB  CNP 1081
+tor-join4-dcqcn-e05          s5 finished  PFC       0  peakQ   1.08 MB  CNP 1578
+tor-join4-hpcc               s1 finished  PFC       0  peakQ   0.41 MB  CNP 0
+tor-join4-hpcc               s2 finished  PFC       0  peakQ   0.41 MB  CNP 0
+tor-join4-hpcc               s3 finished  PFC       0  peakQ   0.41 MB  CNP 0
+tor-join4-hpcc               s4 finished  PFC       0  peakQ   0.41 MB  CNP 0
+tor-join4-hpcc               s5 finished  PFC       0  peakQ   0.41 MB  CNP 0
+tor-join4-hpcc-e05           s1 finished  PFC       0  peakQ   0.41 MB  CNP 19
+tor-join4-hpcc-e05           s2 finished  PFC       0  peakQ   0.41 MB  CNP 21
+tor-join4-hpcc-e05           s3 finished  PFC       0  peakQ   0.41 MB  CNP 19
+tor-join4-hpcc-e05           s4 finished  PFC       0  peakQ   0.41 MB  CNP 13
+tor-join4-hpcc-e05           s5 finished  PFC       0  peakQ   0.41 MB  CNP 24
+tor-join4-timely             s1 finished  PFC       1  peakQ   6.45 MB  CNP 1921
+tor-join4-timely             s2 finished  PFC       1  peakQ   6.45 MB  CNP 1930
+tor-join4-timely             s3 finished  PFC       1  peakQ   6.45 MB  CNP 1951
+tor-join4-timely             s4 finished  PFC       1  peakQ   6.45 MB  CNP 1840
+tor-join4-timely             s5 finished  PFC       1  peakQ   6.45 MB  CNP 1978
+tor-join4-timely-e05         s1 finished  PFC       1  peakQ   6.45 MB  CNP 60281
+tor-join4-timely-e05         s2 finished  PFC       1  peakQ   6.45 MB  CNP 60776
+tor-join4-timely-e05         s3 finished  PFC       1  peakQ   6.45 MB  CNP 60303
+tor-join4-timely-e05         s4 finished  PFC       1  peakQ   6.45 MB  CNP 60723
+tor-join4-timely-e05         s5 finished  PFC       1  peakQ   6.45 MB  CNP 60770
+tor-n16-16m-dcqcn-e05        s1 finished  makespan 7.0549 ms (ideal 5.4550)  PFC      90  peakQ  12.05 MB  CNP 16225
+tor-n16-16m-dcqcn-e05        s2 finished  makespan 6.9974 ms (ideal 5.4550)  PFC     153  peakQ  12.41 MB  CNP 16269
+tor-n16-16m-dcqcn-e05        s3 finished  makespan 6.9897 ms (ideal 5.4550)  PFC      77  peakQ  12.54 MB  CNP 15633
+tor-n16-16m-dcqcn-e05        s4 finished  makespan 7.0430 ms (ideal 5.4550)  PFC     129  peakQ  13.19 MB  CNP 15682
+tor-n16-16m-dcqcn-e05        s5 finished  makespan 7.0479 ms (ideal 5.4550)  PFC     132  peakQ  13.51 MB  CNP 16192
+tor-n16-16m-hpcc-e05         s1 finished  makespan 5.8512 ms (ideal 5.4550)  PFC       0  peakQ   5.18 MB  CNP 1769
+tor-n16-16m-hpcc-e05         s2 finished  makespan 5.8459 ms (ideal 5.4550)  PFC       0  peakQ   5.61 MB  CNP 1776
+tor-n16-16m-hpcc-e05         s3 finished  makespan 5.8651 ms (ideal 5.4550)  PFC       0  peakQ   5.61 MB  CNP 1800
+tor-n16-16m-hpcc-e05         s4 finished  makespan 5.8452 ms (ideal 5.4550)  PFC       0  peakQ   5.18 MB  CNP 1668
+tor-n16-16m-hpcc-e05         s5 finished  makespan 5.8406 ms (ideal 5.4550)  PFC       0  peakQ   5.61 MB  CNP 1808
+tor-n16-16m-timely-e05       s1 finished  makespan 7.1202 ms (ideal 5.4550)  PFC     538  peakQ  20.50 MB  CNP 44817
+tor-n16-16m-timely-e05       s2 finished  makespan 7.0599 ms (ideal 5.4550)  PFC     582  peakQ  21.57 MB  CNP 45486
+tor-n16-16m-timely-e05       s3 finished  makespan 7.0730 ms (ideal 5.4550)  PFC     592  peakQ  21.57 MB  CNP 46466
+tor-n16-16m-timely-e05       s4 finished  makespan 7.0273 ms (ideal 5.4550)  PFC     550  peakQ  21.58 MB  CNP 45722
+tor-n16-16m-timely-e05       s5 finished  makespan 7.1180 ms (ideal 5.4550)  PFC     553  peakQ  20.49 MB  CNP 45160
+tor-n16-4m-dcqcn-e05         s1 finished  makespan 2.3495 ms (ideal 1.3700)  PFC      79  peakQ  12.05 MB  CNP 12485
+tor-n16-4m-dcqcn-e05         s2 finished  makespan 2.2958 ms (ideal 1.3700)  PFC     141  peakQ  12.41 MB  CNP 12745
+tor-n16-4m-dcqcn-e05         s3 finished  makespan 2.4753 ms (ideal 1.3700)  PFC      47  peakQ  12.54 MB  CNP 12211
+tor-n16-4m-dcqcn-e05         s4 finished  makespan 2.2736 ms (ideal 1.3700)  PFC     126  peakQ  13.19 MB  CNP 13200
+tor-n16-4m-dcqcn-e05         s5 finished  makespan 2.2376 ms (ideal 1.3700)  PFC     131  peakQ  13.51 MB  CNP 12977
+tor-n16-4m-hpcc-e05          s1 finished  makespan 1.5524 ms (ideal 1.3700)  PFC       0  peakQ   5.18 MB  CNP 1769
+tor-n16-4m-hpcc-e05          s2 finished  makespan 1.5084 ms (ideal 1.3700)  PFC       0  peakQ   5.61 MB  CNP 1776
+tor-n16-4m-hpcc-e05          s3 finished  makespan 1.5163 ms (ideal 1.3700)  PFC       0  peakQ   5.61 MB  CNP 1800
+tor-n16-4m-hpcc-e05          s4 finished  makespan 1.5269 ms (ideal 1.3700)  PFC       0  peakQ   5.18 MB  CNP 1668
+tor-n16-4m-hpcc-e05          s5 finished  makespan 1.5269 ms (ideal 1.3700)  PFC       0  peakQ   5.61 MB  CNP 1808
+tor-n16-4m-timely-e05        s1 finished  makespan 1.6647 ms (ideal 1.3700)  PFC     547  peakQ  20.50 MB  CNP 15485
+tor-n16-4m-timely-e05        s2 finished  makespan 1.5953 ms (ideal 1.3700)  PFC     536  peakQ  21.57 MB  CNP 15585
+tor-n16-4m-timely-e05        s3 finished  makespan 1.6524 ms (ideal 1.3700)  PFC     558  peakQ  21.57 MB  CNP 15788
+tor-n16-4m-timely-e05        s4 finished  makespan 1.6151 ms (ideal 1.3700)  PFC     491  peakQ  21.58 MB  CNP 15585
+tor-n16-4m-timely-e05        s5 finished  makespan 1.5979 ms (ideal 1.3700)  PFC     550  peakQ  20.49 MB  CNP 15300
+tor-n32-16m-dcqcn-e05        s1 finished  makespan 13.2784 ms (ideal 10.9024)  PFC     893  peakQ  24.18 MB  CNP 49051
+tor-n32-16m-dcqcn-e05        s2 finished  makespan 13.4512 ms (ideal 10.9024)  PFC    1102  peakQ  23.50 MB  CNP 50798
+tor-n32-16m-dcqcn-e05        s3 finished  makespan 13.0721 ms (ideal 10.9024)  PFC     747  peakQ  23.38 MB  CNP 46413
+tor-n32-16m-dcqcn-e05        s4 finished  makespan 13.5677 ms (ideal 10.9024)  PFC    1015  peakQ  24.68 MB  CNP 51539
+tor-n32-16m-dcqcn-e05        s5 finished  makespan 13.4323 ms (ideal 10.9024)  PFC    1163  peakQ  24.12 MB  CNP 52041
+tor-n32-16m-hpcc-e05         s1 finished  makespan 11.5715 ms (ideal 10.9024)  PFC       0  peakQ  11.22 MB  CNP 3537
+tor-n32-16m-hpcc-e05         s2 finished  makespan 11.5818 ms (ideal 10.9024)  PFC       0  peakQ  12.07 MB  CNP 3570
+tor-n32-16m-hpcc-e05         s3 finished  makespan 11.5772 ms (ideal 10.9024)  PFC       0  peakQ  11.22 MB  CNP 3534
+tor-n32-16m-hpcc-e05         s4 finished  makespan 11.5777 ms (ideal 10.9024)  PFC       0  peakQ  10.79 MB  CNP 3532
+tor-n32-16m-hpcc-e05         s5 finished  makespan 11.5860 ms (ideal 10.9024)  PFC       0  peakQ  12.08 MB  CNP 3584
+tor-n32-16m-timely-e05       s1 finished  makespan 12.5129 ms (ideal 10.9024)  PFC    4178  peakQ  24.26 MB  CNP 112135
+tor-n32-16m-timely-e05       s2 finished  makespan 12.6825 ms (ideal 10.9024)  PFC    3994  peakQ  25.70 MB  CNP 109994
+tor-n32-16m-timely-e05       s3 finished  makespan 12.8090 ms (ideal 10.9024)  PFC    3460  peakQ  23.44 MB  CNP 108586
+tor-n32-16m-timely-e05       s4 finished  makespan 12.5951 ms (ideal 10.9024)  PFC    4336  peakQ  25.00 MB  CNP 111427
+tor-n32-16m-timely-e05       s5 finished  makespan 12.7411 ms (ideal 10.9024)  PFC    4147  peakQ  25.00 MB  CNP 109094
+tor-n32-4m-dcqcn-e05         s1 finished  makespan 3.5952 ms (ideal 2.7318)  PFC     508  peakQ  24.18 MB  CNP 30203
+tor-n32-4m-dcqcn-e05         s2 finished  makespan 3.5849 ms (ideal 2.7318)  PFC     807  peakQ  23.50 MB  CNP 30584
+tor-n32-4m-dcqcn-e05         s3 finished  makespan 3.5872 ms (ideal 2.7318)  PFC     510  peakQ  23.38 MB  CNP 30200
+tor-n32-4m-dcqcn-e05         s4 finished  makespan 3.6089 ms (ideal 2.7318)  PFC     571  peakQ  24.68 MB  CNP 30260
+tor-n32-4m-dcqcn-e05         s5 finished  makespan 3.6200 ms (ideal 2.7318)  PFC     702  peakQ  24.12 MB  CNP 29985
+tor-n32-4m-hpcc-e05          s1 finished  makespan 2.9403 ms (ideal 2.7318)  PFC       0  peakQ  11.22 MB  CNP 3537
+tor-n32-4m-hpcc-e05          s2 finished  makespan 2.9238 ms (ideal 2.7318)  PFC       0  peakQ  12.07 MB  CNP 3570
+tor-n32-4m-hpcc-e05          s3 finished  makespan 2.9501 ms (ideal 2.7318)  PFC       0  peakQ  11.22 MB  CNP 3534
+tor-n32-4m-hpcc-e05          s4 finished  makespan 2.9320 ms (ideal 2.7318)  PFC       0  peakQ  10.79 MB  CNP 3532
+tor-n32-4m-hpcc-e05          s5 finished  makespan 2.9406 ms (ideal 2.7318)  PFC       0  peakQ  12.08 MB  CNP 3584
+tor-n32-4m-timely-e05        s1 finished  makespan 2.9357 ms (ideal 2.7318)  PFC    1362  peakQ  24.26 MB  CNP 31553
+tor-n32-4m-timely-e05        s2 finished  makespan 2.9581 ms (ideal 2.7318)  PFC    1358  peakQ  25.70 MB  CNP 31704
+tor-n32-4m-timely-e05        s3 finished  makespan 2.8506 ms (ideal 2.7318)  PFC    1371  peakQ  23.44 MB  CNP 30541
+tor-n32-4m-timely-e05        s4 finished  makespan 2.9471 ms (ideal 2.7318)  PFC    1374  peakQ  25.00 MB  CNP 31983
+tor-n32-4m-timely-e05        s5 finished  makespan 2.9268 ms (ideal 2.7318)  PFC    1437  peakQ  25.00 MB  CNP 31298
+tor-n64-16m-dcqcn-e05        s1 finished  makespan 24.8239 ms (ideal 21.7971)  PFC    5645  peakQ  26.22 MB  CNP 164229
+tor-n64-16m-dcqcn-e05        s2 finished  makespan 24.7189 ms (ideal 21.7971)  PFC    5240  peakQ  25.70 MB  CNP 154316
+tor-n64-16m-dcqcn-e05        s3 finished  makespan 24.8442 ms (ideal 21.7971)  PFC    5070  peakQ  26.24 MB  CNP 157971
+tor-n64-16m-dcqcn-e05        s4 finished  makespan 24.7269 ms (ideal 21.7971)  PFC    5543  peakQ  26.06 MB  CNP 161680
+tor-n64-16m-dcqcn-e05        s5 finished  makespan 24.7996 ms (ideal 21.7971)  PFC    5331  peakQ  26.01 MB  CNP 162334
+tor-n64-16m-hpcc-e05         s1 finished  makespan 22.8896 ms (ideal 21.7971)  PFC      20  peakQ  22.61 MB  CNP 7033
+tor-n64-16m-hpcc-e05         s2 finished  makespan 22.8936 ms (ideal 21.7971)  PFC      20  peakQ  23.37 MB  CNP 7049
+tor-n64-16m-hpcc-e05         s3 finished  makespan 22.9001 ms (ideal 21.7971)  PFC      17  peakQ  22.93 MB  CNP 7021
+tor-n64-16m-hpcc-e05         s4 finished  makespan 22.8926 ms (ideal 21.7971)  PFC      28  peakQ  22.00 MB  CNP 6975
+tor-n64-16m-hpcc-e05         s5 finished  makespan 22.8835 ms (ideal 21.7971)  PFC      32  peakQ  21.65 MB  CNP 6994
+tor-n64-16m-timely-e05       s1 finished  makespan 22.6288 ms (ideal 21.7971)  PFC   14198  peakQ  26.34 MB  CNP 248840
+tor-n64-16m-timely-e05       s2 finished  makespan 23.3219 ms (ideal 21.7971)  PFC   14126  peakQ  25.69 MB  CNP 243394
+tor-n64-16m-timely-e05       s3 finished  makespan 23.0231 ms (ideal 21.7971)  PFC   14953  peakQ  26.33 MB  CNP 243486
+tor-n64-16m-timely-e05       s4 finished  makespan 22.9598 ms (ideal 21.7971)  PFC   13585  peakQ  26.34 MB  CNP 247076
+tor-n64-16m-timely-e05       s5 finished  makespan 22.9419 ms (ideal 21.7971)  PFC   15495  peakQ  26.34 MB  CNP 244629
+tor-n64-4m-dcqcn-e05         s1 finished  makespan 5.9776 ms (ideal 5.4555)  PFC    2294  peakQ  26.20 MB  CNP 63892
+tor-n64-4m-dcqcn-e05         s2 finished  makespan 6.0091 ms (ideal 5.4555)  PFC    2656  peakQ  25.70 MB  CNP 64272
+tor-n64-4m-dcqcn-e05         s3 finished  makespan 5.9812 ms (ideal 5.4555)  PFC    2433  peakQ  26.14 MB  CNP 63899
+tor-n64-4m-dcqcn-e05         s4 finished  makespan 5.9992 ms (ideal 5.4555)  PFC    2409  peakQ  26.06 MB  CNP 63965
+tor-n64-4m-dcqcn-e05         s5 finished  makespan 5.9581 ms (ideal 5.4555)  PFC    2309  peakQ  26.01 MB  CNP 63809
+tor-n64-4m-hpcc-e05          s1 finished  makespan 5.7690 ms (ideal 5.4555)  PFC      20  peakQ  22.61 MB  CNP 7033
+tor-n64-4m-hpcc-e05          s2 finished  makespan 5.7563 ms (ideal 5.4555)  PFC      20  peakQ  23.37 MB  CNP 7049
+tor-n64-4m-hpcc-e05          s3 finished  makespan 5.7675 ms (ideal 5.4555)  PFC      17  peakQ  22.93 MB  CNP 7021
+tor-n64-4m-hpcc-e05          s4 finished  makespan 5.7617 ms (ideal 5.4555)  PFC      28  peakQ  22.00 MB  CNP 6975
+tor-n64-4m-hpcc-e05          s5 finished  makespan 5.7502 ms (ideal 5.4555)  PFC      32  peakQ  21.65 MB  CNP 6994
+tor-n64-4m-timely-e05        s1 finished  makespan 5.5753 ms (ideal 5.4555)  PFC    3639  peakQ  26.34 MB  CNP 65243
+tor-n64-4m-timely-e05        s2 finished  makespan 5.6305 ms (ideal 5.4555)  PFC    3805  peakQ  25.69 MB  CNP 65160
+tor-n64-4m-timely-e05        s3 finished  makespan 5.5676 ms (ideal 5.4555)  PFC    3759  peakQ  26.33 MB  CNP 65245
+tor-n64-4m-timely-e05        s4 finished  makespan 5.5553 ms (ideal 5.4555)  PFC    3441  peakQ  26.34 MB  CNP 65330
+tor-n64-4m-timely-e05        s5 finished  makespan 5.5286 ms (ideal 5.4555)  PFC    3646  peakQ  26.34 MB  CNP 65343
+tor-rtt-dcqcn                s1 finished  PFC       0  peakQ   2.94 MB  CNP 308
+tor-rtt-dcqcn                s2 finished  PFC       0  peakQ   2.87 MB  CNP 292
+tor-rtt-dcqcn                s3 finished  PFC       0  peakQ   3.24 MB  CNP 282
+tor-rtt-dcqcn                s4 finished  PFC       0  peakQ   3.01 MB  CNP 312
+tor-rtt-dcqcn                s5 finished  PFC       0  peakQ   2.97 MB  CNP 296
+tor-rtt-dcqcn-e05            s1 finished  PFC       0  peakQ   0.84 MB  CNP 465
+tor-rtt-dcqcn-e05            s2 finished  PFC       0  peakQ   0.95 MB  CNP 731
+tor-rtt-dcqcn-e05            s3 finished  PFC       0  peakQ   0.96 MB  CNP 725
+tor-rtt-dcqcn-e05            s4 finished  PFC       0  peakQ   0.93 MB  CNP 761
+tor-rtt-dcqcn-e05            s5 finished  PFC       0  peakQ   0.93 MB  CNP 732
+tor-rtt-hpcc                 s1 finished  PFC       0  peakQ   0.40 MB  CNP 0
+tor-rtt-hpcc                 s2 finished  PFC       0  peakQ   0.40 MB  CNP 0
+tor-rtt-hpcc                 s3 finished  PFC       0  peakQ   0.40 MB  CNP 0
+tor-rtt-hpcc                 s4 finished  PFC       0  peakQ   0.40 MB  CNP 0
+tor-rtt-hpcc                 s5 finished  PFC       0  peakQ   0.40 MB  CNP 0
+tor-rtt-hpcc-e05             s1 finished  PFC       0  peakQ   0.40 MB  CNP 7
+tor-rtt-hpcc-e05             s2 finished  PFC       0  peakQ   0.40 MB  CNP 7
+tor-rtt-hpcc-e05             s3 finished  PFC       0  peakQ   0.40 MB  CNP 7
+tor-rtt-hpcc-e05             s4 finished  PFC       0  peakQ   0.40 MB  CNP 5
+tor-rtt-hpcc-e05             s5 finished  PFC       0  peakQ   0.40 MB  CNP 9
+tor-rtt-timely               s1 finished  PFC       0  peakQ   4.93 MB  CNP 619
+tor-rtt-timely               s2 finished  PFC       0  peakQ   4.93 MB  CNP 628
+tor-rtt-timely               s3 finished  PFC       0  peakQ   4.93 MB  CNP 590
+tor-rtt-timely               s4 finished  PFC       0  peakQ   4.93 MB  CNP 585
+tor-rtt-timely               s5 finished  PFC       0  peakQ   4.93 MB  CNP 625
+tor-rtt-timely-e05           s1 finished  PFC       0  peakQ   4.93 MB  CNP 23248
+tor-rtt-timely-e05           s2 finished  PFC       0  peakQ   4.93 MB  CNP 23271
+tor-rtt-timely-e05           s3 finished  PFC       0  peakQ   4.93 MB  CNP 23276
+tor-rtt-timely-e05           s4 finished  PFC       0  peakQ   4.93 MB  CNP 23227
+tor-rtt-timely-e05           s5 finished  PFC       0  peakQ   4.93 MB  CNP 23265
+tor-rtt4-dcqcn               s1 finished  PFC       0  peakQ   4.73 MB  CNP 736
+tor-rtt4-dcqcn               s2 finished  PFC       0  peakQ   4.75 MB  CNP 798
+tor-rtt4-dcqcn               s3 finished  PFC       0  peakQ   4.78 MB  CNP 1031
+tor-rtt4-dcqcn               s4 finished  PFC       0  peakQ   4.48 MB  CNP 742
+tor-rtt4-dcqcn               s5 finished  PFC       0  peakQ   4.23 MB  CNP 936
+tor-rtt4-dcqcn-e05           s1 finished  PFC       0  peakQ   2.32 MB  CNP 1475
+tor-rtt4-dcqcn-e05           s2 finished  PFC       0  peakQ   2.44 MB  CNP 1458
+tor-rtt4-dcqcn-e05           s3 finished  PFC       0  peakQ   2.42 MB  CNP 1450
+tor-rtt4-dcqcn-e05           s4 finished  PFC       0  peakQ   2.30 MB  CNP 1527
+tor-rtt4-dcqcn-e05           s5 finished  PFC       0  peakQ   2.26 MB  CNP 1538
+tor-rtt4-hpcc                s1 finished  PFC       0  peakQ   1.19 MB  CNP 0
+tor-rtt4-hpcc                s2 finished  PFC       0  peakQ   1.19 MB  CNP 0
+tor-rtt4-hpcc                s3 finished  PFC       0  peakQ   1.19 MB  CNP 0
+tor-rtt4-hpcc                s4 finished  PFC       0  peakQ   1.19 MB  CNP 0
+tor-rtt4-hpcc                s5 finished  PFC       0  peakQ   1.19 MB  CNP 0
+tor-rtt4-hpcc-e05            s1 finished  PFC       0  peakQ   1.19 MB  CNP 168
+tor-rtt4-hpcc-e05            s2 finished  PFC       0  peakQ   1.19 MB  CNP 159
+tor-rtt4-hpcc-e05            s3 finished  PFC       0  peakQ   1.19 MB  CNP 162
+tor-rtt4-hpcc-e05            s4 finished  PFC       0  peakQ   1.19 MB  CNP 164
+tor-rtt4-hpcc-e05            s5 finished  PFC       0  peakQ   1.19 MB  CNP 172
+tor-rtt4-timely              s1 finished  PFC     155  peakQ  11.12 MB  CNP 6672
+tor-rtt4-timely              s2 finished  PFC     155  peakQ  11.12 MB  CNP 6720
+tor-rtt4-timely              s3 finished  PFC     155  peakQ  11.12 MB  CNP 6710
+tor-rtt4-timely              s4 finished  PFC     155  peakQ  11.12 MB  CNP 6663
+tor-rtt4-timely              s5 finished  PFC     155  peakQ  11.12 MB  CNP 6735
+tor-rtt4-timely-e05          s1 finished  PFC     155  peakQ  11.12 MB  CNP 64763
+tor-rtt4-timely-e05          s2 finished  PFC     155  peakQ  11.12 MB  CNP 64805
+tor-rtt4-timely-e05          s3 finished  PFC     155  peakQ  11.12 MB  CNP 64769
+tor-rtt4-timely-e05          s4 finished  PFC     155  peakQ  11.12 MB  CNP 64751
+tor-rtt4-timely-e05          s5 finished  PFC     155  peakQ  11.12 MB  CNP 64831

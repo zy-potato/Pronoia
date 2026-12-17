@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand1/tor-n64-16m-law/s4",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-n64-16m-law",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 21806746,
+ "pfc_pauses": 0,
+ "cnps": 2149,
+ "peak_qlen_bytes": 4334708,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.911368470810682,
+  "max_over_mean_mean": 3.2340541283348934
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 21806746,
+ "makespan_over_ideal": 1.0148610599886925,
+ "ideal_wire_ns": 21797077.759999998
+}

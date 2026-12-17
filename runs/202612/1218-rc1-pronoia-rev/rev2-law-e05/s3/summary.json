@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-rev/rev2-law-e05/s3",
+ "exp_id": "rc1-pronoia-rev",
+ "case": "rev2-law-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 5492870,
+ "pfc_pauses": 0,
+ "cnps": 25,
+ "peak_qlen_bytes": 243928,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

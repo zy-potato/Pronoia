@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/tor-rtt-dcqcn/s3",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "tor-rtt-dcqcn",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 6332373,
+ "pfc_pauses": 0,
+ "cnps": 282,
+ "peak_qlen_bytes": 3235440,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.9714854633301087,
+  "max_over_mean_mean": 1.9714854633301087
+ }
+}

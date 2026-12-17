@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand2/ro51-n8-4m-m27/s2",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "ro51-n8-4m-m27",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 698452,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 249360,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 8,
+ "size_bytes": 4194304,
+ "makespan_ns": 698452,
+ "makespan_over_ideal": 1.0327309340627915,
+ "ideal_wire_ns": 684917.16
+}

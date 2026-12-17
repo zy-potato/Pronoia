@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand1/tor-rtt4-law-e05/s3",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-rtt4-law-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 10914834,
+ "pfc_pauses": 0,
+ "cnps": 140,
+ "peak_qlen_bytes": 270140,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.9715669714523405,
+  "max_over_mean_mean": 1.485959023405715
+ }
+}

@@ -1,0 +1,537 @@
+# step 3 (2026-12-18): per metric, each variant against the best of DCQCN, TIMELY, HPCC (same case, ECN, SEEDs). simai/analysis/verdict.py on the table of 2026-12-18-step3-incast-fair.txt; ✗ = worse than the best baseline
+== join e05
+   ratio     dcqcn=1.025 timely=1.108 hpcc=1.027 | law=1.198✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.02513 timely=0.3305 hpcc=0.008633 | law=0.02068✗ m22=0.006004 m23=0.006004 m26=0.006004 m27=0.006013 m28=0.005999
+   q         dcqcn=57.61 timely=881.4 hpcc=0.9129 | law=198.2✗ m22=101.8✗ m23=101.8✗ m26=101.8✗ m27=103.8✗ m28=103.8✗
+   peak      dcqcn=821.3 timely=6575 hpcc=439.9 | law=404.8 m22=321.7 m23=321.7 m26=321.7 m27=324.2 m28=404.8
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9997 timely=0.9974 hpcc=0.9998 | law=0.9907✗ m22=1 m23=1 m26=1 m27=1 m28=1
+== join paper
+   ratio     dcqcn=1.08 timely=1.108 hpcc=1.027 | law=1.036✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.1287 timely=0.3305 hpcc=0.008633 | law=0.01239✗ m22=0.006009 m23=0.006009 m26=0.006009 m27=0.006009 m28=0.006009
+   q         dcqcn=680.6 timely=881.4 hpcc=0.9129 | law=642.3✗ m22=801.8✗ m23=801.8✗ m26=105.8✗ m27=107.9✗ m28=107.9✗
+   peak      dcqcn=2755 timely=6575 hpcc=439.9 | law=781.3✗ m22=818.7✗ m23=818.7✗ m26=324.2 m27=328.3 m28=403.1
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.998 timely=0.9974 hpcc=0.9998 | law=0.9997 m22=1 m23=1 m26=1 m27=1 m28=1
+== mb2-rr e05
+   kv_mean   dcqcn=8.038 timely=3.221 hpcc=3.106 | 
+   kv_p99    dcqcn=26.53 timely=10.12 hpcc=9.631 | 
+   tpot      dcqcn=47.62 timely=47.62 hpcc=47.62 | 
+   tpot_p99  dcqcn=47.62 timely=47.62 hpcc=47.62 | 
+   peak      dcqcn=1.28 timely=4.337 hpcc=0.7437 | 
+   pfc       dcqcn=0 timely=7.2 hpcc=0 | 
+== rail3 e05
+   ratio     dcqcn=1.054 timely=1.074 hpcc=1.08 | law=1.248✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.02334 timely=0.4099 hpcc=0.01313 | law=0.04761✗ m22=0.007567 m23=0.007567 m26=0.007567 m27=0.007567 m28=0.007575
+   q         dcqcn=69.31 timely=1105 hpcc=1.641 | law=201.9✗ m22=134.4✗ m23=134.4✗ m26=134.4✗ m27=138.1✗ m28=138✗
+   peak      dcqcn=1426 timely=1.031e+04 hpcc=783.5 | law=253.5 m22=141.3 m23=137.1 m26=137.1 m27=141.3 m28=157.9
+   pfc       dcqcn=0 timely=27 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9994 timely=0.9991 hpcc=0.999 | law=0.9897✗ m22=1 m23=1 m26=1 m27=1 m28=1
+== rail3 paper
+   ratio     dcqcn=1.076 timely=1.074 hpcc=1.08 | law=1.534✗ m22=1 m23=1 m26=1 m27=1.114✗ m28=1.114✗
+   cov       dcqcn=0.09512 timely=0.4099 hpcc=0.01313 | law=0.02996✗ m22=0.007594 m23=0.007567 m26=0.007567 m27=0.01196 m28=0.01196
+   q         dcqcn=731.2 timely=1105 hpcc=1.641 | law=930.2✗ m22=1068✗ m23=1068✗ m26=139.8✗ m27=143.8✗ m28=144.3✗
+   peak      dcqcn=3316 timely=1.031e+04 hpcc=783.5 | law=1226✗ m22=1093✗ m23=1097✗ m26=157.9 m27=153.8 m28=157.9
+   pfc       dcqcn=0 timely=27 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9989 timely=0.9991 hpcc=0.999 | law=0.9715✗ m22=1 m23=1 m26=1 m27=0.9975 m28=0.9975
+== ro51-n15-16m e05
+   span      dcqcn=6.552 timely=6.83 hpcc=5.464 | law=5.121 m22=5.127 m23=5.116 m26=5.116 m27=5.115 m28=5.115
+   peak      dcqcn=1.538e+04 timely=2.568e+04 hpcc=4731 | law=380.7 m22=246 m23=263.5 m26=263.5 m27=449.7 m28=475.4
+   pfc       dcqcn=1 timely=28 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.186 timely=1.063 hpcc=1.354 | law=1.485✗ m22=1.245✗ m23=1.246✗ m26=1.246✗ m27=1.31✗ m28=1.177✗
+== ro51-n15-16m paper
+   span      dcqcn=6.443 timely=6.83 hpcc=5.464 | law=5.113 m22=5.112 m23=5.111 m26=5.116 m27=5.12 m28=5.115
+   peak      dcqcn=1.938e+04 timely=2.568e+04 hpcc=4731 | law=2261 m22=1672 m23=1675 m26=241 m27=278.5 m28=274.3
+   pfc       dcqcn=20.6 timely=28 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.201 timely=1.063 hpcc=1.354 | law=2.541✗ m22=1.288✗ m23=1.215✗ m26=1.195✗ m27=1.091✗ m28=1.097✗
+== ro51-n15-4m e05
+   span      dcqcn=2.44 timely=1.696 hpcc=1.406 | law=1.289 m22=1.292 m23=1.29 m26=1.29 m27=1.287 m28=1.287
+   peak      dcqcn=1.538e+04 timely=2.568e+04 hpcc=4731 | law=380.7 m22=236.1 m23=241 m26=241 m27=449.7 m28=475.4
+   pfc       dcqcn=1 timely=28 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.524 timely=1.131 hpcc=1.301 | law=1.411✗ m22=1.183✗ m23=1.195✗ m26=1.195✗ m27=1.333✗ m28=1.331✗
+== ro51-n15-4m paper
+   span      dcqcn=1.811 timely=1.696 hpcc=1.406 | law=1.283 m22=1.283 m23=1.281 m26=1.293 m27=1.297 m28=1.29
+   peak      dcqcn=1.938e+04 timely=2.568e+04 hpcc=4731 | law=831.2 m22=1558 m23=1567 m26=241 m27=274.3 m28=270.1
+   pfc       dcqcn=20.6 timely=28 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.382 timely=1.131 hpcc=1.301 | law=4.124✗ m22=1.389✗ m23=1.327✗ m26=1.258✗ m27=1.19✗ m28=1.22✗
+== ro51-n4-16m e05
+   span      dcqcn=2.036 timely=1.714 hpcc=1.489 | law=1.37 m22=1.366 m23=1.366 m26=1.366 m27=1.366 m28=1.372
+   peak      dcqcn=2070 timely=1.265e+04 hpcc=1110 | law=268.5 m22=157.9 m23=153.8 m26=153.8 m27=162.1 m28=178.7
+   pfc       dcqcn=0 timely=5 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.064 timely=1.054 hpcc=1.057 | law=1.25✗ m22=1 m23=1.002 m26=1.002 m27=1.003 m28=1.019
+== ro51-n4-16m paper
+   span      dcqcn=1.93 timely=1.714 hpcc=1.489 | law=1.369 m22=1.366 m23=1.366 m26=1.366 m27=1.37 m28=1.367
+   peak      dcqcn=4271 timely=1.265e+04 hpcc=1110 | law=457.2 m22=1247✗ m23=1238✗ m26=170.4 m27=187 m28=191.2
+   pfc       dcqcn=0 timely=5 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.11 timely=1.054 hpcc=1.057 | law=1.631✗ m22=1.006 m23=1.005 m26=1.004 m27=1.031 m28=1.029
+== ro51-n4-4m e05
+   span      dcqcn=0.9248 timely=0.3445 hpcc=0.3969 | law=0.3465✗ m22=0.3445 m23=0.3445 m26=0.3445 m27=0.3445 m28=0.3485✗
+   peak      dcqcn=2070 timely=1.265e+04 hpcc=1110 | law=116.4 m22=157.9 m23=153.8 m26=153.8 m27=162.1 m28=174.6
+   pfc       dcqcn=0 timely=4 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.051 timely=1.005 hpcc=1.083 | law=1.286✗ m22=1.001 m23=1.009 m26=1.009 m27=1.011✗ m28=1.056✗
+== ro51-n4-4m paper
+   span      dcqcn=0.6078 timely=0.3445 hpcc=0.3969 | law=0.3487✗ m22=0.3445 m23=0.3445 m26=0.3445 m27=0.3498✗ m28=0.347✗
+   peak      dcqcn=4271 timely=1.265e+04 hpcc=1110 | law=311.7 m22=1209✗ m23=1238✗ m26=170.4 m27=178.7 m28=178.7
+   pfc       dcqcn=0 timely=4 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.066 timely=1.005 hpcc=1.083 | law=1.855✗ m22=1.019✗ m23=1.019✗ m26=1.014✗ m27=1.034✗ m28=1.027✗
+== ro51-n8-16m e05
+   span      dcqcn=3.724 timely=3.395 hpcc=2.936 | law=2.734 m22=2.736 m23=2.732 m26=2.732 m27=2.736 m28=2.733
+   peak      dcqcn=4555 timely=1.929e+04 hpcc=2363 | law=285.9 m22=207.8 m23=207.8 m26=207.8 m27=282.6 m28=285.1
+   pfc       dcqcn=0 timely=115 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.078 timely=1.074 hpcc=1.248 | law=1.223✗ m22=1.081✗ m23=1.15✗ m26=1.15✗ m27=1.104✗ m28=1.17✗
+== ro51-n8-16m paper
+   span      dcqcn=3.653 timely=3.395 hpcc=2.936 | law=2.73 m22=2.728 m23=2.728 m26=2.736 m27=2.737 m28=2.735
+   peak      dcqcn=8343 timely=1.929e+04 hpcc=2363 | law=1093 m22=1471 m23=1480 m26=224.4 m27=249.4 m28=257.7
+   pfc       dcqcn=0 timely=115 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.158 timely=1.074 hpcc=1.248 | law=2.576✗ m22=1.13✗ m23=1.122✗ m26=1.138✗ m27=1.135✗ m28=1.213✗
+== ro51-n8-4m e05
+   span      dcqcn=1.565 timely=0.685 hpcc=0.7584 | law=0.6921✗ m22=0.6879 m23=0.6923✗ m26=0.6923✗ m27=0.6913✗ m28=0.6926✗
+   peak      dcqcn=4555 timely=1.929e+04 hpcc=2363 | law=285.9 m22=203.6 m23=207.8 m26=207.8 m27=216.1 m28=241
+   pfc       dcqcn=0 timely=104 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.088 timely=1.004 hpcc=1.152 | law=1.241✗ m22=1.111✗ m23=1.148✗ m26=1.148✗ m27=1.162✗ m28=1.052✗
+== ro51-n8-4m paper
+   span      dcqcn=1.17 timely=0.685 hpcc=0.7584 | law=0.6866 m22=0.6872 m23=0.685 m26=0.6936✗ m27=0.6985✗ m28=0.6878
+   peak      dcqcn=8343 timely=1.929e+04 hpcc=2363 | law=286.8 m22=1446 m23=1459 m26=207.8 m27=249.4 m28=249.4
+   pfc       dcqcn=0 timely=104 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.192 timely=1.004 hpcc=1.152 | law=3.107✗ m22=1.129✗ m23=1.121✗ m26=1.216✗ m27=1.162✗ m28=1.143✗
+== stagger0 e05
+   ratio     dcqcn=1.027 timely=1.011 hpcc=1.012 | law=1.344✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.02554 timely=0.3483 hpcc=0.008869 | law=0.01485✗ m22=0.005996 m23=0.005996 m26=0.005996 m27=0.005996 m28=0.006025
+   q         dcqcn=67.19 timely=981.5 hpcc=0.9523 | law=196✗ m22=101.7✗ m23=101.8✗ m26=101.8✗ m27=103.8✗ m28=103.8✗
+   peak      dcqcn=804.7 timely=6575 hpcc=448.3 | law=221.9 m22=108.1 m23=116.4 m26=116.4 m27=112.2 m28=128.8
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9998 timely=1 hpcc=1 | law=0.9788✗ m22=1 m23=1 m26=1 m27=1 m28=1
+== stagger0 paper
+   ratio     dcqcn=1.098 timely=1.011 hpcc=1.012 | law=1.551✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.1297 timely=0.3483 hpcc=0.008869 | law=0.0298✗ m22=0.006025 m23=0.005996 m26=0.005996 m27=0.005996 m28=0.006025
+   q         dcqcn=723.3 timely=981.5 hpcc=0.9523 | law=273.1✗ m22=801.8✗ m23=801.9✗ m26=105.8✗ m27=107.9✗ m28=107.9✗
+   peak      dcqcn=2764 timely=6575 hpcc=448.3 | law=311.7 m22=822.9✗ m23=822.9✗ m26=116.4 m27=116.4 m28=133
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9972 timely=1 hpcc=1 | law=0.9554✗ m22=1 m23=1 m26=1 m27=1 m28=1
+== stagger1234 e05
+   ratio     dcqcn=1.092 timely=1.062 hpcc=1.002 | law=1.143✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.03198 timely=0.352 hpcc=0.01024 | law=0.02301✗ m22=0.005996 m23=0.006005 m26=0.006005 m27=0.006005 m28=0.005996
+   q         dcqcn=62.63 timely=1059 hpcc=0.912 | law=197.9✗ m22=101.8✗ m23=101.8✗ m26=101.8✗ m27=103.8✗ m28=103.8✗
+   peak      dcqcn=835.4 timely=5644 hpcc=439.9 | law=234.4 m22=103.9 m23=153.8 m26=153.8 m27=153.8 m28=178.7
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9959 timely=0.9991 hpcc=1 | law=0.9922✗ m22=1 m23=1 m26=1 m27=1 m28=1
+== stagger1234 paper
+   ratio     dcqcn=1.112 timely=1.062 hpcc=1.002 | law=1 m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.1326 timely=0.352 hpcc=0.01024 | law=0.00656 m22=0.005996 m23=0.005996 m26=0.005996 m27=0.005996 m28=0.005996
+   q         dcqcn=722.4 timely=1059 hpcc=0.912 | law=529.1✗ m22=801.7✗ m23=801.8✗ m26=105.8✗ m27=107.9✗ m28=107.9✗
+   peak      dcqcn=2741 timely=5644 hpcc=439.9 | law=577.7✗ m22=822.9✗ m23=843.7✗ m26=157.9 m27=157.9 m28=187
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9966 timely=0.9991 hpcc=1 | law=1 m22=1 m23=1 m26=1 m27=1 m28=1
+== stagger300 e05
+   ratio     dcqcn=1.08 timely=1.044 hpcc=1.015 | law=1.076✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.02957 timely=0.3549 hpcc=0.007669 | law=0.01861✗ m22=0.006025 m23=0.006025 m26=0.006025 m27=0.005996 m28=0.005996
+   q         dcqcn=63.38 timely=1003 hpcc=0.9556 | law=199.8✗ m22=101.8✗ m23=101.8✗ m26=101.8✗ m27=103.8✗ m28=103.8✗
+   peak      dcqcn=826.3 timely=6375 hpcc=456.7 | law=230.2 m22=112.2 m23=120.5 m26=120.5 m27=120.5 m28=149.6
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9967 timely=0.9995 hpcc=0.9999 | law=0.998 m22=1 m23=1 m26=1 m27=1 m28=1
+== stagger300 paper
+   ratio     dcqcn=1.106 timely=1.044 hpcc=1.015 | law=1.001 m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.1321 timely=0.3549 hpcc=0.007669 | law=0.007113 m22=0.006005 m23=0.006005 m26=0.005996 m27=0.005996 m28=0.005996
+   q         dcqcn=726 timely=1003 hpcc=0.9556 | law=505.4✗ m22=801.7✗ m23=801.8✗ m26=105.8✗ m27=107.9✗ m28=107.9✗
+   peak      dcqcn=2753 timely=6375 hpcc=456.7 | law=565.2✗ m22=810.4✗ m23=839.5✗ m26=124.7 m27=124.7 m28=153.8
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9957 timely=0.9995 hpcc=0.9999 | law=1 m22=1 m23=1 m26=1 m27=1 m28=1
+== tor-join4 e05
+   ratio     dcqcn=1.532 timely=2.498 hpcc=2.002 | law=1.491 m22=1.036 m23=1.031 m26=1.031 m27=1.053 m28=1.03
+   cov       dcqcn=0.03215 timely=0.4447 hpcc=0.03726 | law=0.08408✗ m22=0.04508✗ m23=0.03871✗ m26=0.03871✗ m27=0.04877✗ m28=0.03377✗
+   q         dcqcn=73.7 timely=1066 hpcc=2.588 | law=202✗ m22=150✗ m23=150✗ m26=150✗ m27=155.9✗ m28=157✗
+   peak      dcqcn=1038 timely=6446 hpcc=410.6 | law=887.7✗ m22=937.6✗ m23=985✗ m26=985✗ m27=1044✗ m28=1195✗
+   pfc       dcqcn=0 timely=1 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9645 timely=0.8569 hpcc=0.9222 | law=0.9782 m22=0.9998 m23=0.9998 m26=0.9998 m27=0.9995 m28=0.9998
+== tor-join4 paper
+   ratio     dcqcn=1.291 timely=2.498 hpcc=2.002 | law=1.598✗ m22=1.012 m23=1.012 m26=1.058 m27=1.01 m28=1.014
+   cov       dcqcn=0.09546 timely=0.4447 hpcc=0.03726 | law=0.0622✗ m22=0.02083 m23=0.02083 m26=0.05826✗ m27=0.02087 m28=0.02953
+   q         dcqcn=823.7 timely=1066 hpcc=2.588 | law=1612✗ m22=1199✗ m23=1199✗ m26=156.3✗ m27=163.2✗ m28=162.5✗
+   peak      dcqcn=4153 timely=6446 hpcc=410.6 | law=3639✗ m22=3297✗ m23=3297✗ m26=910.2✗ m27=893.5✗ m28=947.6✗
+   pfc       dcqcn=0 timely=1 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9902 timely=0.8569 hpcc=0.9222 | law=0.9651✗ m22=0.9999 m23=0.9999 m26=0.9993 m27=1 m28=1
+== tor-n16-16m e05
+   span      dcqcn=7.027 timely=7.08 hpcc=5.85 | law=5.492 m22=5.501 m23=5.478 m26=5.478 m27=5.475 m28=5.478
+   peak      dcqcn=1.274e+04 timely=2.114e+04 hpcc=5436 | law=369.1 m22=251.9 m23=249.4 m26=249.4 m27=468.8 m28=458.8
+   pfc       dcqcn=116.2 timely=563 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.175 timely=1.073 hpcc=1.397 | law=1.281✗ m22=1.298✗ m23=1.237✗ m26=1.237✗ m27=1.229✗ m28=1.203✗
+== tor-n16-16m paper
+   span      dcqcn=6.876 timely=7.08 hpcc=5.85 | law=5.46 m22=5.458 m23=5.457 m26=5.487 m27=5.476 m28=5.476
+   peak      dcqcn=1.739e+04 timely=2.114e+04 hpcc=5436 | law=2120 m22=1635 m23=1630 m26=246.9 m27=287.6 m28=288.4
+   pfc       dcqcn=373 timely=563 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.179 timely=1.073 hpcc=1.397 | law=1.782✗ m22=1.17✗ m23=1.189✗ m26=1.242✗ m27=1.13✗ m28=1.122✗
+== tor-n16-4m e05
+   span      dcqcn=2.326 timely=1.625 hpcc=1.526 | law=1.406 m22=1.41 m23=1.406 m26=1.406 m27=1.402 m28=1.388
+   peak      dcqcn=1.274e+04 timely=2.114e+04 hpcc=5436 | law=369.1 m22=222.8 m23=227.7 m26=227.7 m27=468.8 m28=458.8
+   pfc       dcqcn=104.8 timely=536.4 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=2.233 timely=1.982 hpcc=1.644 | law=1.298 m22=1.187 m23=1.213 m26=1.213 m27=1.241 m28=1.295
+== tor-n16-4m paper
+   span      dcqcn=1.781 timely=1.625 hpcc=1.526 | law=1.379 m22=1.379 m23=1.381 m26=1.403 m27=1.389 m28=1.397
+   peak      dcqcn=1.735e+04 timely=2.114e+04 hpcc=5436 | law=494.6 m22=1560 m23=1544 m26=227.7 m27=276 m28=278.5
+   pfc       dcqcn=161.2 timely=536.4 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.625 timely=1.982 hpcc=1.644 | law=2.202✗ m22=1.199 m23=1.216 m26=1.232 m27=1.186 m28=1.176
+== tor-n32-16m e05
+   span      dcqcn=13.36 timely=12.67 hpcc=11.58 | law=10.94 m22=10.99 m23=10.93 m26=10.93 m27=10.93 m28=10.93
+   peak      dcqcn=2.397e+04 timely=2.468e+04 hpcc=1.148e+04 | law=507 m22=290.1 m23=292.6 m26=292.6 m27=746.4 m28=805.4
+   pfc       dcqcn=984 timely=4023 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.452 timely=2.928 hpcc=1.229 | law=1.273✗ m22=1.346✗ m23=1.398✗ m26=1.398✗ m27=1.141 m28=1.166
+== tor-n32-16m paper
+   span      dcqcn=13.63 timely=12.67 hpcc=11.58 | law=10.91 m22=10.91 m23=10.91 m26=10.93 m27=10.93 m28=10.93
+   peak      dcqcn=2.409e+04 timely=2.468e+04 hpcc=1.148e+04 | law=2770 m22=1734 m23=1760 m26=250.2 m27=354.1 m28=350.8
+   pfc       dcqcn=1760 timely=4023 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.798 timely=2.928 hpcc=1.229 | law=1.521✗ m22=1.386✗ m23=1.375✗ m26=1.563✗ m27=1.038 m28=1.042
+== tor-n32-4m e05
+   span      dcqcn=3.599 timely=2.924 hpcc=2.937 | law=2.781 m22=2.801 m23=2.788 m26=2.788 m27=2.753 m28=2.76
+   peak      dcqcn=2.397e+04 timely=2.468e+04 hpcc=1.148e+04 | law=507 m22=269.3 m23=260.2 m26=260.2 m27=746.4 m28=805.4
+   pfc       dcqcn=619.6 timely=1380 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.75 timely=2.542 hpcc=1.745 | law=1.606 m22=1.305 m23=1.201 m26=1.201 m27=1.303 m28=1.293
+== tor-n32-4m paper
+   span      dcqcn=3.033 timely=2.924 hpcc=2.937 | law=2.743 m22=2.74 m23=2.74 m26=2.772 m27=2.766 m28=2.759
+   peak      dcqcn=2.409e+04 timely=2.468e+04 hpcc=1.148e+04 | law=2653 m22=1639 m23=1638 m26=237.7 m27=345.8 m28=344.1
+   pfc       dcqcn=653.6 timely=1380 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.628 timely=2.542 hpcc=1.745 | law=1.645✗ m22=1.268 m23=1.414 m26=1.376 m27=1.095 m28=1.077
+== tor-n64-16m e05
+   span      dcqcn=24.78 timely=22.98 hpcc=22.89 | law=21.84 m22=21.91 m23=21.84 m26=21.84 m27=21.81 m28=21.81
+   peak      dcqcn=2.605e+04 timely=2.621e+04 hpcc=2.251e+04 | law=847 m22=308.4 m23=296.7 m26=296.7 m27=994.1 m28=1035
+   pfc       dcqcn=5366 timely=1.447e+04 hpcc=23.4 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.375 timely=2.77 hpcc=1.081 | law=1.32✗ m22=1.662✗ m23=1.641✗ m26=1.641✗ m27=1.004 m28=1.005
+== tor-n64-16m paper
+   span      dcqcn=24.62 timely=22.98 hpcc=22.89 | law=21.81 m22=21.8 m23=21.8 m26=21.84 m27=21.81 m28=21.81
+   peak      dcqcn=2.619e+04 timely=2.621e+04 hpcc=2.251e+04 | law=4346 m22=1714 m23=1734 m26=266.8 m27=865.3 m28=862
+   pfc       dcqcn=8059 timely=1.447e+04 hpcc=23.4 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=2.364 timely=2.77 hpcc=1.081 | law=1.298✗ m22=1.691✗ m23=1.589✗ m26=1.739✗ m27=1.003 m28=1.002
+== tor-n64-4m e05
+   span      dcqcn=5.985 timely=5.571 hpcc=5.761 | law=5.515 m22=5.589 m23=5.571 m26=5.571 m27=5.467 m28=5.469
+   peak      dcqcn=2.602e+04 timely=2.621e+04 hpcc=2.251e+04 | law=847 m22=256.8 m23=258.5 m26=258.5 m27=994.1 m28=1035
+   pfc       dcqcn=2420 timely=3658 hpcc=23.4 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.613 timely=3.573 hpcc=1.317 | law=1.63✗ m22=1.212 m23=1.312 m26=1.312 m27=1.018 m28=1.018
+== tor-n64-4m paper
+   span      dcqcn=5.723 timely=5.571 hpcc=5.761 | law=5.468 m22=5.466 m23=5.463 m26=5.534 m27=5.467 m28=5.469
+   peak      dcqcn=2.612e+04 timely=2.621e+04 hpcc=2.251e+04 | law=4346 m22=1667 m23=1668 m26=251.9 m27=864.4 m28=861.1
+   pfc       dcqcn=2218 timely=3658 hpcc=23.4 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   spread    dcqcn=1.576 timely=3.573 hpcc=1.317 | law=1.551✗ m22=1.48✗ m23=1.557✗ m26=1.72✗ m27=1.006 m28=1.006
+== tor-rtt e05
+   ratio     dcqcn=1.029 timely=2.221 hpcc=1.201 | law=1.245✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.02776 timely=0.3112 hpcc=0.008695 | law=0.0185✗ m22=0.006005 m23=0.005996 m26=0.005996 m27=0.005996 m28=0.006025
+   q         dcqcn=65.94 timely=807.6 hpcc=1.126 | law=192.4✗ m22=101.6✗ m23=101.6✗ m26=101.6✗ m27=104.1✗ m28=104.1✗
+   peak      dcqcn=920.9 timely=4929 hpcc=398.1 | law=228.6 m22=120.5 m23=162.1 m26=162.1 m27=153.8 m28=170.4
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9997 timely=0.8743 hpcc=0.9918 | law=0.9875✗ m22=1 m23=1 m26=1 m27=1 m28=1
+== tor-rtt paper
+   ratio     dcqcn=1.076 timely=2.221 hpcc=1.201 | law=1.594✗ m22=1 m23=1 m26=1 m27=1 m28=1
+   cov       dcqcn=0.1446 timely=0.3112 hpcc=0.008695 | law=0.0104✗ m22=0.006005 m23=0.006005 m26=0.005996 m27=0.006025 m28=0.006025
+   q         dcqcn=697 timely=807.6 hpcc=1.126 | law=192.7✗ m22=801.7✗ m23=801.6✗ m26=105.7✗ m27=108.2✗ m28=108.2✗
+   peak      dcqcn=3006 timely=4929 hpcc=398.1 | law=282.6 m22=827✗ m23=806.3✗ m26=153.8 m27=153.8 m28=174.6
+   pfc       dcqcn=0 timely=0 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9984 timely=0.8743 hpcc=0.9918 | law=0.9502✗ m22=1 m23=1 m26=1 m27=1 m28=1
+== tor-rtt4 e05
+   ratio     dcqcn=1.041 timely=2.253 hpcc=1.225 | law=1.69✗ m22=1.052✗ m23=1.041 m26=1.041 m27=1.04 m28=1.045
+   cov       dcqcn=0.02953 timely=0.4382 hpcc=0.03002 | law=0.0564✗ m22=0.05688✗ m23=0.0665✗ m26=0.0665✗ m27=0.06864✗ m28=0.0368✗
+   q         dcqcn=68.18 timely=1010 hpcc=2.468 | law=200.3✗ m22=149.2✗ m23=149✗ m26=149✗ m27=155.4✗ m28=156.6✗
+   peak      dcqcn=2349 timely=1.112e+04 hpcc=1194 | law=265.2 m22=191.2 m23=195.3 m26=195.3 m27=203.6 m28=223.6
+   pfc       dcqcn=0 timely=155 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9997 timely=0.8811 hpcc=0.9925 | law=0.9553✗ m22=0.9996 m23=0.9998 m26=0.9998 m27=0.9998 m28=0.9997
+== tor-rtt4 paper
+   ratio     dcqcn=1.153 timely=2.253 hpcc=1.225 | law=2.089✗ m22=1.004 m23=1.031 m26=1.067 m27=1 m28=1
+   cov       dcqcn=0.08627 timely=0.4382 hpcc=0.03002 | law=0.05749✗ m22=0.02591 m23=0.03544✗ m26=0.06038✗ m27=0.008865 m28=0.008854
+   q         dcqcn=861.2 timely=1010 hpcc=2.468 | law=1556✗ m22=1201✗ m23=1196✗ m26=155.4✗ m27=163✗ m28=163✗
+   peak      dcqcn=4594 timely=1.112e+04 hpcc=1194 | law=1751✗ m22=1268✗ m23=1268✗ m26=212 m27=207.8 m28=224.4
+   pfc       dcqcn=0 timely=155 hpcc=0 | law=0 m22=0 m23=0 m26=0 m27=0 m28=0
+   jain      dcqcn=0.9961 timely=0.8811 hpcc=0.9925 | law=0.9352✗ m22=1 m23=0.9999 m26=0.9994 m27=1 m28=1
+## law: 86 failures
+    join e05 ratio 1.198 (best baseline 1.025)
+    join e05 cov 0.02068 (best baseline 0.008633)
+    join e05 q 198.2 (best baseline 0.9129)
+    join e05 jain 0.9907 (best baseline 0.9998)
+    join paper ratio 1.036 (best baseline 1.027)
+    join paper cov 0.01239 (best baseline 0.008633)
+    join paper q 642.3 (best baseline 0.9129)
+    join paper peak 781.3 (best baseline 439.9)
+    rail3 e05 ratio 1.248 (best baseline 1.054)
+    rail3 e05 cov 0.04761 (best baseline 0.01313)
+    rail3 e05 q 201.9 (best baseline 1.641)
+    rail3 e05 jain 0.9897 (best baseline 0.9994)
+    rail3 paper ratio 1.534 (best baseline 1.074)
+    rail3 paper cov 0.02996 (best baseline 0.01313)
+    rail3 paper q 930.2 (best baseline 1.641)
+    rail3 paper peak 1226 (best baseline 783.5)
+    rail3 paper jain 0.9715 (best baseline 0.9991)
+    ro51-n15-16m e05 spread 1.485 (best baseline 1.063)
+    ro51-n15-16m paper spread 2.541 (best baseline 1.063)
+    ro51-n15-4m e05 spread 1.411 (best baseline 1.131)
+    ro51-n15-4m paper spread 4.124 (best baseline 1.131)
+    ro51-n4-16m e05 spread 1.25 (best baseline 1.054)
+    ro51-n4-16m paper spread 1.631 (best baseline 1.054)
+    ro51-n4-4m e05 span 0.3465 (best baseline 0.3445)
+    ro51-n4-4m e05 spread 1.286 (best baseline 1.005)
+    ro51-n4-4m paper span 0.3487 (best baseline 0.3445)
+    ro51-n4-4m paper spread 1.855 (best baseline 1.005)
+    ro51-n8-16m e05 spread 1.223 (best baseline 1.074)
+    ro51-n8-16m paper spread 2.576 (best baseline 1.074)
+    ro51-n8-4m e05 span 0.6921 (best baseline 0.685)
+    ro51-n8-4m e05 spread 1.241 (best baseline 1.004)
+    ro51-n8-4m paper spread 3.107 (best baseline 1.004)
+    stagger0 e05 ratio 1.344 (best baseline 1.011)
+    stagger0 e05 cov 0.01485 (best baseline 0.008869)
+    stagger0 e05 q 196 (best baseline 0.9523)
+    stagger0 e05 jain 0.9788 (best baseline 1)
+    stagger0 paper ratio 1.551 (best baseline 1.011)
+    stagger0 paper cov 0.0298 (best baseline 0.008869)
+    stagger0 paper q 273.1 (best baseline 0.9523)
+    stagger0 paper jain 0.9554 (best baseline 1)
+    stagger1234 e05 ratio 1.143 (best baseline 1.002)
+    stagger1234 e05 cov 0.02301 (best baseline 0.01024)
+    stagger1234 e05 q 197.9 (best baseline 0.912)
+    stagger1234 e05 jain 0.9922 (best baseline 1)
+    stagger1234 paper q 529.1 (best baseline 0.912)
+    stagger1234 paper peak 577.7 (best baseline 439.9)
+    stagger300 e05 ratio 1.076 (best baseline 1.015)
+    stagger300 e05 cov 0.01861 (best baseline 0.007669)
+    stagger300 e05 q 199.8 (best baseline 0.9556)
+    stagger300 paper q 505.4 (best baseline 0.9556)
+    stagger300 paper peak 565.2 (best baseline 456.7)
+    tor-join4 e05 cov 0.08408 (best baseline 0.03215)
+    tor-join4 e05 q 202 (best baseline 2.588)
+    tor-join4 e05 peak 887.7 (best baseline 410.6)
+    tor-join4 paper ratio 1.598 (best baseline 1.291)
+    tor-join4 paper cov 0.0622 (best baseline 0.03726)
+    tor-join4 paper q 1612 (best baseline 2.588)
+    tor-join4 paper peak 3639 (best baseline 410.6)
+    tor-join4 paper jain 0.9651 (best baseline 0.9902)
+    tor-n16-16m e05 spread 1.281 (best baseline 1.073)
+    tor-n16-16m paper spread 1.782 (best baseline 1.073)
+    tor-n16-4m paper spread 2.202 (best baseline 1.625)
+    tor-n32-16m e05 spread 1.273 (best baseline 1.229)
+    tor-n32-16m paper spread 1.521 (best baseline 1.229)
+    tor-n32-4m paper spread 1.645 (best baseline 1.628)
+    tor-n64-16m e05 spread 1.32 (best baseline 1.081)
+    tor-n64-16m paper spread 1.298 (best baseline 1.081)
+    tor-n64-4m e05 spread 1.63 (best baseline 1.317)
+    tor-n64-4m paper spread 1.551 (best baseline 1.317)
+    tor-rtt e05 ratio 1.245 (best baseline 1.029)
+    tor-rtt e05 cov 0.0185 (best baseline 0.008695)
+    tor-rtt e05 q 192.4 (best baseline 1.126)
+    tor-rtt e05 jain 0.9875 (best baseline 0.9997)
+    tor-rtt paper ratio 1.594 (best baseline 1.076)
+    tor-rtt paper cov 0.0104 (best baseline 0.008695)
+    tor-rtt paper q 192.7 (best baseline 1.126)
+    tor-rtt paper jain 0.9502 (best baseline 0.9984)
+    tor-rtt4 e05 ratio 1.69 (best baseline 1.041)
+    tor-rtt4 e05 cov 0.0564 (best baseline 0.02953)
+    tor-rtt4 e05 q 200.3 (best baseline 2.468)
+    tor-rtt4 e05 jain 0.9553 (best baseline 0.9997)
+    tor-rtt4 paper ratio 2.089 (best baseline 1.153)
+    tor-rtt4 paper cov 0.05749 (best baseline 0.03002)
+    tor-rtt4 paper q 1556 (best baseline 2.468)
+    tor-rtt4 paper peak 1751 (best baseline 1194)
+    tor-rtt4 paper jain 0.9352 (best baseline 0.9961)
+## m22: 46 failures
+    join e05 q 101.8 (best baseline 0.9129)
+    join paper q 801.8 (best baseline 0.9129)
+    join paper peak 818.7 (best baseline 439.9)
+    rail3 e05 q 134.4 (best baseline 1.641)
+    rail3 paper q 1068 (best baseline 1.641)
+    rail3 paper peak 1093 (best baseline 783.5)
+    ro51-n15-16m e05 spread 1.245 (best baseline 1.063)
+    ro51-n15-16m paper spread 1.288 (best baseline 1.063)
+    ro51-n15-4m e05 spread 1.183 (best baseline 1.131)
+    ro51-n15-4m paper spread 1.389 (best baseline 1.131)
+    ro51-n4-16m paper peak 1247 (best baseline 1110)
+    ro51-n4-4m paper peak 1209 (best baseline 1110)
+    ro51-n4-4m paper spread 1.019 (best baseline 1.005)
+    ro51-n8-16m e05 spread 1.081 (best baseline 1.074)
+    ro51-n8-16m paper spread 1.13 (best baseline 1.074)
+    ro51-n8-4m e05 spread 1.111 (best baseline 1.004)
+    ro51-n8-4m paper spread 1.129 (best baseline 1.004)
+    stagger0 e05 q 101.7 (best baseline 0.9523)
+    stagger0 paper q 801.8 (best baseline 0.9523)
+    stagger0 paper peak 822.9 (best baseline 448.3)
+    stagger1234 e05 q 101.8 (best baseline 0.912)
+    stagger1234 paper q 801.7 (best baseline 0.912)
+    stagger1234 paper peak 822.9 (best baseline 439.9)
+    stagger300 e05 q 101.8 (best baseline 0.9556)
+    stagger300 paper q 801.7 (best baseline 0.9556)
+    stagger300 paper peak 810.4 (best baseline 456.7)
+    tor-join4 e05 cov 0.04508 (best baseline 0.03215)
+    tor-join4 e05 q 150 (best baseline 2.588)
+    tor-join4 e05 peak 937.6 (best baseline 410.6)
+    tor-join4 paper q 1199 (best baseline 2.588)
+    tor-join4 paper peak 3297 (best baseline 410.6)
+    tor-n16-16m e05 spread 1.298 (best baseline 1.073)
+    tor-n16-16m paper spread 1.17 (best baseline 1.073)
+    tor-n32-16m e05 spread 1.346 (best baseline 1.229)
+    tor-n32-16m paper spread 1.386 (best baseline 1.229)
+    tor-n64-16m e05 spread 1.662 (best baseline 1.081)
+    tor-n64-16m paper spread 1.691 (best baseline 1.081)
+    tor-n64-4m paper spread 1.48 (best baseline 1.317)
+    tor-rtt e05 q 101.6 (best baseline 1.126)
+    tor-rtt paper q 801.7 (best baseline 1.126)
+    tor-rtt paper peak 827 (best baseline 398.1)
+    tor-rtt4 e05 ratio 1.052 (best baseline 1.041)
+    tor-rtt4 e05 cov 0.05688 (best baseline 0.02953)
+    tor-rtt4 e05 q 149.2 (best baseline 2.468)
+    tor-rtt4 paper q 1201 (best baseline 2.468)
+    tor-rtt4 paper peak 1268 (best baseline 1194)
+## m23: 47 failures
+    join e05 q 101.8 (best baseline 0.9129)
+    join paper q 801.8 (best baseline 0.9129)
+    join paper peak 818.7 (best baseline 439.9)
+    rail3 e05 q 134.4 (best baseline 1.641)
+    rail3 paper q 1068 (best baseline 1.641)
+    rail3 paper peak 1097 (best baseline 783.5)
+    ro51-n15-16m e05 spread 1.246 (best baseline 1.063)
+    ro51-n15-16m paper spread 1.215 (best baseline 1.063)
+    ro51-n15-4m e05 spread 1.195 (best baseline 1.131)
+    ro51-n15-4m paper spread 1.327 (best baseline 1.131)
+    ro51-n4-16m paper peak 1238 (best baseline 1110)
+    ro51-n4-4m paper peak 1238 (best baseline 1110)
+    ro51-n4-4m paper spread 1.019 (best baseline 1.005)
+    ro51-n8-16m e05 spread 1.15 (best baseline 1.074)
+    ro51-n8-16m paper spread 1.122 (best baseline 1.074)
+    ro51-n8-4m e05 span 0.6923 (best baseline 0.685)
+    ro51-n8-4m e05 spread 1.148 (best baseline 1.004)
+    ro51-n8-4m paper spread 1.121 (best baseline 1.004)
+    stagger0 e05 q 101.8 (best baseline 0.9523)
+    stagger0 paper q 801.9 (best baseline 0.9523)
+    stagger0 paper peak 822.9 (best baseline 448.3)
+    stagger1234 e05 q 101.8 (best baseline 0.912)
+    stagger1234 paper q 801.8 (best baseline 0.912)
+    stagger1234 paper peak 843.7 (best baseline 439.9)
+    stagger300 e05 q 101.8 (best baseline 0.9556)
+    stagger300 paper q 801.8 (best baseline 0.9556)
+    stagger300 paper peak 839.5 (best baseline 456.7)
+    tor-join4 e05 cov 0.03871 (best baseline 0.03215)
+    tor-join4 e05 q 150 (best baseline 2.588)
+    tor-join4 e05 peak 985 (best baseline 410.6)
+    tor-join4 paper q 1199 (best baseline 2.588)
+    tor-join4 paper peak 3297 (best baseline 410.6)
+    tor-n16-16m e05 spread 1.237 (best baseline 1.073)
+    tor-n16-16m paper spread 1.189 (best baseline 1.073)
+    tor-n32-16m e05 spread 1.398 (best baseline 1.229)
+    tor-n32-16m paper spread 1.375 (best baseline 1.229)
+    tor-n64-16m e05 spread 1.641 (best baseline 1.081)
+    tor-n64-16m paper spread 1.589 (best baseline 1.081)
+    tor-n64-4m paper spread 1.557 (best baseline 1.317)
+    tor-rtt e05 q 101.6 (best baseline 1.126)
+    tor-rtt paper q 801.6 (best baseline 1.126)
+    tor-rtt paper peak 806.3 (best baseline 398.1)
+    tor-rtt4 e05 cov 0.0665 (best baseline 0.02953)
+    tor-rtt4 e05 q 149 (best baseline 2.468)
+    tor-rtt4 paper cov 0.03544 (best baseline 0.03002)
+    tor-rtt4 paper q 1196 (best baseline 2.468)
+    tor-rtt4 paper peak 1268 (best baseline 1194)
+## m26: 40 failures
+    join e05 q 101.8 (best baseline 0.9129)
+    join paper q 105.8 (best baseline 0.9129)
+    rail3 e05 q 134.4 (best baseline 1.641)
+    rail3 paper q 139.8 (best baseline 1.641)
+    ro51-n15-16m e05 spread 1.246 (best baseline 1.063)
+    ro51-n15-16m paper spread 1.195 (best baseline 1.063)
+    ro51-n15-4m e05 spread 1.195 (best baseline 1.131)
+    ro51-n15-4m paper spread 1.258 (best baseline 1.131)
+    ro51-n4-4m paper spread 1.014 (best baseline 1.005)
+    ro51-n8-16m e05 spread 1.15 (best baseline 1.074)
+    ro51-n8-16m paper spread 1.138 (best baseline 1.074)
+    ro51-n8-4m e05 span 0.6923 (best baseline 0.685)
+    ro51-n8-4m e05 spread 1.148 (best baseline 1.004)
+    ro51-n8-4m paper span 0.6936 (best baseline 0.685)
+    ro51-n8-4m paper spread 1.216 (best baseline 1.004)
+    stagger0 e05 q 101.8 (best baseline 0.9523)
+    stagger0 paper q 105.8 (best baseline 0.9523)
+    stagger1234 e05 q 101.8 (best baseline 0.912)
+    stagger1234 paper q 105.8 (best baseline 0.912)
+    stagger300 e05 q 101.8 (best baseline 0.9556)
+    stagger300 paper q 105.8 (best baseline 0.9556)
+    tor-join4 e05 cov 0.03871 (best baseline 0.03215)
+    tor-join4 e05 q 150 (best baseline 2.588)
+    tor-join4 e05 peak 985 (best baseline 410.6)
+    tor-join4 paper cov 0.05826 (best baseline 0.03726)
+    tor-join4 paper q 156.3 (best baseline 2.588)
+    tor-join4 paper peak 910.2 (best baseline 410.6)
+    tor-n16-16m e05 spread 1.237 (best baseline 1.073)
+    tor-n16-16m paper spread 1.242 (best baseline 1.073)
+    tor-n32-16m e05 spread 1.398 (best baseline 1.229)
+    tor-n32-16m paper spread 1.563 (best baseline 1.229)
+    tor-n64-16m e05 spread 1.641 (best baseline 1.081)
+    tor-n64-16m paper spread 1.739 (best baseline 1.081)
+    tor-n64-4m paper spread 1.72 (best baseline 1.317)
+    tor-rtt e05 q 101.6 (best baseline 1.126)
+    tor-rtt paper q 105.7 (best baseline 1.126)
+    tor-rtt4 e05 cov 0.0665 (best baseline 0.02953)
+    tor-rtt4 e05 q 149 (best baseline 2.468)
+    tor-rtt4 paper cov 0.06038 (best baseline 0.03002)
+    tor-rtt4 paper q 155.4 (best baseline 2.468)
+## m27: 36 failures
+    join e05 q 103.8 (best baseline 0.9129)
+    join paper q 107.9 (best baseline 0.9129)
+    rail3 e05 q 138.1 (best baseline 1.641)
+    rail3 paper ratio 1.114 (best baseline 1.074)
+    rail3 paper q 143.8 (best baseline 1.641)
+    ro51-n15-16m e05 spread 1.31 (best baseline 1.063)
+    ro51-n15-16m paper spread 1.091 (best baseline 1.063)
+    ro51-n15-4m e05 spread 1.333 (best baseline 1.131)
+    ro51-n15-4m paper spread 1.19 (best baseline 1.131)
+    ro51-n4-4m e05 spread 1.011 (best baseline 1.005)
+    ro51-n4-4m paper span 0.3498 (best baseline 0.3445)
+    ro51-n4-4m paper spread 1.034 (best baseline 1.005)
+    ro51-n8-16m e05 spread 1.104 (best baseline 1.074)
+    ro51-n8-16m paper spread 1.135 (best baseline 1.074)
+    ro51-n8-4m e05 span 0.6913 (best baseline 0.685)
+    ro51-n8-4m e05 spread 1.162 (best baseline 1.004)
+    ro51-n8-4m paper span 0.6985 (best baseline 0.685)
+    ro51-n8-4m paper spread 1.162 (best baseline 1.004)
+    stagger0 e05 q 103.8 (best baseline 0.9523)
+    stagger0 paper q 107.9 (best baseline 0.9523)
+    stagger1234 e05 q 103.8 (best baseline 0.912)
+    stagger1234 paper q 107.9 (best baseline 0.912)
+    stagger300 e05 q 103.8 (best baseline 0.9556)
+    stagger300 paper q 107.9 (best baseline 0.9556)
+    tor-join4 e05 cov 0.04877 (best baseline 0.03215)
+    tor-join4 e05 q 155.9 (best baseline 2.588)
+    tor-join4 e05 peak 1044 (best baseline 410.6)
+    tor-join4 paper q 163.2 (best baseline 2.588)
+    tor-join4 paper peak 893.5 (best baseline 410.6)
+    tor-n16-16m e05 spread 1.229 (best baseline 1.073)
+    tor-n16-16m paper spread 1.13 (best baseline 1.073)
+    tor-rtt e05 q 104.1 (best baseline 1.126)
+    tor-rtt paper q 108.2 (best baseline 1.126)
+    tor-rtt4 e05 cov 0.06864 (best baseline 0.02953)
+    tor-rtt4 e05 q 155.4 (best baseline 2.468)
+    tor-rtt4 paper q 163 (best baseline 2.468)
+## m28: 36 failures
+    join e05 q 103.8 (best baseline 0.9129)
+    join paper q 107.9 (best baseline 0.9129)
+    rail3 e05 q 138 (best baseline 1.641)
+    rail3 paper ratio 1.114 (best baseline 1.074)
+    rail3 paper q 144.3 (best baseline 1.641)
+    ro51-n15-16m e05 spread 1.177 (best baseline 1.063)
+    ro51-n15-16m paper spread 1.097 (best baseline 1.063)
+    ro51-n15-4m e05 spread 1.331 (best baseline 1.131)
+    ro51-n15-4m paper spread 1.22 (best baseline 1.131)
+    ro51-n4-4m e05 span 0.3485 (best baseline 0.3445)
+    ro51-n4-4m e05 spread 1.056 (best baseline 1.005)
+    ro51-n4-4m paper span 0.347 (best baseline 0.3445)
+    ro51-n4-4m paper spread 1.027 (best baseline 1.005)
+    ro51-n8-16m e05 spread 1.17 (best baseline 1.074)
+    ro51-n8-16m paper spread 1.213 (best baseline 1.074)
+    ro51-n8-4m e05 span 0.6926 (best baseline 0.685)
+    ro51-n8-4m e05 spread 1.052 (best baseline 1.004)
+    ro51-n8-4m paper spread 1.143 (best baseline 1.004)
+    stagger0 e05 q 103.8 (best baseline 0.9523)
+    stagger0 paper q 107.9 (best baseline 0.9523)
+    stagger1234 e05 q 103.8 (best baseline 0.912)
+    stagger1234 paper q 107.9 (best baseline 0.912)
+    stagger300 e05 q 103.8 (best baseline 0.9556)
+    stagger300 paper q 107.9 (best baseline 0.9556)
+    tor-join4 e05 cov 0.03377 (best baseline 0.03215)
+    tor-join4 e05 q 157 (best baseline 2.588)
+    tor-join4 e05 peak 1195 (best baseline 410.6)
+    tor-join4 paper q 162.5 (best baseline 2.588)
+    tor-join4 paper peak 947.6 (best baseline 410.6)
+    tor-n16-16m e05 spread 1.203 (best baseline 1.073)
+    tor-n16-16m paper spread 1.122 (best baseline 1.073)
+    tor-rtt e05 q 104.1 (best baseline 1.126)
+    tor-rtt paper q 108.2 (best baseline 1.126)
+    tor-rtt4 e05 cov 0.0368 (best baseline 0.02953)
+    tor-rtt4 e05 q 156.6 (best baseline 2.468)
+    tor-rtt4 paper q 163 (best baseline 2.468)

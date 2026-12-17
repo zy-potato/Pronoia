@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-rev/rev2-dcqcn-e05/s2",
+ "exp_id": "rc1-pronoia-rev",
+ "case": "rev2-dcqcn-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5918989,
+ "pfc_pauses": 0,
+ "cnps": 159,
+ "peak_qlen_bytes": 828084,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

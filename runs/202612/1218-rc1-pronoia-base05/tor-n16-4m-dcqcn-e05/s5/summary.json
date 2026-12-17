@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/tor-n16-4m-dcqcn-e05/s5",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "tor-n16-4m-dcqcn-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 2237642,
+ "pfc_pauses": 131,
+ "cnps": 12977,
+ "peak_qlen_bytes": 13510036,
+ "links": {
+  "switches": 10,
+  "max_over_mean_max": 2.2363006565816907,
+  "max_over_mean_mean": 1.9729282601446774
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 2237642,
+ "makespan_over_ideal": 1.6555918607612414,
+ "ideal_wire_ns": 1369998.2000000002
+}

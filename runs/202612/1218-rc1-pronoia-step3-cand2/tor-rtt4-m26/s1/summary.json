@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand2/tor-rtt4-m26/s1",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-rtt4-m26",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 10925258,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 211956,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.000427428710997,
+  "max_over_mean_mean": 1.000427428710997
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/tor-n64-16m-timely-e05/s1",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "tor-n64-16m-timely-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 22628779,
+ "pfc_pauses": 14198,
+ "cnps": 248840,
+ "peak_qlen_bytes": 26340728,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.973761324334263,
+  "max_over_mean_mean": 3.796187651641855
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 22628779,
+ "makespan_over_ideal": 1.0531175372148538,
+ "ideal_wire_ns": 21797077.759999998
+}

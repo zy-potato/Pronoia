@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/tor-join4-timely/s5",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "tor-join4-timely",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 12553539,
+ "pfc_pauses": 1,
+ "cnps": 1978,
+ "peak_qlen_bytes": 6445956,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.5001274217119476,
+  "max_over_mean_mean": 1.5001274217119476
+ }
+}

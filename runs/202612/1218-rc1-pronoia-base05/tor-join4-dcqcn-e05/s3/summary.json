@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/tor-join4-dcqcn-e05/s3",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "tor-join4-dcqcn-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 14517691,
+ "pfc_pauses": 0,
+ "cnps": 1544,
+ "peak_qlen_bytes": 1132404,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.9714923277264704,
+  "max_over_mean_mean": 1.4858453656702344
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/tor-rtt4-timely/s2",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "tor-rtt4-timely",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 12635110,
+ "pfc_pauses": 155,
+ "cnps": 6720,
+ "peak_qlen_bytes": 11117300,
+ "links": {
+  "switches": 3,
+  "max_over_mean_max": 1.9999633737025917,
+  "max_over_mean_mean": 1.823622580064851
+ }
+}

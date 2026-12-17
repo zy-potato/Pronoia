@@ -1,0 +1,425 @@
+{
+  "exp_id": "rc1-pronoia-step3",
+  "run_id": "202612/1218-rc1-pronoia-step3-ref2628/stagger0-m27/s1",
+  "case": "stagger0-m27",
+  "repeat": 1,
+  "seed": 1,
+  "tag": "ref2628",
+  "status": "finished",
+  "started": "2026-12-18T03:10:29",
+  "host": "zy-research",
+  "command": [
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "2",
+    "-w",
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/workloads/generated/s5/idle_128g/workload.txt",
+    "-n",
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/topo/s1/T-RO51_128g",
+    "-c",
+    "/home/zy/research/projects/SimAI-Pronoia/Pronoia/runs/202612/1218-rc1-pronoia-step3-ref2628/stagger0-m27/s1/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/runs/202612/1218-rc1-pronoia-step3-ref2628/stagger0-m27/s1/raw",
+  "timeout_s": 1800,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "888f941173799d48745063a94c69ba20097380f2",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "6bb42f982260f15c789fdba801862141914a8e2f",
+      "dirty": true,
+      "changes": [
+        " M astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h",
+        " M ns-3-alibabacloud"
+      ]
+    },
+    "ns3": {
+      "commit": "8ec46837ae1046a6d97b38df83839a7d82bb8346",
+      "dirty": true,
+      "changes": [
+        " M simulation/src/point-to-point/model/rdma-hw.cc",
+        " M simulation/src/point-to-point/model/rdma-hw.h"
+      ]
+    },
+    "simccl": {
+      "commit": "c5a553894a73f7553b8edb104f950abb3ba15d69",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "4f625be0f27e98bb4e600d81c5968b8db0af74629857e1a0ea5e41947e170b46",
+  "topology_sha256": "086f9804b05a332c8047d3f9957c07ca6822f4bc060cebde4a84358cf7dcac59",
+  "workload_sha256": "e0ec9e3bddd386e820f28338c97901ee2c9c6921559a13067020d2948bf7702d",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+  "flow_file_sha256": "37a5312bda2fab3b22495406d1c88ec8ec759ec22ccf55b453b7a81be33dd9ee",
+  "sport_plan": null,
+  "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": "a7620f74c519e64e5258ad490663eb7fc96442a7be2881ba156db48949463add",
+  "conf_inputs_sha256": {
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf": "6c045c122ad2c7857b216f87a3176632dbc308ff917a4b27b70e5819e9d668b8"
+  },
+  "spec": {
+    "id": "rc1-pronoia-step3",
+    "conf_template": "configs/base.conf",
+    "repeats": 1,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "workload": "workloads/generated/s5/idle_128g/workload.txt",
+    "threads": 2,
+    "timeout_s": 1800,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 100000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 10,
+      "QP_MON_INTERVAL": 10
+    },
+    "cases": [
+      {
+        "name": "tor-n16-4m-m26",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "ro51-n4-4m-m26",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "stagger0-m26",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-join4-m26",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/tor-join4.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-n16-4m-m26-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "ro51-n4-4m-m26-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "stagger0-m26-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-join4-m26-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/tor-join4.txt",
+        "conf": {
+          "PRONOIA_FAIR": 26,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-n16-4m-m27",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "ro51-n4-4m-m27",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "stagger0-m27",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-join4-m27",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/tor-join4.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-n16-4m-m27-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "ro51-n4-4m-m27-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "stagger0-m27-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-join4-m27-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/tor-join4.txt",
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-n16-4m-m28",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "ro51-n4-4m-m28",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "stagger0-m28",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-join4-m28",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/tor-join4.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-n16-4m-m28-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "ro51-n4-4m-m28-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "stagger0-m28-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      },
+      {
+        "name": "tor-join4-m28-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/tor-join4.txt",
+        "conf": {
+          "PRONOIA_FAIR": 28,
+          "PRONOIA_TRACE": 2
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "stagger0-m27",
+    "conf_files": [
+      "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+    ],
+    "topology": "topo/s1/T-RO51_128g",
+    "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/stagger0.txt",
+    "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-step3/../rc1-pronoia-fair/flows/coflow-pair.txt",
+    "conf": {
+      "PRONOIA_FAIR": 27,
+      "PRONOIA_TRACE": 2
+    }
+  },
+  "returncode": 0,
+  "wall_s": 1.1,
+  "ended": "2026-12-18T03:10:34",
+  "notes": [],
+  "outputs": {
+    "coflows.txt": 8,
+    "fct.txt": 112,
+    "flow.txt": 67,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 75132,
+    "monitor/cnp.csv": 49,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 215,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 8364,
+    "monitor/rate.csv": 48790,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "pronoia_acks.txt": 3152024,
+    "pronoia_trace.txt": 221305,
+    "send.txt": 0,
+    "stdout.log": 3594,
+    "trace.txt": 2
+  }
+}

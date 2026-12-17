@@ -12,7 +12,8 @@ Shared-bottleneck cases (stagger*, rtt*, join*: two or more long flows), through
            (a metric threshold, not a control-law constant); "none" when that never holds
 Stability (second half of the window): rate CoV = coefficient of variation of each sender's 10 us rate (mean over
 senders); q KB, q sd = time-weighted mean and standard deviation of the busiest port's queue.
-Incast cases (ro51-n4-4m, tor-n16-4m, tor-n64-4m): makespan / ideal and peak queue from summary.json
+Incast cases (ro51-n4-4m, tor-n16-4m, tor-n64-4m): makespan in ms (ideal: line-rate bound with 56-byte headers)
+and peak queue from summary.json
 (simai/analysis/rc1_pronoia.py, S5 definitions), slowest / fastest FCT from fct.txt.
 Per case: mean, 95% CI half-width (t distribution), P50 and max over the SEEDs (5 SEEDs: P99 = max).
 """
@@ -119,7 +120,7 @@ def is_incast(case):
 def incast(run):
     s = json.loads((run / "summary.json").read_text())
     fct = [f["fct"] for f in flows(run)]
-    return dict(cct=s["makespan_over_ideal"], peak_q_kb=s["peak_qlen_bytes"] / 1e3, pfc=s["pfc_pauses"],
+    return dict(cct=s["makespan_ns"] / 1e6, ideal=s["ideal_wire_ns"] / 1e6, peak_q_kb=s["peak_qlen_bytes"] / 1e3, pfc=s["pfc_pauses"],
                 spread=max(fct) / min(fct))
 
 
@@ -160,11 +161,11 @@ def main():
               f"{statistics.fmean(x['peak_q_kb'] for x in r):10.0f} {sum(x['pfc'] for x in r):4d} "
               f"{statistics.fmean(x['rate_cov'] for x in r):8.4f} {statistics.fmean(x['q_mean_kb'] for x in r):8.0f} "
               f"{statistics.fmean(x['q_sd_kb'] for x in r):7.0f}")
-    print("== incast (S5 flow files, 4 MiB per flow): makespan / ideal, peak queue, slowest/fastest FCT")
-    print(f"{'case':24} {'n':>2} {'makespan/ideal':>36} {'peak q KB':>40} {'FCT max/min':>36} {'PFC':>4}")
+    print("== incast (S5 flow files): makespan ms (ideal with headers), peak queue, slowest/fastest FCT")
+    print(f"{'case':24} {'n':>2} {'makespan ms':>36} {'peak q KB':>40} {'FCT max/min':>36} {'PFC':>4}")
     for case in sorted(c for c in rows if is_incast(c)):
         r = rows[case]
-        print(f"{case:24} {len(r):2d} {fmt([x['cct'] for x in r], '{:.4f}'):>36} {fmt([x['peak_q_kb'] for x in r], '{:.0f}'):>40} "
+        print(f"{case:24} {len(r):2d} {fmt([x['cct'] for x in r], '{:.4f}'):>36} (ideal {r[0]['ideal']:.4f}) {fmt([x['peak_q_kb'] for x in r], '{:.0f}'):>40} "
               f"{fmt([x['spread'] for x in r]):>36} {sum(x['pfc'] for x in r):4d}")
 
 

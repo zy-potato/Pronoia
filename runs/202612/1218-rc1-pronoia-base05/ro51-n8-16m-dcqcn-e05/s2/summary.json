@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/ro51-n8-16m-dcqcn-e05/s2",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "ro51-n8-16m-dcqcn-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 3792982,
+ "pfc_pauses": 0,
+ "cnps": 3589,
+ "peak_qlen_bytes": 4600132,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 8,
+ "size_bytes": 16777216,
+ "makespan_ns": 3792982,
+ "makespan_over_ideal": 1.408576748285628,
+ "ideal_wire_ns": 2727182.64
+}

@@ -25,11 +25,17 @@ INF = float("inf")
 class Pronoia:
     W_RTT, N_MIN, A, G = 0.5, 3, 0.001, 1 / 16
 
-    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9, fair=0):
+    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9, fair=0, net_rtt=None):
         self.C = C                                  # bit/s, the receiver NIC rate (the bottleneck the prior refers to)
         self.rtt0 = rtt0                            # ns
         self.W = self.W_RTT * rtt0                  # ns, shortest batch
-        self.D = k_min * 8e9 / C                    # ns, target queueing delay = K_min / C
+        self.K = k_min * 8e9 / C                    # ns, queueing delay at which marking starts = K_min / C
+        self.D = self.K                             # ns, target queueing delay = K_min / C
+        # step-3 candidates (23-28) as combinations: E empty-queue probe (23-28), H slope extrapolated no further than its
+        # span (24, 25, 28), K target at most half the network's base BDP (25-28), A the a C term on every update (27, 28)
+        self.H, self.Kc, self.Ac = fair in (24, 25, 28), fair >= 25, fair >= 27
+        if self.Kc and net_rtt:                  # 25: at most half the network's base BDP (OSCAR NSDI'26 4, A.2:
+            self.D = min(self.D, 0.5 * net_rtt)     # D_target = 1.5 RTT_base), whatever K_min is (net_rtt: SimAI maxRtt)
         self.D_max = k_max * 8e9 / C                # ns, queueing delay at which marking reaches P_max
         self.p_max = p_max
         self.pkt = mtu * 8e9 / C                    # ns, one packet (on the wire, headers included) at line rate
@@ -43,6 +49,11 @@ class Pronoia:
         #      larger of that queue and the target, T - d + max(target, queue)
         #   21: 17 with the slope beyond one packet for that queue and the share point on the band (one packet, D]
         #   22: 21 with the gain also over the lag now - x2 (SimAI PRONOIA_FAIR 22)
+        #   23 (step 3): 22, and an empty queue (d <= one packet, as in the law) shows no share: probe to D over the
+        #      loop at D, u = 1 + (D - d) / (T - d + D) (the time scale of 13)
+        #   24: 23 with the slope extrapolated no further than the span it was measured over, min(now - x2, x2 - x1)
+        #   25: 24 with D at most half the network's base BDP (OSCAR's target), whatever K_min is
+        #   26: 23 with that D (no 24);  27: 26 with the a C term on every update (OSCAR);  28: 27 with 24
         self.fair = fair
 
     # ------------------------------------------------------------------ start
@@ -92,7 +103,7 @@ class Pronoia:
         Reverse-path delay brings no marks, so delay above this cap is not counted as queue."""
         self.p_hat += self.G * (f - self.p_hat)
         p = 1.0 if f >= self.p_max else max(f, self.p_hat)
-        return INF if p >= self.p_max else self.D + p / self.p_max * (self.D_max - self.D)
+        return INF if p >= self.p_max else self.K + p / self.p_max * (self.D_max - self.K)
 
     def _update(self, now):
         (x1, y1, _), (x2, y2) = self.first, self.last
@@ -126,12 +137,15 @@ class Pronoia:
                     dy = d - y1                                 # 21, 22: only the part beyond one packet is a measured slope
                     dy = max(0.0, dy - self.pkt) if dy > 0 else min(0.0, dy + self.pkt)
                     slope = max(1.0 + dy / (x2 - x1), r / self.C) - 1
-                dq = max(0.0, d + slope * (now - x2))           # the queue the new rate meets (slope over the ACK's way back)
+                horizon = min(now - x2, x2 - x1) if self.H else now - x2   # 24: no further than measured
+                dq = max(0.0, d + slope * horizon)              # the queue the new rate meets (slope over the ACK's way back)
                 Dt = Di if dq <= self.D else self.D
                 H = T - d + max(Dt, dq)                         # the loop at the larger of queue and target (> 0)
-                if self.fair == 22:
+                if self.fair >= 22:
                     H += now - x2                               # the other flows' updates since x2 are not seen yet
                 u = 1.0 + (Dt - dq) / H
+                if self.fair >= 23 and d <= self.pkt:           # empty queue: no share to read; probe to D (loop at D)
+                    u = 1.0 + (self.D - d) / (T - d + self.D)
         if self.fair == 1:
             if self.r_bar is None:
                 self.r_bar, self.rho_bar = r, rho
@@ -140,16 +154,17 @@ class Pronoia:
                 self.rho_bar += self.G * (rho - self.rho_bar)
         # 3. rate: my share r / rho of the arrivals, scaled to the target load u C
         ai = self.A * self.C * min(now - self.t_upd, T) / (self.rtt0 + self.W)   # a C per loop, common to all flows
-        if self.fair >= 12:
+        if self.fair >= 12 and not self.Ac:
             ai = 0.0                                            # the share point equalizes
         R = u * r / rho
         if u >= max(1.0, rho):                                  # increase step: never lower, plus a common a C per loop
             R = max(self.R, R) + ai
         elif self.fair == 1:
             R = u * self.r_bar / self.rho_bar
-        elif self.fair == 2:
+        elif self.fair == 2 or self.Ac:
             R += ai
         self.R = min(self.C, max(self.r_min, R))           # r_min: the NIC's minimum rate (SimAI MIN_RATE)
+        self.decided = {"d": d, "r": r, "rho": rho, "u": u, "R": self.R}   # for simai/tests/ref_vs_trace.py
         self.t_upd, self.b0 = now, x2
         self._new_batch()
         return self.R

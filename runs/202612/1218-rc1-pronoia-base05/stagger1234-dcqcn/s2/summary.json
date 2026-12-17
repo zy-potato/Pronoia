@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/stagger1234-dcqcn/s2",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "stagger1234-dcqcn",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 6096310,
+ "pfc_pauses": 0,
+ "cnps": 291,
+ "peak_qlen_bytes": 2791604,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

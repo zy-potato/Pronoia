@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand1/tor-n32-16m-law-e05/s3",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-n32-16m-law-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 10927410,
+ "pfc_pauses": 0,
+ "cnps": 602,
+ "peak_qlen_bytes": 519500,
+ "links": {
+  "switches": 16,
+  "max_over_mean_max": 2.9573055028463,
+  "max_over_mean_mean": 2.2238044054985937
+ },
+ "n": 32,
+ "size_bytes": 16777216,
+ "makespan_ns": 10927410,
+ "makespan_over_ideal": 1.0165030742617764,
+ "ideal_wire_ns": 10902373.12
+}

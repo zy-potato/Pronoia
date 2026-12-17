@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-rev/rev4-timely/s4",
+ "exp_id": "rc1-pronoia-rev",
+ "case": "rev4-timely",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 12719432,
+ "pfc_pauses": 6,
+ "cnps": 4484,
+ "peak_qlen_bytes": 12671288,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

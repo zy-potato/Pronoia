@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-base05/join-dcqcn-e05/s1",
+ "exp_id": "rc1-pronoia-base05",
+ "case": "join-dcqcn-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 6685632,
+ "pfc_pauses": 0,
+ "cnps": 303,
+ "peak_qlen_bytes": 775676,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

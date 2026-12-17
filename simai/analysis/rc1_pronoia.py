@@ -16,6 +16,13 @@ import argparse, collections, csv, hashlib, json, os, sys
 from pathlib import Path
 
 KEYS = ("end_ns", "pfc_pauses", "cnps", "peak_qlen_bytes")
+PAYLOAD, HDR = 4096, 60   # payload (base.conf) and on-wire header of a Pronoia/TIMELY data packet: PPP 14 + IPv4 20 + UDP 8
+# + SeqTs 18 (seq 8, pg 2, INT ts 8); DCQCN packets carry 52 B (no INT), HPCC 94 B (5-hop INT); one bound for all CCs
+
+
+def wire(size):
+    """bytes on the wire for a message of size payload bytes"""
+    return size + -(-size // PAYLOAD) * HDR
 
 
 def load_s5(e2e):
@@ -34,8 +41,9 @@ def metrics(run):
         n, size = len(fct), int(fct[0][4])
         single = sum(int(x[7]) for x in fct) / n               # base FCT of one flow alone
         ideal = single + (n - 1) * size * 8 / s5.LINE_BPS * 1e9
+        ideal_wire = single + (n - 1) * wire(size) * 8 / s5.LINE_BPS * 1e9   # line-rate bound with headers
         span = max(int(x[5]) + int(x[6]) for x in fct) - min(int(x[5]) for x in fct)
-        out.update(n=n, size_bytes=size, makespan_ns=span, makespan_over_ideal=span / ideal)
+        out.update(n=n, size_bytes=size, makespan_ns=span, makespan_over_ideal=span / ideal, ideal_wire_ns=ideal_wire)
     return out
 
 
@@ -45,7 +53,7 @@ def row(m):
         return head
     tail = f"  PFC {m.get('pfc_pauses'):7d}  peakQ {m.get('peak_qlen_bytes', 0) / 1e6:6.2f} MB  CNP {m.get('cnps')}"
     if "makespan_over_ideal" in m:
-        return head + f"  makespan/ideal {m['makespan_over_ideal']:.3f}" + tail
+        return head + f"  makespan {m['makespan_ns'] / 1e6:.4f} ms (ideal {m['ideal_wire_ns'] / 1e6:.4f})" + tail
     if "train_end_ns" in m:
         ex = sum(v["exposed_us"] for v in m.get("collectives_by_column", {}).values())
         return head + f"  window {m['train_end_ns'] / 1e6:8.3f} ms  exposed comm {ex / 1e3:7.3f} ms" + tail
