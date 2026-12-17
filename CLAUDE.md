@@ -40,11 +40,12 @@ cd microsim && python3 exp_d.py D1          # 微模型取舍实验；python3 ch
 
 ```
 ~/SimAI/network-sim        课题主环境：只读（对照基线结果、复制推理流），不打补丁、不跑 Pronoia
-~/SimAI-Pronoia/Pronoia    本仓库（在这里启动 Claude Code：claude --add-dir ../network-sim）
+~/SimAI-Pronoia/CLAUDE.md  一行 @Pronoia/CLAUDE.md：在 ~/SimAI-Pronoia 启动时自动加载本文件
+~/SimAI-Pronoia/Pronoia    本仓库
 ~/SimAI-Pronoia/network-sim  SimAI-E2E 的独立克隆（提交与已验证的一致，push 已禁用），只给 Pronoia 打补丁、编译、跑实验
 ```
 
-`deploy/` 的脚本省略检出参数时默认用 `../network-sim`。不要整目录复制主环境：`bin/SimAI_simulator`、RUNPATH、CMake 缓存都是绝对路径，会调用到主环境的二进制。推敲期什么都不并入 SimAI 仓库；算法定型、并入课题主线要等用户明确决定（`docs/deploy.md` 第 7 节）。
+启动：`cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`（主环境只读）。`deploy/` 的脚本省略检出参数时默认用 Pronoia 旁边的 `network-sim`，在哪个目录调用都一样。不要整目录复制主环境：`bin/SimAI_simulator`、RUNPATH、CMake 缓存都是绝对路径，会调用到主环境的二进制。推敲期什么都不并入 SimAI 仓库；算法定型、并入课题主线要等用户明确决定（`docs/deploy.md` 第 7 节）。
 
 ## 会话结束前
 

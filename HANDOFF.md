@@ -15,6 +15,7 @@
 
 - `~/SimAI/network-sim`：课题主环境，Pronoia 推敲期只读。
 - `~/SimAI-Pronoia/Pronoia`：本仓库；`~/SimAI-Pronoia/network-sim`：SimAI-E2E 独立克隆（提交对齐、push 禁用），只给 Pronoia 用。
+- 启动：`cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`；`~/SimAI-Pronoia/CLAUDE.md` 引用本仓库的 CLAUDE.md。
 
 ## 下一步（现场 Claude 从这里开始）
 

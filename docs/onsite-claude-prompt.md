@@ -1,9 +1,30 @@
 # 现场 Claude 任务提示词：审阅 Pronoia、部署补丁、跑通实验
 
-> 用法：先按 `docs/deploy.md` 第 0 节在 Ubuntu 上建好推敲环境 `~/SimAI-Pronoia/{Pronoia, network-sim}`，然后
-> `cd ~/SimAI-Pronoia/Pronoia && claude --add-dir ../network-sim`，把下面"提示词正文"整段发给它。
-> 也可以只建 `~/SimAI-Pronoia`、克隆好 Pronoia，把第 0 节的其余准备交给它做（提示词阶段 0 已包含）。
-> 本仓库的 `CLAUDE.md` 会自动加载（硬规则），`HANDOFF.md` 记录进度；会话中断后，新会话读这两个文件即可接上。
+> **第一次启动**（在 Ubuntu 上，什么都不用提前准备，只要本仓库已推送到 GitHub）：
+>
+> ```bash
+> mkdir -p ~/SimAI-Pronoia && cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim
+> ```
+>
+> 然后发给它下面这段"启动提示词"。它会自己克隆本仓库、读规则、建环境，再按"提示词正文"往下做。
+>
+> **以后每次启动**：`cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`。第一次会话会生成 `~/SimAI-Pronoia/CLAUDE.md`，以后自动加载本仓库的规则；新会话读 `Pronoia/HANDOFF.md` 即可接上进度，不用再发提示词。
+
+## 启动提示词（第一次，整段发送）
+
+```
+你现在在 ~/SimAI-Pronoia（空文件夹）。这里是我的 RC1 拥塞控制算法 Pronoia 的推敲环境；我的课题主环境是 ~/SimAI/network-sim，对你只读。
+1. 克隆算法仓库：git clone https://github.com/zy-potato/Pronoia.git Pronoia
+2. 在 ~/SimAI-Pronoia 新建 CLAUDE.md，内容两行：
+   @Pronoia/CLAUDE.md
+   每次会话先读 Pronoia/HANDOFF.md；Pronoia 仓库里的路径以 ~/SimAI-Pronoia/Pronoia 为准。
+3. 依次读 Pronoia/CLAUDE.md、Pronoia/HANDOFF.md、Pronoia/docs/onsite-claude-prompt.md，把其中"提示词正文"当作你的任务，从阶段 0 开始执行（按 Pronoia/docs/deploy.md 第 0 节建立 ~/SimAI-Pronoia/network-sim）。
+4. 每个阶段结束向我汇报；遇到标【停】的地方停下等我。
+```
+
+---
+
+以下"提示词正文"由启动提示词引导它读取；也可以在已建好的环境里直接整段发送。
 
 ---
 
@@ -69,6 +90,7 @@ SimAI-E2E `CLAUDE.md` 的其余规则**照样遵守**：内存上限、先验证
 **阶段 0　环境准备与清点**
 
 - 若 `~/SimAI-Pronoia/network-sim` 还不存在，按 `docs/deploy.md` 第 0 节建立：独立克隆、对齐提交、禁用 push、从主环境复制 in-mb2 推理流并按 `SHA256SUMS` 校验。每一步的输出给我看。
+- 若 `~/SimAI-Pronoia/CLAUDE.md` 还不存在，按启动提示词第 2 步建立。
 - 汇报推敲检出中四个仓库各自的提交、是否干净；主环境的提交（只读查看）；编译器版本；可用内存与磁盘；`systemd-run --user` 能否用；`python3 -c "import yaml"` 能否用。
 - 汇报 p0-s5 基线批次（`SimAI-runs/*/*-p0-s5-{incast,train,infer}`）是否都在，这是对照组。
 

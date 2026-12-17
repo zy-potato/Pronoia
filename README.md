@@ -19,7 +19,7 @@
 
 ## 在你的机器上部署与验证
 
-详见 [docs/deploy.md](docs/deploy.md)。交给实验机上的 Claude Code 去做时，用 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md) 作为任务提示词（在 `~/SimAI-Pronoia/Pronoia` 中启动：`claude --add-dir ../network-sim`）；本仓库的 [CLAUDE.md](CLAUDE.md) 是它每次会话自动加载的硬规则，[HANDOFF.md](HANDOFF.md) 记录进度。
+详见 [docs/deploy.md](docs/deploy.md)。交给实验机上的 Claude Code 去做时，用 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md) 作为任务提示词（第一次：`mkdir -p ~/SimAI-Pronoia && cd ~/SimAI-Pronoia && claude --add-dir ~/SimAI/network-sim`，再发提示词文件开头的"启动提示词"，它会自己克隆本仓库、建环境）；本仓库的 [CLAUDE.md](CLAUDE.md) 是它每次会话自动加载的硬规则，[HANDOFF.md](HANDOFF.md) 记录进度。
 
 ```bash
 # 推敲环境：~/SimAI-Pronoia/{Pronoia, network-sim}，与课题主环境 ~/SimAI 分开（准备步骤见 docs/deploy.md 第 0 节）
