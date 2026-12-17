@@ -24,7 +24,8 @@
                               只在 SimAI/ 与 ns-3 工作区打补丁（deploy.sh），永不提交
 ```
 
-- 启动：`cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim`。
+- 启动：用户通过 Remote（claude.ai 远程会话）工作，新会话的工作目录是 `~/research/projects/network-sim`，**不会自动加载本仓库的 CLAUDE.md**。所以每个新会话第一步读 `SimAI-Pronoia/Pronoia/CLAUDE.md` 与本文件，之后一律用绝对路径操作 `~/research/projects/SimAI-Pronoia/`（Bash 的 cwd 每次会回到 network-sim）。在本机终端也可以 `cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim`，效果相同。
+- **换会话**：每完成 1–2 个阶段，更新本文件、提交推送后，Claude 给用户一段"新会话提示词"（第 8 节模板），用户在 Remote 新建会话时整段发送。
 - Claude 的自动记忆：`~/.claude/projects/-home-zy-research-projects-SimAI-Pronoia/memory` 是指向主环境记忆目录的符号链接，两处启动共用同一份记忆。
 - git：由 Claude 执行（用户 2026-12-17 授权），见 CLAUDE.md 规则 2。
 
@@ -92,3 +93,17 @@
 | 2026-12-17 | 本机 | 阶段 0：建 `~/research/projects/SimAI-Pronoia`（克隆、push 禁用、S5 推理流 48/48 校验）、清点；文档路径改为实际路径，推敲检出改用最新提交；git 改由 Claude 执行；加参考文献与绘图规则；写阶段 0–9 计划 |
 | 2026-12-17 | 本机 | 阶段 1：独立审阅（`reports/2026-12-17-onsite-review.md`）；新增 `microsim/review_checks.py`（驱动参考实现，每流 RTT、多跳）；按原文核对 OSCAR/DCTCP/DCQCN/Varys；发现公平收敛问题与多跳压低；修正设计概述 3 处 |
 | 2026-12-17 | 本机 | 阶段 2：补丁审阅；F1–F3；两次完整编译与 `check.sh --infer` 全部通过；阶段计划按用户决定调整 |
+
+## 8. 新会话提示词（模板；换会话时 Claude 按当前进度填好发给用户）
+
+```
+这是 Pronoia（RC1 拥塞控制）推敲工作的接力会话。工作区在 ~/research/projects/SimAI-Pronoia（本会话 cwd 是 ~/research/projects/network-sim，课题主环境，推敲期只读）。
+先按顺序读：
+1. ~/research/projects/SimAI-Pronoia/Pronoia/CLAUDE.md（硬规则，本会话不会自动加载，必须遵守）
+2. ~/research/projects/SimAI-Pronoia/Pronoia/HANDOFF.md（进度、阶段计划、已知问题）
+3. <本阶段需要的报告/文件>
+本次任务：阶段 <N>：<目标>。
+具体要求：<要做的事、比较什么、通过标准>
+约束：<不许做的事；何时【停】>
+完成后：更新 HANDOFF.md、提交并推送 Pronoia 仓库（git 由你执行，保持干净），向我汇报，并给出下一个会话的提示词。
+```
