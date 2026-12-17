@@ -1,12 +1,16 @@
 # Shared by deploy.sh, undeploy.sh, run.sh, check.sh. Source it; do not run it.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-PATCH_NS3="$REPO/src/simai/patches/ns-3-alibabacloud-e2e.patch"
-PATCH_SIMAI="$REPO/src/simai/patches/SimAI-Sender.patch"
-# commits the patches were made and validated on (2026-12-17)
-TESTED_E2E=888f941
-TESTED_SIMAI=8d4d801
-TESTED_NS3=2d84199
+# Pronoia's C++ code lives on branch 'pronoia' of the forks SimAI-Sender (SimAI/) and ns-3-alibabacloud-e2e
+# (SimAI/ns-3-alibabacloud/) (user decision 2026-12-17; until then src/simai/patches/). e2e-main stays untouched.
+BRANCH=pronoia
+# e2e-main commits the branch starts from (SimAI-E2E 888f941 points at them, 2026-12-17)
+BASE_E2E=888f941
+BASE_SIMAI=8d4d801
+BASE_NS3=2d84199
+# the files the branch changes (binary_current, make_core.py)
+PN_FILES_NS3="simulation/src/point-to-point/model/rdma-hw.cc simulation/src/point-to-point/model/rdma-hw.h simulation/src/point-to-point/model/rdma-queue-pair.h"
+PN_FILES_SIMAI="astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h"
 
 die() { echo "error: $*" >&2; exit 1; }
 say() { echo "== $*"; }
@@ -25,23 +29,26 @@ e2e_root() {
   export SIMAI_E2E="$E2E"
 }
 
-# deployed: both patches are in the working trees
+# deployed: SimAI and ns-3 both on branch pronoia
 is_deployed() {
-  git -C "$NS3" apply --whitespace=nowarn -R --check "$PATCH_NS3" 2>/dev/null && git -C "$SIMAI" apply --whitespace=nowarn -R --check "$PATCH_SIMAI" 2>/dev/null
+  [ "$(git -C "$SIMAI" symbolic-ref -q --short HEAD)" = "$BRANCH" ] && [ "$(git -C "$NS3" symbolic-ref -q --short HEAD)" = "$BRANCH" ]
+}
+
+# uncommitted changes to the branch's files (a run from them is not reproducible from a commit)
+pronoia_dirty() {
+  [ -n "$(git -C "$NS3" status --porcelain -- $PN_FILES_NS3)$(git -C "$SIMAI" status --porcelain -- $PN_FILES_SIMAI)" ]
 }
 
 commits() {
-  echo "SimAI-E2E $(git -C "$E2E" rev-parse --short=7 HEAD)  SimAI-Sender $(git -C "$SIMAI" rev-parse --short=7 HEAD)  ns-3 $(git -C "$NS3" rev-parse --short=7 HEAD)"
+  local b; b() { git -C "$1" symbolic-ref -q --short HEAD || echo detached; }
+  echo "SimAI-E2E $(git -C "$E2E" rev-parse --short=7 HEAD)  SimAI-Sender $(b "$SIMAI") $(git -C "$SIMAI" rev-parse --short=7 HEAD)  ns-3 $(b "$NS3") $(git -C "$NS3" rev-parse --short=7 HEAD)$(pronoia_dirty && echo '  (uncommitted Pronoia changes)' || true)"
 }
 
-# the simulator binary is at least as new as every source file the patches touch
+# the simulator binary is at least as new as every source file the branch changes
 binary_current() {
   local bin="$SIMAI/bin/SimAI_simulator" f
   [ -x "$bin" ] || return 1
-  for f in "$NS3"/simulation/src/point-to-point/model/rdma-hw.cc "$NS3"/simulation/src/point-to-point/model/rdma-hw.h \
-           "$NS3"/simulation/src/point-to-point/model/rdma-queue-pair.h \
-           "$SIMAI"/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h \
-           "$SIMAI"/astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h; do
+  for f in $(for x in $PN_FILES_NS3; do echo "$NS3/$x"; done) $(for x in $PN_FILES_SIMAI; do echo "$SIMAI/$x"; done); do
     [ "$bin" -nt "$f" ] || return 1
   done
 }

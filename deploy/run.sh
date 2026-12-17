@@ -4,15 +4,17 @@
 #   runner options are passed on: --only a,b  --repeats 5  --tag name  --jobs 2  --dry-run ...
 # The spec, the Pronoia configs and every output stay in this repository: the runner reads the spec with --spec and
 # writes to runs/ here (--runs-root); SimAI-E2E's SimAI-exp/ and SimAI-runs/ are only read (topologies, workloads,
-# baseline configs, reference summaries). --allow-dirty is always given because SimAI carries the uncommitted patches;
-# the runner records that, with the changed files, in each manifest.json, and run.sh adds pronoia-deploy.json.
+# baseline configs, reference summaries). --allow-dirty is always given because SimAI and ns-3 are on branch pronoia
+# (SimAI-E2E's submodule pointers differ); the runner records that in each manifest.json, and run.sh adds
+# pronoia-deploy.json (branch commits, and whether the Pronoia files had uncommitted changes).
 source "$(dirname "$0")/lib.sh"
 if [ -d "${1:-}" ]; then e2e_root "$1"; shift; else e2e_root ""; fi   # optional first argument: the SimAI-E2E checkout
 EXP="${1:-}"; shift || true
 SPEC="$REPO/simai/experiments/$EXP/spec.yaml"
 [ -n "$EXP" ] && [ -f "$SPEC" ] || die "usage: deploy/run.sh [<SimAI-E2E root>] <$(ls "$REPO/simai/experiments" | paste -sd'|')> [runner options]"
-is_deployed || die "Pronoia is not deployed in $E2E; run deploy/deploy.sh $E2E first"
-binary_current || die "$SIMAI/bin/SimAI_simulator is older than the patched sources; run deploy/deploy.sh $E2E (it builds)"
+is_deployed || die "Pronoia is not deployed in $E2E (SimAI and ns-3 on branch $BRANCH); run deploy/deploy.sh $E2E first"
+pronoia_dirty && echo "warning: uncommitted changes to the Pronoia sources; these runs are not reproducible from a commit (recorded in pronoia-deploy.json)" >&2
+binary_current || die "$SIMAI/bin/SimAI_simulator is older than the Pronoia sources; run deploy/deploy.sh $E2E (it builds)"
 
 # the spec as the runner reads it: Pronoia's own config files referred to by absolute path in this repository
 mkdir -p "$REPO/runs/.specs"
@@ -38,15 +40,17 @@ capped python3 "$E2E/SimAI-exp/tools/run_experiment.py" "$EXP" --spec "$GEN" --r
 BATCH="$(sed -n 's/^results: //p' "$LOG" | tail -1)"; rm -f "$LOG"
 [ -n "$BATCH" ] && [ -d "$BATCH" ] || exit 0          # --dry-run, or nothing ran
 
-python3 - "$BATCH" "$REPO" "$E2E" "$PATCH_NS3" "$PATCH_SIMAI" <<'PY'
-import hashlib, json, subprocess, sys
+python3 - "$BATCH" "$REPO" "$E2E" "$PN_FILES_NS3" "$PN_FILES_SIMAI" <<'PY'
+import json, subprocess, sys
 from pathlib import Path
-batch, repo, e2e, pn, ps = sys.argv[1:]
+batch, repo, e2e, fn, fs = sys.argv[1:]
 git = lambda d, *a: subprocess.run(["git", "-C", d, *a], capture_output=True, text=True).stdout.strip()
+s, n = e2e + "/SimAI", e2e + "/SimAI/ns-3-alibabacloud"
 info = {"pronoia_repo": git(repo, "rev-parse", "--verify", "-q", "HEAD") or "no commit yet", "pronoia_repo_dirty": bool(git(repo, "status", "--porcelain")),
-        "patches_sha256": {Path(p).name: hashlib.sha256(Path(p).read_bytes()).hexdigest() for p in (pn, ps)},
-        "simai_e2e": git(e2e, "rev-parse", "HEAD"), "simai": git(e2e + "/SimAI", "rev-parse", "HEAD"),
-        "ns3": git(e2e + "/SimAI/ns-3-alibabacloud", "rev-parse", "HEAD")}
+        "simai_e2e": git(e2e, "rev-parse", "HEAD"),
+        "simai": git(s, "rev-parse", "HEAD"), "simai_branch": git(s, "symbolic-ref", "-q", "--short", "HEAD"),
+        "ns3": git(n, "rev-parse", "HEAD"), "ns3_branch": git(n, "symbolic-ref", "-q", "--short", "HEAD"),
+        "pronoia_sources_dirty": bool(git(n, "status", "--porcelain", "--", *fn.split()) + git(s, "status", "--porcelain", "--", *fs.split()))}
 (Path(batch) / "pronoia-deploy.json").write_text(json.dumps(info, indent=1) + "\n")
 PY
 

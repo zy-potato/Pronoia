@@ -1,7 +1,8 @@
 """Pronoia: sender-side, per-QP rate control for RoCEv2 in AI training and inference networks.
 
 Reference implementation of the control law, with no simulator attached. It is the readable form of the algorithm;
-the SimAI implementation (`src/simai/pronoia_core.cc`, applied by `src/simai/patches/`) follows it line by line.
+the SimAI implementation (branch pronoia of the SimAI-Sender and ns-3-alibabacloud-e2e forks, gathered for reading in
+`src/simai/pronoia_core.cc`) follows it line by line.
 
 Inputs, all available to a sender without switch changes:
   per flow, once, before it starts (the prior):  C, S, B

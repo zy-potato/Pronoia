@@ -29,7 +29,7 @@
 
 ![部署关系](figures/architecture-simai.svg)
 
-| 代码位置（打补丁后） | 作用 | 对应设计 |
+| 代码位置（`pronoia` 分支） | 作用 | 对应设计 |
 |---|---|---|
 | ns-3 `rdma-queue-pair.h`：`struct pn` | 每 QP 13 个状态量 | 图 1 中的每 QP 状态 |
 | ns-3 `rdma-hw.cc`：`AddQueuePair`（`cc_mode 12` 分支） | 查先验表 `s_pnPrior`，$R_0=C\cdot S/B$，初始化状态 | 模块一 |
@@ -40,14 +40,14 @@
 | SimAI `entry.h` | 每条注入流的先验 $B$：同一 coflow（有 `COFLOW_FILE` 时），否则同一起始时刻、流入同一接收端的字节和 | 作业层通信计划 → 先验 |
 | 交换机、qbb 网卡队列 | **未改动** | 交换机零改造 |
 
-全部算法相关代码汇总在 [`src/simai/pronoia_core.cc`](../src/simai/pronoia_core.cc)（只供阅读）。可部署的形式是 [`src/simai/patches/`](../src/simai/patches/)。
+全部算法相关代码汇总在 [`src/simai/pronoia_core.cc`](../src/simai/pronoia_core.cc)（只供阅读）。权威、可编译的形式是 fork SimAI-Sender 与 ns-3-alibabacloud-e2e 的 `pronoia` 分支（2026-12-17 起；之前为补丁）。
 
 ### 仓库边界
 
 | 放在哪里 | 内容 |
 |---|---|
-| **Pronoia 仓库（本仓库）** | 设计文档、参考实现、SimAI 补丁、Pronoia 配置、实验规格、部署脚本、分析脚本、微模型、全部结果与报告 |
-| **推敲用的 `~/research/projects/SimAI-Pronoia/network-sim` 工作区** | 只在 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 的工作区打上补丁，**不提交**；`deploy/undeploy.sh` 完全还原 |
+| **Pronoia 仓库（本仓库）** | 设计文档、参考实现、Pronoia 配置、实验规格、部署脚本、分析脚本、微模型、全部结果与报告 |
+| **推敲用的 `~/research/projects/SimAI-Pronoia/network-sim` 工作区** | `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 在 `pronoia` 分支上，只提交、推送该分支；根仓库不提交；`deploy/undeploy.sh` 切回 SimAI-E2E 指向的提交 |
 | 该检出中只读使用的部分 | 运行器 `SimAI-exp/tools/run_experiment.py`、拓扑、负载、基线配置；`SimAI-runs/analysis/s5.py` 的指标定义；p0-s5 基线结果（作对照） |
 
 运行器支持 `--spec`（规格不必放在 `SimAI-exp/experiments/` 下）和 `--runs-root`（输出写到指定目录）。`deploy/run.sh` 用这两个参数把规格和输出都留在本仓库。Pronoia 的两个配置文件以绝对路径写入生成的规格。

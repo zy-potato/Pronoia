@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-conv-postmig/tor-n64-4m-m22-e05/s1",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "tor-n64-4m-m22-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5626494,
+ "pfc_pauses": 0,
+ "cnps": 133,
+ "peak_qlen_bytes": 253516,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.959083387975391,
+  "max_over_mean_mean": 3.090247939272142
+ },
+ "n": 64,
+ "size_bytes": 4194304,
+ "makespan_ns": 5626494,
+ "makespan_over_ideal": 1.046186580860471
+}

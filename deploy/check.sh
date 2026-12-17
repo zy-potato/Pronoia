@@ -2,7 +2,7 @@
 # Check a deployment before using its results:  deploy/check.sh [<SimAI-E2E root>] [--infer]
 #   1. the build carries Pronoia and is current
 #   2. SimAI-E2E's determinism test against its saved reference (DCQCN, TIMELY, HPCC; 1 and 8 threads)
-#   3. three incast baselines rerun = SimAI-E2E's p0-s5-incast summaries (the patches must not touch other CC modes)
+#   3. three incast baselines rerun = SimAI-E2E's p0-s5-incast summaries (the branch must not touch other CC modes)
 #   4. two Pronoia incast runs = the validated results (sha256 of the sorted fct.txt, deploy/expected.txt)
 #   --infer adds mb2-rr-pronoia-e05 (about 3 minutes; needs the S5 inference flows generated, see docs/deploy.md)
 source "$(dirname "$0")/lib.sh"
@@ -10,8 +10,8 @@ if [ -d "${1:-}" ]; then e2e_root "$1"; shift; else e2e_root ""; fi   # optional
 INFER=0; [ "${1:-}" = "--infer" ] && INFER=1
 FAIL=0
 say "1/4 deployment: $(commits)"
-is_deployed || die "Pronoia is not deployed; run deploy/deploy.sh $E2E"
-binary_current || die "the simulator is older than the patched sources; run deploy/deploy.sh $E2E"
+is_deployed || die "Pronoia is not deployed (branch $BRANCH); run deploy/deploy.sh $E2E"
+binary_current || die "the simulator is older than the Pronoia sources; run deploy/deploy.sh $E2E"
 echo "   deployed, simulator current"
 
 say "2/4 determinism.py --compare determinism-ref.txt"

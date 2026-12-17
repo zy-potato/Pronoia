@@ -1,6 +1,6 @@
 id: rc1-pronoia-conv
 conf_template: configs/base.conf
-repeats: 5
+repeats: 1
 env:
   AS_SEND_LAT: 3000
 workload: workloads/generated/s5/idle_128g/workload.txt

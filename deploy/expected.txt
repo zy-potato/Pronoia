@@ -1,9 +1,11 @@
 # case  sha256 of sorted fct.txt (16 hex), SEED 1. Equal hashes mean the run is identical flow by flow.
-# 2026-12-17 (stage 4): SimAI-Sender 8d4d801 (FIX-032: GLOBAL_T used as configured), ns-3 2d84199 + src/simai/patches.
-# Changed from the first validated build because pronoia.conf's GLOBAL_T 0 now takes effect (per-pair base RTT;
-# before FIX-032 the platform forced GLOBAL_T 1, i.e. maxRtt for every QP). With GLOBAL_T 1 the same build reproduces
-# the old hashes exactly (ro51-n8-16m-pronoia-e05 cfd23d4bf714ac52, mb2-rr-pronoia-e05 0d6682f5642cf0e6;
-# runs/202612/1217-rc1-pronoia-*-gt1). tor-n64-4m-pronoia is unchanged: all its senders are cross-rack, pairRtt = maxRtt.
-tor-n64-4m-pronoia        ecdc597387319ea7
-ro51-n8-16m-pronoia-e05   ea7e4dfe337926fb
-mb2-rr-pronoia-e05        6b0e2a49a9ce8321
+# 2026-12-17 (stage 4, second part): branch pronoia of SimAI-Sender (68806b7) and ns-3-alibabacloud-e2e
+# (8ec4683), from e2e-main 8d4d801 / 2d84199; the law as designed (PRONOIA_FAIR 0).
+# Changed from the previous hashes (ecdc597387319ea7, ea7e4dfe337926fb, 6b0e2a49a9ce8321, stage 4 first part) for two
+# implementation fixes, not a control-law change: F4 (a flow started at time 0 had its batch reference b0 clamped to 0,
+# so its first batch measured r n/(n-1) high; the S5 incast flows all start at 0) and PRONOIA_WIRE 1 by default (56-byte
+# header in r, was 44 B). The same hashes came from the patch-built simulator just before the move to branches
+# (runs/202612/1217-rc1-pronoia-*-premig).
+tor-n64-4m-pronoia        4e5cdabf56b138ff
+ro51-n8-16m-pronoia-e05   fdf2830740e41746
+mb2-rr-pronoia-e05        4680be2031840af1

@@ -29,7 +29,7 @@
 |---|---|---|---|
 | 1 审阅 | 读 design-overview → architecture → workflow；对照参考实现与 `pronoia_core.cc` | 能逐行对上 | — |
 | 2 准备推敲环境 | `~/research/projects/SimAI-Pronoia/{Pronoia, network-sim}`：独立克隆、对齐提交、禁用 push、复制 S5 推理流（deploy.md 第 0 节） | 三个仓库都在已验证的提交上（或补丁能干净打上） | — |
-| 3 部署 | `deploy/deploy.sh` | 补丁打上、编译成功 | network-sim 工作区（不提交） |
+| 3 部署 | `deploy/deploy.sh` | 切到 `pronoia` 分支、编译成功 | network-sim 的 SimAI 与 ns-3（`pronoia` 分支） |
 | 4 检查 | `deploy/check.sh --infer` | 确定性测试 PASS；基线与 p0-s5 逐项相同；Pronoia 与已验证的运行逐流相同 | 本仓库 `runs/` |
 | 5 复现初步验证 | `deploy/run.sh` 跑三个实验（每配置 1 个 SEED） | 与 [`results/simai/2026-12-17-simai.txt`](../results/simai/2026-12-17-simai.txt) 一致 | 本仓库 `runs/` |
 | 6 定下待决问题 | [open-questions.md](open-questions.md) | 你的决定写入该文件 | 本仓库 `docs/` |

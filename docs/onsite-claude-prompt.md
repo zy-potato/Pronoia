@@ -169,9 +169,9 @@ deploy/run.sh rc1-pronoia-train --jobs 1
 ### 五、改动算法或补丁的规则
 
 - 改控制律（公式、常数、分支、状态量）之前先问我，说明理由、证据和对简洁性的影响。新常数必须有文献出处。
-- 修补丁中的实现缺陷（不改控制律）可以直接做，但要：
-  1. 在 SimAI 工作区改源码；
-  2. 用 `git -C <检出>/SimAI/ns-3-alibabacloud diff` 与 `git -C <检出>/SimAI diff -- astra-sim-alibabacloud/astra-sim/network_frontend/ns3/` 重新生成 `src/simai/patches/`；
+- 修 SimAI 实现中的缺陷（不改控制律）可以直接做，但要（2026-12-17 起代码在 `pronoia` 分支上，不再用补丁）：
+  1. 在推敲检出的 `pronoia` 分支上改源码；
+  2. 编译验证后在 `pronoia` 分支提交、推送（不得推送 `e2e-main`）；
   3. 同步 `src/reference/pronoia.py`、`src/simai/pronoia_core.cc`、相关文档；
   4. 结果变化时更新 `deploy/expected.txt` 并写明原因；
   5. 重新跑 `deploy/check.sh --infer`；

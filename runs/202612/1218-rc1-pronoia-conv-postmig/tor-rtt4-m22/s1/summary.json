@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-conv-postmig/tor-rtt4-m22/s1",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "tor-rtt4-m22",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 10907125,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1267580,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0007635219741624,
+  "max_over_mean_mean": 1.0007635219741624
+ }
+}

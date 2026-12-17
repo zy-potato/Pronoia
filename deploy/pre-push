@@ -1,0 +1,10 @@
+#!/bin/sh
+# Pronoia checkout (SimAI-Pronoia/network-sim): only branch pronoia may be pushed (CLAUDE.md rule 1). Installed into
+# SimAI/ and SimAI/ns-3-alibabacloud/ (docs/deploy.md section 0).
+while read local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/heads/pronoia) ;;
+    *) echo "pre-push: only refs/heads/pronoia may be pushed from this checkout (got $remote_ref)" >&2; exit 1 ;;
+  esac
+done
+exit 0

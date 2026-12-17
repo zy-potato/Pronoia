@@ -24,7 +24,7 @@ RC1 无法在 SimAI 中与基线对比。
 - **起步**（`AddQueuePair`）：$R_0=C\cdot S/B$，$B$ = 该流所在波次流入同一接收端的总字节（含本流），由前端写入静态表 `RdmaHw::s_pnPrior[(sip, dip, sport)]`；没有条目时 $B=S$（线速）。$R_0$ 夹在 `[MIN_RATE, C]`（2026-12-17 本机审阅 F1）。`cc_mode 12` 时 ECN 映射缺网卡速率的条目、或 `L2_ACK_INTERVAL ≠ 1`，前端拒绝运行（F3）。等长 $N$ 条流时与 $C/N$ 在浮点上完全一致。
 - **先验**（`entry.h`，只对注入流）：有 `COFLOW_FILE` 时按 coflow 分组（独立于 `FW_SCHED` 读取），否则按"同一接收端 + 同一起始时刻、无依赖"分组；有依赖且无 coflow 的流不写先验。集合通信 QP 不写先验（线速起步，与基线相同）。
 - **持久 QP**（FIX-025）：`PostMessage` 在 QP 已发空时记录新消息时刻；若一批的首包发于该时刻之后，参考点改为批首包之前一个平均发送间隔，避免把空闲时间算进 $r$。
-- **平台键**：cc_mode 12 打开 IntHeader TS 模式（同 TIMELY）；按网卡速率把 `KMIN_MAP/KMAX_MAP/PMAX_MAP` 传给属性 `PronoiaKmin/PronoiaKmax/PronoiaPmax`。排队时延 = RTT − 本对主机的基线 RTT，所以 `pronoia.conf` 配 `GLOBAL_T 0`；它**依赖 FIX-032**（平台原来读入后强制为 1，配 0 也不生效，所有 QP 用全网最大 RTT——2026-12-17 阶段 4 发现，此前 Pronoia 的全部 SimAI 结果都是在最大 RTT 下得到的）；CC_MODE 12 配 `GLOBAL_T 1` 时打印警告。线路字节 = 确认字节 + 包数 × 包头：补丁初版按 44 B（误以为 PPP 头 2 B），本 ns-3 的 `PppHeader` 是 14 B、包头共 56 B，`PRONOIA_WIRE 1` 按 56 B（阶段 4，默认 0，待用户定）。
+- **平台键**：cc_mode 12 打开 IntHeader TS 模式（同 TIMELY）；按网卡速率把 `KMIN_MAP/KMAX_MAP/PMAX_MAP` 传给属性 `PronoiaKmin/PronoiaKmax/PronoiaPmax`。排队时延 = RTT − 本对主机的基线 RTT，所以 `pronoia.conf` 配 `GLOBAL_T 0`；它**依赖 FIX-032**（平台原来读入后强制为 1，配 0 也不生效，所有 QP 用全网最大 RTT——2026-12-17 阶段 4 发现，此前 Pronoia 的全部 SimAI 结果都是在最大 RTT 下得到的）；CC_MODE 12 配 `GLOBAL_T 1` 时打印警告。线路字节 = 确认字节 + 包数 × 包头：补丁初版按 44 B（误以为 PPP 头 2 B），本 ns-3 的 `PppHeader` 是 14 B、包头共 56 B，`PRONOIA_WIRE 1` 按 56 B（阶段 4；2026-12-17 起默认 1）。
 - **推敲期试验键** `PRONOIA_FAIR`（阶段 3，2026-12-17）：0（默认）= 设计的控制律；1、2 = 公平收敛候选 (b)、(c)，只供对比（Pronoia 仓库 `reports/2026-12-17-fairness.md`）。默认值下与加键之前逐流相同（`check.sh --infer` 通过）。定型时按用户的决定保留或删除。
 - 配置文件 `configs/cc/pronoia.conf`（ECN 同基线）、`configs/cc/pronoia-ecn-halfbdp.conf`（$K_{min}=0.5$ BDP，$K_{max}=4K_{min}$）。
 
@@ -62,7 +62,7 @@ RC1 无法在 SimAI 中与基线对比。
 		qp->m_rate = DataRate((uint64_t)R0);
 		/* 初始化 qp->pn */
 	}
-// HandleAckPronoia 的完整代码见补丁（约 50 行）
+// HandleAckPronoia 的完整代码见 pronoia 分支（src/simai/pronoia_core.cc 第 6 节）
 ```
 
 ```cpp

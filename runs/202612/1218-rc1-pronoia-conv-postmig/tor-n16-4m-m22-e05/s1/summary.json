@@ -1,0 +1,20 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-conv-postmig/tor-n16-4m-m22-e05/s1",
+ "exp_id": "rc1-pronoia-conv",
+ "case": "tor-n16-4m-m22-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 1407366,
+ "pfc_pauses": 0,
+ "cnps": 7,
+ "peak_qlen_bytes": 232736,
+ "links": {
+  "switches": 7,
+  "max_over_mean_max": 2.249587987548068,
+  "max_over_mean_mean": 1.9044565956761976
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 1407366,
+ "makespan_over_ideal": 1.0412852881346102
+}
