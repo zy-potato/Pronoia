@@ -47,8 +47,8 @@
 
 | 项目 | 结果 |
 |---|---|
-| 主环境 | SimAI-E2E `adeb7a2`（tag `p0-done`，已推送、干净） |
-| 推敲检出 | SimAI-E2E `adeb7a2`；SimAI `d855c03`、ns-3 `2d84199`、SimCCL `c5a5538`、aicb `23eec3c`、SimAI-CLEM `4a91f8b`，与主环境逐个相同，全部干净；6 个仓库 push = DISABLED |
+| 主环境 | SimAI-E2E `42d3d81`（`p0-done` = `adeb7a2` 之后只改了 CLAUDE.md 的 git 规则；已推送、干净） |
+| 推敲检出 | SimAI-E2E `42d3d81`（与主环境相同）；SimAI `d855c03`、ns-3 `2d84199`、SimCCL `c5a5538`、aicb `23eec3c`、SimAI-CLEM `4a91f8b`，与主环境逐个相同，全部干净；6 个仓库 push = DISABLED |
 | 补丁验证时的提交 | SimAI `d855c03`、ns-3 `2d84199`（云端 SimAI-E2E `ce98963`；到 `adeb7a2` 只改了文档与 S5 数据） |
 | S5 推理流 | 从主环境复制 33 个被忽略的文件（in-mb1*、in-mb2*、mxsep-*），`SHA256SUMS` 48/48 OK |
 | p0-s5 基线（检出中的 summary） | train 120、incast 180、infer 150、mixed 165、inferkv 75 |
