@@ -23,6 +23,8 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
 7. **算法的简洁性**：控制律中的**数值常数**（如 $x=0.2y$ 的 0.2）必须有文献出处（现为 4 个：RTT₀/2、3 个 ACK、0.001 来自 OSCAR，1/16 来自 DCTCP）；不加无出处的经验值和额外变量。**结构性设计**（如 $R_0=C\cdot S/B$、$u=1-(d-D)/T$）是 Pronoia 自己的贡献，不需要出处，审阅时也不要因为"找出处"而把它们说成别人的方法、降低创新性（用户 2026-12-17）。改控制律前先问用户。
 8. 改动算法或补丁时，下列几处必须**同时**更新并保持一致：`src/reference/pronoia.py`、SimAI 源码 → 重新生成 `src/simai/patches/`（工作区 `git diff`）与 `src/simai/pronoia_core.cc`（`make_core.py`）、`docs/`、`deploy/expected.txt`（附原因），然后重跑 `deploy/check.sh`。
 
+9. **实验场景以主环境文档为准**（用户 2026-12-17）：设计任何实验（含微基准、诊断用例）之前，先读 [docs/experiments.md](docs/experiments.md) 列出的主环境文档，至少 `~/research/projects/network-sim/docs/scenario-plan.md` 第 2–4 节与 `s5-matrix.md` 第 4–5 节；规格中写明对应 4.4 节哪一行、哪个 `p0-s5-*` 批次，输入与之相同；真实栈中通常不出现的流量（如 T-RO51 跨 rail）只作机制分析并写明条件。
+
 ## 常用命令
 
 ```bash

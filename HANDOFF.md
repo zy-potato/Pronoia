@@ -106,7 +106,8 @@
 先按顺序读：
 1. ~/research/projects/SimAI-Pronoia/Pronoia/CLAUDE.md（硬规则，本会话不会自动加载，必须遵守）
 2. ~/research/projects/SimAI-Pronoia/Pronoia/HANDOFF.md（进度、阶段计划、已知问题）
-3. <本阶段需要的报告/文件>
+3. ~/research/projects/SimAI-Pronoia/Pronoia/docs/experiments.md 及其列出的主环境文档（至少 network-sim/docs/scenario-plan.md 第 2–4 节、s5-matrix.md 第 4–5 节；设计实验前必读，CLAUDE.md 规则 9）
+4. <本阶段需要的报告/文件>
 本次任务：阶段 <N>：<目标>。
 具体要求：<要做的事、比较什么、通过标准>
 约束：<不许做的事；何时【停】>
