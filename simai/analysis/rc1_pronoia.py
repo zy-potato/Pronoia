@@ -16,13 +16,30 @@ import argparse, collections, csv, hashlib, json, os, sys
 from pathlib import Path
 
 KEYS = ("end_ns", "pfc_pauses", "cnps", "peak_qlen_bytes")
-PAYLOAD, HDR = 4096, 60   # payload (base.conf) and on-wire header of a Pronoia/TIMELY data packet: PPP 14 + IPv4 20 + UDP 8
-# + SeqTs 18 (seq 8, pg 2, INT ts 8); DCQCN packets carry 52 B (no INT), HPCC 94 B (5-hop INT); one bound for all CCs
+PAYLOAD, HDR = 4096, 60   # payload (base.conf) and on-wire header of a TIMELY data packet: PPP 14 + IPv4 20 + UDP 8
+# + SeqTs 18 (seq 8, pg 2, INT ts 8); DCQCN packets carry 52 B (no INT), HPCC 94 B (5-hop INT); one bound for the baselines.
+# Pronoia: 60 B up to T5 A, 52 B since (PRONOIA_TX_TS 1: the sender keeps its send times), its own bound
+A_ONLY_BUILDS = ("4aab8d3",)  # SimAI-Sender commit of T5 A alone: TX_TS 1 by default but not yet printed in stdout.log
 
 
-def wire(size):
+def run_hdr(run):
+    """on-wire header bytes of the run's data packets for the ideal bound: 52 B for Pronoia with PRONOIA_TX_TS 1"""
+    conf = {l.split()[0]: l.split()[1:] for l in open(run / "run.conf") if l.split()}
+    if conf.get("CC_MODE", ["0"])[0] != "12":
+        return HDR
+    for line in open(run / "raw" / "stdout.log"):
+        if line.startswith("Pronoia: PRONOIA_FAIR ") and "PRONOIA_TX_TS" in line:
+            return 52 if line.split()[6] == "1" else 60
+    dep = run.parent.parent / "pronoia-deploy.json"
+    tx0 = conf.get("PRONOIA_TX_TS", ["1"])[0] == "0"
+    if dep.is_file() and json.loads(dep.read_text()).get("simai", "")[:7] in A_ONLY_BUILDS and not tx0:
+        return 52
+    return HDR
+
+
+def wire(size, hdr=HDR):
     """bytes on the wire for a message of size payload bytes"""
-    return size + -(-size // PAYLOAD) * HDR
+    return size + -(-size // PAYLOAD) * hdr
 
 
 def load_s5(e2e):
@@ -41,7 +58,7 @@ def metrics(run):
         n, size = len(fct), int(fct[0][4])
         single = sum(int(x[7]) for x in fct) / n               # base FCT of one flow alone
         ideal = single + (n - 1) * size * 8 / s5.LINE_BPS * 1e9
-        ideal_wire = single + (n - 1) * wire(size) * 8 / s5.LINE_BPS * 1e9   # line-rate bound with headers
+        ideal_wire = single + (n - 1) * wire(size, run_hdr(run)) * 8 / s5.LINE_BPS * 1e9   # line-rate bound with headers
         span = max(int(x[5]) + int(x[6]) for x in fct) - min(int(x[5]) for x in fct)
         out.update(n=n, size_bytes=size, makespan_ns=span, makespan_over_ideal=span / ideal, ideal_wire_ns=ideal_wire)
     return out

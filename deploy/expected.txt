@@ -1,4 +1,13 @@
 # case  sha256 of sorted fct.txt (16 hex), SEED 1. Equal hashes mean the run is identical flow by flow.
+# 2026-12-18 (T5 fix plan A): the sender keeps the send time of every packet in flight (TIMELY SIGCOMM'15 3.1, Swift
+# SIGCOMM'20 3.2): PRONOIA_TX_TS 1 (default), data-packet headers 52 B instead of 60 B, ACKs 60 B instead of 62 B; the
+# control law reads the same send and receiver times. Proof: with PRONOIA_TX_TS 0 (send time also in the packet, every
+# ACK aborts unless record = echoed copy) this build reproduces the three previous hashes below flow by flow
+# (runs/202612/1218-rc1-t5-verify-e1a-tx0). Branch pronoia: SimAI-Sender 4aab8d3, ns-3 1722b04; baselines unchanged
+# (check.sh runs/202612/1218-rc1-pronoia-incast-check-225557: determinism PASS, 3 baselines IDENTICAL).
+# Previous hashes (T4 default, 60 B headers): 12d4e841e99de52a, e96baf54245c8ef2, 13f61f4dbf5b7f0c.
+#
+# Before that:
 # 2026-12-18 (T4): branch pronoia of SimAI-Sender (06998de) and ns-3-alibabacloud-e2e (815002f), e2e-main merged up
 # to SimAI a8ba6ac / ns-3 52fe1cb (FIX-033). New defaults: PRONOIA_FAIR 29 (m29) and PRONOIA_OWD 1 (forward one-way
 # queueing delay; ACKs carry the receiver time, 62 B instead of 60 B) - a control-law change agreed by the user on
@@ -7,6 +16,6 @@
 # -t4formal, 200/200 runs); mb2-rr differs because the 2 extra ACK bytes share links with data.
 # Previous hashes (law as first designed, PRONOIA_FAIR 0, RTT): 4e5cdabf56b138ff, fdf2830740e41746, 4680be2031840af1;
 # they are reproduced by this build with PRONOIA_FAIR 0 and PRONOIA_OWD 0 (runs/202612/1218-rc1-pronoia-step3-t4oldkeys).
-tor-n64-4m-pronoia        12d4e841e99de52a
-ro51-n8-16m-pronoia-e05   e96baf54245c8ef2
-mb2-rr-pronoia-e05        13f61f4dbf5b7f0c
+tor-n64-4m-pronoia        f950e0b369173d98
+ro51-n8-16m-pronoia-e05   1b5bc405fbb78a61
+mb2-rr-pronoia-e05        0fed803a414733ef

@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-t5-screen-s1ro51/rev2-ro51-pronoia_f31/s1",
+ "exp_id": "rc1-t5-screen",
+ "case": "rev2-ro51-pronoia_f31",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5480190,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 113616,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

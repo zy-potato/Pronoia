@@ -7,14 +7,16 @@ its files and functions) follows it line by line.
 Inputs, all available to a sender without switch changes:
   per flow, once, before it starts (the prior):  C, S, B; per message of a long-lived flow (a collective's persistent
                                                  QP, T5), once, when it is posted:  S, B of that message
-  per ACK:  send time of the acked packet (echoed), the time it reached the receiver (written into the ACK by the
-            receiver; clocks synchronized, e.g. PTP), its ECN echo, the bytes it acknowledges
+  per ACK:  send time of the acked packet (the sender's own record, TIMELY SIGCOMM'15 3.1, Swift SIGCOMM'20 3.2;
+            SimAI PRONOIA_TX_TS 1), the time it reached the receiver (written into the ACK by the receiver; clocks
+            synchronized, e.g. PTP), its ECN echo, the bytes it acknowledges
   per path: F0, the forward base one-way delay (propagation and one MTU serialization per hop), and RTT0 (base RTT)
   per switch configuration: K_min, K_max, P_max of RED/ECN
 
 The default path (fair = 29, owd = True) is the control law since T4 (2026-12-18): m29 with the forward one-way
 queueing delay. owd = False measures RTT - RTT0 instead (as first designed); fair 0 is the law as first designed and
-1-28 the earlier candidates, kept to reproduce earlier results.
+1-28 the earlier candidates, kept to reproduce earlier results. T5 candidates for ECMP collisions (fix plan C,
+reports/2026-12-18-t5-fix-plan.md section 4): fair 30 (C3-b), 31 (C3-b + C2), 32 (C3-a), and the window win 1-3 (C1).
 
 Units: time in ns, rates in bit/s, sizes in bytes.
 
@@ -23,6 +25,7 @@ The four constants, each from the literature:
   N_MIN = 3        a batch holds at least 3 ACKs           OSCAR Alg. 1: no estimate from fewer than 3 ACKs
   A     = 0.001    additive increase, a fraction of C      OSCAR U_AI = 0.001
   G     = 1/16     EWMA gain of the ECN fraction           DCTCP (SIGCOMM'10) Eq. (1) (DCQCN uses 1/256)
+                   (unused by fair 30, 31: no ECN cap on the one-way delay, fix plan C3-b)
 """
 
 INF = float("inf")
@@ -31,13 +34,16 @@ INF = float("inf")
 class Pronoia:
     W_RTT, N_MIN, A, G = 0.5, 3, 0.001, 1 / 16
 
-    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9, fair=29, net_rtt=None, owd=True, fwd0=None, hdr=60):
+    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9, fair=29, net_rtt=None, owd=True, fwd0=None, hdr=52,
+                 win=0):
         self.C = C                                  # bit/s, the receiver NIC rate (the bottleneck the prior refers to)
         self.rtt0 = rtt0                            # ns
         self.owd = owd                              # queueing delay from the one-way delay (receiver time - send time)
         self.fwd0 = fwd0                            # ns, forward base one-way delay of the path (owd only)
         assert not owd or fwd0 is not None, "the one-way delay needs the path's forward base delay"
-        self.hdr = hdr                              # bytes of header per packet (mtu = payload + hdr on the wire)
+        self.hdr = hdr                              # bytes of header per packet (mtu = payload + hdr on the wire): 52 B
+                                                    # (SimAI PRONOIA_TX_TS 1), 60 B with a send timestamp in the packet
+        assert fair not in (30, 31) or owd, "fair 30, 31 (no ECN cap) are defined on the one-way delay"
         self.W = self.W_RTT * rtt0                  # ns, shortest batch
         self.K = k_min * 8e9 / C                    # ns, queueing delay at which marking starts = K_min / C
         self.D = self.K                             # ns, target queueing delay = K_min / C
@@ -66,7 +72,19 @@ class Pronoia:
         #   26: 23 with that D (no 24);  27: 26 with the a C term on every update (OSCAR);  28: 27 with 24
         #   29: 27, and never faster than the pace that ends the flow at its wave's ideal end t_dl = start + B / C
         #       (Varys MADD through the whole flow): R <= unsent / (t_dl - now) (on the wire)
+        #   T5 (fix plan C, ECMP collisions; all on top of 29):
+        #   30 (C3-b): no ECN cap on the one-way delay (the cap kept reverse-path delay out of y, v11 A4/A5; the one-way
+        #       delay has none), d = y2 and rho from y1, y2; G unused
+        #   31 (C3-b + C2): 30, and the ACKs that 29 skips (packets sent before the last update) form batches of their
+        #       own (same W, N_MIN); when one shows d > D and rho > 1, R <- min(R, u r / rho) with r that batch's own
+        #       send rate (the rate before the update) as the reference: HPCC SIGCOMM'19 3.3 eq. (4), a reaction to
+        #       every ACK without reacting twice to the same congestion; increases stay once per loop
+        #   32 (C3-a): the ECN cap clips both ends, y1 and y2, and the slope is computed (not rho = 1)
         self.fair = fair
+        # win (C1, SimAI PRONOIA_WIN): bytes in flight, a sending constraint next to the rate (window()); 0 none
+        self.win = win
+        self.y_rev = 0.0                            # ns, reverse-path queueing of the latest ACK (owd: rev - (RTT0 - F0))
+        self.pre = None                             # fair 31: the batch of skipped ACKs
 
     # ------------------------------------------------------------------ start
     def start(self, now, S, B=None):
@@ -82,6 +100,7 @@ class Pronoia:
         self.b0 = now - self.pkt * self.C / self.R  # reference send time: one packet gap before the first packet
         payload = self.pkt * self.C / 8e9 - self.hdr
         self.t_dl = now + (B + -(-B // payload) * self.hdr) * 8e9 / self.C   # fair 29: the wave's ideal end, B on the wire / C
+        self.pre = None
         self._new_batch()
         return self.R
 
@@ -95,7 +114,9 @@ class Pronoia:
         S, B: the message's prior (T5: a collective message, B = the bytes of its step into the receiver NIC from other
         servers); B None: no prior. pace: the pace cap M holds per message (SimAI PRONOIA_COLL_PRIOR 2; 1 without).
         Returns the new rate when the message restarts the flow, else None."""
-        if B is None or B < S:                      # no prior: the wave's deadline belongs to the first message
+        if B is None or B <= S:                     # no prior, or B = S (fix plan B: the loop's state is kept, since a
+                                                    # persistent QP keeps its 5-tuple, its ECMP path and the collision it
+                                                    # learnt): the wave's deadline belongs to the first message
             self.t_dl = None
             if idle:
                 self.t_post = now
@@ -110,6 +131,7 @@ class Pronoia:
         self.t_upd = self.t_post = now              # the send pause before it counts as for any post to an idle flow
         self.b0 = now - self.pkt * self.C / self.R
         self.t_dl = now + wave if pace else None
+        self.pre = None
         self._new_batch()                           # p_hat (the ECN EWMA) is kept
         return self.R
 
@@ -121,11 +143,13 @@ class Pronoia:
         self.unsent = unsent
         if self.owd:                                # forward queueing delay: the ACK's way back does not count
             y = max(0.0, rx_time - send_time - self.fwd0)
+            self.y_rev = max(0.0, now - rx_time - (self.rtt0 - self.fwd0))   # the ACK's own wait on the way back
         else:
             y = max(0.0, (now - send_time if rtt is None else rtt) - self.rtt0)
         if self.fair >= 12 and self.first is None and send_time < self.t_upd:
+            out = self._pre_ack(now, send_time, y, acked_bytes) if self.fair == 31 else None
             self.b0 = max(self.b0, send_time)       # sent before the last update: not in this batch (one update per loop)
-            return None
+            return out
         if self.first is None:
             self.first = (send_time, y, now)
         self.last = (send_time, y)
@@ -135,6 +159,53 @@ class Pronoia:
         if now - self.first[2] < self.W or self.n < self.N_MIN or send_time <= self.b0:
             return None
         return self._update(now)
+
+    def _slope_beyond_pkt(self, d, y1, x1, x2, r):
+        """fair >= 19: the delay change over a batch is known to one packet; only the part beyond it is a slope"""
+        dy = d - y1
+        dy = max(0.0, dy - self.pkt) if dy > 0 else min(0.0, dy + self.pkt)
+        return max(1.0 + dy / (x2 - x1), r / self.C)
+
+    def _pre_ack(self, now, x, y, nbytes):
+        """fair 31 (C2): an ACK of a packet sent before the last update. Returns the rate when its batch closes."""
+        if self.pre is None:
+            self.pre = {"b0": self.b0, "x1": x, "y1": y, "a1": now, "n": 0, "bytes": 0}
+        q = self.pre
+        q["n"] += 1
+        q["bytes"] += nbytes
+        if now - q["a1"] < self.W or q["n"] < self.N_MIN or x <= q["b0"]:
+            return None
+        self.pre = None                             # the next one starts after x (self.b0 becomes x)
+        x1, y1, x2, d, b0 = q["x1"], q["y1"], x, y, q["b0"]
+        r = q["bytes"] * 8e9 / (x2 - b0)            # the batch's own send rate: the rate before the last update
+        rho = 1.0 + (d - y1) / (x2 - x1) if x2 > x1 else 1.0
+        rho_m = self._slope_beyond_pkt(d, y1, x1, x2, r) if x2 > x1 else max(1.0, r / self.C)
+        rho = max(rho, r / self.C)
+        T = now - b0
+        u, R = 1.0, self.R
+        if d > self.D and rho > 1.0:                # the law's decision (29) on these ACKs, as a decrease only
+            Di = self.pkt + (self.D - self.pkt) * (1 - r / (rho * self.C))
+            dq = max(0.0, d + (rho_m - 1) * (now - x2))
+            Dt = Di if dq <= self.D else self.D
+            u = 1.0 + (Dt - dq) / (T - d + max(Dt, dq) + (now - x2))
+            R = min(self.R, max(self.r_min, u * r / rho))
+        self.R = R
+        self.decided = {"d": d, "r": r, "rho": rho, "u": u, "R": R, "inc": 2, "win": self.window(R)}
+        return R
+
+    def window(self, R):
+        """C1 (SimAI PRONOIA_WIN): bytes in flight at rate R. R (T0 + D) is OSCAR (NSDI'26) Alg. 2 line 12,
+        w = max(u D_target mu, BDP_base) with r = u mu and D_target = T0 + D; R y_rev is added because the window
+        spans a round trip while the law sees only the forward queue (one-way delay, U7-3): y_rev is the latest ACK's
+        own wait on the way back.  win 1: max(R (T0 + D), C T0) + R y_rev;  2: R (T0 + D) + R y_rev (no BDP floor);
+        3: R T0 + R y_rev (HPCC SIGCOMM'19 3.2, W = B T scaled by R / C: no room for the target queue).
+        Compared with the payload in flight (the platform's count), at least one packet."""
+        if not self.win:
+            return None
+        T0 = self.rtt0
+        w = {1: max(R * (T0 + self.D), self.C * T0), 2: R * (T0 + self.D), 3: R * T0}[self.win]
+        payload = round(self.pkt * self.C / 8e9) - self.hdr
+        return max(payload, int((w + R * self.y_rev) / 8e9))
 
     def ecn_cap(self, f):
         """Largest forward queueing delay that the ECN marks can confirm: the RED curve read backwards.
@@ -150,13 +221,13 @@ class Pronoia:
         if self.t_post > self.b0 and x1 >= self.t_post and x2 > x1:
             self.b0 = x1 - (x2 - x1) // (self.n - 1)            # whole ns, as the NIC's clock
         # 1. measure
-        cap = self.ecn_cap(self.n_ecn / self.n)
+        cap = INF if self.fair in (30, 31) else self.ecn_cap(self.n_ecn / self.n)   # 30, 31: no ECN cap (C3-b)
         d = min(y2, cap)                                        # queueing delay now
         r = self.bytes * 8e9 / (x2 - self.b0)                   # my send rate over the batch
-        if y1 > cap or y2 > cap or x2 <= x1:
-            rho = 1.0
-        else:
-            rho = 1.0 + (d - y1) / (x2 - x1)                    # total arrival rate / C = delay slope + 1
+        if self.fair == 32:                                     # C3-a: both ends clipped to the cap, slope computed
+            y1 = min(y1, cap)
+        sloped = x2 > x1 and (self.fair == 32 or not (y1 > cap or y2 > cap))
+        rho = 1.0 + (d - y1) / (x2 - x1) if sloped else 1.0     # total arrival rate / C = delay slope + 1
         rho = max(rho, r / self.C)
         T = now - self.b0                                       # this loop's length
         # 2. target load: bring the queue back to D within one loop; hold while full and not above target
@@ -171,10 +242,8 @@ class Pronoia:
                 u = 1.0 + (Di - d) / T if d <= self.D else u
             else:
                 slope = rho - 1                                 # 17: the measured slope
-                if self.fair >= 21 and not (y1 > cap or y2 > cap or x2 <= x1):
-                    dy = d - y1                                 # 21, 22: only the part beyond one packet is a measured slope
-                    dy = max(0.0, dy - self.pkt) if dy > 0 else min(0.0, dy + self.pkt)
-                    slope = max(1.0 + dy / (x2 - x1), r / self.C) - 1
+                if self.fair >= 21 and sloped:                  # 21, 22: only the part beyond one packet is a measured slope
+                    slope = self._slope_beyond_pkt(d, y1, x1, x2, r) - 1
                 horizon = min(now - x2, x2 - x1) if self.H else now - x2   # 24: no further than measured
                 dq = max(0.0, d + slope * horizon)              # the queue the new rate meets (slope over the ACK's way back)
                 Dt = Di if dq <= self.D else self.D
@@ -202,9 +271,11 @@ class Pronoia:
         elif self.fair == 2 or self.Ac:
             R += ai
         self.R = min(self.C, max(self.r_min, R))           # r_min: the NIC's minimum rate (SimAI MIN_RATE)
-        if self.fair == 29 and self.t_dl and now < self.t_dl and self.unsent is not None:
+        if self.fair >= 29 and self.t_dl and now < self.t_dl and self.unsent is not None:
             self.R = min(self.R, max(self.r_min, self.unsent * 8e9 / (self.t_dl - now)))   # no faster than the wave's pace
-        self.decided = {"d": d, "r": r, "rho": rho, "u": u, "R": self.R}   # for simai/tests/ref_vs_trace.py
+        self.decided = {"d": d, "r": r, "rho": rho, "u": u, "R": self.R, "inc": int(u >= max(1.0, rho)),
+                        "win": self.window(self.R)}            # for simai/tests/ref_vs_trace.py
         self.t_upd, self.b0 = now, x2
+        self.pre = None
         self._new_batch()
         return self.R

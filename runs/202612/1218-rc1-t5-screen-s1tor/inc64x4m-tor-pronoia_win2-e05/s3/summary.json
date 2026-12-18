@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-t5-screen-s1tor/inc64x4m-tor-pronoia_win2-e05/s3",
+ "exp_id": "rc1-t5-screen",
+ "case": "inc64x4m-tor-pronoia_win2-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 5446248,
+ "pfc_pauses": 0,
+ "cnps": 10,
+ "peak_qlen_bytes": 236436,
+ "links": {
+  "switches": 20,
+  "max_over_mean_max": 4.91126871173362,
+  "max_over_mean_mean": 3.243822150699548
+ },
+ "n": 64,
+ "size_bytes": 4194304,
+ "makespan_ns": 5446248,
+ "makespan_over_ideal": 1.012671758583263,
+ "ideal_wire_ns": 5445190.5200000005
+}

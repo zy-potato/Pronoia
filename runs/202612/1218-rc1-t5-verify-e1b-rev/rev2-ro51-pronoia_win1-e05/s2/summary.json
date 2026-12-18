@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-t5-verify-e1b-rev/rev2-ro51-pronoia_win1-e05/s2",
+ "exp_id": "rc1-t5-verify",
+ "case": "rev2-ro51-pronoia_win1-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5480190,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 109408,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

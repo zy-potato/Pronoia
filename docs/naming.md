@@ -31,7 +31,7 @@
 | | `trace1`、`trace2` | `PRONOIA_TRACE 1/2`（插桩，只读） |
 | | `ackprio` | `ACK_SWITCH_PRIO 1`（诊断） |
 
-Pronoia 配置键缩写：`f<N>` = `PRONOIA_FAIR N`，`owd<0|1>` = `PRONOIA_OWD`，`cp<0|1|2>` = `PRONOIA_COLL_PRIOR`，`w<0|1>` = `PRONOIA_WIRE`。
+Pronoia 配置键缩写：`f<N>` = `PRONOIA_FAIR N`，`owd<0|1>` = `PRONOIA_OWD`，`cp<0|1|2>` = `PRONOIA_COLL_PRIOR`，`w<0|1>` = `PRONOIA_WIRE`，`tx<0|1>` = `PRONOIA_TX_TS`，`win<0-3>` = `PRONOIA_WIN`，`pr<0|1>` = `PRONOIA_PRIOR`（T5，2026-12-18）。例：`join4-tor-pronoia_win1_f30-e05`、`trm-tor-pronoia_cp2_win1_f31`、`inc64x4m-tor-pronoia_tx0`。
 
 ## 3. 现有缩写与新旧对照（旧名保留不改）
 

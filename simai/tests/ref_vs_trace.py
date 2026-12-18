@@ -19,8 +19,9 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src" / "reference"))
 from pronoia import Pronoia  # noqa: E402
 
-COLS = "now node dip sport n n_ecn x1 y1 x2 y2 b0 cap d r rho_raw rho T u inc R_old R p ai".split()
-HDR, MTU = 60, 4096  # PRONOIA_WIRE 1: whole data-packet header in INT mode TS (PPP 14, IPv4 20, UDP 8, SeqTs 8+2+8) per 4096 B payload
+COLS = "now node dip sport n n_ecn x1 y1 x2 y2 b0 cap d r rho_raw rho T u inc R_old R p ai win".split()  # win since T5
+MTU = 4096  # PRONOIA_WIRE 1: the whole data-packet header (PPP 14, IPv4 20, UDP 8, SeqTs 8 + 2) per 4096 B payload:
+            # 52 B with PRONOIA_TX_TS 1 (default since T5), 60 B with the send time in the packet (TX_TS 0, older runs)
 
 
 def conf(run):
@@ -64,6 +65,14 @@ def main():
         wire = int(c.get("PRONOIA_WIRE", ["1"])[0])
         coll = int(c.get("PRONOIA_COLL_PRIOR", ["0"])[0])   # T5: what a collective message's prior does (2: with M)
         assert wire == 1, "the test assumes PRONOIA_WIRE 1"
+        # T5 fix plan A: the sender keeps its send times (PRONOIA_TX_TS 1, 52 B of headers); runs from before A carried
+        # them in the packet (60 B). The value in effect is printed since A ("... PRONOIA_TX_TS 1")
+        tx_ts = 0
+        for line in open(run / "raw" / "stdout.log"):
+            if line.startswith("Pronoia: PRONOIA_FAIR ") and "PRONOIA_TX_TS" in line:
+                tx_ts = int(line.split()[6])
+        HDR = 52 if tx_ts else 60
+        win = int(c.get("PRONOIA_WIN", ["0"])[0])           # T5 fix plan C1: the window, checked per batch
         r_min = rate(c["MIN_RATE"][0])
         net_rtt = None
         for line in open(run / "raw" / "stdout.log"):
@@ -79,7 +88,7 @@ def main():
                     continue
                 # only what is compared (now, d, r, rho, u, R): a large run has millions of batches
                 trace[key].append((float(v[0]), float(v[12]), float(v[13]), float(v[15]),
-                                                                  float(v[17]), float(v[20])))
+                                   float(v[17]), float(v[20]), int(v[23]) if len(v) > 23 else 0))
         flows = {}       # key -> (Pronoia, index of the next trace row)
         pending = {}     # key -> time at which SimAI closed a batch that the reference has not closed (yet)
         stats = collections.Counter()
@@ -111,7 +120,7 @@ def main():
                     nic = a.nic_rate
                     p = Pronoia(C, rtt0, ecn_at(c, "KMIN_MAP", nic) * 1000, ecn_at(c, "KMAX_MAP", nic) * 1000,
                                 ecn_at(c, "PMAX_MAP", nic), MTU + HDR, r_min=r_min, fair=fair, net_rtt=net_rtt,
-                                owd=bool(owd), fwd0=fwd0, hdr=HDR)
+                                owd=bool(owd), fwd0=fwd0, hdr=HDR, win=win)
                     p.start(now, MTU)            # sets the state; rate and batch reference from the trace:
                     p.R, p.b0 = R0, b0
                     if len(v) > 9:
@@ -169,7 +178,11 @@ def main():
                 row, got = rows[i], p.decided
                 flows[key][1] = i + 1
                 ok = True
-                row = dict(zip(("now", "d", "r", "rho", "u", "R"), row))
+                row = dict(zip(("now", "d", "r", "rho", "u", "R", "win"), row))
+                if got.get("win") is not None:            # integer bytes on both sides, from R as a double (truncation)
+                    stats["windows"] += 1
+                    if abs(row["win"] - got["win"]) > 1:
+                        ok = False
                 for name in ("d", "r", "rho", "u", "R"):
                     x, y = row[name], got[name]
                     err = abs(x - y) / max(abs(x), abs(y), 1e-300) if name != "d" else abs(x - y) / max(abs(x), 1.0)
@@ -180,7 +193,8 @@ def main():
                     if err > prec:
                         ok = False
                 if not ok:
-                    fail(f"{key} t={now}: " + ", ".join(f"{n} SimAI {row[n]:.9g} ref {got[n]:.9g}" for n in ("d", "r", "rho", "u", "R")))
+                    fail(f"{key} t={now}: " + ", ".join(f"{n} SimAI {row[n]:.9g} ref {got[n]:.9g}" for n in ("d", "r", "rho", "u", "R"))
+                         + (f", win SimAI {row['win']} ref {got['win']}" if got.get("win") is not None else ""))
                 else:
                     stats["matched"] += 1
         for key in pending:

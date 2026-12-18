@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-t5-screen-s1tor/inc64x4m-tor-pronoia_f31/s1",
+ "exp_id": "rc1-t5-screen",
+ "case": "inc64x4m-tor-pronoia_f31",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5446216,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 236436,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.959040569283716,
+  "max_over_mean_mean": 3.0901747709366507
+ },
+ "n": 64,
+ "size_bytes": 4194304,
+ "makespan_ns": 5446216,
+ "makespan_over_ideal": 1.0126658085243831,
+ "ideal_wire_ns": 5445190.5200000005
+}
