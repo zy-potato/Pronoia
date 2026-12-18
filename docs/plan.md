@@ -7,13 +7,13 @@
 | T1 | 推敲环境、独立审阅设计、审阅 SimAI 实现并修实现缺陷（F1–F4） | `reports/2026-12-17-onsite-review.md`、`-patch-review.md`；`check.sh --infer` 通过 | 完成 2026-12-17 |
 | T2 | 公平收敛：机理（平台强制 `GLOBAL_T 1` → 主环境 FIX-032）、候选 l → m22；代码迁到 fork 的 `pronoia` 分支 | `reports/2026-12-17-fairness.md`、`-stage4.md`、`-stage4b.md` | 完成 2026-12-18 |
 | T3 | m22 的遗留问题：0.5 BDP 基线、mb2-rr KV 机理、T-ToR Incast 尾部、HPCC ECN 少流数峰值、反向时延量化、参考实现逐批对照测试 | `reports/2026-12-18-step3.md`；候选 23–29 与诊断键在分支上（默认不变） | 完成 2026-12-18（U7） |
-| **T4** | **候选定型**：m29（= m27 + 按先验的整流节奏上限）5 SEED 全量确认；反向时延解法二选一（U7-3：单向时延 / 交换机 ACK 优先）并实现为正式协议；同步四处（分支默认 + 参考实现 + docs + `expected.txt`） | 新默认在全部微基准与 mb2-rr 上比三种基线好；`check.sh --infer`、`ref_vs_trace.py` 通过 | **进行中**：用户已定 m29 + 单向时延为默认（2026-12-18）；待做正式协议实现与四处同步 |
-| T5 | 打通 SimCCL → 先验（U3）：集合通信每条消息带 $B$（同一接收端、同一步的字节和），投递到空闲 QP 时按 $C\cdot S/B$ 起步、m29 的节奏上限按消息生效 | 方案【停】→ 实现；DCQCN/TIMELY/HPCC 逐字节不变 | 待做（排在正式训练评估之前，用户 2026-12-18 同意） |
+| T4 | **候选定型**：m29（= m27 + 按先验的整流节奏上限）5 SEED 全量确认；反向时延解法二选一（U7-3：单向时延 / 交换机 ACK 优先）并实现为正式协议；同步四处（分支默认 + 参考实现 + docs + `expected.txt`） | 新默认在全部微基准与 mb2-rr 上比三种基线好；`check.sh --infer`、`ref_vs_trace.py` 通过 | 完成 2026-12-18（`reports/2026-12-18-t4.md`）：默认 m29 + 单向时延（ACK 携带接收时刻 4 B）；Incast 全过，剩长流常驻队列、无先验加入流、mb2-rr 峰值队列；平台缺陷 FIX-033 |
+| **T5** | 打通 SimCCL → 先验（U3）：集合通信每条消息带 $B$（同一接收端、同一步的字节和），投递到空闲 QP 时按 $C\cdot S/B$ 起步、m29 的节奏上限按消息生效 | 方案【停】→ 实现；DCQCN/TIMELY/HPCC 逐字节不变 | **方案已写**（`reports/2026-12-18-t5-plan.md`），等用户确认后实现 |
 | T6 | 正式评估（真实训推负载，用户定的指标）：训练 TR-M、TR-D × T-ToR、T-RO51 × 两种 ECN（CCT、队列峰值、PFC、迭代时间）；推理 IN-128 的 mb1、mb2、KV 加重（TTFT、TPOT 均值与 P99、1 张 CDF）；同时看多跳份额与稳定性 | 5 SEED，与三种基线逐项比较；推理优势不明显时口径收敛到训练（用户 2026-12-18） | 待做（T5 之后） |
 | T7 | 推理 combine 落后基线（U4）：按"是否与 KV 共享链路"拆分、查原因、修 | 报告 | 待做 |
 | T8 | 消融：无先验、$B\times0.5/\times2$、过期先验，各新增结构（E/K/A/M、单向时延）去掉一项 | 报告 | 待做 |
 | T9 | 正式实验与论文材料：全部场景 5 SEED，均值、P50、P99、95% CI，CCF 风格图（PDF + PNG） | `reports/<日期>-formal-results.md` | 待做 |
-| T10 | 定型并入主环境（用户明确说"定型"之后）：分支合入 `e2e-main`（FIX-033）、主环境复跑与 `determinism.py --compare` | 主环境 HANDOFF 与 `simai-fixes.md` | 待做 |
+| T10 | 定型并入主环境（用户明确说"定型"之后）：分支合入 `e2e-main`（FIX-034；FIX-033 已被 MTP 信箱竞争的平台修复占用）、主环境复跑与 `determinism.py --compare` | 主环境 HANDOFF 与 `simai-fixes.md` | 待做 |
 
 ## 规则（不常变）
 

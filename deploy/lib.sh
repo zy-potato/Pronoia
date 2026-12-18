@@ -4,12 +4,12 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Pronoia's C++ code lives on branch 'pronoia' of the forks SimAI-Sender (SimAI/) and ns-3-alibabacloud-e2e
 # (SimAI/ns-3-alibabacloud/) (user decision 2026-12-17; until then src/simai/patches/). e2e-main stays untouched.
 BRANCH=pronoia
-# e2e-main commits the branch starts from (SimAI-E2E 888f941 points at them, 2026-12-17)
-BASE_E2E=888f941
-BASE_SIMAI=8d4d801
-BASE_NS3=2d84199
+# e2e-main commits merged into the branch (FIX-033, 2026-12-18; SimAI-E2E BASE_E2E points at them)
+BASE_E2E=bf94a61
+BASE_SIMAI=a8ba6ac
+BASE_NS3=52fe1cb
 # the files the branch changes (binary_current, make_core.py)
-PN_FILES_NS3="simulation/src/point-to-point/model/rdma-hw.cc simulation/src/point-to-point/model/rdma-hw.h simulation/src/point-to-point/model/rdma-queue-pair.h"
+PN_FILES_NS3="simulation/src/point-to-point/model/rdma-hw.cc simulation/src/point-to-point/model/rdma-hw.h simulation/src/point-to-point/model/rdma-queue-pair.h simulation/src/point-to-point/model/qbb-header.cc simulation/src/point-to-point/model/qbb-header.h simulation/src/network/utils/custom-header.cc simulation/src/network/utils/custom-header.h"
 PN_FILES_SIMAI="astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h"
 
 die() { echo "error: $*" >&2; exit 1; }

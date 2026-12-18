@@ -1,0 +1,61 @@
+# T4: prototype (p29owd) vs default (t4), simai/analysis/variant_diff.py
+case                         identical  makespan max rel diff  flow FCT max rel diff
+join                            5/5                  0.00e+00               0.00e+00
+join-e05                        5/5                  0.00e+00               0.00e+00
+rail3                           5/5                  0.00e+00               0.00e+00
+rail3-e05                       5/5                  0.00e+00               0.00e+00
+ro51-n15-16m                    4/5                  9.76e-05               0.00e+00
+ro51-n15-16m-e05                5/5                  0.00e+00               0.00e+00
+ro51-n15-4m                     5/5                  0.00e+00               0.00e+00
+ro51-n15-4m-e05                 5/5                  0.00e+00               0.00e+00
+ro51-n4-16m                     5/5                  0.00e+00               0.00e+00
+ro51-n4-16m-e05                 5/5                  0.00e+00               0.00e+00
+ro51-n4-4m                      5/5                  0.00e+00               0.00e+00
+ro51-n4-4m-e05                  5/5                  0.00e+00               0.00e+00
+ro51-n8-16m                     5/5                  0.00e+00               0.00e+00
+ro51-n8-16m-e05                 5/5                  0.00e+00               0.00e+00
+ro51-n8-4m                      5/5                  0.00e+00               0.00e+00
+ro51-n8-4m-e05                  5/5                  0.00e+00               0.00e+00
+stagger0                        5/5                  0.00e+00               0.00e+00
+stagger0-e05                    5/5                  0.00e+00               0.00e+00
+stagger1234                     5/5                  0.00e+00               0.00e+00
+stagger1234-e05                 5/5                  0.00e+00               0.00e+00
+stagger300                      5/5                  0.00e+00               0.00e+00
+stagger300-e05                  5/5                  0.00e+00               0.00e+00
+tor-join4                       5/5                  0.00e+00               0.00e+00
+tor-join4-e05                   5/5                  0.00e+00               0.00e+00
+tor-n16-16m                     5/5                  0.00e+00               0.00e+00
+tor-n16-16m-e05                 5/5                  0.00e+00               0.00e+00
+tor-n16-4m                      5/5                  0.00e+00               0.00e+00
+tor-n16-4m-e05                  5/5                  0.00e+00               0.00e+00
+tor-n32-16m                     5/5                  0.00e+00               0.00e+00
+tor-n32-16m-e05                 5/5                  0.00e+00               0.00e+00
+tor-n32-4m                      5/5                  0.00e+00               0.00e+00
+tor-n32-4m-e05                  5/5                  0.00e+00               0.00e+00
+tor-n64-16m                     5/5                  0.00e+00               0.00e+00
+tor-n64-16m-e05                 5/5                  0.00e+00               0.00e+00
+tor-n64-4m                      5/5                  0.00e+00               0.00e+00
+tor-n64-4m-e05                  5/5                  0.00e+00               0.00e+00
+tor-rtt                         5/5                  0.00e+00               0.00e+00
+tor-rtt-e05                     5/5                  0.00e+00               0.00e+00
+tor-rtt4                        5/5                  0.00e+00               0.00e+00
+tor-rtt4-e05                    5/5                  0.00e+00               0.00e+00
+largest makespan difference over all cases: 9.76e-05
+## ro51-n15-16m s1-s5 rerun of the prototype (s3 had crashed)
+ro51-n15-16m                    5/5                  0.00e+00               0.00e+00
+## reverse-delay cases
+case                         identical  makespan max rel diff  flow FCT max rel diff
+rev0                            5/5                  0.00e+00               0.00e+00
+rev0-e05                        5/5                  0.00e+00               0.00e+00
+rev1                            0/5                  4.73e-04               4.73e-04
+rev1-e05                        0/5                  4.73e-04               4.73e-04
+rev2                            0/5                  2.39e-04               4.73e-04
+rev2-e05                        0/5                  2.39e-04               4.73e-04
+rev4                            0/5                  1.20e-04               4.73e-04
+rev4-e05                        0/5                  1.20e-04               4.73e-04
+largest makespan difference over all cases: 4.73e-04
+## mb2-rr
+case                         identical  makespan max rel diff  flow FCT max rel diff
+mb2-rr                          0/5                  3.74e-05               1.25e+00
+mb2-rr-e05                      0/5                  3.81e-05               1.41e+00
+largest makespan difference over all cases: 3.81e-05

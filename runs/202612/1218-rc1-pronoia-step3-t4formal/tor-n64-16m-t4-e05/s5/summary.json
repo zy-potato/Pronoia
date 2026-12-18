@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-t4formal/tor-n64-16m-t4-e05/s5",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-n64-16m-t4-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 21798708,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 224424,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.8977440066812195,
+  "max_over_mean_mean": 3.166276049940175
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 21798957,
+ "makespan_over_ideal": 1.01449856882214,
+ "ideal_wire_ns": 21797077.759999998
+}

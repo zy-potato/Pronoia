@@ -6,7 +6,7 @@
 Runs are grouped by case directory name (<case>-<variant or cc>[-e05]); several batches may be given (e.g. the
 Pronoia batch, rc1-pronoia-base05 and the main environment's 1213-p0-s5-incast / -infer). Per group: mean ± 95% CI
 half-width (t distribution), P50 and max over the SEEDs (5 SEEDs: max = P99).
-  incast  makespan ms (ideal: line rate with the 56-byte header of every 4096-byte packet, plus one flow's base FCT),
+  incast  makespan ms (ideal: line rate with the 60-byte header of every 4096-byte packet, plus one flow's base FCT),
           peak queue KB, PFC pauses, slowest / fastest FCT
   fair    long flows into one GPU (rc1-pronoia-fair flows): throughput share max/min and Jain over the second half of
           the all-sending window, rate CoV, mean / peak queue KB (simai/analysis/fairness.py)
@@ -70,7 +70,7 @@ def mb2(run, e2e):
         if k in kv and int(size) == kv[k]:
             act.append(int(dur) / 1e6)
             # fct.txt base = pair base RTT + (payload + 48 B of non-INT header per packet) at line rate (entry.h
-            # qp_finish, every CC); ideal = pair base RTT + wire bytes (56 B header per packet) at line rate
+            # qp_finish, every CC); ideal = pair base RTT + wire bytes (60 B header per packet) at line rate
             rtt = int(base) - (kv[k] + -(-kv[k] // 4096) * 48) * 8 / 400
             ideal.append((rtt + rp.wire(kv[k]) * 8 / 400) / 1e6)
     act_s = sorted(act)

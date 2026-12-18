@@ -1,0 +1,9 @@
+# FIX-033 stress test (simai/tests/stress_race.sh): ro51-n15-4m, m29 + OWD, -t 4, 2 in parallel, 60 s cap per run
+## before the fix (binary of pronoia db50bcd/d54ffa1; config of runs/202612/1218-rc1-pronoia-step3-t4proto/ro51-n15-4m-p29owd/s1): run rc flows-in-fct.txt for non-zero exits
+runs 400, nonzero exit 4 (rc 139 = segfault)
+180 139 12
+193 139 11
+195 139 12
+197 139 11
+## after the fix (pronoia 815002f/06998de with FIX-033; config of runs/202612/1218-rc1-pronoia-step3-t4formal/ro51-n15-4m-t4/s1)
+runs 800, nonzero exit 0; sorted fct.txt identical in all 800 runs and equal to the runner's 2-thread run (md5 0913954947f415fdb15260143266d1ca)

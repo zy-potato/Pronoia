@@ -12,7 +12,7 @@ Shared-bottleneck cases (stagger*, rtt*, join*: two or more long flows), through
            (a metric threshold, not a control-law constant); "none" when that never holds
 Stability (second half of the window): rate CoV = coefficient of variation of each sender's 10 us rate (mean over
 senders); q KB, q sd = time-weighted mean and standard deviation of the busiest port's queue.
-Incast cases (ro51-n4-4m, tor-n16-4m, tor-n64-4m): makespan in ms (ideal: line-rate bound with 56-byte headers)
+Incast cases (ro51-n4-4m, tor-n16-4m, tor-n64-4m): makespan in ms (ideal: line-rate bound with 60-byte headers)
 and peak queue from summary.json
 (simai/analysis/rc1_pronoia.py, S5 definitions), slowest / fastest FCT from fct.txt.
 Per case: mean, 95% CI half-width (t distribution), P50 and max over the SEEDs (5 SEEDs: P99 = max).

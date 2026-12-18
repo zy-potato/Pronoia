@@ -54,7 +54,11 @@ def main():
     for run, part in [(r, k) for r in a.runs for k in range(a.parts)]:
         mine = lambda key: (key[0] * 7919 + key[1] * 104729 + key[2]) % a.parts == part
         c = conf(run)
-        fair = int(c.get("PRONOIA_FAIR", ["0"])[0])
+        # the values in effect: printed by the simulator since T4 (defaults 29 and 1); older runs: the keys, default 0
+        fair, owd = int(c.get("PRONOIA_FAIR", ["0"])[0]), int(c.get("PRONOIA_OWD", ["0"])[0])
+        for line in open(run / "raw" / "stdout.log"):
+            if line.startswith("Pronoia: PRONOIA_FAIR "):
+                fair, owd = int(line.split()[2]), int(line.split()[4])
         wire = int(c.get("PRONOIA_WIRE", ["1"])[0])
         assert wire == 1, "the test assumes PRONOIA_WIRE 1"
         r_min = rate(c["MIN_RATE"][0])
@@ -94,11 +98,14 @@ def main():
                 now = int(v[1])
                 if v[0] == "S":
                     R0, b0, C, rtt0 = float(v[5]), int(v[6]), float(v[7]), float(v[8])
+                    fwd0 = int(v[10]) if len(v) > 10 else None   # forward base delay (PRONOIA_OWD 1, since T4)
+                    assert not owd or fwd0, f"{run}: PRONOIA_OWD 1 but the trace has no forward base delay (older build)"
                     if key in flows:
                         stats["restarted"] += 1
                     nic = a.nic_rate
                     p = Pronoia(C, rtt0, ecn_at(c, "KMIN_MAP", nic) * 1000, ecn_at(c, "KMAX_MAP", nic) * 1000,
-                                ecn_at(c, "PMAX_MAP", nic), MTU + HDR, r_min=r_min, fair=fair, net_rtt=net_rtt)
+                                ecn_at(c, "PMAX_MAP", nic), MTU + HDR, r_min=r_min, fair=fair, net_rtt=net_rtt,
+                                owd=bool(owd), fwd0=fwd0, hdr=HDR)
                     p.start(now, MTU)            # sets the state; rate and batch reference from the trace:
                     p.R, p.b0 = R0, b0
                     if len(v) > 9:
@@ -117,12 +124,13 @@ def main():
                     flows[key][1] = i = i + 1
                 if v[0] == "P":
                     p.on_post(now, True)
-                    p.t_dl = None                    # fair 29: the deadline belongs to the first message
                     continue
                 ts, ecn, acked = int(v[5]), int(v[6]), int(v[7])
                 wirebytes = acked + -(-acked // MTU) * HDR
                 stats["acks"] += 1
-                out = p.on_ack(now, ts, now - ts, ecn, wirebytes, int(v[9]) if len(v) > 9 else None)
+                rx = now - int(v[8])             # rev = now - receiver time (-1 when unknown: then owd must be 0)
+                assert not owd or int(v[8]) >= 0
+                out = p.on_ack(now, ts, rx, ecn, wirebytes, int(v[9]) if len(v) > 9 else None, rtt=now - ts)
                 if out is None:
                     # SimAI closed a batch at this time: the reference must close it at an ACK of the same time
                     # (several ACKs can arrive in the same nanosecond); decided at the next ACK of another time
@@ -158,7 +166,7 @@ def main():
         stats["SimAI batches not reached"] = left
         good = stats["mismatch"] == 0 and left == 0 and stats["batches"] > 0
         bad_all += not good
-        print(f"{'PASS' if good else 'FAIL'} {run}{f' part {part + 1}/{a.parts}' if a.parts > 1 else ''}  fair {fair}  " + "  ".join(f"{k} {v}" for k, v in stats.items())
+        print(f"{'PASS' if good else 'FAIL'} {run}{f' part {part + 1}/{a.parts}' if a.parts > 1 else ''}  fair {fair}  owd {owd}  " + "  ".join(f"{k} {v}" for k, v in stats.items())
               + "  worst rel. diff " + " ".join(f"{k} {v:.1e}" for k, v in worst.items()))
     sys.exit(1 if bad_all else 0)
 

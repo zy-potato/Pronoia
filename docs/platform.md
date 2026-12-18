@@ -22,7 +22,7 @@
 | 交换机缓存 | 3.125 MB/Tbps，PFC 开启（无损），动态阈值 | `base.conf` |
 | ECN（两种，Q1 决定都跑） | HPCC 论文配置：$K_{min}$ 1.6 MB、$K_{max}$ 6.4 MB（400G）；0.5 BDP：$K_{min}$ 200 KB、$K_{max}$ 800 KB | `configs/cc/*.conf`，`simai/configs/` |
 | 基础 RTT | 同交换机（同 rail / 同机架）4.17 µs；经 spine 8.32 µs | 拓扑计算 |
-| ACK | 网卡内优先发送（`ACK_HIGH_PRIO 1`）；**交换机里与数据同队列**（HPCC 原版即如此） | `common.h`、`switch-node.cc` |
+| ACK | 网卡内优先发送（`ACK_HIGH_PRIO 1`）；**交换机里与数据同队列**（HPCC 原版即如此）。线上 60 B；Pronoia（单向时延，T4 起默认）62 B：多 4 B 接收时刻 | `common.h`、`switch-node.cc`、`custom-header` |
 | 基线 | DCQCN、TIMELY、HPCC：HPCC 开源仿真器的实现，参数取 HPCC 论文 `run.py`，不改不调 | 主环境 CLAUDE.md 规则 7 |
 
 ## 3. 拓扑（128 GPU 版本：16 台服务器 × 8 GPU，每台服务器一个 NVSwitch）
@@ -65,8 +65,8 @@ Pronoia 只运行在**发送端网卡**上（每个 QP 一个控制器），交�
 ```
 发送端 ──数据包──▶ 交换机 ──▶ 接收端          前向：数据包从发送端到接收端（Pronoia 要控制的队列在这里）
 发送端 ◀──ACK──── 交换机 ◀── 接收端          反向：ACK 从接收端回到发送端（别人的数据会让 ACK 在这里排队）
-RTT = 前向 + 反向                              目前 Pronoia 用 RTT − 基础 RTT 作排队时延，反向排队也被算进去
-单向时延（OWD）= 接收端收到时刻 − 发送时刻     只含前向；需要 ACK 带回接收端时间戳、两端时钟同步
+RTT = 前向 + 反向                              最初的 Pronoia 用 RTT − 基础 RTT 作排队时延，反向排队也被算进去
+单向时延（OWD）= 接收端收到时刻 − 发送时刻     只含前向；ACK 带回接收端时间戳、两端时钟同步（T4 起默认）
 ```
 
-当前候选（未定型，配置键 `PRONOIA_FAIR`）：m22 → m27（空队列探测、目标不超过半个 BDP、每次更新加 aC）→ m29（m27 + 不快于"按先验在本批理想结束时刻发完"所需的速率）。诊断键：`PRONOIA_OWD`（单向时延）、`ACK_SWITCH_PRIO`（交换机侧 ACK 优先）、`PRONOIA_TRACE 1/2`。见 `reports/2026-12-18-step3.md`。
+当前默认（T4 定型，2026-12-18）：控制律 m29（`PRONOIA_FAIR 29`：份额点、新鲜批、空队列探测 E、目标不超过半个 BDP K、每次更新加 aC A、按先验的节奏上限 M）+ 前向单向排队时延（`PRONOIA_OWD 1`：接收端把到达时刻写进 ACK，4 B）。旧值（`PRONOIA_FAIR 0–28`、`PRONOIA_OWD 0`）保留为配置键，只用于复现。诊断键：`ACK_SWITCH_PRIO`（交换机侧 ACK 优先）、`PRONOIA_TRACE 1/2`。见 `docs/design-overview.md`、`reports/2026-12-18-t4.md`。

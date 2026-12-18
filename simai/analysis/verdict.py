@@ -21,9 +21,9 @@ def split(case):
     return head, var, "e05" if e05 else "paper"
 
 
-def tol(m, best):
+def tol(m, best, kind=""):
     if m in ("peak", "q"):
-        return 1.0 if m == "q" else (0.001 if False else 1.0)
+        return 0.001 if kind == "mb2" else 1.0   # one KB (mb2-rr reports the peak in MB; was 1 MB there before T4)
     if m == "pfc":
         return 0.0
     return abs(best) * 0.005
@@ -52,11 +52,11 @@ def main():
             vals = {c: float(t[c][m]) for c in CCS + tuple(var) if c in t and t[c].get(m) not in (None, "")}
             best = (max if hi else min)(vals[c] for c in CCS)
             line = f"   {m:9s} " + " ".join(f"{c}={vals[c]:.4g}" for c in CCS) + " | " + " ".join(
-                f"{v}={vals[v]:.4g}" + ("" if (vals[v] >= best - tol(m, best) if hi else vals[v] <= best + tol(m, best)) else "✗")
+                f"{v}={vals[v]:.4g}" + ("" if (vals[v] >= best - tol(m, best, k) if hi else vals[v] <= best + tol(m, best, k)) else "✗")
                 for v in var if v in vals)
             print(line)
             for v in var:
-                if v in vals and not (vals[v] >= best - tol(m, best) if hi else vals[v] <= best + tol(m, best)):
+                if v in vals and not (vals[v] >= best - tol(m, best, k) if hi else vals[v] <= best + tol(m, best, k)):
                     fails[v].append(f"{key[0]} {key[1]} {m} {vals[v]:.4g} (best baseline {best:.4g})")
     for v in var:
         print(f"## {v}: {len(fails[v])} failures")

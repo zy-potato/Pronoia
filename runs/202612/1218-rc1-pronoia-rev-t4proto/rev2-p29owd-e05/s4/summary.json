@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-rev-t4proto/rev2-p29owd-e05/s4",
+ "exp_id": "rc1-pronoia-rev",
+ "case": "rev2-p29owd-e05",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 5490675,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 109616,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

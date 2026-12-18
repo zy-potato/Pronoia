@@ -143,7 +143,7 @@ deploy/undeploy.sh --build      # 切回 SimAI-E2E 指向的提交（git submodu
 
 | 内容 | 去向 |
 |---|---|
-| `pronoia` 分支 | 合并进主环境的 `e2e-main`（按 ns-3 → SimAI → 根仓库的顺序，SimAI-E2E `docs/git-guide.md`），并把 [`src/simai/FIX-033-draft.md`](../src/simai/FIX-033-draft.md) 整理后登记到 SimAI-E2E 的 `docs/simai-fixes.md` |
+| `pronoia` 分支 | 合并进主环境的 `e2e-main`（按 ns-3 → SimAI → 根仓库的顺序，SimAI-E2E `docs/git-guide.md`），并把 [`src/simai/FIX-034-draft.md`](../src/simai/FIX-034-draft.md) 整理后登记到 SimAI-E2E 的 `docs/simai-fixes.md` |
 | 实验规格、Pronoia 配置 | 移到 `SimAI-exp/experiments/`、`SimAI-exp/configs/cc/` |
 | 论文用的正式实验 | 在主环境跑，输出进 `SimAI-runs/`，与 DCQCN/TIMELY/HPCC 基线在同一套体系里对照 |
 | 推敲过程（设计取舍、已停用的微模型、初步验证、推敲期的运行记录） | 留在 Pronoia 仓库 |

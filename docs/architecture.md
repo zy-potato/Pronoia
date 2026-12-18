@@ -1,5 +1,7 @@
 # Pronoia 架构
 
+> **注意（2026-12-18）**：本文的图与表画的是最初设计的控制律（`PRONOIA_FAIR 0`、RTT 测排队时延）。当前默认是 m29 + 前向单向时延（接收端把到达时刻写进 ACK），模块划分不变，控制律细节见 [design-overview.md](design-overview.md) 第 5 节。
+
 ## 图 1　算法架构
 
 ![Pronoia 算法架构](figures/architecture.svg)

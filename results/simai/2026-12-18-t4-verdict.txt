@@ -1,0 +1,281 @@
+# T4 (2026-12-18): verdict.py (fixed: mb2-rr peak tolerance 1 KB, was 1 MB) on the csv of 2026-12-18-t4-step3.txt
+== join e05
+   ratio     dcqcn=1.025 timely=1.108 hpcc=1.027 | t4=1 p29owd=1
+   cov       dcqcn=0.02513 timely=0.3305 hpcc=0.008633 | t4=0.006013 p29owd=0.006013
+   q         dcqcn=57.61 timely=881.4 hpcc=0.9129 | t4=103.9✗ p29owd=103.9✗
+   peak      dcqcn=821.3 timely=6575 hpcc=439.9 | t4=324.2 p29owd=324.2
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9997 timely=0.9974 hpcc=0.9998 | t4=1 p29owd=1
+== join paper
+   ratio     dcqcn=1.08 timely=1.108 hpcc=1.027 | t4=1 p29owd=1
+   cov       dcqcn=0.1287 timely=0.3305 hpcc=0.008633 | t4=0.006009 p29owd=0.006009
+   q         dcqcn=680.6 timely=881.4 hpcc=0.9129 | t4=108✗ p29owd=108✗
+   peak      dcqcn=2755 timely=6575 hpcc=439.9 | t4=328.3 p29owd=328.3
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.998 timely=0.9974 hpcc=0.9998 | t4=1 p29owd=1
+== mb2-rr e05
+   kv_mean   dcqcn=8.038 timely=3.221 hpcc=3.106 | t4=2.787 p29owd=2.778
+   kv_p99    dcqcn=26.53 timely=10.12 hpcc=9.631 | t4=8.819 p29owd=8.617
+   tpot      dcqcn=47.62 timely=47.62 hpcc=47.62 | t4=47.62 p29owd=47.62
+   tpot_p99  dcqcn=47.62 timely=47.62 hpcc=47.62 | t4=47.63 p29owd=47.63
+   peak      dcqcn=1.28 timely=4.337 hpcc=0.7437 | t4=1.383✗ p29owd=1.452✗
+   pfc       dcqcn=0 timely=7.2 hpcc=0 | t4=0 p29owd=0
+== mb2-rr paper
+   kv_mean   dcqcn=2.681 timely=3.221 hpcc=3.106 | t4=2.404 p29owd=2.41
+   kv_p99    dcqcn=7.824 timely=10.12 hpcc=9.631 | t4=7.522 p29owd=7.511
+   tpot      dcqcn=47.62 timely=47.62 hpcc=47.62 | t4=47.62 p29owd=47.62
+   tpot_p99  dcqcn=47.62 timely=47.62 hpcc=47.62 | t4=47.63 p29owd=47.63
+   peak      dcqcn=3.074 timely=4.337 hpcc=0.7437 | t4=1.253✗ p29owd=1.26✗
+   pfc       dcqcn=28.8 timely=7.2 hpcc=0 | t4=0 p29owd=0
+== rail3 e05
+   ratio     dcqcn=1.054 timely=1.074 hpcc=1.08 | t4=1 p29owd=1
+   cov       dcqcn=0.02334 timely=0.4099 hpcc=0.01313 | t4=0.007567 p29owd=0.007567
+   q         dcqcn=69.31 timely=1105 hpcc=1.641 | t4=2.502 p29owd=2.502
+   peak      dcqcn=1426 timely=1.031e+04 hpcc=783.5 | t4=8.312 p29owd=8.312
+   pfc       dcqcn=0 timely=27 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9994 timely=0.9991 hpcc=0.999 | t4=1 p29owd=1
+== rail3 paper
+   ratio     dcqcn=1.076 timely=1.074 hpcc=1.08 | t4=1 p29owd=1
+   cov       dcqcn=0.09512 timely=0.4099 hpcc=0.01313 | t4=0.007567 p29owd=0.007567
+   q         dcqcn=731.2 timely=1105 hpcc=1.641 | t4=2.502 p29owd=2.502
+   peak      dcqcn=3316 timely=1.031e+04 hpcc=783.5 | t4=8.312 p29owd=8.312
+   pfc       dcqcn=0 timely=27 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9989 timely=0.9991 hpcc=0.999 | t4=1 p29owd=1
+== ro51-n15-16m e05
+   span      dcqcn=6.552 timely=6.83 hpcc=5.464 | t4=5.111 p29owd=5.111
+   peak      dcqcn=1.538e+04 timely=2.568e+04 hpcc=4731 | t4=49.87 p29owd=49.87
+   pfc       dcqcn=1 timely=28 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.186 timely=1.063 hpcc=1.354 | t4=1 p29owd=1
+== ro51-n15-16m paper
+   span      dcqcn=6.443 timely=6.83 hpcc=5.464 | t4=5.111 p29owd=5.111
+   peak      dcqcn=1.938e+04 timely=2.568e+04 hpcc=4731 | t4=49.87 p29owd=49.87
+   pfc       dcqcn=20.6 timely=28 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.201 timely=1.063 hpcc=1.354 | t4=1 p29owd=1
+== ro51-n15-4m e05
+   span      dcqcn=2.44 timely=1.696 hpcc=1.406 | t4=1.281 p29owd=1.281
+   peak      dcqcn=1.538e+04 timely=2.568e+04 hpcc=4731 | t4=58.18 p29owd=58.18
+   pfc       dcqcn=1 timely=28 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.524 timely=1.131 hpcc=1.301 | t4=1.001 p29owd=1.001
+== ro51-n15-4m paper
+   span      dcqcn=1.811 timely=1.696 hpcc=1.406 | t4=1.281 p29owd=1.281
+   peak      dcqcn=1.938e+04 timely=2.568e+04 hpcc=4731 | t4=58.18 p29owd=58.18
+   pfc       dcqcn=20.6 timely=28 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.382 timely=1.131 hpcc=1.301 | t4=1.001 p29owd=1.001
+== ro51-n4-16m e05
+   span      dcqcn=2.036 timely=1.714 hpcc=1.489 | t4=1.366 p29owd=1.366
+   peak      dcqcn=2070 timely=1.265e+04 hpcc=1110 | t4=12.47 p29owd=12.47
+   pfc       dcqcn=0 timely=5 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.064 timely=1.054 hpcc=1.057 | t4=1 p29owd=1
+== ro51-n4-16m paper
+   span      dcqcn=1.93 timely=1.714 hpcc=1.489 | t4=1.366 p29owd=1.366
+   peak      dcqcn=4271 timely=1.265e+04 hpcc=1110 | t4=12.47 p29owd=12.47
+   pfc       dcqcn=0 timely=5 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.11 timely=1.054 hpcc=1.057 | t4=1 p29owd=1
+== ro51-n4-4m e05
+   span      dcqcn=0.9248 timely=0.3445 hpcc=0.3969 | t4=0.3447 p29owd=0.3447
+   peak      dcqcn=2070 timely=1.265e+04 hpcc=1110 | t4=12.47 p29owd=12.47
+   pfc       dcqcn=0 timely=4 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.051 timely=1.005 hpcc=1.083 | t4=1.001 p29owd=1.001
+== ro51-n4-4m paper
+   span      dcqcn=0.6078 timely=0.3445 hpcc=0.3969 | t4=0.3447 p29owd=0.3447
+   peak      dcqcn=4271 timely=1.265e+04 hpcc=1110 | t4=12.47 p29owd=12.47
+   pfc       dcqcn=0 timely=4 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.066 timely=1.005 hpcc=1.083 | t4=1.001 p29owd=1.001
+== ro51-n8-16m e05
+   span      dcqcn=3.724 timely=3.395 hpcc=2.936 | t4=2.728 p29owd=2.728
+   peak      dcqcn=4555 timely=1.929e+04 hpcc=2363 | t4=29.09 p29owd=29.09
+   pfc       dcqcn=0 timely=115 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.078 timely=1.074 hpcc=1.248 | t4=1 p29owd=1
+== ro51-n8-16m paper
+   span      dcqcn=3.653 timely=3.395 hpcc=2.936 | t4=2.728 p29owd=2.728
+   peak      dcqcn=8343 timely=1.929e+04 hpcc=2363 | t4=24.94 p29owd=24.94
+   pfc       dcqcn=0 timely=115 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.158 timely=1.074 hpcc=1.248 | t4=1 p29owd=1
+== ro51-n8-4m e05
+   span      dcqcn=1.565 timely=0.685 hpcc=0.7584 | t4=0.6853 p29owd=0.6853
+   peak      dcqcn=4555 timely=1.929e+04 hpcc=2363 | t4=29.09 p29owd=29.09
+   pfc       dcqcn=0 timely=104 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.088 timely=1.004 hpcc=1.152 | t4=1.001 p29owd=1.001
+== ro51-n8-4m paper
+   span      dcqcn=1.17 timely=0.685 hpcc=0.7584 | t4=0.6853 p29owd=0.6853
+   peak      dcqcn=8343 timely=1.929e+04 hpcc=2363 | t4=29.09 p29owd=29.09
+   pfc       dcqcn=0 timely=104 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.192 timely=1.004 hpcc=1.152 | t4=1.001 p29owd=1.001
+== stagger0 e05
+   ratio     dcqcn=1.027 timely=1.011 hpcc=1.012 | t4=1 p29owd=1
+   cov       dcqcn=0.02554 timely=0.3483 hpcc=0.008869 | t4=0.005966 p29owd=0.005966
+   q         dcqcn=67.19 timely=981.5 hpcc=0.9523 | t4=2.058✗ p29owd=2.058✗
+   peak      dcqcn=804.7 timely=6575 hpcc=448.3 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9998 timely=1 hpcc=1 | t4=1 p29owd=1
+== stagger0 paper
+   ratio     dcqcn=1.098 timely=1.011 hpcc=1.012 | t4=1 p29owd=1
+   cov       dcqcn=0.1297 timely=0.3483 hpcc=0.008869 | t4=0.005966 p29owd=0.005966
+   q         dcqcn=723.3 timely=981.5 hpcc=0.9523 | t4=2.058✗ p29owd=2.058✗
+   peak      dcqcn=2764 timely=6575 hpcc=448.3 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9972 timely=1 hpcc=1 | t4=1 p29owd=1
+== stagger1234 e05
+   ratio     dcqcn=1.092 timely=1.062 hpcc=1.002 | t4=1 p29owd=1
+   cov       dcqcn=0.03198 timely=0.352 hpcc=0.01024 | t4=0.005996 p29owd=0.005996
+   q         dcqcn=62.63 timely=1059 hpcc=0.912 | t4=0.8327 p29owd=0.8327
+   peak      dcqcn=835.4 timely=5644 hpcc=439.9 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9959 timely=0.9991 hpcc=1 | t4=1 p29owd=1
+== stagger1234 paper
+   ratio     dcqcn=1.112 timely=1.062 hpcc=1.002 | t4=1 p29owd=1
+   cov       dcqcn=0.1326 timely=0.352 hpcc=0.01024 | t4=0.005996 p29owd=0.005996
+   q         dcqcn=722.4 timely=1059 hpcc=0.912 | t4=0.8327 p29owd=0.8327
+   peak      dcqcn=2741 timely=5644 hpcc=439.9 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9966 timely=0.9991 hpcc=1 | t4=1 p29owd=1
+== stagger300 e05
+   ratio     dcqcn=1.08 timely=1.044 hpcc=1.015 | t4=1 p29owd=1
+   cov       dcqcn=0.02957 timely=0.3549 hpcc=0.007669 | t4=0.005966 p29owd=0.005966
+   q         dcqcn=63.38 timely=1003 hpcc=0.9556 | t4=2.053✗ p29owd=2.053✗
+   peak      dcqcn=826.3 timely=6375 hpcc=456.7 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9967 timely=0.9995 hpcc=0.9999 | t4=1 p29owd=1
+== stagger300 paper
+   ratio     dcqcn=1.106 timely=1.044 hpcc=1.015 | t4=1 p29owd=1
+   cov       dcqcn=0.1321 timely=0.3549 hpcc=0.007669 | t4=0.005966 p29owd=0.005966
+   q         dcqcn=726 timely=1003 hpcc=0.9556 | t4=2.053✗ p29owd=2.053✗
+   peak      dcqcn=2753 timely=6375 hpcc=456.7 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9957 timely=0.9995 hpcc=0.9999 | t4=1 p29owd=1
+== tor-join4 e05
+   ratio     dcqcn=1.532 timely=2.498 hpcc=2.002 | t4=1.038 p29owd=1.038
+   cov       dcqcn=0.03215 timely=0.4447 hpcc=0.03726 | t4=0.03566✗ p29owd=0.03566✗
+   q         dcqcn=73.7 timely=1066 hpcc=2.588 | t4=156.3✗ p29owd=156.3✗
+   peak      dcqcn=1038 timely=6446 hpcc=410.6 | t4=1093✗ p29owd=1093✗
+   pfc       dcqcn=0 timely=1 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9645 timely=0.8569 hpcc=0.9222 | t4=0.9997 p29owd=0.9997
+== tor-join4 paper
+   ratio     dcqcn=1.291 timely=2.498 hpcc=2.002 | t4=1.059 p29owd=1.059
+   cov       dcqcn=0.09546 timely=0.4447 hpcc=0.03726 | t4=0.05868✗ p29owd=0.05868✗
+   q         dcqcn=823.7 timely=1066 hpcc=2.588 | t4=162✗ p29owd=162✗
+   peak      dcqcn=4153 timely=6446 hpcc=410.6 | t4=914.3✗ p29owd=914.3✗
+   pfc       dcqcn=0 timely=1 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9902 timely=0.8569 hpcc=0.9222 | t4=0.9995 p29owd=0.9995
+== tor-n16-16m e05
+   span      dcqcn=7.027 timely=7.08 hpcc=5.85 | t4=5.456 p29owd=5.456
+   peak      dcqcn=1.274e+04 timely=2.114e+04 hpcc=5436 | t4=56.52 p29owd=56.52
+   pfc       dcqcn=116.2 timely=563 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.175 timely=1.073 hpcc=1.397 | t4=1 p29owd=1
+== tor-n16-16m paper
+   span      dcqcn=6.876 timely=7.08 hpcc=5.85 | t4=5.456 p29owd=5.456
+   peak      dcqcn=1.739e+04 timely=2.114e+04 hpcc=5436 | t4=54.86 p29owd=54.86
+   pfc       dcqcn=373 timely=563 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.179 timely=1.073 hpcc=1.397 | t4=1 p29owd=1
+== tor-n16-4m e05
+   span      dcqcn=2.326 timely=1.625 hpcc=1.526 | t4=1.371 p29owd=1.371
+   peak      dcqcn=1.274e+04 timely=2.114e+04 hpcc=5436 | t4=53.2 p29owd=53.2
+   pfc       dcqcn=104.8 timely=536.4 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=2.233 timely=1.982 hpcc=1.644 | t4=1.001 p29owd=1.001
+== tor-n16-4m paper
+   span      dcqcn=1.781 timely=1.625 hpcc=1.526 | t4=1.371 p29owd=1.371
+   peak      dcqcn=1.735e+04 timely=2.114e+04 hpcc=5436 | t4=52.37 p29owd=52.37
+   pfc       dcqcn=161.2 timely=536.4 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.625 timely=1.982 hpcc=1.644 | t4=1.001 p29owd=1.001
+== tor-n32-16m e05
+   span      dcqcn=13.36 timely=12.67 hpcc=11.58 | t4=10.9 p29owd=10.9
+   peak      dcqcn=2.397e+04 timely=2.468e+04 hpcc=1.148e+04 | t4=124.7 p29owd=124.7
+   pfc       dcqcn=984 timely=4023 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.452 timely=2.928 hpcc=1.229 | t4=1 p29owd=1
+== tor-n32-16m paper
+   span      dcqcn=13.63 timely=12.67 hpcc=11.58 | t4=10.9 p29owd=10.9
+   peak      dcqcn=2.409e+04 timely=2.468e+04 hpcc=1.148e+04 | t4=120.5 p29owd=120.5
+   pfc       dcqcn=1760 timely=4023 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.798 timely=2.928 hpcc=1.229 | t4=1 p29owd=1
+== tor-n32-4m e05
+   span      dcqcn=3.599 timely=2.924 hpcc=2.937 | t4=2.734 p29owd=2.734
+   peak      dcqcn=2.397e+04 timely=2.468e+04 hpcc=1.148e+04 | t4=117.2 p29owd=117.2
+   pfc       dcqcn=619.6 timely=1380 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.75 timely=2.542 hpcc=1.745 | t4=1.001 p29owd=1.001
+== tor-n32-4m paper
+   span      dcqcn=3.033 timely=2.924 hpcc=2.937 | t4=2.734 p29owd=2.734
+   peak      dcqcn=2.409e+04 timely=2.468e+04 hpcc=1.148e+04 | t4=123 p29owd=123
+   pfc       dcqcn=653.6 timely=1380 hpcc=0 | t4=0 p29owd=0
+   spread    dcqcn=1.628 timely=2.542 hpcc=1.745 | t4=1.001 p29owd=1.001
+== tor-n64-16m e05
+   span      dcqcn=24.78 timely=22.98 hpcc=22.89 | t4=21.8 p29owd=21.8
+   peak      dcqcn=2.605e+04 timely=2.621e+04 hpcc=2.251e+04 | t4=232.7 p29owd=232.7
+   pfc       dcqcn=5366 timely=1.447e+04 hpcc=23.4 | t4=0 p29owd=0
+   spread    dcqcn=1.375 timely=2.77 hpcc=1.081 | t4=1 p29owd=1
+== tor-n64-16m paper
+   span      dcqcn=24.62 timely=22.98 hpcc=22.89 | t4=21.8 p29owd=21.8
+   peak      dcqcn=2.619e+04 timely=2.621e+04 hpcc=2.251e+04 | t4=232.7 p29owd=232.7
+   pfc       dcqcn=8059 timely=1.447e+04 hpcc=23.4 | t4=0 p29owd=0
+   spread    dcqcn=2.364 timely=2.77 hpcc=1.081 | t4=1 p29owd=1
+== tor-n64-4m e05
+   span      dcqcn=5.985 timely=5.571 hpcc=5.761 | t4=5.457 p29owd=5.457
+   peak      dcqcn=2.602e+04 timely=2.621e+04 hpcc=2.251e+04 | t4=233.6 p29owd=233.6
+   pfc       dcqcn=2420 timely=3658 hpcc=23.4 | t4=0 p29owd=0
+   spread    dcqcn=1.613 timely=3.573 hpcc=1.317 | t4=1.001 p29owd=1.001
+== tor-n64-4m paper
+   span      dcqcn=5.723 timely=5.571 hpcc=5.761 | t4=5.457 p29owd=5.457
+   peak      dcqcn=2.612e+04 timely=2.621e+04 hpcc=2.251e+04 | t4=232.7 p29owd=232.7
+   pfc       dcqcn=2218 timely=3658 hpcc=23.4 | t4=0 p29owd=0
+   spread    dcqcn=1.576 timely=3.573 hpcc=1.317 | t4=1.001 p29owd=1.001
+== tor-rtt e05
+   ratio     dcqcn=1.029 timely=2.221 hpcc=1.201 | t4=1 p29owd=1
+   cov       dcqcn=0.02776 timely=0.3112 hpcc=0.008695 | t4=0.005966 p29owd=0.005966
+   q         dcqcn=65.94 timely=807.6 hpcc=1.126 | t4=2.072 p29owd=2.072
+   peak      dcqcn=920.9 timely=4929 hpcc=398.1 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9997 timely=0.8743 hpcc=0.9918 | t4=1 p29owd=1
+== tor-rtt paper
+   ratio     dcqcn=1.076 timely=2.221 hpcc=1.201 | t4=1 p29owd=1
+   cov       dcqcn=0.1446 timely=0.3112 hpcc=0.008695 | t4=0.005966 p29owd=0.005966
+   q         dcqcn=697 timely=807.6 hpcc=1.126 | t4=2.072 p29owd=2.072
+   peak      dcqcn=3006 timely=4929 hpcc=398.1 | t4=4.156 p29owd=4.156
+   pfc       dcqcn=0 timely=0 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9984 timely=0.8743 hpcc=0.9918 | t4=1 p29owd=1
+== tor-rtt4 e05
+   ratio     dcqcn=1.041 timely=2.253 hpcc=1.225 | t4=1 p29owd=1
+   cov       dcqcn=0.02953 timely=0.4382 hpcc=0.03002 | t4=0.008816 p29owd=0.008816
+   q         dcqcn=68.18 timely=1010 hpcc=2.468 | t4=4.743✗ p29owd=4.743✗
+   peak      dcqcn=2349 timely=1.112e+04 hpcc=1194 | t4=8.312 p29owd=8.312
+   pfc       dcqcn=0 timely=155 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9997 timely=0.8811 hpcc=0.9925 | t4=1 p29owd=1
+== tor-rtt4 paper
+   ratio     dcqcn=1.153 timely=2.253 hpcc=1.225 | t4=1 p29owd=1
+   cov       dcqcn=0.08627 timely=0.4382 hpcc=0.03002 | t4=0.008816 p29owd=0.008816
+   q         dcqcn=861.2 timely=1010 hpcc=2.468 | t4=4.743✗ p29owd=4.743✗
+   peak      dcqcn=4594 timely=1.112e+04 hpcc=1194 | t4=8.312 p29owd=8.312
+   pfc       dcqcn=0 timely=155 hpcc=0 | t4=0 p29owd=0
+   jain      dcqcn=0.9961 timely=0.8811 hpcc=0.9925 | t4=1 p29owd=1
+## t4: 16 failures
+    join e05 q 103.9 (best baseline 0.9129)
+    join paper q 108 (best baseline 0.9129)
+    mb2-rr e05 peak 1.383 (best baseline 0.7437)
+    mb2-rr paper peak 1.253 (best baseline 0.7437)
+    stagger0 e05 q 2.058 (best baseline 0.9523)
+    stagger0 paper q 2.058 (best baseline 0.9523)
+    stagger300 e05 q 2.053 (best baseline 0.9556)
+    stagger300 paper q 2.053 (best baseline 0.9556)
+    tor-join4 e05 cov 0.03566 (best baseline 0.03215)
+    tor-join4 e05 q 156.3 (best baseline 2.588)
+    tor-join4 e05 peak 1093 (best baseline 410.6)
+    tor-join4 paper cov 0.05868 (best baseline 0.03726)
+    tor-join4 paper q 162 (best baseline 2.588)
+    tor-join4 paper peak 914.3 (best baseline 410.6)
+    tor-rtt4 e05 q 4.743 (best baseline 2.468)
+    tor-rtt4 paper q 4.743 (best baseline 2.468)
+## p29owd: 16 failures
+    join e05 q 103.9 (best baseline 0.9129)
+    join paper q 108 (best baseline 0.9129)
+    mb2-rr e05 peak 1.452 (best baseline 0.7437)
+    mb2-rr paper peak 1.26 (best baseline 0.7437)
+    stagger0 e05 q 2.058 (best baseline 0.9523)
+    stagger0 paper q 2.058 (best baseline 0.9523)
+    stagger300 e05 q 2.053 (best baseline 0.9556)
+    stagger300 paper q 2.053 (best baseline 0.9556)
+    tor-join4 e05 cov 0.03566 (best baseline 0.03215)
+    tor-join4 e05 q 156.3 (best baseline 2.588)
+    tor-join4 e05 peak 1093 (best baseline 410.6)
+    tor-join4 paper cov 0.05868 (best baseline 0.03726)
+    tor-join4 paper q 162 (best baseline 2.588)
+    tor-join4 paper peak 914.3 (best baseline 410.6)
+    tor-rtt4 e05 q 4.743 (best baseline 2.468)
+    tor-rtt4 paper q 4.743 (best baseline 2.468)

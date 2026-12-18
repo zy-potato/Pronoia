@@ -12,6 +12,9 @@ Step 3 (m22's open issues, `reports/2026-12-18-step3.md`). `gen_spec.py` writes 
 | `tailtrace` | tor-n64-4m 0.5 BDP, trace 1 (tail diagnosis) |
 | `cand1`, `cand2` | 12 incast + 8 long-flow cases × both ECN × 5 SEEDs: law, m22–m25 / m26–m28 |
 | `mb2final` | mb2-rr m27, m28 × both ECN × 5 SEEDs |
+| `t4proto`, `t4proto-s3`, `t4proto-mb2` | T4 reference: m29 + PRONOIA_OWD 1 with the receiver time from the side table (build of `pronoia` db50bcd/d54ffa1), 20 cases × both ECN and mb2-rr, 5 SEEDs (`-s3` reruns ro51-n15-16m after a run crashed in the MTP race, FIX-033) |
+| `t4formal`, `t4formal-mb2`, `t4trace` | T4 default (PRONOIA_FAIR 29, PRONOIA_OWD 1 by default; receiver time carried by the ACK): the same cases; `t4trace` 5 cases with PRONOIA_TRACE 2 for `ref_vs_trace.py` |
+| `t4oldkeys` | the T4 build with PRONOIA_FAIR 0 and PRONOIA_OWD 0: reproduces the previous `expected.txt` fingerprints |
 
 Scenario mapping: SimAI-E2E `scenario-plan.md` 4.4 row RC1 (TR-μ N to 1 and long-flow microbenchmarks on T-RO51 /
 T-ToR; IN-128 mb2-rr), inputs and monitors as `p0-s5-incast`, `rc1-pronoia-conv` and `p0-s5-infer`. Baselines:

@@ -24,3 +24,5 @@ Addendum (2026-12-18, user questions on step 3): the same cases with the two rem
   (SIGCOMM'20 §3.1), DCQCN (CNPs) and OSCAR (NSDI'26 A.2) assume; applied to all CCs in the batch.
 - `--set PRONOIA_OWD=1 --pronoia-only --suffix owd` (batch `1218-rc1-pronoia-rev-owd`): Pronoia measures forward one-way
   queueing delay (receiver time − send time − the pair's forward base delay from the topology).
+
+T4 (2026-12-18): batches `1218-rc1-pronoia-rev-t4proto` (m29 + PRONOIA_OWD prototype, side table) and `-t4formal` (the default, receiver time in the ACK; `gen_spec.py t4:29 --pronoia-only`, PRONOIA_OWD from the default). `results/simai/2026-12-18-t4-rev.txt`.

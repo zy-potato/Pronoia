@@ -6,9 +6,14 @@ the SimAI implementation (branch pronoia of the SimAI-Sender and ns-3-alibabaclo
 
 Inputs, all available to a sender without switch changes:
   per flow, once, before it starts (the prior):  C, S, B
-  per ACK:  send time of the acked packet, its RTT, its ECN echo, the bytes it acknowledges
-  per path: RTT0 (base RTT, one MTU serialization included)
+  per ACK:  send time of the acked packet (echoed), the time it reached the receiver (written into the ACK by the
+            receiver; clocks synchronized, e.g. PTP), its ECN echo, the bytes it acknowledges
+  per path: F0, the forward base one-way delay (propagation and one MTU serialization per hop), and RTT0 (base RTT)
   per switch configuration: K_min, K_max, P_max of RED/ECN
+
+The default path (fair = 29, owd = True) is the control law since T4 (2026-12-18): m29 with the forward one-way
+queueing delay. owd = False measures RTT - RTT0 instead (as first designed); fair 0 is the law as first designed and
+1-28 the earlier candidates, kept to reproduce earlier results.
 
 Units: time in ns, rates in bit/s, sizes in bytes.
 
@@ -25,9 +30,13 @@ INF = float("inf")
 class Pronoia:
     W_RTT, N_MIN, A, G = 0.5, 3, 0.001, 1 / 16
 
-    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9, fair=0, net_rtt=None):
+    def __init__(self, C, rtt0, k_min, k_max, p_max, mtu, r_min=1e9, fair=29, net_rtt=None, owd=True, fwd0=None, hdr=60):
         self.C = C                                  # bit/s, the receiver NIC rate (the bottleneck the prior refers to)
         self.rtt0 = rtt0                            # ns
+        self.owd = owd                              # queueing delay from the one-way delay (receiver time - send time)
+        self.fwd0 = fwd0                            # ns, forward base one-way delay of the path (owd only)
+        assert not owd or fwd0 is not None, "the one-way delay needs the path's forward base delay"
+        self.hdr = hdr                              # bytes of header per packet (mtu = payload + hdr on the wire)
         self.W = self.W_RTT * rtt0                  # ns, shortest batch
         self.K = k_min * 8e9 / C                    # ns, queueing delay at which marking starts = K_min / C
         self.D = self.K                             # ns, target queueing delay = K_min / C
@@ -70,7 +79,8 @@ class Pronoia:
         self.t_post = -INF                          # time a message was posted to the flow after it had sent everything
         self.r_bar = self.rho_bar = None            # fair = 1: EWMA of r and rho, set by the first batch
         self.b0 = now - self.pkt * self.C / self.R  # reference send time: one packet gap before the first packet
-        self.t_dl = None                            # fair 29: the wave's ideal end (set by the caller: B on the wire / C)
+        payload = self.pkt * self.C / 8e9 - self.hdr
+        self.t_dl = now + (B + -(-B // payload) * self.hdr) * 8e9 / self.C   # fair 29: the wave's ideal end, B on the wire / C
         self._new_batch()
         return self.R
 
@@ -81,15 +91,20 @@ class Pronoia:
 
     def on_post(self, now, idle):
         """A new message on a long-lived flow (a persistent QP). idle: the flow had nothing left to send."""
+        self.t_dl = None                            # fair 29: the wave's deadline belongs to the first message
         if idle:
             self.t_post = now
 
     # ------------------------------------------------------------------ per ACK
-    def on_ack(self, now, send_time, rtt, ecn, acked_bytes, unsent=None):
-        """Returns the new rate after a batch closes, else None (rate unchanged). unsent: bytes not yet sent, on the
-        wire (fair 29 only)."""
+    def on_ack(self, now, send_time, rx_time, ecn, acked_bytes, unsent=None, rtt=None):
+        """Returns the new rate after a batch closes, else None (rate unchanged). rx_time: when the acked packet reached
+        the receiver (carried by the ACK); rtt: now - send_time, used only with owd = False. unsent: bytes not yet sent,
+        on the wire (fair 29 only)."""
         self.unsent = unsent
-        y = max(0.0, rtt - self.rtt0)               # queueing delay seen by this packet
+        if self.owd:                                # forward queueing delay: the ACK's way back does not count
+            y = max(0.0, rx_time - send_time - self.fwd0)
+        else:
+            y = max(0.0, (now - send_time if rtt is None else rtt) - self.rtt0)
         if self.fair >= 12 and self.first is None and send_time < self.t_upd:
             self.b0 = max(self.b0, send_time)       # sent before the last update: not in this batch (one update per loop)
             return None

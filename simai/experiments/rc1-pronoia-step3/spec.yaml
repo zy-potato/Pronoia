@@ -13,7 +13,7 @@ conf:
   BW_MON_INTERVAL: 10
   QP_MON_INTERVAL: 10
 cases:
-- name: mb2-rr-m29
+- name: mb2-rr-t4
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
@@ -27,7 +27,7 @@ cases:
     BW_MON_INTERVAL: 100
     QP_MON_INTERVAL: 1000
     PRONOIA_FAIR: 29
-- name: mb2-rr-m29-e05
+- name: mb2-rr-t4-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g

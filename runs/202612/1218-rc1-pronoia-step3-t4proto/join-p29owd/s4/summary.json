@@ -1,0 +1,1 @@
+{"run_id": "202612/1218-rc1-pronoia-step3-t4proto/join-p29owd/s4", "exp_id": "rc1-pronoia-step3", "case": "join-p29owd", "seed": 4, "status": "finished", "end_ns": 5453614, "pfc_pauses": 0, "cnps": 0, "peak_qlen_bytes": 328324, "links": {"switches": 0, "max_over_mean_max": null, "max_over_mean_mean": null}}

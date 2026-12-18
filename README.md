@@ -44,7 +44,7 @@ deploy/undeploy.sh --build                # 还原
 | `docs/` | 计划、决定、平台一页纸、设计概述、架构、流程、部署手册、实验依据、历史记录；`figures/` 图 |
 | `src/reference/pronoia.py` | 参考实现（无依赖，约 110 行） |
 | `src/simai/pronoia_core.cc` | `pronoia` 分支中与算法有关的全部代码，汇总供阅读（不参与编译，`make_core.py` 生成） |
-| `src/simai/FIX-033-draft.md` | 若以后并入 SimAI，SimAI-E2E 中 `docs/simai-fixes.md` 的登记草稿 |
+| `src/simai/FIX-034-draft.md` | 若以后并入 SimAI，SimAI-E2E 中 `docs/simai-fixes.md` 的登记草稿 |
 | `simai/configs/` | `pronoia.conf`（ECN 同基线）、`pronoia-ecn-halfbdp.conf`（$K_{min}=0.5$ BDP） |
 | `simai/experiments/` | 实验规格（每个目录有 README：场景对应、复现命令）：`rc1-pronoia-{incast,train,infer}` 初步验证，`-fair*`、`-conv*`、`-diag` 公平收敛，`-step3`、`-base05`、`-rev` T3/T4 |
 | `simai/analysis/` | 指标（`rc1_pronoia.py`、`step3.py` 实际时间 + 含包头理想时间）、逐项对照基线（`verdict.py`）、插桩分析（`trace.py`、`kv_trace.py`、`revdelay.py`） |

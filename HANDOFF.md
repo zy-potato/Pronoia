@@ -5,21 +5,19 @@
 
 ## 当前状态（2026-12-18）
 
-- **进行中：T4 候选定型。** 当前候选 **m29**（`PRONOIA_FAIR 29` = m27 + 不快于"按先验在本批理想结束时刻发完"的节奏）。5 SEED（`reports/2026-12-18-step3.md` 第 12 节）：Incast 全部用例完成时间距理想 0.02–0.06%、FCT 最慢/最快 1.000–1.001、峰值 12–234 KB，逐项对照三种基线 Incast 全部通过；剩余不过项只有长流常驻队列均值（差 1–3 KB）与无先验加入流的用例；mb2-rr KV 两种 ECN 都比三种基线好，TPOT 相同。
-- **反向时延**：两种解法都已证实能完全消除影响（`reports/2026-12-18-step3.md` 第 11.1 节）——`PRONOIA_OWD`（单向时延，只改端侧）与 `ACK_SWITCH_PRIO`（交换机侧 ACK 优先，基线要同配置重跑）。**等用户选**（U7-3）。
-- 代码：fork 的 `pronoia` 分支 SimAI-Sender `d54ffa1`、ns-3 `db50bcd`（含 m29、`PRONOIA_OWD`、`ACK_SWITCH_PRIO`，已推送）；默认值未变，`expected.txt` 未改，`check.sh --infer` 通过。
-- 推敲检出根仓库停在 SimAI-E2E `888f941`；主环境已到 `6abec03`（另一会话：`s5.py` 理想时间计入包头，只改分析脚本）。
+- **T4 完成**（`reports/2026-12-18-t4.md`）：默认控制律 **m29 + 前向单向时延**（`PRONOIA_FAIR 29`、`PRONOIA_OWD 1` 为默认；ACK 携带接收时刻 4 B，ACK 60 → 62 B，只对 Pronoia）。四处已同步（分支、`src/reference/pronoia.py`、`docs/design-overview.md`、`deploy/expected.txt`）；`check.sh --infer` 通过，`ref_vs_trace.py` 18/18；正式实现与原型在 200 次 Incast/长流运行上逐流相同。对照三种基线：Incast 全过；不过 16 项 = 长流常驻队列、无先验加入流 tor-join4、mb2-rr 峰值队列（1.25/1.38 MB，HPCC 0.74 MB；以前被 `verdict.py` 容差错误掩盖，已修）。
+- **平台缺陷 FIX-033**（主环境已推送：ns-3 `52fe1cb`、SimAI `a8ba6ac`、根 `bf94a61`）：MTP 非相邻 LP 的事件并发插入对方信箱 map，偶发卡住/段错误；已合并进两条 `pronoia` 分支。
+- 代码：`pronoia` 分支 ns-3 `815002f`、SimAI-Sender `06998de`（已推送）；推敲检出根仓库快进到 `bf94a61`；编译为最新。Pronoia 并入主环境时的登记草稿改名 `src/simai/FIX-034-draft.md`。
+- **T5 方案已写**：`reports/2026-12-18-t5-plan.md`【停，等用户确认第 6 节三点】。
 
-## 下一步（T4 收尾，用户 2026-12-18 已同意：m29 + 单向时延为默认）
+## 下一步
 
-1. 单向时延的正式协议实现：接收端把收到数据包的时刻写进 ACK（不再用仿真内的旁路表 `s_pnAckGen`），发送端用它减去前向基础时延；ACK 线上大小的变化要核对（ACK 补齐到 60 B）。
-2. 默认值切换：`PRONOIA_FAIR` 默认 29、单向时延默认开；同步参考实现（`src/reference/pronoia.py` 默认路径）、`docs/design-overview.md`（控制律与常数）、`deploy/expected.txt`（新指纹，写明原因）；`make_core.py`。
-3. 复核：`check.sh --infer`、`ref_vs_trace.py`、全部 Incast + 长流用例与 mb2-rr 5 SEED 两种 ECN、反向时延实验，确认与 m29 + `PRONOIA_OWD` 原型结果一致。
-4. 然后 T5：SimCCL → 先验的方案【停】。
+1. 用户确认 T5 方案后实现（约一个会话）：SimCCL 在 `getFlowModels` 中给每条流标 $B$（同一步、同一接收端、跨服务器的字节和）→ `ncclFlowTag` → `PostMessage(prior)`；空闲 QP 投递时按 $C\cdot S/B$ 重新起步，忙 QP 顺延节奏上限；新键 `PRONOIA_COLL_PRIOR`；SimCCL-e2e 开 `pronoia` 分支；基线逐字节不变（主环境 `determinism.py`、`check.sh`、一个基线训练用例）。
+2. 然后 T6（训练 TR-M/TR-D、推理 mb1/KV 加重，5 SEED，与三种基线逐项）；mb2-rr 峰值队列高于 HPCC 一项放进 T6/T7 处理。
 
 ## 待用户决定
 
-- 无（T4 的两项已定）。T5 方案写出后再请用户确认。
+- T5 方案第 6 节：(1) "同一步"按依赖层级、只算跨服务器的流；(2) 空闲 QP 重新起步、忙 QP 只顺延节奏上限；(3) `PRONOIA_COLL_PRIOR` 默认 1、SimCCL-e2e 开分支。
 
 ## 新会话提示词模板（换会话时 Claude 填好发给用户）
 
