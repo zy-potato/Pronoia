@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand3/stagger1234-m29-e05/s5",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "stagger1234-m29-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 5452677,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 4156,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

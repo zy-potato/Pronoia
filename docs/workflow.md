@@ -32,7 +32,7 @@
 | 3 部署 | `deploy/deploy.sh` | 切到 `pronoia` 分支、编译成功 | network-sim 的 SimAI 与 ns-3（`pronoia` 分支） |
 | 4 检查 | `deploy/check.sh --infer` | 确定性测试 PASS；基线与 p0-s5 逐项相同；Pronoia 与已验证的运行逐流相同 | 本仓库 `runs/` |
 | 5 复现初步验证 | `deploy/run.sh` 跑三个实验（每配置 1 个 SEED） | 与 [`results/simai/2026-12-17-simai.txt`](../results/simai/2026-12-17-simai.txt) 一致 | 本仓库 `runs/` |
-| 6 定下待决问题 | [open-questions.md](open-questions.md) | 你的决定写入该文件 | 本仓库 `docs/` |
+| 6 定下待决问题 | [decisions.md](decisions.md) | 你的决定写入该文件 | 本仓库 `docs/` |
 | 7 正式实验 | `deploy/run.sh … --repeats 5` | ≥5 个 SEED；基线同样 ≥5 个 | 本仓库 `runs/` |
 | 8 分析与归档 | `simai/analysis/rc1_pronoia.py` | — | 本仓库 `results/`、`reports/` |
 | 9 撤销 | `deploy/undeploy.sh --build` | SimAI 与 ns-3 的 `git status` 恢复原状 | — |

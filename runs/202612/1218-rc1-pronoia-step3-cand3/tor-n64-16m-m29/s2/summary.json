@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand3/tor-n64-16m-m29/s2",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-n64-16m-m29",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 21798913,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 241048,
+ "links": {
+  "switches": 19,
+  "max_over_mean_max": 4.9288539234285045,
+  "max_over_mean_mean": 3.0534760737223507
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 21798913,
+ "makespan_over_ideal": 1.014496521112379,
+ "ideal_wire_ns": 21797077.759999998
+}

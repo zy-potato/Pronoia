@@ -1,25 +1,29 @@
 # Pronoia
 
-面向 AI 训练与推理 RoCEv2 网络的**发送端每 QP 拥塞控制**（开题报告研究内容一）。它分两个模块：流启动前注入一次先验，把起步速率设为 $C\cdot S/B$；之后用一个只依赖 ACK 时间戳与 ECN 的闭环纠正误差。交换机零改造，控制律只有 4 个常数，全部有文献出处。
+面向 AI 训练与推理 RoCEv2 网络的**发送端每 QP 拥塞控制**（开题报告研究内容一）。它分两个模块：流启动前注入一次先验，把起步速率设为 $C\cdot S/B$；之后用一个只依赖 ACK 时间戳与 ECN 的闭环纠正误差。交换机零改造，控制律的数值常数全部有文献出处。
 
 本仓库包含设计文档、参考实现、部署与实验脚本、全部验证结果与报告；SimAI 中的实现在 fork SimAI-Sender 与 ns-3-alibabacloud-e2e 的 `pronoia` 分支上。SimAI 平台本身不在这里：部署时把补丁打到你的 SimAI-E2E 检出的工作区（不提交），用完还原。
 
 ![架构](docs/figures/architecture.svg)
 
-## 审阅顺序
+## 文档地图
 
-| # | 读什么 | 回答什么问题 |
-|---|---|---|
-| 1 | [docs/design-overview.md](docs/design-overview.md) | 问题、约束、思想、控制律、为什么稳定和公平、参数出处 |
-| 2 | [docs/architecture.md](docs/architecture.md) | 组件与数据流；代码在 SimAI 中的落点；仓库边界 |
-| 3 | [docs/workflow.md](docs/workflow.md) | 每个 ACK 的处理流程；从审阅到正式实验的流程 |
-| 4 | [src/reference/pronoia.py](src/reference/pronoia.py) ↔ [src/simai/pronoia_core.cc](src/simai/pronoia_core.cc) | 算法完整代码：Python 参考实现与 SimAI 中的 C++，结构一一对应 |
-| 5 | [reports/2026-12-17-final-validation.md](reports/2026-12-17-final-validation.md) | D1–D6 取舍的依据、SimAI 初步验证结果、局限 |
-| 6 | [docs/open-questions.md](docs/open-questions.md) | 正式实验前要定的 4 个问题 |
+| 读什么 | 回答什么 |
+|---|---|
+| [HANDOFF.md](HANDOFF.md) | 现在做到哪、下一步、等用户决定什么（一页） |
+| [docs/plan.md](docs/plan.md) | 全部任务 T1–T10 与状态（唯一的任务编号） |
+| [docs/decisions.md](docs/decisions.md) | 用户决定 U1–U8（原 Q1–Q7 与工作方式） |
+| [docs/platform.md](docs/platform.md) | SimAI 平台、拓扑、训推负载、指标、Pronoia 测什么（一页纸） |
+| [docs/design-overview.md](docs/design-overview.md)、[docs/architecture.md](docs/architecture.md)、[docs/workflow.md](docs/workflow.md) | 算法设计（设计取舍 D1–D6）、代码落点、流程 |
+| [docs/experiments.md](docs/experiments.md) | 实验的场景依据（设计实验前必读的主环境文档） |
+| [docs/deploy.md](docs/deploy.md) | 部署、检查、实验、撤销 |
+| [reports/README.md](reports/README.md) | 各报告的内容索引 |
+| [src/reference/pronoia.py](src/reference/pronoia.py) ↔ [src/simai/pronoia_core.cc](src/simai/pronoia_core.cc) | 算法代码：参考实现与 SimAI C++（`simai/tests/ref_vs_trace.py` 逐批核对两者一致） |
+| [docs/history.md](docs/history.md) | 2026-12-18 之前的完整交接记录（冻结） |
 
 ## 在你的机器上部署与验证
 
-详见 [docs/deploy.md](docs/deploy.md)。交给实验机上的 Claude Code 去做时，用 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md) 作为任务提示词（第一次：`mkdir -p ~/research/projects/SimAI-Pronoia && cd ~/research/projects/SimAI-Pronoia && claude --add-dir ~/research/projects/network-sim`，再发提示词文件开头的"启动提示词"，它会自己克隆本仓库、建环境）；本仓库的 [CLAUDE.md](CLAUDE.md) 是它每次会话自动加载的硬规则，[HANDOFF.md](HANDOFF.md) 记录进度。
+详见 [docs/deploy.md](docs/deploy.md)。第一次建环境时的任务提示词已归档在 `archive/docs/onsite-claude-prompt.md`；现在每个会话先读 [CLAUDE.md](CLAUDE.md) 与 [HANDOFF.md](HANDOFF.md)。
 
 ```bash
 # 推敲环境：~/research/projects/SimAI-Pronoia/{Pronoia, network-sim}，与课题主环境 ~/research/projects/network-sim 同级、分开（准备步骤见 docs/deploy.md 第 0 节）
@@ -37,21 +41,20 @@ deploy/undeploy.sh --build                # 还原
 | 路径 | 内容 |
 |---|---|
 | `CLAUDE.md`、`HANDOFF.md` | 现场 Claude 的硬规则；进度交接 |
-| `docs/` | 设计概述、架构、流程、部署手册、待决问题、现场 Claude 任务提示词；`figures/` 图（SVG，流程图另有 Mermaid 源） |
+| `docs/` | 计划、决定、平台一页纸、设计概述、架构、流程、部署手册、实验依据、历史记录；`figures/` 图 |
 | `src/reference/pronoia.py` | 参考实现（无依赖，约 110 行） |
 | `src/simai/pronoia_core.cc` | `pronoia` 分支中与算法有关的全部代码，汇总供阅读（不参与编译，`make_core.py` 生成） |
 | `src/simai/FIX-033-draft.md` | 若以后并入 SimAI，SimAI-E2E 中 `docs/simai-fixes.md` 的登记草稿 |
 | `simai/configs/` | `pronoia.conf`（ECN 同基线）、`pronoia-ecn-halfbdp.conf`（$K_{min}=0.5$ BDP） |
-| `simai/experiments/` | 三个实验的规格：`rc1-pronoia-incast`、`rc1-pronoia-train`、`rc1-pronoia-infer` |
-| `simai/analysis/rc1_pronoia.py` | 指标（沿用 SimAI-E2E 的 S5 定义）、逐 coflow 完成时间、结果指纹 |
+| `simai/experiments/` | 实验规格（每个目录有 README：场景对应、复现命令）：`rc1-pronoia-{incast,train,infer}` 初步验证，`-fair*`、`-conv*`、`-diag` 公平收敛，`-step3`、`-base05`、`-rev` T3/T4 |
+| `simai/analysis/` | 指标（`rc1_pronoia.py`、`step3.py` 实际时间 + 含包头理想时间）、逐项对照基线（`verdict.py`）、插桩分析（`trace.py`、`kv_trace.py`、`revdelay.py`） |
+| `simai/tests/` | `ref_vs_trace.py`：SimAI 插桩与参考实现逐批对照 |
 | `deploy/` | `deploy.sh`、`check.sh`、`run.sh`、`undeploy.sh`；`expected.txt` 已验证运行的指纹 |
-| `archive/microsim/`、`archive/results/microsim/` | 微模型与其结果（**2026-12-17 起停用**，只作历史记录；结论一律来自 SimAI） |
+| `archive/` | 停用的微模型与结果（2026-12-17 起结论一律来自 SimAI）、第一次建环境的任务提示词 |
 | `results/simai/` | SimAI 结果表 |
-| `reports/` | 2026-12-16 v11 复核报告；2026-12-17 最终控制律与 SimAI 初步验证报告 |
+| `reports/` | 按日期的报告，索引见 `reports/README.md` |
 | `runs/` | `deploy/run.sh` 的输出（raw 不入库） |
 
-## 状态（2026-12-17）
+## 状态
 
-- 算法：D1–D6 已定，最终控制律见设计概述。
-- SimAI 初步验证（每配置 1 个 SEED）：Incast CCT/理想 1.011–1.020，0 次 PFC；MoE ECMP 训练窗口 184 ms（HPCC 203、DCQCN 231）；推理 KV 减速比 1.18（基线 1.50–1.71），推理 combine coflow 落后基线。详见报告。
-- 下一步：在你的机器上部署并通过 `check.sh`，定下 [待决问题](docs/open-questions.md)，然后跑 ≥5 个 SEED 的正式实验。
+见 [HANDOFF.md](HANDOFF.md)（当前）与 [docs/plan.md](docs/plan.md)（全部任务）。

@@ -2,7 +2,7 @@
 
 RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设计、参考实现、部署脚本、验证结果与报告；SimAI 中的 C++ 实现在 fork 的 `pronoia` 分支上。用户：王志勇（GitHub zy-potato）。
 
-**每次会话先读 [HANDOFF.md](HANDOFF.md)**：当前进度、待决问题、下一步。本文件只放不常变的规则。任务说明见 [docs/onsite-claude-prompt.md](docs/onsite-claude-prompt.md)。
+**每次会话先读 [HANDOFF.md](HANDOFF.md)**：当前状态、下一步、待决定。本文件只放不常变的规则。任务编号只用 [docs/plan.md](docs/plan.md) 的 T1–T10，决定记在 [docs/decisions.md](docs/decisions.md)（U1–U8），平台/拓扑/负载/指标见 [docs/platform.md](docs/platform.md)。
 
 ## 回复
 
@@ -62,4 +62,4 @@ python3 src/simai/make_core.py [检出]       # 从 pronoia 分支源码重新�
 
 ## 会话结束前
 
-更新本仓库的 `HANDOFF.md`：做了什么、验证到哪一步、未提交的改动、下一步、待用户决定的事。
+覆盖写 `HANDOFF.md`（只放当前状态、未提交的改动、下一步、待用户决定，保持一页，不写历史）；在 `docs/plan.md` 更新任务状态；用户的决定写进 `docs/decisions.md`；新报告放 `reports/` 并在 `reports/README.md` 登记。

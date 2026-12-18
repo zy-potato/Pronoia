@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand3/tor-rtt-m29-e05/s2",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-rtt-m29-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5455608,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 4156,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.9715566960737643,
+  "max_over_mean_mean": 1.9715566960737643
+ }
+}

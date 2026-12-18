@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand3/tor-join4-m29-e05/s4",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-join4-m29-e05",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 10918567,
+ "pfc_pauses": 0,
+ "cnps": 356,
+ "peak_qlen_bytes": 847824,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.9715370018975331,
+  "max_over_mean_mean": 1.4860815019412086
+ }
+}

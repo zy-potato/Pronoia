@@ -54,6 +54,8 @@ class Pronoia:
         #   24: 23 with the slope extrapolated no further than the span it was measured over, min(now - x2, x2 - x1)
         #   25: 24 with D at most half the network's base BDP (OSCAR's target), whatever K_min is
         #   26: 23 with that D (no 24);  27: 26 with the a C term on every update (OSCAR);  28: 27 with 24
+        #   29: 27, and never faster than the pace that ends the flow at its wave's ideal end t_dl = start + B / C
+        #       (Varys MADD through the whole flow): R <= unsent / (t_dl - now) (on the wire)
         self.fair = fair
 
     # ------------------------------------------------------------------ start
@@ -68,6 +70,7 @@ class Pronoia:
         self.t_post = -INF                          # time a message was posted to the flow after it had sent everything
         self.r_bar = self.rho_bar = None            # fair = 1: EWMA of r and rho, set by the first batch
         self.b0 = now - self.pkt * self.C / self.R  # reference send time: one packet gap before the first packet
+        self.t_dl = None                            # fair 29: the wave's ideal end (set by the caller: B on the wire / C)
         self._new_batch()
         return self.R
 
@@ -82,8 +85,10 @@ class Pronoia:
             self.t_post = now
 
     # ------------------------------------------------------------------ per ACK
-    def on_ack(self, now, send_time, rtt, ecn, acked_bytes):
-        """Returns the new rate after a batch closes, else None (rate unchanged)."""
+    def on_ack(self, now, send_time, rtt, ecn, acked_bytes, unsent=None):
+        """Returns the new rate after a batch closes, else None (rate unchanged). unsent: bytes not yet sent, on the
+        wire (fair 29 only)."""
+        self.unsent = unsent
         y = max(0.0, rtt - self.rtt0)               # queueing delay seen by this packet
         if self.fair >= 12 and self.first is None and send_time < self.t_upd:
             self.b0 = max(self.b0, send_time)       # sent before the last update: not in this batch (one update per loop)
@@ -164,6 +169,8 @@ class Pronoia:
         elif self.fair == 2 or self.Ac:
             R += ai
         self.R = min(self.C, max(self.r_min, R))           # r_min: the NIC's minimum rate (SimAI MIN_RATE)
+        if self.fair == 29 and self.t_dl and now < self.t_dl and self.unsent is not None:
+            self.R = min(self.R, max(self.r_min, self.unsent * 8e9 / (self.t_dl - now)))   # no faster than the wave's pace
         self.decided = {"d": d, "r": r, "rho": rho, "u": u, "R": self.R}   # for simai/tests/ref_vs_trace.py
         self.t_upd, self.b0 = now, x2
         self._new_batch()

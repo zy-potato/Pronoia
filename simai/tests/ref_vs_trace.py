@@ -101,6 +101,8 @@ def main():
                                 ecn_at(c, "PMAX_MAP", nic), MTU + HDR, r_min=r_min, fair=fair, net_rtt=net_rtt)
                     p.start(now, MTU)            # sets the state; rate and batch reference from the trace:
                     p.R, p.b0 = R0, b0
+                    if len(v) > 9:
+                        p.t_dl = int(v[9]) or None   # fair 29: the wave's ideal end
                     flows[key] = [p, flows[key][1] if key in flows else 0]
                     stats["flows"] += 1
                     continue
@@ -115,11 +117,12 @@ def main():
                     flows[key][1] = i = i + 1
                 if v[0] == "P":
                     p.on_post(now, True)
+                    p.t_dl = None                    # fair 29: the deadline belongs to the first message
                     continue
                 ts, ecn, acked = int(v[5]), int(v[6]), int(v[7])
                 wirebytes = acked + -(-acked // MTU) * HDR
                 stats["acks"] += 1
-                out = p.on_ack(now, ts, now - ts, ecn, wirebytes)
+                out = p.on_ack(now, ts, now - ts, ecn, wirebytes, int(v[9]) if len(v) > 9 else None)
                 if out is None:
                     # SimAI closed a batch at this time: the reference must close it at an ACK of the same time
                     # (several ACKs can arrive in the same nanosecond); decided at the next ACK of another time

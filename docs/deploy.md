@@ -108,7 +108,7 @@ python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim \
 
 ## 4. 正式实验
 
-先在 [open-questions.md](open-questions.md) 中定下 Q1–Q4，再：
+先在 [decisions.md](decisions.md) 中定下 Q1–Q4，再：
 
 ```bash
 deploy/run.sh rc1-pronoia-incast --repeats 5 --tag formal

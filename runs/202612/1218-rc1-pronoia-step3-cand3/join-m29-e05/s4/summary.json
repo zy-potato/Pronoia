@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-cand3/join-m29-e05/s4",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "join-m29-e05",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 5457932,
+ "pfc_pauses": 0,
+ "cnps": 9,
+ "peak_qlen_bytes": 324168,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}
