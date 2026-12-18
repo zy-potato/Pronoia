@@ -10,15 +10,16 @@
 - 代码：fork 的 `pronoia` 分支 SimAI-Sender `d54ffa1`、ns-3 `db50bcd`（含 m29、`PRONOIA_OWD`、`ACK_SWITCH_PRIO`，已推送）；默认值未变，`expected.txt` 未改，`check.sh --infer` 通过。
 - 推敲检出根仓库停在 SimAI-E2E `888f941`；主环境已到 `6abec03`（另一会话：`s5.py` 理想时间计入包头，只改分析脚本）。
 
-## 下一步
+## 下一步（T4 收尾，用户 2026-12-18 已同意：m29 + 单向时延为默认）
 
-1. 用户选定反向时延解法后：实现为正式协议（单向时延：ACK 携带接收端时间戳；或主环境平台修正 + 基线重跑），T4 收尾，经用户同意后同步默认值。
-2. T5：SimCCL → 先验的方案【停】。
+1. 单向时延的正式协议实现：接收端把收到数据包的时刻写进 ACK（不再用仿真内的旁路表 `s_pnAckGen`），发送端用它减去前向基础时延；ACK 线上大小的变化要核对（ACK 补齐到 60 B）。
+2. 默认值切换：`PRONOIA_FAIR` 默认 29、单向时延默认开；同步参考实现（`src/reference/pronoia.py` 默认路径）、`docs/design-overview.md`（控制律与常数）、`deploy/expected.txt`（新指纹，写明原因）；`make_core.py`。
+3. 复核：`check.sh --infer`、`ref_vs_trace.py`、全部 Incast + 长流用例与 mb2-rr 5 SEED 两种 ECN、反向时延实验，确认与 m29 + `PRONOIA_OWD` 原型结果一致。
+4. 然后 T5：SimCCL → 先验的方案【停】。
 
 ## 待用户决定
 
-- U7-3：反向时延用单向时延（建议）还是交换机 ACK 优先。
-- 是否以 m29（+ 选定的反向时延解法）为默认（T4 同步：分支默认、参考实现、docs、`expected.txt`）。
+- 无（T4 的两项已定）。T5 方案写出后再请用户确认。
 
 ## 新会话提示词模板（换会话时 Claude 填好发给用户）
 
