@@ -2,7 +2,7 @@
 
 RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设计、参考实现、部署脚本、验证结果与报告；SimAI 中的 C++ 实现在 fork 的 `pronoia` 分支上。用户：王志勇（GitHub zy-potato）。
 
-**每次会话先读 [HANDOFF.md](HANDOFF.md)**：当前状态、下一步、待决定。本文件只放不常变的规则。任务编号只用 [docs/plan.md](docs/plan.md) 的 T1–T10，决定记在 [docs/decisions.md](docs/decisions.md)（U1–U8），平台/拓扑/负载/指标见 [docs/platform.md](docs/platform.md)。
+**每次会话先读 [HANDOFF.md](HANDOFF.md)**：当前状态、下一步、待决定。本文件只放不常变的规则。任务编号只用 [docs/plan.md](docs/plan.md) 的 T1–T10，决定记在 [docs/decisions.md](docs/decisions.md)（U1–U8），平台一页纸 [docs/platform.md](docs/platform.md)，每份文档的用途见 [docs/README.md](docs/README.md)。
 
 ## 回复
 
@@ -26,22 +26,40 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
 5. **基线**只有 DCQCN、TIMELY、HPCC，用 SimAI-E2E 中的实现与 HPCC 论文参数，**不改算法、不调参**（SimAI-E2E 规则 7）。
 6. **不编造数据**：没有跑出来的数字不写；单个 SEED 不能下结论。正式结果每组 ≥5 个 SEED，报告均值、P50、P99 和置信区间，对照组的拓扑、负载、监控设置、SEED 集合必须相同。
 7. **算法的简洁性**：控制律中的**数值常数**（如 $x=0.2y$ 的 0.2）必须有文献出处（原控制律为 4 个：RTT₀/2、3 个 ACK、0.001 来自 OSCAR，1/16 来自 DCTCP；候选 m22 去掉了 0.001）；不加无出处的经验值和额外变量。**结构性设计**（如 $R_0=C\cdot S/B$、$u=1-(d-D)/T$）是 Pronoia 自己的贡献，不需要出处，审阅时也不要因为"找出处"而把它们说成别人的方法、降低创新性（用户 2026-12-17）。改控制律前先问用户。
-8. 改动算法或 SimAI 实现时，下列几处必须**同时**更新并保持一致：**分支代码**（`pronoia` 分支上提交）、`src/reference/pronoia.py`（算法的可读规格）与 `src/simai/pronoia_core.cc`（`make_core.py` 从分支源码生成）、`docs/`、`deploy/expected.txt`（附原因），然后重跑 `deploy/check.sh` 与参考实现逐批对照测试。
-
+8. **同步**（用户 2026-12-18 精简）：改动算法或 SimAI 实现时同时更新——**分支代码**（`pronoia` 分支上提交）+ [docs/code-map.md](docs/code-map.md)（文件、函数、配置键有变化时）+ `docs/design-overview.md`（控制律变化时）+ `deploy/expected.txt`（指纹变化时，附原因）+ `src/reference/pronoia.py`（控制律变化时）。验证按下面的"最小验证集"；`simai/tests/ref_vs_trace.py` 只在控制律改动时跑 1 个用例。
 9. **实验场景以主环境文档为准**（用户 2026-12-17）：设计任何实验（含微基准、诊断用例）之前，先读 [docs/experiments.md](docs/experiments.md) 列出的主环境文档，至少 `~/research/projects/network-sim/docs/scenario-plan.md` 第 2–4 节与 `s5-matrix.md` 第 4–5 节；规格中写明对应 4.4 节哪一行、哪个 `p0-s5-*` 批次，输入与之相同；真实栈中通常不出现的流量（如 T-RO51 跨 rail）只作机制分析并写明条件。
+
+## 最小验证集（用户 2026-12-18）
+
+| 改动类型 | 必须的检查 | 不需要 |
+|---|---|---|
+| **控制律**（`HandleAckPronoia`、`AddQueuePair`/`PostMessage` 的 Pronoia 分支、`pronoia.py`） | 编译；`check.sh --infer`（指纹预期会变：确认基线三项不变后更新 `expected.txt` 并写原因）；`ref_vs_trace.py` 1 个用例（带 `PRONOIA_TRACE 2` 的 1 次小运行） | 多个用例的参考对照；重跑旧批次 |
+| **平台或先验通道**（`common.h`、`entry.h`、`Sys`/`NcclFlowModel`、包头；不改控制律） | 编译；`check.sh`（确定性、基线逐字节不变、默认 Pronoia 指纹不变）；改了推理路径加 `--infer`；改了先验通道加 1 次 `coll_prior_check.py`；可能影响基线的改动另跑 1 个基线训练用例与主环境批次逐字节比较 | `ref_vs_trace.py` |
+| **只跑实验**（代码不变） | 无新的验证运行：核对批目录 `pronoia-deploy.json` 的提交与最近一次通过 `check.sh` 的相同、`pronoia_sources_dirty` 为 false | `check.sh`、任何对照运行 |
+
+## 实验清单（用户 2026-12-18）
+
+每个任务开工前先列实验清单（[docs/experiments.md](docs/experiments.md) 第 3 节的表：实验、目的＝验证/性能、必要性、运行数、耗时、可省项），**用户批准后再跑**；不得在清单外加验证或诊断运行，确需增加时先停下来说明。
+
+## 命名（用户 2026-12-18，[docs/naming.md](docs/naming.md)）
+
+实验 `rc1-<T编号>-<目的>`（如 `rc1-t5-prior`）；用例 `<负载>-<拓扑>-<CC/变体>[-<配置后缀>]`（如 `trm-tor-pronoia_cp1-e05`、`inc64x4m-tor-hpcc`）。旧批次不改名，旧缩写（`law`、`m29`、`cN`、`e05`、`stagger`、`join` 等）的含义查 naming.md。
 
 ## 常用命令
 
 ```bash
 deploy/deploy.sh   [检出]            # SimAI 与 ns-3 切到 pronoia 分支 + 编译（约 6 分钟）；检出默认 ../network-sim
 deploy/check.sh    [检出] --infer    # 确定性、基线不变、Pronoia 与已验证结果逐流相同
-deploy/run.sh      [检出] rc1-pronoia-{incast|train|infer|fair} [--only a,b] [--repeats 5] [--tag x] [--jobs n]
+deploy/run.sh      [检出] <实验 id> [--only a,b] [--repeats 5] [--tag x] [--jobs n]   # 实验 id = simai/experiments/ 下的目录
 deploy/undeploy.sh [检出] --build    # 切回 SimAI-E2E 指向的提交并重新编译
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim <批目录> [--ref <p0-s5 批目录>]
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --coflows <s5/in-mb2 生成目录> <运行目录>...
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --fct-hash <运行目录>...
 python3 simai/analysis/fairness.py <rc1-pronoia-fair 批目录>   # 两流份额比、Jain、收敛时间；Incast 指标
-python3 src/simai/make_core.py [检出]       # 从 pronoia 分支源码重新生成 src/simai/pronoia_core.cc（规则 8）
+python3 simai/tests/ref_vs_trace.py <运行目录>          # 参考实现逐批对照（控制律改动时 1 个用例，需 PRONOIA_TRACE 2）
+python3 simai/tests/coll_prior_check.py <运行目录>      # 集合通信 B 的独立核对（先验通道改动时）
+python3 simai/analysis/t5_train.py <批或运行目录>        # 训练指标：迭代时间、CCT、队列峰值、PFC
+~/venvs/analysis/bin/python simai/analysis/workload_figs.py <TR-M 运行> <TR-D 运行>   # docs/workload.md 的图
 ```
 
 ## 目录布局

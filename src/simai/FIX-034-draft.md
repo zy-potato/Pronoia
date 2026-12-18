@@ -64,7 +64,7 @@ RC1 无法在 SimAI 中与基线对比。
 		qp->m_rate = DataRate((uint64_t)R0);
 		/* 初始化 qp->pn */
 	}
-// HandleAckPronoia 的完整代码见 pronoia 分支（src/simai/pronoia_core.cc 第 6 节）
+// HandleAckPronoia 的完整代码见 pronoia 分支（ns-3 `rdma-hw.cc` `HandleAckPronoia`，见 docs/code-map.md）
 ```
 
 ```cpp

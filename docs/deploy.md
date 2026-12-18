@@ -1,8 +1,8 @@
 # 部署、检查、验证与正式实验
 
-在你的 Ubuntu 机器（或任何装好 SimAI-E2E 的机器）上，从零开始到跑完正式实验的全部步骤。流程图见 [workflow.md](workflow.md) 图 4。
+在你的 Ubuntu 机器（或任何装好 SimAI-E2E 的机器）上，从零开始到跑完正式实验的全部步骤。每次要跑哪些检查见 CLAUDE.md 的"最小验证集"；分支改了哪些文件见 [code-map.md](code-map.md)。
 
-**原则**（用户 2026-12-17 改为分支管理）：Pronoia 的设计、参考实现、配置、实验规格、结果、文档在本仓库；SimAI 中的 C++ 实现在 fork 的 `pronoia` 分支上（SimAI-Sender、ns-3-alibabacloud-e2e），以正常提交保留完整历史。`deploy/deploy.sh` 把推敲检出的 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 切到 `pronoia` 分支并编译，`deploy/undeploy.sh` 切回 SimAI-E2E 指向的提交。`e2e-main` 不动。原来的补丁（`src/simai/patches/`）已删除，其各版本就是分支上的前 5 个提交（第 8 节）。
+**原则**（用户 2026-12-17 改为分支管理）：Pronoia 的设计、参考实现、配置、实验规格、结果、文档在本仓库；SimAI 中的 C++ 实现在 fork 的 `pronoia` 分支上（SimAI-Sender、ns-3-alibabacloud-e2e），以正常提交保留完整历史。`deploy/deploy.sh` 把推敲检出的 `SimAI/` 与 `SimAI/ns-3-alibabacloud/` 切到 `pronoia` 分支并编译，`deploy/undeploy.sh` 切回 SimAI-E2E 指向的提交。`e2e-main` 不动。原来的补丁（`src/simai/patches/`）已删除，其各版本就是分支上的前 5 个提交（`reports/2026-12-17-stage4b.md` 第 7 节）。
 
 ## 0. 准备：单独的推敲环境 `~/research/projects/SimAI-Pronoia`
 
@@ -68,7 +68,7 @@ deploy/deploy.sh                # 切到 pronoia 分支 + 完整编译；--no-bu
 1. 打印三个仓库当前的提交与分支；
 2. 两个检出有未提交改动时拒绝切换；本地没有 `pronoia` 分支时从 origin 取；
 3. 切到 `pronoia`，并提示分支是否包含 `e2e-main` 的基点提交；
-4. 运行 `SimAI/scripts/build.sh -c ns3`，确认 `SimAI/bin/SimAI_simulator` 比 Pronoia 改动的 5 个源文件（ns-3 3 个，SimAI 2 个）新。
+4. 运行 `SimAI/scripts/build.sh -c ns3`，确认 `SimAI/bin/SimAI_simulator` 比分支改动的全部源文件（`deploy/lib.sh` 的 `PN_FILES_NS3`、`PN_FILES_SIMAI`，即 code-map 第 1、2 节的文件）新。
 
 已部署时再运行只会重新编译。改 Pronoia 代码就在推敲检出的分支上直接改、编译、验证后提交推送（CLAUDE.md 规则 2、8）；未提交时 `run.sh` 会警告，并在 `pronoia-deploy.json` 里记下 `pronoia_sources_dirty`。完整编译在你的机器上约 6 分钟（云端 2 核约 23 分钟）。整个流程在云端全新检出上的测试记录见 [`results/simai/deploy-test-2026-12-17.txt`](../results/simai/deploy-test-2026-12-17.txt)。
 
@@ -96,7 +96,7 @@ deploy/run.sh rc1-pronoia-train --repeats 1      # 5 个 Pronoia 用例，各 15
 ```
 
 - 运行器参数原样传下去：`--only a,b`、`--repeats 5`、`--tag 名字`、`--jobs 2`、`--dry-run` 等。
-- 每批结束后自动打印指标（Incast：makespan/理想；训练：窗口与未掩盖通信；推理：TPOT 与 KV 减速比），并在批目录写 `pronoia-deploy.json`（本仓库提交、补丁 sha256、三个 SimAI 仓库的提交）。运行器自己的 `manifest.json` 会记录 `allow_dirty` 和被改的文件。
+- 每批结束后自动打印指标（Incast：makespan/理想；训练：窗口与未掩盖通信；推理：TPOT 与 KV 减速比），并在批目录写 `pronoia-deploy.json`（本仓库提交、是否有未提交改动、三个 SimAI 仓库的提交与分支）。运行器自己的 `manifest.json` 会记录 `allow_dirty` 和被改的文件。
 - 推理的逐 coflow 指标：
 
 ```bash
@@ -108,7 +108,7 @@ python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim \
 
 ## 4. 正式实验
 
-先在 [decisions.md](decisions.md) 中定下 Q1–Q4，再：
+先按 CLAUDE.md 列实验清单、经用户批准，再（实验与用例按 [naming.md](naming.md) 命名）：
 
 ```bash
 deploy/run.sh rc1-pronoia-incast --repeats 5 --tag formal
@@ -116,8 +116,8 @@ deploy/run.sh rc1-pronoia-train  --repeats 5 --tag formal --jobs 2
 deploy/run.sh rc1-pronoia-infer  --repeats 5 --tag formal
 ```
 
-- 基线对照用 SimAI-E2E 已有的 p0-s5 批次（5 个 SEED，HPCC 论文参数，未调）。若 Q1 选择让基线也在 0.5 BDP 配置下跑，再在 `simai/experiments/` 中加对应用例（配置文件放 `simai/configs/`）。
-- 新实验：在 `simai/experiments/<id>/spec.yaml` 新建（`id` 须为 `rc1-…`，路径写法与 SimAI-E2E 的规格相同；Pronoia 的配置文件只写文件名即可，`run.sh` 会换成本仓库的绝对路径）。
+- 基线对照用 SimAI-E2E 已有的 p0-s5 批次（5 个 SEED，HPCC 论文参数，未调）；0.5 BDP ECN 下的基线由本仓库跑（U1，`ecn-halfbdp.conf` 只替换 ECN 三张表，例：`rc1-pronoia-base05`）。
+- 新实验：在 `simai/experiments/<id>/spec.yaml` 新建（`id` 按 [naming.md](naming.md) 写成 `rc1-<T编号>-<目的>`，路径写法与 SimAI-E2E 的规格相同；Pronoia 的配置文件只写文件名即可，`run.sh` 会换成本仓库的绝对路径）。
 - 结果归档：`runs/` 中的 manifest/summary 会随本仓库提交（raw 不入库，见 `.gitignore`）；汇总表放 `results/`，结论写进 `reports/`。
 
 ## 5. 检查失败时
@@ -149,7 +149,3 @@ deploy/undeploy.sh --build      # 切回 SimAI-E2E 指向的提交（git submodu
 | 推敲过程（设计取舍、已停用的微模型、初步验证、推敲期的运行记录） | 留在 Pronoia 仓库 |
 
 并入后在主环境重新做一次 `determinism.py --compare` 与基线逐项比对，然后删除 `~/research/projects/SimAI-Pronoia/network-sim`。
-
-## 8. 补丁到分支的迁移（2026-12-17）
-
-用户 2026-12-17 决定改用分支管理。`pronoia` 分支从 `e2e-main`（SimAI-Sender `8d4d801`、ns-3-alibabacloud-e2e `2d84199`）开出，前 5 个提交按本仓库历史中补丁的 5 个版本重放（`86d0643` 云端初版、`8225cb5` F1–F3、`9235e54` 候选 b/c、`0544a16` 插桩与候选 3–12、`c6d33b4` FIX-032 之后），第 6 个提交是阶段 4 第二部分（F4、WIRE 默认、候选 13–22）。只有分支末端编译并验证过；中间提交是历史快照（当初验证于 SimAI `d855c03`，重放在 `8d4d801` 上，差别只在 FIX-032）。迁移验证（编译、`check.sh --infer`、与迁移前同配置逐流相同）见 `reports/2026-12-17-stage4b.md` 第 7 节。

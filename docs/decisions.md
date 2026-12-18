@@ -27,6 +27,10 @@ SimAI 中集合通信 QP 由 SimCCL 创建，拿不到先验，所以训练用�
 
 决定：**必须打通**——这是模块一（先验起步）的核心创新，训练场景必须能体现。(1) 先读 SimCCL 与 FIX-025 持久连接的代码写方案，重点是先验按"消息"生效：消息投递到空闲 QP 时重设起步速率；给出工作量评估后先汇报，再实现。(2) DCQCN、TIMELY、HPCC 必须逐字节不变（`determinism.py --compare`）（用户 2026-12-17）。
 
+T5 方案（`reports/2026-12-18-t5-plan.md` 第 6 节）的答复（用户 2026-12-18）：
+1. **同意** $B$ 的定义：集合通信每条消息的 $B$ = 同一个集合通信、同一步（依赖层级 chunk、depth）、流入同一接收端网卡的跨服务器字节和。
+2. **同意按消息重新起步**（持久 QP 发空后来了新消息，按 $C\cdot S/B$ 重新起步、批状态重置）；节奏上限 M 对集合通信是否启用**按筛选数据定**（`PRONOIA_COLL_PRIOR` 0 现状 / 1 只起步 / 2 起步 + M，1 SEED 筛选后汇报，由用户定默认值与是否进入 5 SEED）。
+
 ## U4（原 Q4）　推理 combine 落后基线是否需要处理
 
 已排除"流起步时间不同"和"发送端是瓶颈"两种原因。目前的推测是公平性取舍：HPCC 让 KV 大流让出更多带宽（KV 减速比 1.68 vs Pronoia 1.18），All-to-All 小流因此更快。这个负载里 TPOT 五种 CC 相同，所以差距没有传到端到端指标。
@@ -89,3 +93,12 @@ Q5 决定维持：收敛必须解决（用户 2026-12-17 再次确认）。
 - **停用微模型**：现在是算法设计与验证阶段，结论一律来自 SimAI，不再用 `microsim/` 做任何量化或决策（目录移到 `archive/microsim/` 作为历史记录）。反向时延的影响改在 SimAI 中量化（反向链路繁忙的训练负载 TR-D ring、TR-M All-to-All，或在 SimAI 中可控地注入反向时延，方案先写出来）。参考实现 `src/reference/pronoia.py` 保留为算法的可读规格，另加"SimAI 插桩与参考实现逐批对照"的测试。
 - **分支管理代替补丁**：SimAI-Sender 与 ns-3-alibabacloud-e2e 的 fork 上各开 `pronoia` 分支（Q3 需要时 SimCCL-e2e 也开），Pronoia 的 C++ 代码以正常提交放在分支上；`e2e-main` 不动。推敲检出跟踪 `pronoia` 分支，可提交、推送到 `pronoia`，不得推送 `e2e-main`。
 - **顺序**：① mb2-rr 不能变差检查与阶段 4 第二部分报告；② 分支迁移并验证；③ m22 的遗留问题（尾部爬升、反向时延），方案定下后【停】；④ 多跳、稳定性、训练负载复核与 TTFT；⑤ Q4；⑥ Q3 方案【停】。
+
+工作方式的补充（用户 2026-12-18 晚）：
+
+- **同步精简**：删除 `src/simai/make_core.py` 与 `pronoia_core.cc`，改用 `docs/code-map.md`（文件 / 函数 / 作用 / 配置键，以 `git diff --stat e2e-main...pronoia` 为准）。改代码时同步：分支代码 + code-map + design-overview（控制律变化时）+ `expected.txt`（指纹变化时）+ `pronoia.py`（控制律变化时）；`ref_vs_trace.py` 只在控制律改动时跑 1 个用例。
+- **最小验证集**：控制律改动 / 平台或先验通道改动 / 只跑实验，三类各需要哪些检查，写在 CLAUDE.md。
+- **实验清单**：每个任务开工前先列实验清单（目的＝验证/性能、必要性、耗时、可省项），用户批准后再跑；不得在清单外加验证。
+- **文档审计**：每份文档的用途与读者列在 `docs/README.md`；合并重叠、删除无人读的（`architecture.md`、`workflow.md`、`history.md`）；HANDOFF 保持简练。
+- **命名**：实验 `rc1-<T编号>-<目的>`；用例 `<负载>-<拓扑>-<CC/变体>[-<配置后缀>]`；旧批次不改名，旧缩写对照在 `docs/naming.md`。
+- **新文档**：`docs/topo.md`（两种拓扑 + draw.io 图）、`docs/workload.md`（负载 + 流量矩阵、消息大小、每步 $B$ 的图）；`docs/platform.md` 缩为一页。

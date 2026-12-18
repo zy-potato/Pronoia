@@ -1,11 +1,12 @@
 """Pronoia: sender-side, per-QP rate control for RoCEv2 in AI training and inference networks.
 
 Reference implementation of the control law, with no simulator attached. It is the readable form of the algorithm;
-the SimAI implementation (branch pronoia of the SimAI-Sender and ns-3-alibabacloud-e2e forks, gathered for reading in
-`src/simai/pronoia_core.cc`) follows it line by line.
+the SimAI implementation (branch pronoia of the SimAI-Sender and ns-3-alibabacloud-e2e forks; docs/code-map.md lists
+its files and functions) follows it line by line.
 
 Inputs, all available to a sender without switch changes:
-  per flow, once, before it starts (the prior):  C, S, B
+  per flow, once, before it starts (the prior):  C, S, B; per message of a long-lived flow (a collective's persistent
+                                                 QP, T5), once, when it is posted:  S, B of that message
   per ACK:  send time of the acked packet (echoed), the time it reached the receiver (written into the ACK by the
             receiver; clocks synchronized, e.g. PTP), its ECN echo, the bytes it acknowledges
   per path: F0, the forward base one-way delay (propagation and one MTU serialization per hop), and RTT0 (base RTT)
@@ -89,11 +90,28 @@ class Pronoia:
         self.last = None                            # (send time x2, delay y2) of its last ACK
         self.n = self.n_ecn = self.bytes = 0
 
-    def on_post(self, now, idle):
-        """A new message on a long-lived flow (a persistent QP). idle: the flow had nothing left to send."""
-        self.t_dl = None                            # fair 29: the wave's deadline belongs to the first message
-        if idle:
-            self.t_post = now
+    def on_post(self, now, idle, S=None, B=None, pace=False):
+        """A new message on a long-lived flow (a persistent QP). idle: the flow had nothing left to send.
+        S, B: the message's prior (T5: a collective message, B = the bytes of its step into the receiver NIC from other
+        servers); B None: no prior. pace: the pace cap M holds per message (SimAI PRONOIA_COLL_PRIOR 2; 1 without).
+        Returns the new rate when the message restarts the flow, else None."""
+        if B is None or B < S:                      # no prior: the wave's deadline belongs to the first message
+            self.t_dl = None
+            if idle:
+                self.t_post = now
+            return None
+        payload = self.pkt * self.C / 8e9 - self.hdr
+        wave = (B + -(-B // payload) * self.hdr) * 8e9 / self.C   # B on the wire / C
+        if not idle:                                # busy: the closed loop goes on; with M the messages end end to end,
+            self.t_dl = max(self.t_dl or now, now) + wave if pace else None   # each at its own wave's pace
+            return None
+        # idle: the prior holds per message, as for a new flow (the rate the loop learnt belongs to the previous step)
+        self.R = min(self.C, max(self.r_min, self.C / (B / S)))
+        self.t_upd = self.t_post = now              # the send pause before it counts as for any post to an idle flow
+        self.b0 = now - self.pkt * self.C / self.R
+        self.t_dl = now + wave if pace else None
+        self._new_batch()                           # p_hat (the ECN EWMA) is kept
+        return self.R
 
     # ------------------------------------------------------------------ per ACK
     def on_ack(self, now, send_time, rx_time, ecn, acked_bytes, unsent=None, rtt=None):
@@ -130,7 +148,7 @@ class Pronoia:
         # a message posted after the flow had sent everything leaves a send pause before this batch: measure from one
         # mean sending interval of the batch before its first packet, not from the end of the previous batch
         if self.t_post > self.b0 and x1 >= self.t_post and x2 > x1:
-            self.b0 = x1 - (x2 - x1) / (self.n - 1)
+            self.b0 = x1 - (x2 - x1) // (self.n - 1)            # whole ns, as the NIC's clock
         # 1. measure
         cap = self.ecn_cap(self.n_ecn / self.n)
         d = min(y2, cap)                                        # queueing delay now

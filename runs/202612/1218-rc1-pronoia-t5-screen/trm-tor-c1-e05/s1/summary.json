@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-t5-screen/trm-tor-c1-e05/s1",
+ "exp_id": "rc1-pronoia-t5",
+ "case": "trm-tor-c1-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 183722513,
+ "pfc_pauses": 89,
+ "cnps": 331113,
+ "peak_qlen_bytes": 2163650,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 2.5895023383429057,
+  "max_over_mean_mean": 1.8128793803131618
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 17959.462,
+   "exposed_us": 17959.462
+  },
+  "ig": {
+   "total_us": 27079.794,
+   "exposed_us": 27079.794
+  },
+  "wg": {
+   "total_us": 301025.57699999993,
+   "exposed_us": 51372.766
+  }
+ },
+ "train_end_ns": 183722413
+}

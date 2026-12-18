@@ -1,0 +1,94 @@
+# T5 screening (runs/202612/1218-rc1-pronoia-t5-screen, SEED 1) and baselines 1212-p0-s5-train (SEED 1-5); simai/analysis/t5_train.py; times in ms
+trd-tor-c0                 s1 finished iter  180.204  exposed  73.669  peak   1.33 MB  PFC       0  CCT mean/max: ALLGATHER 13.677/62.226  REDUCESCATTER 12.050/60.741
+trd-tor-c0-e05             s1 finished iter  180.163  exposed  73.809  peak   1.27 MB  PFC       0  CCT mean/max: ALLGATHER 13.731/62.366  REDUCESCATTER 12.102/60.893
+trd-tor-c1                 s1 finished iter  180.233  exposed  73.503  peak   1.48 MB  PFC       0  CCT mean/max: ALLGATHER 13.674/62.059  REDUCESCATTER 12.059/60.612
+trd-tor-c1-e05             s1 finished iter  180.329  exposed  74.250  peak   1.48 MB  PFC       0  CCT mean/max: ALLGATHER 13.775/62.807  REDUCESCATTER 12.131/61.346
+trd-tor-c2                 s1 finished iter  180.202  exposed  73.311  peak   1.31 MB  PFC       0  CCT mean/max: ALLGATHER 13.627/61.868  REDUCESCATTER 12.006/60.356
+trd-tor-c2-e05             s1 finished iter  180.314  exposed  73.694  peak   1.57 MB  PFC       0  CCT mean/max: ALLGATHER 13.698/62.251  REDUCESCATTER 12.068/60.774
+trm-ro51-c0                s1 finished iter  119.642  exposed  34.435  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.755/3.755  ALLGATHER_DP_EP 15.084/15.084  ALLTOALL_EP 3.835/4.790  REDUCESCATTER 2.468/2.468  REDUCESCATTER_DP_EP 11.449/11.449
+trm-ro51-c0-e05            s1 finished iter  119.642  exposed  34.435  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.755/3.755  ALLGATHER_DP_EP 15.084/15.084  ALLTOALL_EP 3.835/4.790  REDUCESCATTER 2.468/2.468  REDUCESCATTER_DP_EP 11.449/11.449
+trm-ro51-c1                s1 finished iter  119.642  exposed  34.435  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.755/3.755  ALLGATHER_DP_EP 15.084/15.084  ALLTOALL_EP 3.835/4.790  REDUCESCATTER 2.468/2.468  REDUCESCATTER_DP_EP 11.449/11.449
+trm-ro51-c1-e05            s1 finished iter  119.642  exposed  34.435  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.755/3.755  ALLGATHER_DP_EP 15.084/15.084  ALLTOALL_EP 3.835/4.790  REDUCESCATTER 2.468/2.468  REDUCESCATTER_DP_EP 11.449/11.449
+trm-ro51-c2                s1 finished iter  119.642  exposed  34.435  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.755/3.755  ALLGATHER_DP_EP 15.084/15.084  ALLTOALL_EP 3.835/4.790  REDUCESCATTER 2.468/2.468  REDUCESCATTER_DP_EP 11.449/11.449
+trm-ro51-c2-e05            s1 finished iter  119.642  exposed  34.435  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.755/3.755  ALLGATHER_DP_EP 15.084/15.084  ALLTOALL_EP 3.835/4.790  REDUCESCATTER 2.468/2.468  REDUCESCATTER_DP_EP 11.449/11.449
+trm-tor-c0                 s1 finished iter  183.675  exposed  98.307  peak   1.53 MB  PFC       8  CCT mean/max: ALLGATHER 52.384/53.686  ALLGATHER_DP_EP 31.294/40.003  ALLTOALL_EP 5.578/7.615  REDUCESCATTER 48.686/52.354  REDUCESCATTER_DP_EP 27.647/36.355
+trm-tor-c0-e05             s1 finished iter  185.216  exposed  99.998  peak   2.31 MB  PFC      53  CCT mean/max: ALLGATHER 56.220/56.959  ALLGATHER_DP_EP 36.356/50.185  ALLTOALL_EP 5.565/7.148  REDUCESCATTER 51.914/53.001  REDUCESCATTER_DP_EP 32.508/46.234
+trm-tor-c1                 s1 finished iter  186.092  exposed 100.779  peak   1.78 MB  PFC      32  CCT mean/max: ALLGATHER 52.957/56.017  ALLGATHER_DP_EP 30.800/38.637  ALLTOALL_EP 5.595/7.787  REDUCESCATTER 48.681/51.912  REDUCESCATTER_DP_EP 27.152/34.989
+trm-tor-c1-e05             s1 finished iter  183.722  exposed  96.412  peak   2.16 MB  PFC      89  CCT mean/max: ALLGATHER 48.499/51.373  ALLGATHER_DP_EP 30.849/39.319  ALLTOALL_EP 5.630/7.376  REDUCESCATTER 43.964/47.049  REDUCESCATTER_DP_EP 27.201/35.672
+trm-tor-c2                 s1 finished iter  186.672  exposed 101.340  peak   1.61 MB  PFC       6  CCT mean/max: ALLGATHER 58.099/59.152  ALLGATHER_DP_EP 35.768/48.685  ALLTOALL_EP 5.537/6.591  REDUCESCATTER 53.519/53.722  REDUCESCATTER_DP_EP 32.039/45.035
+trm-tor-c2-e05             s1 finished iter  185.879  exposed 100.598  peak   2.42 MB  PFC     161  CCT mean/max: ALLGATHER 54.686/56.049  ALLGATHER_DP_EP 32.827/43.020  ALLTOALL_EP 5.569/7.364  REDUCESCATTER 51.494/54.526  REDUCESCATTER_DP_EP 29.099/39.372
+trm-tor-ecmp-dcqcn         s1 finished iter  230.280  exposed 115.685  peak  12.59 MB  PFC  226284  CCT mean/max: ALLGATHER 60.394/61.485  ALLGATHER_DP_EP 35.745/48.060  ALLTOALL_EP 6.775/8.519  REDUCESCATTER 57.741/58.576  REDUCESCATTER_DP_EP 30.871/44.438
+trm-tor-ecmp-dcqcn         s2 finished iter  225.564  exposed 129.274  peak  12.91 MB  PFC  234259  CCT mean/max: ALLGATHER 80.804/81.881  ALLGATHER_DP_EP 72.760/75.720  ALLTOALL_EP 6.194/9.666  REDUCESCATTER 77.966/79.291  REDUCESCATTER_DP_EP 60.055/68.406
+trm-tor-ecmp-dcqcn         s3 finished iter  222.607  exposed 118.005  peak  13.77 MB  PFC  273153  CCT mean/max: ALLGATHER 63.158/64.533  ALLGATHER_DP_EP 77.520/78.309  ALLTOALL_EP 7.028/8.937  REDUCESCATTER 59.676/61.441  REDUCESCATTER_DP_EP 62.150/63.347
+trm-tor-ecmp-dcqcn         s4 finished iter  236.947  exposed 146.488  peak  12.09 MB  PFC  240126  CCT mean/max: ALLGATHER 89.417/102.127  ALLGATHER_DP_EP 75.829/75.874  ALLTOALL_EP 5.545/7.321  REDUCESCATTER 87.253/100.803  REDUCESCATTER_DP_EP 55.194/68.874
+trm-tor-ecmp-dcqcn         s5 finished iter  238.068  exposed 130.768  peak  14.05 MB  PFC  227913  CCT mean/max: ALLGATHER 68.616/72.672  ALLGATHER_DP_EP 84.576/86.342  ALLTOALL_EP 7.262/12.947  REDUCESCATTER 65.664/70.035  REDUCESCATTER_DP_EP 69.143/74.960
+trm-tor-ecmp-timely        s1 finished iter  213.100  exposed 115.556  peak   9.78 MB  PFC   43072  CCT mean/max: ALLGATHER 59.048/63.088  ALLGATHER_DP_EP 34.448/43.558  ALLTOALL_EP 6.559/8.986  REDUCESCATTER 54.095/61.024  REDUCESCATTER_DP_EP 30.789/39.885
+trm-tor-ecmp-timely        s2 finished iter  204.983  exposed 109.418  peak   9.06 MB  PFC   40544  CCT mean/max: ALLGATHER 66.263/67.777  ALLGATHER_DP_EP 53.617/65.539  ALLTOALL_EP 5.584/7.005  REDUCESCATTER 62.752/63.424  REDUCESCATTER_DP_EP 44.370/61.909
+trm-tor-ecmp-timely        s3 finished iter  210.609  exposed 115.877  peak   8.05 MB  PFC   39721  CCT mean/max: ALLGATHER 61.581/62.294  ALLGATHER_DP_EP 70.838/75.787  ALLTOALL_EP 6.876/13.652  REDUCESCATTER 56.151/59.536  REDUCESCATTER_DP_EP 62.509/71.164
+trm-tor-ecmp-timely        s4 finished iter  214.065  exposed 105.949  peak   9.04 MB  PFC   41061  CCT mean/max: ALLGATHER 50.158/52.948  ALLGATHER_DP_EP 32.899/41.113  ALLTOALL_EP 6.625/11.909  REDUCESCATTER 44.823/46.589  REDUCESCATTER_DP_EP 25.547/32.940
+trm-tor-ecmp-timely        s5 finished iter  231.533  exposed 112.955  peak  10.27 MB  PFC   42699  CCT mean/max: ALLGATHER 48.056/56.813  ALLGATHER_DP_EP 53.585/53.788  ALLTOALL_EP 7.018/9.336  REDUCESCATTER 44.766/51.557  REDUCESCATTER_DP_EP 35.660/40.626
+trm-tor-ecmp-hpcc          s1 finished iter  199.037  exposed 113.818  peak   1.40 MB  PFC       0  CCT mean/max: ALLGATHER 60.295/64.777  ALLGATHER_DP_EP 35.179/46.168  ALLTOALL_EP 6.130/8.158  REDUCESCATTER 56.167/62.641  REDUCESCATTER_DP_EP 31.116/42.120
+trm-tor-ecmp-hpcc          s2 finished iter  192.475  exposed  95.769  peak   1.16 MB  PFC       0  CCT mean/max: ALLGATHER 53.096/53.363  ALLGATHER_DP_EP 44.035/49.382  ALLTOALL_EP 5.367/7.007  REDUCESCATTER 50.239/51.058  REDUCESCATTER_DP_EP 32.923/41.759
+trm-tor-ecmp-hpcc          s3 finished iter  202.200  exposed 102.797  peak   1.00 MB  PFC       0  CCT mean/max: ALLGATHER 48.518/49.267  ALLGATHER_DP_EP 64.370/66.782  ALLTOALL_EP 6.691/9.559  REDUCESCATTER 45.546/47.831  REDUCESCATTER_DP_EP 45.872/49.750
+trm-tor-ecmp-hpcc          s4 finished iter  205.357  exposed 113.785  peak   0.90 MB  PFC       0  CCT mean/max: ALLGATHER 58.214/61.027  ALLGATHER_DP_EP 39.136/49.222  ALLTOALL_EP 6.595/10.640  REDUCESCATTER 54.768/58.011  REDUCESCATTER_DP_EP 33.208/45.115
+trm-tor-ecmp-hpcc          s5 finished iter  217.190  exposed 113.403  peak   1.16 MB  PFC       0  CCT mean/max: ALLGATHER 52.750/57.117  ALLGATHER_DP_EP 69.173/72.265  ALLTOALL_EP 7.036/12.139  REDUCESCATTER 50.088/55.688  REDUCESCATTER_DP_EP 49.592/56.669
+trd-tor-ecmp-dcqcn         s1 finished iter  183.717  exposed  92.010  peak   3.85 MB  PFC       0  CCT mean/max: ALLGATHER 16.830/80.679  REDUCESCATTER 14.736/78.542
+trd-tor-ecmp-dcqcn         s2 finished iter  182.556  exposed  93.387  peak   3.62 MB  PFC       0  CCT mean/max: ALLGATHER 17.403/82.056  REDUCESCATTER 15.718/80.309
+trd-tor-ecmp-dcqcn         s3 finished iter  184.356  exposed  91.600  peak   3.88 MB  PFC       0  CCT mean/max: ALLGATHER 15.781/80.269  REDUCESCATTER 13.377/77.722
+trd-tor-ecmp-dcqcn         s4 finished iter  182.731  exposed  98.168  peak   3.87 MB  PFC       0  CCT mean/max: ALLGATHER 18.344/86.836  REDUCESCATTER 16.018/84.478
+trd-tor-ecmp-dcqcn         s5 finished iter  165.698  exposed  91.239  peak   3.86 MB  PFC      47  CCT mean/max: ALLGATHER 16.407/79.907  REDUCESCATTER 14.515/77.884
+trd-tor-ecmp-timely        s1 finished iter  216.142  exposed 133.915  peak   9.83 MB  PFC     175  CCT mean/max: ALLGATHER 25.430/122.702  REDUCESCATTER 22.875/120.032
+trd-tor-ecmp-timely        s2 finished iter  202.141  exposed 103.813  peak   9.17 MB  PFC      76  CCT mean/max: ALLGATHER 19.856/92.600  REDUCESCATTER 18.017/91.143
+trd-tor-ecmp-timely        s3 finished iter  201.151  exposed  98.091  peak   9.10 MB  PFC      53  CCT mean/max: ALLGATHER 18.263/86.877  REDUCESCATTER 15.680/84.724
+trd-tor-ecmp-timely        s4 finished iter  211.651  exposed 136.595  peak   9.04 MB  PFC     136  CCT mean/max: ALLGATHER 27.395/125.382  REDUCESCATTER 25.307/123.518
+trd-tor-ecmp-timely        s5 finished iter  194.522  exposed 121.800  peak   7.11 MB  PFC     171  CCT mean/max: ALLGATHER 24.893/110.587  REDUCESCATTER 22.176/108.441
+trd-tor-ecmp-hpcc          s1 finished iter  193.760  exposed  83.539  peak   0.83 MB  PFC       0  CCT mean/max: ALLGATHER 15.659/72.175  REDUCESCATTER 13.855/70.534
+trd-tor-ecmp-hpcc          s2 finished iter  191.855  exposed  81.780  peak   0.83 MB  PFC       0  CCT mean/max: ALLGATHER 15.588/70.416  REDUCESCATTER 14.218/69.194
+trd-tor-ecmp-hpcc          s3 finished iter  187.539  exposed  82.305  peak   0.81 MB  PFC       0  CCT mean/max: ALLGATHER 15.157/70.941  REDUCESCATTER 13.064/68.960
+trd-tor-ecmp-hpcc          s4 finished iter  191.898  exposed  78.094  peak   0.82 MB  PFC       0  CCT mean/max: ALLGATHER 14.389/66.730  REDUCESCATTER 12.572/64.872
+trd-tor-ecmp-hpcc          s5 finished iter  142.093  exposed  81.863  peak   0.44 MB  PFC       0  CCT mean/max: ALLGATHER 15.545/70.499  REDUCESCATTER 14.085/69.375
+trm-ro51-dcqcn             s1 finished iter  119.561  exposed  34.354  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.747/3.747  ALLGATHER_DP_EP 15.048/15.048  ALLTOALL_EP 3.826/4.779  REDUCESCATTER 2.463/2.463  REDUCESCATTER_DP_EP 11.421/11.421
+trm-ro51-dcqcn             s2 finished iter  119.561  exposed  34.354  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.747/3.747  ALLGATHER_DP_EP 15.048/15.048  ALLTOALL_EP 3.826/4.779  REDUCESCATTER 2.463/2.463  REDUCESCATTER_DP_EP 11.421/11.421
+trm-ro51-dcqcn             s3 finished iter  119.561  exposed  34.354  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.747/3.747  ALLGATHER_DP_EP 15.048/15.048  ALLTOALL_EP 3.826/4.779  REDUCESCATTER 2.463/2.463  REDUCESCATTER_DP_EP 11.421/11.421
+trm-ro51-dcqcn             s4 finished iter  119.561  exposed  34.354  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.747/3.747  ALLGATHER_DP_EP 15.048/15.048  ALLTOALL_EP 3.826/4.779  REDUCESCATTER 2.463/2.463  REDUCESCATTER_DP_EP 11.421/11.421
+trm-ro51-dcqcn             s5 finished iter  119.561  exposed  34.354  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.747/3.747  ALLGATHER_DP_EP 15.048/15.048  ALLTOALL_EP 3.826/4.779  REDUCESCATTER 2.463/2.463  REDUCESCATTER_DP_EP 11.421/11.421
+trm-ro51-timely            s1 finished iter  119.626  exposed  34.419  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.754/3.754  ALLGATHER_DP_EP 15.077/15.077  ALLTOALL_EP 3.833/4.788  REDUCESCATTER 2.467/2.467  REDUCESCATTER_DP_EP 11.443/11.443
+trm-ro51-timely            s2 finished iter  119.626  exposed  34.419  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.754/3.754  ALLGATHER_DP_EP 15.077/15.077  ALLTOALL_EP 3.833/4.788  REDUCESCATTER 2.467/2.467  REDUCESCATTER_DP_EP 11.443/11.443
+trm-ro51-timely            s3 finished iter  119.626  exposed  34.419  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.754/3.754  ALLGATHER_DP_EP 15.077/15.077  ALLTOALL_EP 3.833/4.788  REDUCESCATTER 2.467/2.467  REDUCESCATTER_DP_EP 11.443/11.443
+trm-ro51-timely            s4 finished iter  119.626  exposed  34.419  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.754/3.754  ALLGATHER_DP_EP 15.077/15.077  ALLTOALL_EP 3.833/4.788  REDUCESCATTER 2.467/2.467  REDUCESCATTER_DP_EP 11.443/11.443
+trm-ro51-timely            s5 finished iter  119.626  exposed  34.419  peak   0.03 MB  PFC       0  CCT mean/max: ALLGATHER 3.754/3.754  ALLGATHER_DP_EP 15.077/15.077  ALLTOALL_EP 3.833/4.788  REDUCESCATTER 2.467/2.467  REDUCESCATTER_DP_EP 11.443/11.443
+trm-ro51-hpcc              s1 finished iter  123.635  exposed  38.378  peak   0.32 MB  PFC       0  CCT mean/max: ALLGATHER 4.142/4.149  ALLGATHER_DP_EP 16.200/16.270  ALLTOALL_EP 4.279/5.429  REDUCESCATTER 2.757/2.761  REDUCESCATTER_DP_EP 12.314/12.380
+trm-ro51-hpcc              s2 finished iter  123.635  exposed  38.378  peak   0.32 MB  PFC       0  CCT mean/max: ALLGATHER 4.142/4.149  ALLGATHER_DP_EP 16.200/16.270  ALLTOALL_EP 4.279/5.429  REDUCESCATTER 2.757/2.761  REDUCESCATTER_DP_EP 12.314/12.380
+trm-ro51-hpcc              s3 finished iter  123.635  exposed  38.378  peak   0.32 MB  PFC       0  CCT mean/max: ALLGATHER 4.142/4.149  ALLGATHER_DP_EP 16.200/16.270  ALLTOALL_EP 4.279/5.429  REDUCESCATTER 2.757/2.761  REDUCESCATTER_DP_EP 12.314/12.380
+trm-ro51-hpcc              s4 finished iter  123.635  exposed  38.378  peak   0.32 MB  PFC       0  CCT mean/max: ALLGATHER 4.142/4.149  ALLGATHER_DP_EP 16.200/16.270  ALLTOALL_EP 4.279/5.429  REDUCESCATTER 2.757/2.761  REDUCESCATTER_DP_EP 12.314/12.380
+trm-ro51-hpcc              s5 finished iter  123.635  exposed  38.378  peak   0.32 MB  PFC       0  CCT mean/max: ALLGATHER 4.142/4.149  ALLGATHER_DP_EP 16.200/16.270  ALLTOALL_EP 4.279/5.429  REDUCESCATTER 2.757/2.761  REDUCESCATTER_DP_EP 12.314/12.380
+
+# coll_prior_check on runs/202612/1218-rc1-pronoia-t5-verify
+PASS runs/202612/1218-rc1-pronoia-t5-verify/trm-ro51-c1/s1: 1040 pairs in the dump, 1040 in the run, messages posted {'with a prior': 15360}, pairs that differ 0
+    collective type (group, op, data size): flows by (S, B, B/S)
+      ('DP', '1', '122322944') {(7645184, 7645184, 1.0): 3840}
+      ('DP', '2', '61161472') {(3822592, 3822592, 1.0): 3840}
+      ('DP_EP', '1', '704643072') {(352321536, 352321536, 1.0): 256}
+      ('DP_EP', '2', '352321536') {(176160768, 176160768, 1.0): 256}
+      ('EP', '4', '119742464') {(14967808, 104774656, 7.0): 1792}
+      ('EP', '4', '232226816') {(29028352, 203198464, 7.0): 5376}
+PASS runs/202612/1218-rc1-pronoia-t5-verify/trm-tor-c2/s1: 1040 pairs in the dump, 1040 in the run, messages posted {'with a prior': 15360}, pairs that differ 0
+    collective type (group, op, data size): flows by (S, B, B/S)
+      ('DP', '1', '122322944') {(7645184, 7645184, 1.0): 3840}
+      ('DP', '2', '61161472') {(3822592, 3822592, 1.0): 3840}
+      ('DP_EP', '1', '704643072') {(352321536, 352321536, 1.0): 256}
+      ('DP_EP', '2', '352321536') {(176160768, 176160768, 1.0): 256}
+      ('EP', '4', '119742464') {(14967808, 104774656, 7.0): 1792}
+      ('EP', '4', '232226816') {(29028352, 203198464, 7.0): 5376}
+PASS runs/202612/1218-rc1-pronoia-t5-verify/trd-tor-c2/s1: 256 pairs in the dump, 256 in the run, messages posted {'without': 229376, 'with a prior': 30720}, pairs that differ 0
+    collective type (group, op, data size): flows by (S, B, B/S)
+      ('DP', '1', '352321536') {(22020096, 22020096, 1.0): 7680}
+      ('DP', '1', '75497472') {(4718592, 4718592, 1.0): 7680}
+      ('DP', '2', '176160768') {(11010048, 11010048, 1.0): 7680}
+      ('DP', '2', '37748736') {(2359296, 2359296, 1.0): 7680}
+      ('TP', '1', '134217728') {(2097152, 0, 0): 114688}
+      ('TP', '2', '134217728') {(2097152, 0, 0): 114688}
+
+# ref_vs_trace.py on runs/202612/1218-rc1-pronoia-t5-verify/trm-tor-c2/s1 (PRONOIA_COLL_PRIOR 2, PRONOIA_TRACE 2)
+PASS runs/202612/1218-rc1-pronoia-t5-verify/trm-tor-c2/s1  fair 29  owd 1  flows 12615  acks 88435456  batches 2566349  matched 2566349  restarted 11463  posts with a prior 2745  restarts 1072  SimAI batches not reached 0  worst rel. diff d 0.0e+00 r 5.0e-06 rho 1.4e-06 u 1.1e-06 R 5.0e-06
+exit=0

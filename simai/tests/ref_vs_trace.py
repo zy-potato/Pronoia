@@ -4,11 +4,13 @@
     python3 simai/tests/ref_vs_trace.py <run dir> [<run dir> ...] [--tol 1e-9] [--show 5]
 
 A run with PRONOIA_TRACE 2 writes every ACK as HandleAckPronoia receives it, every flow start (rate, batch reference)
-and every post to an idle QP (raw/pronoia_acks.txt), and one line per closed batch (raw/pronoia_trace.txt). This test
+and every post to an existing QP (since T5 with the message's S and prior B, and the rate, batch reference and wave
+end after it; raw/pronoia_acks.txt), and one line per closed batch (raw/pronoia_trace.txt). This test
 feeds each flow's ACKs, in order, to a fresh reference object started with the same rate and batch reference, and
 checks that the reference closes its batches at exactly the same ACKs and computes the same d, r, rho, u and new rate
 R (relative tolerance --tol; the simulator keeps R as an integer bit/s, the reference as a float). It checks the
-control law and its batch formation, not the frontend's prior (the start rate is taken from the trace).
+control law and its batch formation, not the frontend's prior (the start rate is taken from the trace); for a message
+posted with a prior (T5) it checks the restart rate C S / B and the wave's end against the reference.
 Exit status 0 only if every batch of every flow matches.
 """
 import argparse, collections, math, sys
@@ -60,6 +62,7 @@ def main():
             if line.startswith("Pronoia: PRONOIA_FAIR "):
                 fair, owd = int(line.split()[2]), int(line.split()[4])
         wire = int(c.get("PRONOIA_WIRE", ["1"])[0])
+        coll = int(c.get("PRONOIA_COLL_PRIOR", ["0"])[0])   # T5: what a collective message's prior does (2: with M)
         assert wire == 1, "the test assumes PRONOIA_WIRE 1"
         r_min = rate(c["MIN_RATE"][0])
         net_rtt = None
@@ -71,8 +74,11 @@ def main():
             next(fh)
             for line in fh:
                 v = line.split()
+                key = (int(v[1]), int(v[2]), int(v[3]))
+                if not mine(key):
+                    continue
                 # only what is compared (now, d, r, rho, u, R): a large run has millions of batches
-                trace[(int(v[1]), int(v[2]), int(v[3]))].append((float(v[0]), float(v[12]), float(v[13]), float(v[15]),
+                trace[key].append((float(v[0]), float(v[12]), float(v[13]), float(v[15]),
                                                                   float(v[17]), float(v[20])))
         flows = {}       # key -> (Pronoia, index of the next trace row)
         pending = {}     # key -> time at which SimAI closed a batch that the reference has not closed (yet)
@@ -123,7 +129,24 @@ def main():
                     fail(f"{key} t={rows[i][0]:.0f}: SimAI closed a batch, the reference did not")
                     flows[key][1] = i = i + 1
                 if v[0] == "P":
-                    p.on_post(now, True)
+                    if len(v) <= 5:                  # before T5: only posts to an idle QP, no prior
+                        p.on_post(now, True)
+                        continue
+                    idle, S, B = v[5] == "1", int(v[6]), int(v[7])
+                    out = p.on_post(now, idle, S, B if B else None, pace=coll == 2)
+                    R, b0, t_dl = float(v[8]), int(v[9]), int(v[10])
+                    if B:
+                        stats["posts with a prior"] += 1
+                        # the restart rate C S / B and the wave's end are the reference's own; SimAI keeps the rate as
+                        # an integer bit/s and the end as integer ns
+                        if out is not None and abs(out - R) > 1.0 + 1e-9 * R:
+                            fail(f"{key} t={now}: restart rate SimAI {R:.9g} ref {out:.9g}")
+                        if abs((p.t_dl or 0) - t_dl) > 1.0:
+                            fail(f"{key} t={now}: wave end SimAI {t_dl} ref {p.t_dl}")
+                        if out is not None:
+                            stats["restarts"] += 1
+                            p.R, p.b0 = R, b0       # as at a start: the exact values from the trace
+                        p.t_dl = t_dl or None
                     continue
                 ts, ecn, acked = int(v[5]), int(v[6]), int(v[7])
                 wirebytes = acked + -(-acked // MTU) * HDR

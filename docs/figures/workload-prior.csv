@@ -1,0 +1,13 @@
+load,type,S,B,n,label
+TR-M,TR-M DP AllGather,3.6455078125,3.6455078125,3840,TR-M DP AllGather，S = 3.6 MiB
+TR-M,TR-M DP ReduceScatter,7.291015625,7.291015625,3840,TR-M DP ReduceScatter，S = 7.3 MiB
+TR-M,TR-M DP_EP AllGather,168.0,168.0,256,TR-M DP_EP AllGather，S = 168.0 MiB
+TR-M,TR-M DP_EP ReduceScatter,336.0,336.0,256,TR-M DP_EP ReduceScatter，S = 336.0 MiB
+TR-M,TR-M EP All-to-All,14.2744140625,99.9208984375,1792,TR-M EP All-to-All，S = 14.3 MiB
+TR-M,TR-M EP All-to-All,27.68359375,193.78515625,5376,TR-M EP All-to-All，S = 27.7 MiB
+TR-D,TR-D DP AllGather,2.25,2.25,7680,TR-D DP AllGather，S = 2.2 MiB
+TR-D,TR-D DP AllGather,10.5,10.5,7680,TR-D DP AllGather，S = 10.5 MiB
+TR-D,TR-D DP ReduceScatter,4.5,4.5,7680,TR-D DP ReduceScatter，S = 4.5 MiB
+TR-D,TR-D DP ReduceScatter,21.0,21.0,7680,TR-D DP ReduceScatter，S = 21.0 MiB
+TR-D,TR-D TP AllGather,2.0,0.0,114688,TR-D TP AllGather，S = 2.0 MiB
+TR-D,TR-D TP ReduceScatter,2.0,0.0,114688,TR-D TP ReduceScatter，S = 2.0 MiB

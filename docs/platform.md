@@ -1,72 +1,57 @@
-# 实验平台、拓扑、负载、指标与 Pronoia 的位置（一页纸）
+# 平台一页纸：SimAI、参数、拓扑、负载、指标、Pronoia 在哪里
 
-> 依据：主环境 `docs/scenario-plan.md` 第 3–4 节、`docs/s5-matrix.md`、`SimAI-exp/topo/s1/`、`SimAI-exp/experiments/p0-s5-*`。数字都来自这些文件或本仓库的 SimAI 运行；变化时以主环境文档为准。
+> 细节：拓扑 [topo.md](topo.md)，负载 [workload.md](workload.md)，代码 [code-map.md](code-map.md)，实验规则 [experiments.md](experiments.md)，命名 [naming.md](naming.md)。数字以主环境文档为准（`docs/scenario-plan.md`、`docs/s5-matrix.md`）。
 
-## 1. 仿真平台：SimAI（包级）
+## 1. SimAI（包级仿真）
 
-| 层 | 做什么 | 代码（推敲检出 `~/research/projects/SimAI-Pronoia/network-sim`） |
+| 层 | 做什么 | 代码（推敲检出 `../network-sim/SimAI/`） |
 |---|---|---|
-| 负载层（astra-sim 前端） | 读训练负载（每层的计算时间与集合通信），按依赖发起；也可注入点对点流（`FLOW_FILE`，推理流量用它） | `SimAI/astra-sim-alibabacloud/.../network_frontend/ns3/`（`entry.h`、`common.h`） |
-| 集合通信层（SimCCL） | 模拟 NCCL：把一次 AllReduce / All-to-All 拆成各通道、各对端的点对点消息（ring、tree、DeepEP 式 All-to-All）。不是 NCCL 本身，而是 NCCL 算法与流模型的仿真实现（`SimCCL/src/mock/v2.30` 对应 NCCL 2.30） | `SimAI/SimCCL/` |
-| 网络层（ns-3） | 逐包仿真：网卡（RDMA QP、令牌桶限速）、交换机（共享缓存、PFC、ECN/RED、ECMP 哈希）、链路 | `SimAI/ns-3-alibabacloud/simulation/src/point-to-point/model/` |
-| 拥塞控制 | 网卡上每个 QP 一个控制器：DCQCN（CC_MODE 1）、HPCC（3）、TIMELY（7）、Pronoia（12） | `rdma-hw.cc`（Pronoia 在 `HandleAckPronoia`） |
+| 负载（astra-sim 前端） | 读训练负载、按依赖发起集合通信；注入点对点流（`FLOW_FILE`，推理与 TR-μ） | `astra-sim-alibabacloud/astra-sim/` |
+| 集合通信（SimCCL） | 模拟 NCCL 2.30 的算法与流模型：把一次集合通信拆成各通道、各对端的消息 | `SimCCL/` |
+| 网络（ns-3） | 网卡（RDMA QP、令牌桶限速）、交换机（共享缓存、PFC、ECN/RED、ECMP）、链路 | `ns-3-alibabacloud/simulation/` |
+| 拥塞控制 | 每 QP 一个：DCQCN（`CC_MODE 1`）、HPCC（3）、TIMELY（7）、Pronoia（12） | `rdma-hw.cc` |
 
-结果确定：同配置、同 SEED、任意线程数逐字节相同；不同 SEED 改变 ECMP 哈希与 ECN 随机标记。
+结果确定：同配置、同 SEED、任意线程数逐字节相同；SEED 改变 ECMP 哈希与 ECN 随机标记。
 
 ## 2. 环境参数
 
-| 参数 | 值 | 来源 |
+| 参数 | 值 |
+|---|---|
+| 链路 | 400 Gb/s，1 µs；服务器内 NVSwitch 2.88 Tb/s |
+| 包 | 载荷 4096 B；线上 TIMELY 与 Pronoia 4156 B（包头 60 B），DCQCN 4148 B，HPCC 4190 B |
+| 基础 RTT | 经 1 台交换机 4.17 µs，经 spine 8.32 µs；BDP ≈ 416 KB |
+| 交换机 | 3.125 MB/Tbps 共享缓存，PFC 开，动态阈值；ECN 两种：HPCC 论文配置（$K_{min}$ 1.6 MB）与 0.5 BDP（200 KB，后缀 `-e05`） |
+| ACK | 网卡内优先；交换机里与数据同队列（同 HPCC 原版）；Pronoia 62 B（多 4 B 接收时刻），其他 60 B |
+| 基线 | DCQCN、TIMELY、HPCC：HPCC 开源仿真器的实现，HPCC 论文 `run.py` 参数，不改不调 |
+
+## 3. 拓扑与负载（各一行，详见 topo.md、workload.md）
+
+| | 内容 | 用途 |
 |---|---|---|
-| 网卡 / 链路 | 400 Gb/s，链路传播时延 1 µs | `topo/s1/gen.sh` |
-| 包 | 载荷 4096 B；线上每包 = 载荷 + 包头：TIMELY 与 Pronoia 60 B（4156 B），DCQCN 52 B，HPCC 94 B（INT 占位） | `base.conf`，`CustomHeader` |
-| 交换机缓存 | 3.125 MB/Tbps，PFC 开启（无损），动态阈值 | `base.conf` |
-| ECN（两种，Q1 决定都跑） | HPCC 论文配置：$K_{min}$ 1.6 MB、$K_{max}$ 6.4 MB（400G）；0.5 BDP：$K_{min}$ 200 KB、$K_{max}$ 800 KB | `configs/cc/*.conf`，`simai/configs/` |
-| 基础 RTT | 同交换机（同 rail / 同机架）4.17 µs；经 spine 8.32 µs | 拓扑计算 |
-| ACK | 网卡内优先发送（`ACK_HIGH_PRIO 1`）；**交换机里与数据同队列**（HPCC 原版即如此）。线上 60 B；Pronoia（单向时延，T4 起默认）62 B：多 4 B 接收时刻 | `common.h`、`switch-node.cc`、`custom-header` |
-| 基线 | DCQCN、TIMELY、HPCC：HPCC 开源仿真器的实现，参数取 HPCC 论文 `run.py`，不改不调 | 主环境 CLAUDE.md 规则 7 |
+| T-ToR_128g | 8 ToR × 16 spine，每机架 2 台服务器；跨机架 16 路 ECMP | 跨机架 Incast（TR-M、TR-μ），RTT 公平 |
+| T-RO51_128g | 8 ASW（每 rail 一台）× 16 PSW；同 rail 1 跳无 ECMP | 同 rail N 打 1、推理、TR-M（无 Incast） |
+| TR-M | DeepSeek-V3 MoE 层，EP 64，DeepEP All-to-All | RC1 主场景；先验 $B/S=7$ 只在这里 |
+| TR-D | Llama 3 70B，TP 8 × DP 16，DP 环 | 环形集合通信，先验 $B/S=1$ |
+| TR-μ | N 打 1，4/16 MiB；长流微基准 | Incast 与机制分析 |
+| IN-128 | PD 分离推理，KV + DeepEP 低时延 All-to-All | RC1 次场景 |
 
-## 3. 拓扑（128 GPU 版本：16 台服务器 × 8 GPU，每台服务器一个 NVSwitch）
+## 4. 指标（用户 2026-12-18）
 
-| 拓扑 | 对应真实集群 | 结构 | 路径 |
-|---|---|---|---|
-| **T-RO51_128g** | NVIDIA Spectrum-X / 阿里 HPN 式 rail-optimized | 8 台 ASW（每个 rail 一台，接 16 台服务器的该 rail 网卡），16 台 PSW（spine） | 同 rail：GPU → ASW → GPU，1 台交换机；跨 rail：经 PSW，多路 ECMP（真实栈因 PXN 通常避开，DeepEP 低时延模式会出现） |
-| **T-ToR_128g** | Meta AI Zone 式，每机架一台 ToR | 8 台 ToR（每台接 2 台服务器的 16 张网卡），16 台 spine，1:1 | 机架内 1 跳；跨机架 16 路 ECMP |
+- 训练：CCT（按集合通信类型）、队列峰值、PFC 暂停帧数、迭代时间。推理：TTFT、TPOT 的均值与 P99，1 张 CDF；推理优势不明显时口径收敛到训练。
+- 微基准（常驻队列、FCT 最慢/最快、份额比、Jain + 最大/最小比）只作机制证据。
+- 时间报实际值，括号里给含包头的理想值；基线注明 SimAI 批次。评判：每项至少比三种基线都好。
 
-服务器内 GPU 之间走 NVLink（2.88 Tb/s），不经网卡。
+## 5. Pronoia
 
-## 4. 负载（都在主环境 `SimAI-exp/workloads/generated/` 里生成并校验）
+只运行在发送端网卡（每 QP 一个控制器），交换机零改造：
 
-| 负载 | 内容 | 生成器 / 目录 | 用途 |
-|---|---|---|---|
-| **TR-D** | Llama 3 70B，TP 8（机内）× DP 16；DP 的 ReduceScatter/AllGather 是跨机 MB 级大流 | `train_workload.py`，`s3-train/tr-d_128g` | 训练主负载之一（RC2 主场景） |
-| **TR-M** | DeepSeek-V3 的 MoE 层（EP 跨机），DeepEP 式 All-to-All | `train_workload.py`，`s3-train/tr-m_128g` | **训练中的 Incast**：T-ToR 上 DCQCN 平均 24 万个 PFC 暂停帧（`1212-p0-s5-train`）；T-RO51 上 DeepEP 同 rail 发送与去重，没有 Incast |
-| TR-μ | 微基准：N 打 1（T-RO51 同 rail N = 4/8/15，T-ToR 跨机架 N = 16/32/64，每流 4/16 MiB，同时开始）；两流/多流长流（份额与收敛） | `incast_flows.py`，`s5/incast-*`；本仓库 `rc1-pronoia-fair/flows` | 机制分析（`scenario-plan.md` 4.4 节允许 RC1 用），不是训练负载 |
-| **IN-128** | PD 分离推理：2 个 Prefill 实例 × 32 GPU + 1 个 Decode 实例 × 64 GPU；请求按 Azure LLM 轨迹到达；KV Cache（每请求约 14–290 MB）从 Prefill 发往 Decode；Decode 每层每步一次 DeepEP 低时延 All-to-All（dispatch/combine，KB 级小流） | `infer_flows.py`，`s5/in-mb2`（双微批）、`in-mb1`（不重叠）、`in-mb1-ch`（KV 加重，缓存命中 0.563） | 推理主负载 |
-| MX | 训推混合（分用 / 共用网卡） | `s5/mxsep-*` 等 | 联合评估 |
+1. **模块一，先验**：已知 $B$ 时以 $C\cdot S/B$ 起步，同一波次同时结束（Varys MADD）；节奏不快于波次的理想结束时刻。$B$ 的来源：注入流按 coflow（`entry.h`）；集合通信按"同一步、同一接收端网卡、来自其他服务器"（T5，`Sys::pronoia_prior`，`PRONOIA_COLL_PRIOR`，默认 0 待定）。
+2. **模块二，闭环**：每批 ACK（≥ 半个基础 RTT、≥ 3 个 ACK）测前向单向排队时延 $d$、总到达率 $\rho C$、自己的速率 $r$；份额点决定目标队列；新速率 $R=u\,r/\rho$。
 
-先验（Pronoia 模块一）：注入流（推理、TR-μ）由前端按 coflow 文件给出 $B$（同一接收端、同一批的字节和）；**训练的集合通信还没有先验**（SimCCL 创建 QP，拿不到 $B$；打通是待办 Q3），所以目前训练结果只检验闭环。
-
-## 5. 指标（用户 2026-12-18 初定）
-
-- 训练：CCT（集合通信完成时间，按类型拆分）、队列峰值、PFC 暂停帧数、SimAI 原生迭代时间。
-- 推理：TTFT、TPOT 的均值与 P99，加 1 张 CDF。负载 0.8 时 TTFT 主要由 Prefill 排队决定、双微批下 TPOT 与 CC 无关（`s5-matrix.md` 9.3 节），所以推理优势要在 mb1、KV 加重（inferkv）上看；若推理优势不明显，算法口径收敛到 AI 训练场景（用户 2026-12-18）。
-- 微基准的指标（常驻队列、FCT 最慢/最快、两流份额比、Jain）只作机制证据。
-- 时间一律报实际值，括号里给含包头的理想值；基线注明 SimAI 批次。
-
-## 6. Pronoia 在哪里、测什么
-
-Pronoia 只运行在**发送端网卡**上（每个 QP 一个控制器），交换机不需要改动：
-
-1. 起步（模块一）：先验 $B$ 已知时以 $C\cdot S/B$ 起步，同一批流同时结束（Varys MADD）。
-2. 闭环（模块二）：每批 ACK（≥ 半个基础 RTT、≥ 3 个 ACK）测三样东西——排队时延 $d$、总到达率 $\rho C$（由 $d$ 的斜率）、自己的速率 $r$；份额 $s=r/(\rho C)$ 决定自己的目标队列 $D_i$；新速率 $R=u\,r/\rho$。
-
-**时延的三个概念**（与反向时延的解法有关）：
+当前默认（T4）：`PRONOIA_FAIR 29`（m29）+ `PRONOIA_OWD 1`。设计见 [design-overview.md](design-overview.md)。
 
 ```
-发送端 ──数据包──▶ 交换机 ──▶ 接收端          前向：数据包从发送端到接收端（Pronoia 要控制的队列在这里）
-发送端 ◀──ACK──── 交换机 ◀── 接收端          反向：ACK 从接收端回到发送端（别人的数据会让 ACK 在这里排队）
-RTT = 前向 + 反向                              最初的 Pronoia 用 RTT − 基础 RTT 作排队时延，反向排队也被算进去
-单向时延（OWD）= 接收端收到时刻 − 发送时刻     只含前向；ACK 带回接收端时间戳、两端时钟同步（T4 起默认）
+前向：数据包 发送端 → 交换机 → 接收端（Pronoia 控制的队列在这里）
+反向：ACK    接收端 → 交换机 → 发送端（别人的数据会让 ACK 排队）
+单向时延 = 接收端收到时刻 − 发送时刻（ACK 带回接收时刻，两端时钟同步）：只含前向
 ```
-
-当前默认（T4 定型，2026-12-18）：控制律 m29（`PRONOIA_FAIR 29`：份额点、新鲜批、空队列探测 E、目标不超过半个 BDP K、每次更新加 aC A、按先验的节奏上限 M）+ 前向单向排队时延（`PRONOIA_OWD 1`：接收端把到达时刻写进 ACK，4 B）。旧值（`PRONOIA_FAIR 0–28`、`PRONOIA_OWD 0`）保留为配置键，只用于复现。诊断键：`ACK_SWITCH_PRIO`（交换机侧 ACK 优先）、`PRONOIA_TRACE 1/2`。见 `docs/design-overview.md`、`reports/2026-12-18-t4.md`。

@@ -8,9 +8,9 @@ BRANCH=pronoia
 BASE_E2E=bf94a61
 BASE_SIMAI=a8ba6ac
 BASE_NS3=52fe1cb
-# the files the branch changes (binary_current, make_core.py)
+# the files the branch changes (binary_current; docs/code-map.md lists what each one does)
 PN_FILES_NS3="simulation/src/point-to-point/model/rdma-hw.cc simulation/src/point-to-point/model/rdma-hw.h simulation/src/point-to-point/model/rdma-queue-pair.h simulation/src/point-to-point/model/qbb-header.cc simulation/src/point-to-point/model/qbb-header.h simulation/src/network/utils/custom-header.cc simulation/src/network/utils/custom-header.h"
-PN_FILES_SIMAI="astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h"
+PN_FILES_SIMAI="astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h astra-sim-alibabacloud/astra-sim/system/Sys.cc astra-sim-alibabacloud/astra-sim/system/Sys.hh astra-sim-alibabacloud/astra-sim/system/AstraNetworkAPI.hh astra-sim-alibabacloud/astra-sim/system/collective/NcclFlowModel.cc astra-sim-alibabacloud/astra-sim/system/collective/NcclFlowModel.hh"
 
 die() { echo "error: $*" >&2; exit 1; }
 say() { echo "== $*"; }

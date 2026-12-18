@@ -1,0 +1,140 @@
+id: rc1-pronoia-t5
+conf_template: configs/base.conf
+repeats: 1
+env:
+  AS_SEND_LAT: 3000
+threads: 4
+timeout_s: 14400
+conf:
+  MON_START: 0
+  MON_END: 1000000
+  QLEN_MON_INTERVAL: 1
+  BW_MON_INTERVAL: 100
+  QP_MON_INTERVAL: 1000
+cases:
+- name: trm-tor-c0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 0
+- name: trm-tor-c1
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 1
+- name: trm-tor-c2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 2
+- name: trm-tor-c0-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 0
+- name: trm-tor-c1-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 1
+- name: trm-tor-c2-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 2
+- name: trd-tor-c0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-d_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 0
+- name: trd-tor-c1
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-d_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 1
+- name: trd-tor-c2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-d_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 2
+- name: trd-tor-c0-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-d_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 0
+- name: trd-tor-c1-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-d_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 1
+- name: trd-tor-c2-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-d_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 2
+- name: trm-ro51-c0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 0
+- name: trm-ro51-c1
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 1
+- name: trm-ro51-c2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 2
+- name: trm-ro51-c0-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 0
+- name: trm-ro51-c1-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 1
+- name: trm-ro51-c2-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  conf:
+    PRONOIA_COLL_PRIOR: 2

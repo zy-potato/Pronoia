@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-incast-check-152352/ro51-n8-16m-pronoia-e05/s1",
+ "exp_id": "rc1-pronoia-incast",
+ "case": "ro51-n8-16m-pronoia-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 2728023,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 29092,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 8,
+ "size_bytes": 16777216,
+ "makespan_ns": 2728023,
+ "makespan_over_ideal": 1.0130893757440462,
+ "ideal_wire_ns": 2727182.64
+}

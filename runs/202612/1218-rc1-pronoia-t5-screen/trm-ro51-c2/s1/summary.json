@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-t5-screen/trm-ro51-c2/s1",
+ "exp_id": "rc1-pronoia-t5",
+ "case": "trm-ro51-c2",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 119642198,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 25060,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 12714.853,
+   "exposed_us": 12714.853
+  },
+  "ig": {
+   "total_us": 17964.822999999997,
+   "exposed_us": 17964.822999999997
+  },
+  "wg": {
+   "total_us": 65512.24700000001,
+   "exposed_us": 3755.442
+  }
+ },
+ "train_end_ns": 119642287
+}
