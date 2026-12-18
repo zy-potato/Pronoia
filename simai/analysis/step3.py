@@ -40,7 +40,7 @@ def fmt(xs, f="{:.3f}"):
 
 
 def kind(case):
-    if case.startswith("mb2-rr"):
+    if case.startswith(("mb2-rr", "mb2rr")):   # old and new (naming.md) names
         return "mb2"
     return "incast" if fa.is_incast(case) else "fair"
 
