@@ -1,0 +1,17 @@
+# runs/202612/1218-rc1-pronoia-rev-owd  ideal FCT of 8 -> 0: 2.7278 ms
+rev0-m22-owd       n=5  FCT 8->0 ms 2.7278±0.0000  reverse flows FCT ms                -  peak KB       0  ACK reverse queueing ns mean       0 P99       0
+rev0-m22-owd-e05   n=5  FCT 8->0 ms 2.7278±0.0000  reverse flows FCT ms                -  peak KB       0  ACK reverse queueing ns mean       0 P99       0
+rev0-m27-owd       n=5  FCT 8->0 ms 2.7278±0.0000  reverse flows FCT ms                -  peak KB       0  ACK reverse queueing ns mean       0 P99       0
+rev0-m27-owd-e05   n=5  FCT 8->0 ms 2.7278±0.0000  reverse flows FCT ms                -  peak KB       0  ACK reverse queueing ns mean       0 P99       0
+rev1-m22-owd       n=5  FCT 8->0 ms 2.7671±0.0000  reverse flows FCT ms    2.7671±0.0000  peak KB       0  ACK reverse queueing ns mean     107 P99     108
+rev1-m22-owd-e05   n=5  FCT 8->0 ms 2.7671±0.0000  reverse flows FCT ms    2.7671±0.0000  peak KB       0  ACK reverse queueing ns mean     107 P99     108
+rev1-m27-owd       n=5  FCT 8->0 ms 2.7671±0.0000  reverse flows FCT ms    2.7671±0.0000  peak KB       0  ACK reverse queueing ns mean     107 P99     108
+rev1-m27-owd-e05   n=5  FCT 8->0 ms 2.7671±0.0000  reverse flows FCT ms    2.7671±0.0000  peak KB       0  ACK reverse queueing ns mean     107 P99     108
+rev2-m22-owd       n=5  FCT 8->0 ms 2.7834±0.0000  reverse flows FCT ms    5.4907±0.0000  peak KB     835  ACK reverse queueing ns mean   16091 P99   16568
+rev2-m22-owd-e05   n=5  FCT 8->0 ms 2.7692±0.0000  reverse flows FCT ms    5.4907±0.0000  peak KB     110  ACK reverse queueing ns mean    2018 P99    2026
+rev2-m27-owd       n=5  FCT 8->0 ms 2.7693±0.0000  reverse flows FCT ms    5.4896±0.0000  peak KB     118  ACK reverse queueing ns mean    2180 P99    2192
+rev2-m27-owd-e05   n=5  FCT 8->0 ms 2.7692±0.0000  reverse flows FCT ms    5.4897±0.0000  peak KB     114  ACK reverse queueing ns mean    2061 P99    2109
+rev4-m22-owd       n=5  FCT 8->0 ms 2.7913±0.0000  reverse flows FCT ms   10.9347±0.0000  peak KB    1239  ACK reverse queueing ns mean   23788 P99   24626
+rev4-m22-owd-e05   n=5  FCT 8->0 ms 2.7702±0.0000  reverse flows FCT ms   10.9071±0.0000  peak KB     169  ACK reverse queueing ns mean    2976 P99    3269
+rev4-m27-owd       n=5  FCT 8->0 ms 2.7704±0.0000  reverse flows FCT ms   10.9304±0.0000  peak KB     181  ACK reverse queueing ns mean    3245 P99    3435
+rev4-m27-owd-e05   n=5  FCT 8->0 ms 2.7702±0.0000  reverse flows FCT ms   10.6683±0.0000  peak KB     169  ACK reverse queueing ns mean    3075 P99    3186

@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-step3-owdcheck/tor-n64-4m-m27owd-e05/s1",
+ "exp_id": "rc1-pronoia-step3",
+ "case": "tor-n64-4m-m27owd-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5467474,
+ "pfc_pauses": 0,
+ "cnps": 63732,
+ "peak_qlen_bytes": 976660,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.959098955823143,
+  "max_over_mean_mean": 3.0902556902305194
+ },
+ "n": 64,
+ "size_bytes": 4194304,
+ "makespan_ns": 5467474,
+ "makespan_over_ideal": 1.016618507014052,
+ "ideal_wire_ns": 5455512.4399999995
+}

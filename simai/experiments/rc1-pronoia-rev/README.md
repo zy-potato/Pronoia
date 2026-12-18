@@ -15,3 +15,12 @@ python3 simai/experiments/rc1-pronoia-rev/gen_spec.py law:0 m22:22 m27:27 m28:28
 deploy/run.sh rc1-pronoia-rev --jobs 2
 python3 simai/analysis/rev_summary.py runs/202612/1218-rc1-pronoia-rev
 ```
+
+Addendum (2026-12-18, user questions on step 3): the same cases with the two remedies, both diagnostic keys of the
+`pronoia` branch (default 0, baselines unchanged):
+
+- `--set ACK_SWITCH_PRIO=1 --suffix ackprio` (batch `1218-rc1-pronoia-rev-ackprio`): switches also put ACK/NACK into
+  queue 0 (`SwitchNode`/`NVSwitchNode` `AckHighPrio`), the deployment TIMELY (SIGCOMM'15 §3, Fig. 4–5), Swift
+  (SIGCOMM'20 §3.1), DCQCN (CNPs) and OSCAR (NSDI'26 A.2) assume; applied to all CCs in the batch.
+- `--set PRONOIA_OWD=1 --pronoia-only --suffix owd` (batch `1218-rc1-pronoia-rev-owd`): Pronoia measures forward one-way
+  queueing delay (receiver time − send time − the pair's forward base delay from the topology).

@@ -13,89 +13,55 @@ conf:
   BW_MON_INTERVAL: 10
   QP_MON_INTERVAL: 10
 cases:
-- name: tor-n16-4m-m26
-  conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
-  conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: ro51-n4-4m-m26
+- name: mb2-rr-m27owd
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
-  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  timeout_s: 7200
   conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: stagger0-m26
-  conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-RO51_128g
-  flow_file: ../rc1-pronoia-fair/flows/stagger0.txt
-  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
-  conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: tor-join4-m26
-  conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
-  conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: tor-n16-4m-m26-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
-  conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: ro51-n4-4m-m26-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-RO51_128g
-  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
-  conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: stagger0-m26-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-RO51_128g
-  flow_file: ../rc1-pronoia-fair/flows/stagger0.txt
-  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
-  conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: tor-join4-m26-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
-  conf:
-    PRONOIA_FAIR: 26
-    PRONOIA_TRACE: 2
-- name: tor-n16-4m-m27
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 10
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_FAIR: 27
+    PRONOIA_OWD: '1'
+- name: tor-n64-4m-m27owd
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-ToR_128g
-  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
   conf:
     PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: ro51-n4-4m-m27
+    PRONOIA_OWD: '1'
+- name: ro51-n4-4m-m27owd
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
   conf:
     PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: stagger0-m27
+    PRONOIA_OWD: '1'
+- name: ro51-n8-4m-m27owd
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 27
+    PRONOIA_OWD: '1'
+- name: tor-rtt4-m27owd
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-rtt4.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 27
+    PRONOIA_OWD: '1'
+- name: stagger0-m27owd
   conf_files:
   - configs/cc/pronoia.conf
   topology: topo/s1/T-RO51_128g
@@ -103,32 +69,56 @@ cases:
   coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
   conf:
     PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: tor-join4-m27
+    PRONOIA_OWD: '1'
+- name: mb2-rr-m27owd-e05
   conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  timeout_s: 7200
   conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 10
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
     PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: tor-n16-4m-m27-e05
+    PRONOIA_OWD: '1'
+- name: tor-n64-4m-m27owd-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-ToR_128g
-  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
   conf:
     PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: ro51-n4-4m-m27-e05
+    PRONOIA_OWD: '1'
+- name: ro51-n4-4m-m27owd-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
   flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
   conf:
     PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: stagger0-m27-e05
+    PRONOIA_OWD: '1'
+- name: ro51-n8-4m-m27owd-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  conf:
+    PRONOIA_FAIR: 27
+    PRONOIA_OWD: '1'
+- name: tor-rtt4-m27owd-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: ../rc1-pronoia-fair/flows/tor-rtt4.txt
+  coflow_file: ../rc1-pronoia-fair/flows/coflow-4.txt
+  conf:
+    PRONOIA_FAIR: 27
+    PRONOIA_OWD: '1'
+- name: stagger0-m27owd-e05
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   topology: topo/s1/T-RO51_128g
@@ -136,78 +126,4 @@ cases:
   coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
   conf:
     PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: tor-join4-m27-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
-  conf:
-    PRONOIA_FAIR: 27
-    PRONOIA_TRACE: 2
-- name: tor-n16-4m-m28
-  conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: ro51-n4-4m-m28
-  conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-RO51_128g
-  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: stagger0-m28
-  conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-RO51_128g
-  flow_file: ../rc1-pronoia-fair/flows/stagger0.txt
-  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: tor-join4-m28
-  conf_files:
-  - configs/cc/pronoia.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: tor-n16-4m-m28-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: ro51-n4-4m-m28-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-RO51_128g
-  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: stagger0-m28-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-RO51_128g
-  flow_file: ../rc1-pronoia-fair/flows/stagger0.txt
-  coflow_file: ../rc1-pronoia-fair/flows/coflow-pair.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: tor-join4-m28-e05
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  topology: topo/s1/T-ToR_128g
-  flow_file: ../rc1-pronoia-fair/flows/tor-join4.txt
-  conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
+    PRONOIA_OWD: '1'

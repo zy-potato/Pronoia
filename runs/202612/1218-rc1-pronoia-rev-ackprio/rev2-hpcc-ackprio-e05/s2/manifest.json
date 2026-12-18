@@ -1,0 +1,628 @@
+{
+  "exp_id": "rc1-pronoia-rev",
+  "run_id": "202612/1218-rc1-pronoia-rev-ackprio/rev2-hpcc-ackprio-e05/s2",
+  "case": "rev2-hpcc-ackprio-e05",
+  "repeat": 2,
+  "seed": 2,
+  "tag": "ackprio",
+  "status": "finished",
+  "started": "2026-12-18T09:49:34",
+  "host": "zy-research",
+  "command": [
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "2",
+    "-w",
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/workloads/generated/s5/idle_128g/workload.txt",
+    "-n",
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/topo/s1/T-RO51_128g",
+    "-c",
+    "/home/zy/research/projects/SimAI-Pronoia/Pronoia/runs/202612/1218-rc1-pronoia-rev-ackprio/rev2-hpcc-ackprio-e05/s2/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/runs/202612/1218-rc1-pronoia-rev-ackprio/rev2-hpcc-ackprio-e05/s2/raw",
+  "timeout_s": 1800,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "888f941173799d48745063a94c69ba20097380f2",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "5bb95682d55d5cabd1f9303521d68ebce9e753ca",
+      "dirty": true,
+      "changes": [
+        " M astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h",
+        " M ns-3-alibabacloud"
+      ]
+    },
+    "ns3": {
+      "commit": "c4429c137df7aa2b6be50648198bd902587182b7",
+      "dirty": true,
+      "changes": [
+        " M simulation/src/point-to-point/model/rdma-hw.cc",
+        " M simulation/src/point-to-point/model/rdma-hw.h"
+      ]
+    },
+    "simccl": {
+      "commit": "c5a553894a73f7553b8edb104f950abb3ba15d69",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "40d804efbe7f3c4fd7d594eeb8c3ba02a4441de267645d30919917a8a0643c14",
+  "topology_sha256": "086f9804b05a332c8047d3f9957c07ca6822f4bc060cebde4a84358cf7dcac59",
+  "workload_sha256": "e0ec9e3bddd386e820f28338c97901ee2c9c6921559a13067020d2948bf7702d",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+  "flow_file_sha256": "c3c6b6d4b18bafb88a257a4a33ca59c9b997ac297da455ada0c0a03454abdb04",
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/configs/cc/hpcc.conf": "ae01dfa08c21c89d5610f24dce1ecdc23a3494963c0812887d4d918a4dcb7f7e",
+    "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf": "be9c330d58d718b1fd3e2e6fee3ecf630e60814e2b8087c08ceaf69b745191a8"
+  },
+  "spec": {
+    "id": "rc1-pronoia-rev",
+    "conf_template": "configs/base.conf",
+    "repeats": 5,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "workload": "workloads/generated/s5/idle_128g/workload.txt",
+    "threads": 2,
+    "timeout_s": 1800,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 100000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 10,
+      "QP_MON_INTERVAL": 10
+    },
+    "cases": [
+      {
+        "name": "rev0-law-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev0.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-m27-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev0.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-dcqcn-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-timely-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "conf_files": [
+          "configs/cc/timely.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-hpcc-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-law-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev1.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-m27-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev1.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-dcqcn-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-timely-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "conf_files": [
+          "configs/cc/timely.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-hpcc-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-law-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev2.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-m27-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev2.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-dcqcn-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-timely-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "conf_files": [
+          "configs/cc/timely.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-hpcc-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-law-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev4.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-m27-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev4.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-dcqcn-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-timely-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "conf_files": [
+          "configs/cc/timely.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-hpcc-ackprio",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-law-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev0.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-m27-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev0.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-dcqcn-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-timely-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "conf_files": [
+          "configs/cc/timely.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev0-hpcc-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev0.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-law-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev1.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-m27-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev1.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-dcqcn-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-timely-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "conf_files": [
+          "configs/cc/timely.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev1-hpcc-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev1.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-law-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev2.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-m27-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev2.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-dcqcn-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-timely-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "conf_files": [
+          "configs/cc/timely.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev2-hpcc-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-law-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev4.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 0,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-m27-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "coflow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/coflow-rev4.txt",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "PRONOIA_FAIR": 27,
+          "PRONOIA_TRACE": 2,
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-dcqcn-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-timely-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "conf_files": [
+          "configs/cc/timely.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      },
+      {
+        "name": "rev4-hpcc-ackprio-e05",
+        "topology": "topo/s1/T-RO51_128g",
+        "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev4.txt",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "conf": {
+          "ACK_SWITCH_PRIO": 1
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "rev2-hpcc-ackprio-e05",
+    "topology": "topo/s1/T-RO51_128g",
+    "flow_file": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/experiments/rc1-pronoia-rev/flows/rev2.txt",
+    "conf_files": [
+      "configs/cc/hpcc.conf",
+      "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/ecn-halfbdp.conf"
+    ],
+    "conf": {
+      "ACK_SWITCH_PRIO": 1
+    }
+  },
+  "returncode": 0,
+  "wall_s": 1.8,
+  "ended": "2026-12-18T09:51:00",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 168,
+    "flow.txt": 100,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 94979,
+    "monitor/cnp.csv": 280,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 215,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 54909,
+    "monitor/rate.csv": 66549,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3597,
+    "trace.txt": 2
+  }
+}

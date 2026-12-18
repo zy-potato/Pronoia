@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1218-rc1-pronoia-rev-ackprio/rev4-hpcc-ackprio-e05/s1",
+ "exp_id": "rc1-pronoia-rev",
+ "case": "rev4-hpcc-ackprio-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 11669204,
+ "pfc_pauses": 0,
+ "cnps": 131,
+ "peak_qlen_bytes": 1118730,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

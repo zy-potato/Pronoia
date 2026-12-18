@@ -13,25 +13,7 @@ conf:
   BW_MON_INTERVAL: 10
   QP_MON_INTERVAL: 10
 cases:
-- name: rev0-law
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  coflow_file: flows/coflow-rev0.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev0-m22
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  coflow_file: flows/coflow-rev0.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
-    PRONOIA_FAIR: 22
-    PRONOIA_TRACE: 2
-- name: rev0-m27
+- name: rev0-m27-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev0.txt
   coflow_file: flows/coflow-rev0.txt
@@ -40,49 +22,18 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev0-m28
+    PRONOIA_OWD: 1
+- name: rev0-m22-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev0.txt
   coflow_file: flows/coflow-rev0.txt
   conf_files:
   - configs/cc/pronoia.conf
   conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: rev0-dcqcn
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-- name: rev0-timely
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  conf_files:
-  - configs/cc/timely.conf
-- name: rev0-hpcc
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-- name: rev1-law
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  coflow_file: flows/coflow-rev1.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev1-m22
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  coflow_file: flows/coflow-rev1.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
     PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev1-m27
+    PRONOIA_OWD: 1
+- name: rev1-m27-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev1.txt
   coflow_file: flows/coflow-rev1.txt
@@ -91,49 +42,18 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev1-m28
+    PRONOIA_OWD: 1
+- name: rev1-m22-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev1.txt
   coflow_file: flows/coflow-rev1.txt
   conf_files:
   - configs/cc/pronoia.conf
   conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: rev1-dcqcn
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-- name: rev1-timely
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  conf_files:
-  - configs/cc/timely.conf
-- name: rev1-hpcc
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-- name: rev2-law
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  coflow_file: flows/coflow-rev2.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev2-m22
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  coflow_file: flows/coflow-rev2.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
     PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev2-m27
+    PRONOIA_OWD: 1
+- name: rev2-m27-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev2.txt
   coflow_file: flows/coflow-rev2.txt
@@ -142,49 +62,18 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev2-m28
+    PRONOIA_OWD: 1
+- name: rev2-m22-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev2.txt
   coflow_file: flows/coflow-rev2.txt
   conf_files:
   - configs/cc/pronoia.conf
   conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: rev2-dcqcn
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-- name: rev2-timely
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  conf_files:
-  - configs/cc/timely.conf
-- name: rev2-hpcc
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-- name: rev4-law
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  coflow_file: flows/coflow-rev4.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev4-m22
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  coflow_file: flows/coflow-rev4.txt
-  conf_files:
-  - configs/cc/pronoia.conf
-  conf:
     PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev4-m27
+    PRONOIA_OWD: 1
+- name: rev4-m27-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev4.txt
   coflow_file: flows/coflow-rev4.txt
@@ -193,49 +82,18 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev4-m28
+    PRONOIA_OWD: 1
+- name: rev4-m22-owd
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev4.txt
   coflow_file: flows/coflow-rev4.txt
   conf_files:
   - configs/cc/pronoia.conf
   conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: rev4-dcqcn
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-- name: rev4-timely
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  conf_files:
-  - configs/cc/timely.conf
-- name: rev4-hpcc
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-- name: rev0-law-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  coflow_file: flows/coflow-rev0.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev0-m22-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  coflow_file: flows/coflow-rev0.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
     PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev0-m27-e05
+    PRONOIA_OWD: 1
+- name: rev0-m27-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev0.txt
   coflow_file: flows/coflow-rev0.txt
@@ -244,52 +102,18 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev0-m28-e05
+    PRONOIA_OWD: 1
+- name: rev0-m22-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev0.txt
   coflow_file: flows/coflow-rev0.txt
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: rev0-dcqcn-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev0-timely-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  conf_files:
-  - configs/cc/timely.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev0-hpcc-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev0.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev1-law-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  coflow_file: flows/coflow-rev1.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev1-m22-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  coflow_file: flows/coflow-rev1.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
     PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev1-m27-e05
+    PRONOIA_OWD: 1
+- name: rev1-m27-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev1.txt
   coflow_file: flows/coflow-rev1.txt
@@ -298,52 +122,18 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev1-m28-e05
+    PRONOIA_OWD: 1
+- name: rev1-m22-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev1.txt
   coflow_file: flows/coflow-rev1.txt
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: rev1-dcqcn-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev1-timely-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  conf_files:
-  - configs/cc/timely.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev1-hpcc-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev1.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev2-law-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  coflow_file: flows/coflow-rev2.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev2-m22-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  coflow_file: flows/coflow-rev2.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
     PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev2-m27-e05
+    PRONOIA_OWD: 1
+- name: rev2-m27-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev2.txt
   coflow_file: flows/coflow-rev2.txt
@@ -352,52 +142,18 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev2-m28-e05
+    PRONOIA_OWD: 1
+- name: rev2-m22-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev2.txt
   coflow_file: flows/coflow-rev2.txt
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   conf:
-    PRONOIA_FAIR: 28
-    PRONOIA_TRACE: 2
-- name: rev2-dcqcn-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev2-timely-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  conf_files:
-  - configs/cc/timely.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev2-hpcc-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev2.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev4-law-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  coflow_file: flows/coflow-rev4.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
-    PRONOIA_FAIR: 0
-    PRONOIA_TRACE: 2
-- name: rev4-m22-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  coflow_file: flows/coflow-rev4.txt
-  conf_files:
-  - configs/cc/pronoia-ecn-halfbdp.conf
-  conf:
     PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev4-m27-e05
+    PRONOIA_OWD: 1
+- name: rev4-m27-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev4.txt
   coflow_file: flows/coflow-rev4.txt
@@ -406,30 +162,14 @@ cases:
   conf:
     PRONOIA_FAIR: 27
     PRONOIA_TRACE: 2
-- name: rev4-m28-e05
+    PRONOIA_OWD: 1
+- name: rev4-m22-owd-e05
   topology: topo/s1/T-RO51_128g
   flow_file: flows/rev4.txt
   coflow_file: flows/coflow-rev4.txt
   conf_files:
   - configs/cc/pronoia-ecn-halfbdp.conf
   conf:
-    PRONOIA_FAIR: 28
+    PRONOIA_FAIR: 22
     PRONOIA_TRACE: 2
-- name: rev4-dcqcn-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  conf_files:
-  - configs/cc/dcqcn.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev4-timely-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  conf_files:
-  - configs/cc/timely.conf
-  - configs/cc/ecn-halfbdp.conf
-- name: rev4-hpcc-e05
-  topology: topo/s1/T-RO51_128g
-  flow_file: flows/rev4.txt
-  conf_files:
-  - configs/cc/hpcc.conf
-  - configs/cc/ecn-halfbdp.conf
+    PRONOIA_OWD: 1

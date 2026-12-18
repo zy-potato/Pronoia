@@ -1,0 +1,26 @@
+# step 3 addendum (2026-12-18): m27 with PRONOIA_OWD 1 (1 SEED, runs/202612/1218-rc1-pronoia-step3-owdcheck) next to m27 (5 SEEDs, -cand2, -mb2final)
+stagger0-m27                       n=5  max/min 1.000±0.000 (1.000/1.000)  Jain 1.0000±0.0000 (1.0000/1.0000)  CoV 0.006  q KB 108  peak KB 116±0 (116/116)  PFC 0
+stagger0-m27-e05                   n=5  max/min 1.000±0.000 (1.000/1.000)  Jain 1.0000±0.0000 (1.0000/1.0000)  CoV 0.006  q KB 104  peak KB 112±0 (112/112)  PFC 0
+stagger0-m27owd                    n=1  max/min 1.000±nan (1.000/1.000)  Jain 1.0000±nan (1.0000/1.0000)  CoV 0.006  q KB 108  peak KB 116±nan (116/116)  PFC 0
+stagger0-m27owd-e05                n=1  max/min 1.000±nan (1.000/1.000)  Jain 1.0000±nan (1.0000/1.0000)  CoV 0.006  q KB 104  peak KB 112±nan (112/112)  PFC 0
+tor-rtt4-m27                       n=5  max/min 1.000±0.000 (1.000/1.000)  Jain 1.0000±0.0000 (1.0000/1.0000)  CoV 0.009  q KB 163  peak KB 208±0 (208/208)  PFC 0
+tor-rtt4-m27-e05                   n=5  max/min 1.040±0.000 (1.040/1.040)  Jain 0.9998±0.0000 (0.9998/0.9998)  CoV 0.069  q KB 155  peak KB 204±0 (204/204)  PFC 0
+tor-rtt4-m27owd                    n=1  max/min 1.000±nan (1.000/1.000)  Jain 1.0000±nan (1.0000/1.0000)  CoV 0.009  q KB 163  peak KB 208±nan (208/208)  PFC 0
+tor-rtt4-m27owd-e05                n=1  max/min 1.000±nan (1.000/1.000)  Jain 1.0000±nan (1.0000/1.0000)  CoV 0.009  q KB 157  peak KB 204±nan (204/204)  PFC 0
+ro51-n4-4m-m27                     n=5  makespan ms 0.3498±0.0000 (0.3498/0.3498) (ideal 0.3445)  peak KB 179±0 (179/179)  PFC 0  FCT max/min 1.034±0.000 (1.034/1.034)
+ro51-n4-4m-m27-e05                 n=5  makespan ms 0.3445±0.0000 (0.3445/0.3445) (ideal 0.3445)  peak KB 162±0 (162/162)  PFC 0  FCT max/min 1.011±0.000 (1.011/1.011)
+ro51-n4-4m-m27owd                  n=1  makespan ms 0.3445±nan (0.3445/0.3445) (ideal 0.3445)  peak KB 179±nan (179/179)  PFC 0  FCT max/min 1.024±nan (1.024/1.024)
+ro51-n4-4m-m27owd-e05              n=1  makespan ms 0.3463±nan (0.3463/0.3463) (ideal 0.3445)  peak KB 170±nan (170/170)  PFC 0  FCT max/min 1.016±nan (1.016/1.016)
+ro51-n8-4m-m27                     n=5  makespan ms 0.6985±0.0000 (0.6985/0.6985) (ideal 0.6849)  peak KB 249±0 (249/249)  PFC 0  FCT max/min 1.162±0.000 (1.162/1.162)
+ro51-n8-4m-m27-e05                 n=5  makespan ms 0.6913±0.0020 (0.6921/0.6921) (ideal 0.6849)  peak KB 216±0 (216/216)  PFC 0  FCT max/min 1.162±0.003 (1.163/1.163)
+ro51-n8-4m-m27owd                  n=1  makespan ms 0.6903±nan (0.6903/0.6903) (ideal 0.6849)  peak KB 224±nan (224/224)  PFC 0  FCT max/min 1.165±nan (1.165/1.165)
+ro51-n8-4m-m27owd-e05              n=1  makespan ms 0.6898±nan (0.6898/0.6898) (ideal 0.6849)  peak KB 249±nan (249/249)  PFC 0  FCT max/min 1.147±nan (1.147/1.147)
+tor-n64-4m-m27                     n=5  makespan ms 5.4667±0.0038 (5.4663/5.4705) (ideal 5.4555)  peak KB 864±4 (864/869)  PFC 0  FCT max/min 1.006±0.001 (1.005/1.007)
+tor-n64-4m-m27-e05                 n=5  makespan ms 5.4669±0.0021 (5.4674/5.4690) (ideal 5.4555)  peak KB 994±17 (993/1010)  PFC 0  FCT max/min 1.018±0.008 (1.017/1.027)
+tor-n64-4m-m27owd                  n=1  makespan ms 5.4711±nan (5.4711/5.4711) (ideal 5.4555)  peak KB 864±nan (864/864)  PFC 0  FCT max/min 1.008±nan (1.008/1.008)
+tor-n64-4m-m27owd-e05              n=1  makespan ms 5.4675±nan (5.4675/5.4675) (ideal 5.4555)  peak KB 977±nan (977/977)  PFC 0  FCT max/min 1.013±nan (1.013/1.013)
+mb2-rr-m27                         n=5  KV ms mean 2.388±0.072 (2.369/2.491) p99 7.453±0.225 (7.477/7.669) (ideal mean 1.858)  TPOT 47.616/47.630 ms  peak MB 1.24±0.05 (1.23/1.28)  PFC 0.0  CNP 0  [KV slowdown 1.273]
+mb2-rr-m27-e05                     n=5  KV ms mean 2.791±0.093 (2.799/2.897) p99 8.807±0.170 (8.870/8.936) (ideal mean 1.858)  TPOT 47.615/47.630 ms  peak MB 1.40±0.06 (1.39/1.46)  PFC 0.0  CNP 99102  [KV slowdown 1.480]
+mb2-rr-m27owd                      n=1  KV ms mean 2.366±nan (2.366/2.366) p99 7.486±nan (7.486/7.486) (ideal mean 1.858)  TPOT 47.616/47.629 ms  peak MB 1.27±nan (1.27/1.27)  PFC 0.0  CNP 0  [KV slowdown 1.258]
+mb2-rr-m27owd-e05                  n=1  KV ms mean 2.767±nan (2.767/2.767) p99 9.161±nan (9.161/9.161) (ideal mean 1.858)  TPOT 47.616/47.631 ms  peak MB 1.40±nan (1.40/1.40)  PFC 0.0  CNP 98417  [KV slowdown 1.465]
+
