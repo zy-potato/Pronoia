@@ -1,7 +1,7 @@
 # HANDOFF（Pronoia 仓库）
 
 > 新会话先读 [CLAUDE.md](CLAUDE.md)（硬规则），再读本文件（只放当前状态、下一步、待决定），然后按需读 [docs/plan.md](docs/plan.md)（任务 T1–T10）、[docs/decisions.md](docs/decisions.md)（用户决定 U1–U8）、[docs/platform.md](docs/platform.md)（平台、拓扑、负载、指标一页纸）。2026-12-18 之前的完整记录在 [docs/history.md](docs/history.md)。
-> 用户通过 Remote 工作：会话的 cwd 是 `~/research/projects/network-sim`（主环境，推敲期只读），一律用绝对路径操作 `~/research/projects/SimAI-Pronoia/`。
+> 会话在 `~/research/projects/SimAI-Pronoia` 启动（2026-12-18 起；主环境 `~/research/projects/network-sim` 用 `--add-dir` 加入，推敲期只读）。
 
 ## 当前状态（2026-12-18）
 
@@ -17,12 +17,12 @@
 
 ## 待用户决定
 
-- T5 方案第 6 节：(1) "同一步"按依赖层级、只算跨服务器的流；(2) 空闲 QP 重新起步、忙 QP 只顺延节奏上限；(3) `PRONOIA_COLL_PRIOR` 默认 1、SimCCL-e2e 开分支。
+- T5 方案第 6 节（2026-12-18 改写为两点）：(1) 集合通信的 $B$ 按"同一步、同一接收端网卡、跨服务器"计算；(2) 先验按消息生效（空闲 QP 投递时按 $C\cdot S/B$ 重新起步；节奏上限 M 对集合通信是否启用由筛选数据决定，`PRONOIA_COLL_PRIOR` 1 = 只起步、2 = 起步 + M）。默认值按 plan.md 规则在 5 SEED 数据后再定。
 
 ## 新会话提示词模板（换会话时 Claude 填好发给用户）
 
 ```
-这是 Pronoia（RC1 拥塞控制）推敲工作的接力会话。工作区 ~/research/projects/SimAI-Pronoia（本会话 cwd 是 ~/research/projects/network-sim，主环境推敲期只读，Bash 每次回到那里，一律用绝对路径）。
+这是 Pronoia（RC1 拥塞控制）推敲工作的接力会话。工作区 ~/research/projects/SimAI-Pronoia（主环境 ~/research/projects/network-sim 推敲期只读）。
 先读：1. ~/research/projects/SimAI-Pronoia/Pronoia/CLAUDE.md  2. 同目录 HANDOFF.md  3. docs/plan.md（任务 T 编号）、docs/decisions.md（用户决定 U 编号）、docs/platform.md  4. <本次需要的报告>  5. 设计实验前：docs/experiments.md 及其列出的主环境文档
 本次任务：T<N>：<目标与要求>
 约束：<不许做的事；何时【停】>
