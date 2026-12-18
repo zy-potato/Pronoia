@@ -59,6 +59,7 @@ python3 simai/analysis/fairness.py <rc1-pronoia-fair 批目录>   # 两流份额
 python3 simai/tests/ref_vs_trace.py <运行目录>          # 参考实现逐批对照（控制律改动时 1 个用例，需 PRONOIA_TRACE 2）
 python3 simai/tests/coll_prior_check.py <运行目录>      # 集合通信 B 的独立核对（先验通道改动时）
 python3 simai/analysis/t5_train.py <批或运行目录>        # 训练指标：迭代时间、CCT、队列峰值、PFC
+python3 simai/analysis/t5_event_replay.py <运行> <工作目录>   # 一次 ECMP 冲突的回放与候选推演（需 PRONOIA_TRACE 2、QLEN 1 µs）
 ~/venvs/analysis/bin/python simai/analysis/workload_figs.py <TR-M 运行> <TR-D 运行>   # docs/workload.md 的图
 ```
 

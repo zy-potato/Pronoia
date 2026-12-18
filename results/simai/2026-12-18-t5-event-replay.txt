@@ -1,0 +1,48 @@
+# simai/analysis/t5_event_replay.py runs/202612/1218-rc1-pronoia-t5-verify/trm-tor-c2 <work dir>  (2026-12-18, no new simulation)
+1. flows into rack 6 in the event; min(OWD - port queueing delay) while the port holds > 200 KB
+    35 ->  99  max OWD  32.4 us  min diff   -0.6 us  via the port
+    39 -> 103  max OWD  32.4 us  min diff   -0.6 us  via the port
+    43 -> 107  max OWD  16.6 us  min diff  -32.1 us  
+    47 -> 111  max OWD   0.3 us  min diff  -32.1 us  
+    89 ->  97  max OWD  32.3 us  min diff   -0.6 us  via the port
+    90 ->  98  max OWD  16.5 us  min diff  -32.0 us  
+    92 -> 100  max OWD   0.2 us  min diff  -25.6 us  
+    93 -> 101  max OWD  32.3 us  min diff   -0.6 us  via the port
+
+2. replay vs qlen.csv (MB), 10-us steps:
+   132400:0.30/0.28  132420:0.86/0.88  132440:0.88/0.89  132460:0.59/0.60  132480:0.43/0.43  132500:1.10/1.11  132520:1.59/1.61  132540:1.32/1.34  132560:0.80/0.83  132580:0.29/0.31  132600:0.15/0.17
+   peak 1.59 MB at 132521 us (qlen.csv 1.61 MB)
+   spine PFC threshold (free shared buffer >> 3): empty 1.16 MB, with 1.6 MB in use 0.96 MB
+   PFC pause in pfc.csv: 132518.5 us, node 146 port 29 (ToR2 -> spine12)
+   bytes into the port from 132479.7 to 132521.0 us (the rise):
+     35 -> 99: 1.297 MB = 0.63 C
+     39 -> 103: 0.628 MB = 0.30 C
+     89 -> 97: 0.673 MB = 0.33 C
+     93 -> 101: 0.648 MB = 0.31 C
+
+3. new flow 35 -> 99: first packet 132477.57 us, first ACK 132494.45 us, reverse time median 4121 ns
+   its rates (R/C) as run: 132477.57: 1.00, 132498.64: 0.25, 132543.91: 0.18, 132580.82: 0.39, 132598.55: 0.48, 132615.02: 0.35
+   the others' cut in the rise (time, R/C, r/C): 39: 132518.51 0.07 0.31, 89: 132527.07 0.11 0.32, 93: 132528.41 0.10 0.29
+   counterfactuals from the new flow's start on (others' sends and the new flow's rates frozen; first-order estimates):
+   C0 as run                                    peak 1.61 MB at 132521 us; > 0.5 MB  89 us; ToR2 ingress at spine12 max 0.96 MB
+   C1-a OSCAR window max(R (T0 + D), C T0)      peak 1.17 MB at 132521 us; > 0.5 MB  73 us; ToR2 ingress at spine12 max 0.60 MB
+   C1-b HPCC window R T0 (VAR_WIN)              peak 0.84 MB at 132515 us; > 0.5 MB  55 us; ToR2 ingress at spine12 max 0.47 MB
+   C1-c window R (T0 + D), no floor             peak 1.05 MB at 132515 us; > 0.5 MB  62 us; ToR2 ingress at spine12 max 0.57 MB
+   C2 others cut at 132498.6 us                 peak 1.19 MB at 132507 us; > 0.5 MB  58 us; ToR2 ingress at spine12 max 0.80 MB
+   C1-a + C2                                    peak 0.97 MB at 132496 us; > 0.5 MB  39 us; ToR2 ingress at spine12 max 0.57 MB
+
+4. C3: batches of the flows via the port, R/C as run (HPCC-paper ECN) and with the 0.5-BDP cap (K_min 200 KB, K_max 800 KB, P_max 0.2); rows where any differs by > 0.02
+   batch            y1 -> y2 (us)  f     cap   | run  re-derived | 0.5 BDP as is  C3-a both capped  C3-b no cap
+   132430.34 39->103  12.6 -> 13.8  0.15  13.2 | 0.19 0.19       | 0.32           0.25              0.19
+   132472.39 89-> 97  15.5 -> 13.9  0.18  14.7 | 0.34 0.34       | 0.22           0.26              0.34
+   132473.54 93->101  15.0 -> 13.5  0.17  14.3 | 0.34 0.34       | 0.22           0.27              0.34
+   132486.53 39->103  10.3 ->  9.4  0.10   9.9 | 0.31 0.31       | 0.24           0.27              0.31
+   132498.64 35-> 99   8.5 -> 10.7  0.09   9.6 | 0.25 0.25       | 0.85           0.43              0.25
+   132590.60 39->103  11.9 ->  7.8  0.10   9.7 | 0.11 0.11       | 0.05           0.07              0.11
+   132593.52 89-> 97   8.5 ->  5.7  0.05   7.2 | 0.33 0.33       | 0.18           0.24              0.33
+   132594.11 93->101   8.4 ->  5.4  0.05   6.8 | 0.32 0.32       | 0.17           0.22              0.32
+   132598.55 35-> 99   5.0 ->  4.1  0.01   4.5 | 0.48 0.48       | 0.39           0.42              0.48
+   132615.02 35-> 99   3.6 ->  4.5  0.00   4.1 | 0.35 0.35       | 0.48           0.39              0.34
+
+5. B: new QPs and posts by prior (whole run): {'B > S': 7168, 'B = S': 5447, 'post idle B = S': 1072, 'post busy B = S': 1673}
+   idle B = S restarts with a later batch: 1072; R/C the loop had learnt before: P10 0.51 P50 1.00; first batch after the restart with rho > 1.3: 9.4% (all batches 0.14%); restarts from R < 0.5 C: 100, of these rho > 1.3 next: 85
