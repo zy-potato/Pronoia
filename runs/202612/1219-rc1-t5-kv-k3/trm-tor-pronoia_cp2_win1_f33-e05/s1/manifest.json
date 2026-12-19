@@ -1,0 +1,284 @@
+{
+  "exp_id": "rc1-t5-kv",
+  "run_id": "202612/1219-rc1-t5-kv-k3/trm-tor-pronoia_cp2_win1_f33-e05/s1",
+  "case": "trm-tor-pronoia_cp2_win1_f33-e05",
+  "repeat": 1,
+  "seed": 1,
+  "tag": "k3",
+  "status": "finished",
+  "started": "2026-12-19T15:06:35",
+  "host": "zy-research",
+  "command": [
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "4",
+    "-w",
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/workloads/generated/s3-train/tr-m_128g/workload.txt",
+    "-n",
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/topo/s1/T-ToR_128g",
+    "-c",
+    "/home/zy/research/projects/SimAI-Pronoia/Pronoia/runs/202612/1219-rc1-t5-kv-k3/trm-tor-pronoia_cp2_win1_f33-e05/s1/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/zy/research/projects/SimAI-Pronoia/Pronoia/runs/202612/1219-rc1-t5-kv-k3/trm-tor-pronoia_cp2_win1_f33-e05/s1/raw",
+  "timeout_s": 14400,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "8b959cb16f1bc7de5233132cf3e514bccbce5974",
+      "dirty": false,
+      "changes": []
+    },
+    "ns3": {
+      "commit": "b6457646311d869322e9e0155954389fdd53418c",
+      "dirty": false,
+      "changes": []
+    },
+    "simccl": {
+      "commit": "c5a553894a73f7553b8edb104f950abb3ba15d69",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "05356b2250d5218c0816d85733f775a4a1df6108954848e530d1b68108ffc3a9",
+  "topology_sha256": "5f6b1f02ca27546b2d3274be86a75d1ab4072e7c34ca87d03d0fa433536ad28f",
+  "workload_sha256": "478e4945b4d3fd6df273b5947ff55747139fe8836898ef032182c9011c37f319",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": null,
+  "flow_file_sha256": null,
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/zy/research/projects/SimAI-Pronoia/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf": "fae7b1b31831d2c3ff914d08896deb6f7e1cf91e0051320dffdc599c1e63aa28"
+  },
+  "spec": {
+    "id": "rc1-t5-kv",
+    "conf_template": "configs/base.conf",
+    "repeats": 1,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "cases": [
+      {
+        "name": "mb2rr-ro51-pronoia_win4_f33",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "coflow_file": "workloads/generated/s5/in-mb2/coflows.txt",
+        "threads": 2,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_WIN": 4,
+          "PRONOIA_FAIR": 33
+        }
+      },
+      {
+        "name": "mb2rr-ro51-pronoia_win4_f33-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "coflow_file": "workloads/generated/s5/in-mb2/coflows.txt",
+        "threads": 2,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_WIN": 4,
+          "PRONOIA_FAIR": 33
+        }
+      },
+      {
+        "name": "mb2rr-ro51-pronoia_win1_f33",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "coflow_file": "workloads/generated/s5/in-mb2/coflows.txt",
+        "threads": 2,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_WIN": 1,
+          "PRONOIA_FAIR": 33
+        }
+      },
+      {
+        "name": "mb2rr-ro51-pronoia_win1_f33-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "coflow_file": "workloads/generated/s5/in-mb2/coflows.txt",
+        "threads": 2,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_WIN": 1,
+          "PRONOIA_FAIR": 33
+        }
+      },
+      {
+        "name": "trm-tor-pronoia_cp2_win4_f33",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_WIN": 4,
+          "PRONOIA_FAIR": 33
+        }
+      },
+      {
+        "name": "trm-tor-pronoia_cp2_win4_f33-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_WIN": 4,
+          "PRONOIA_FAIR": 33
+        }
+      },
+      {
+        "name": "trm-tor-pronoia_cp2_win1_f33",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_WIN": 1,
+          "PRONOIA_FAIR": 33
+        }
+      },
+      {
+        "name": "trm-tor-pronoia_cp2_win1_f33-e05",
+        "conf_files": [
+          "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_WIN": 1,
+          "PRONOIA_FAIR": 33
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "trm-tor-pronoia_cp2_win1_f33-e05",
+    "conf_files": [
+      "/home/zy/research/projects/SimAI-Pronoia/Pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+    ],
+    "topology": "topo/s1/T-ToR_128g",
+    "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+    "threads": 4,
+    "timeout_s": 14400,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 1000000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 100,
+      "QP_MON_INTERVAL": 1000,
+      "PRONOIA_COLL_PRIOR": 2,
+      "PRONOIA_WIN": 1,
+      "PRONOIA_FAIR": 33
+    }
+  },
+  "returncode": 0,
+  "wall_s": 406.4,
+  "ended": "2026-12-19T15:42:26",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 924692,
+    "flow.txt": 2,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 15048372,
+    "monitor/cnp.csv": 2314396,
+    "monitor/conn.txt": 35012,
+    "monitor/meta.csv": 227,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 299496951,
+    "monitor/rate.csv": 1635845,
+    "ncclFlowModel_EndToEnd.csv": 2465,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 1300504,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 637263,
+    "send.txt": 0,
+    "stdout.log": 40293,
+    "trace.txt": 2
+  }
+}

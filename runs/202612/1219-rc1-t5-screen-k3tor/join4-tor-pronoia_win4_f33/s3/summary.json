@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1219-rc1-t5-screen-k3tor/join4-tor-pronoia_win4_f33/s3",
+ "exp_id": "rc1-t5-screen",
+ "case": "join4-tor-pronoia_win4_f33",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 10895556,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 895968,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.9714828897338403,
+  "max_over_mean_mean": 1.485970431524631
+ }
+}

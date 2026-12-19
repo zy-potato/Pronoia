@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1219-rc1-t5-kv-k3/trm-tor-pronoia_cp2_win4_f33/s1",
+ "exp_id": "rc1-t5-kv",
+ "case": "trm-tor-pronoia_cp2_win4_f33",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 185815436,
+ "pfc_pauses": 3,
+ "cnps": 0,
+ "peak_qlen_bytes": 1335228,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 2.59027274922677,
+  "max_over_mean_mean": 1.813324433945173
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 18875.953999999998,
+   "exposed_us": 18875.953999999998
+  },
+  "ig": {
+   "total_us": 25502.72,
+   "exposed_us": 25502.72
+  },
+  "wg": {
+   "total_us": 342241.67,
+   "exposed_us": 56193.7
+  }
+ },
+ "train_end_ns": 185815336
+}

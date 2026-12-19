@@ -1,0 +1,76 @@
+id: rc1-t5-prune
+conf_template: configs/base.conf
+repeats: 1
+env:
+  AS_SEND_LAT: 3000
+cases:
+- name: trm-tor-pronoia_cp2_win1_f34
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_WIN: 1
+    PRONOIA_FAIR: 34
+    PRONOIA_TRACE: 2
+- name: trm-tor-pronoia_cp2_win1_f34-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_WIN: 1
+    PRONOIA_FAIR: 34
+    PRONOIA_TRACE: 2
+- name: mb2rr-ro51-pronoia_win1_f34
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  threads: 2
+  timeout_s: 7200
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 10
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_WIN: 1
+    PRONOIA_FAIR: 34
+    PRONOIA_TRACE: 2
+- name: mb2rr-ro51-pronoia_win1_f34-e05
+  conf_files:
+  - configs/cc/pronoia-ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/in-mb2/flow.txt
+  coflow_file: workloads/generated/s5/in-mb2/coflows.txt
+  threads: 2
+  timeout_s: 7200
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 10
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_WIN: 1
+    PRONOIA_FAIR: 34
+    PRONOIA_TRACE: 2

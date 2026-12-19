@@ -51,13 +51,17 @@ MICRO = {  # name: (topology, flow file, coflow file or None); old names in rc1-
 
 
 def variant(name):
-    """pronoia[_win<W>][_f<F>] -> conf keys"""
+    """pronoia[_win<W>][_f<F>][_a<ABL>][_noprior] -> conf keys"""
     keys = {}
     for part in name.split("_")[1:]:
         if part.startswith("win"):
             keys["PRONOIA_WIN"] = int(part[3:])
         elif part.startswith("f"):
             keys["PRONOIA_FAIR"] = int(part[1:])
+        elif part.startswith("a"):
+            keys["PRONOIA_ABL"] = int(part[1:])
+        elif part == "noprior":
+            keys["PRONOIA_PRIOR"] = 0
         else:
             raise SystemExit(f"unknown variant key {part}")
     return keys
@@ -65,40 +69,48 @@ def variant(name):
 
 ALL = ["pronoia" + (f"_win{w}" if w else "") + (f"_f{f}" if f != 29 else "")
        for w, f in itertools.product((0, 1, 2, 3), (29, 30, 31, 32))]
-ap = argparse.ArgumentParser()
-ap.add_argument("--group", required=True, choices=("s1tor", "s1ro51", "s2"))
-ap.add_argument("--variants", default=",".join(ALL))
-a = ap.parse_args()
-vs = a.variants.split(",")
-cases = []
-if a.group.startswith("s1"):
-    for v in vs:
-        for ecn in ("", "-e05"):
-            for name, (topo, flow, coflow) in MICRO.items():
-                if name.endswith("-tor") != (a.group == "s1tor"):
-                    continue
-                c = {"name": f"{name}-{v}{ecn}", "conf_files": [PN[ecn]], "topology": f"topo/s1/{topo}",
-                     "workload": IDLE, "flow_file": flow, "threads": 2, "timeout_s": 1800,
-                     "conf": {**MON_INCAST, **variant(v)}}
-                if coflow:
-                    c["coflow_file"] = coflow
-                cases.append(c)
-    repeats = 5 if a.group == "s1tor" else 1
-else:
-    for v in vs:
-        cp = {"PRONOIA_COLL_PRIOR": 2, **variant(v)}
-        suffix = v.replace("pronoia", "pronoia_cp2", 1)
-        for load, wl, ecns in (("trm", "tr-m_128g", ("", "-e05")), ("trd", "tr-d_128g", ("",))):
-            for ecn in ecns:
-                cases.append({"name": f"{load}-tor-{suffix}{ecn}", "conf_files": [PN[ecn]], "topology": "topo/s1/T-ToR_128g",
-                              "workload": f"workloads/generated/s3-train/{wl}/workload.txt", "threads": 4,
-                              "timeout_s": 14400, "conf": {**MON_TRAIN, **cp}})
-        for ecn in ("", "-e05"):
-            cases.append({"name": f"mb2rr-ro51-{v}{ecn}", "conf_files": [PN[ecn]], "topology": "topo/s1/T-RO51_128g",
-                          "workload": IDLE, "flow_file": f"{S5}/in-mb2/flow.txt", "coflow_file": f"{S5}/in-mb2/coflows.txt",
-                          "threads": 2, "timeout_s": 7200, "conf": {**MON_INFER, **variant(v)}})
-    repeats = 1
-d = {"id": "rc1-t5-screen", "conf_template": "configs/base.conf", "repeats": repeats, "env": {"AS_SEND_LAT": 3000},
-     "cases": cases}
-(Path(__file__).parent / "spec.yaml").write_text(yaml.safe_dump(d, sort_keys=False))
-print(len(cases), "cases,", repeats, "SEED(s) each")
+
+
+def cases(group, vs):
+    """(cases, repeats) of a group for the variants vs (also used by rc1-t5-prune)"""
+    cases = []
+    if group.startswith("s1"):
+        for v in vs:
+            for ecn in ("", "-e05"):
+                for name, (topo, flow, coflow) in MICRO.items():
+                    if name.endswith("-tor") != (group == "s1tor"):
+                        continue
+                    c = {"name": f"{name}-{v}{ecn}", "conf_files": [PN[ecn]], "topology": f"topo/s1/{topo}",
+                         "workload": IDLE, "flow_file": flow, "threads": 2, "timeout_s": 1800,
+                         "conf": {**MON_INCAST, **variant(v)}}
+                    if coflow:
+                        c["coflow_file"] = coflow
+                    cases.append(c)
+        repeats = 5 if group == "s1tor" else 1
+    else:
+        for v in vs:
+            cp = {"PRONOIA_COLL_PRIOR": 2, **variant(v)}
+            suffix = v.replace("pronoia", "pronoia_cp2", 1)
+            for load, wl, ecns in (("trm", "tr-m_128g", ("", "-e05")), ("trd", "tr-d_128g", ("",))):
+                for ecn in ecns:
+                    cases.append({"name": f"{load}-tor-{suffix}{ecn}", "conf_files": [PN[ecn]], "topology": "topo/s1/T-ToR_128g",
+                                  "workload": f"workloads/generated/s3-train/{wl}/workload.txt", "threads": 4,
+                                  "timeout_s": 14400, "conf": {**MON_TRAIN, **cp}})
+            for ecn in ("", "-e05"):
+                cases.append({"name": f"mb2rr-ro51-{v}{ecn}", "conf_files": [PN[ecn]], "topology": "topo/s1/T-RO51_128g",
+                              "workload": IDLE, "flow_file": f"{S5}/in-mb2/flow.txt", "coflow_file": f"{S5}/in-mb2/coflows.txt",
+                              "threads": 2, "timeout_s": 7200, "conf": {**MON_INFER, **variant(v)}})
+        repeats = 1
+    return cases, repeats
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--group", required=True, choices=("s1tor", "s1ro51", "s2"))
+    ap.add_argument("--variants", default=",".join(ALL))
+    a = ap.parse_args()
+    cs, repeats = cases(a.group, a.variants.split(","))
+    d = {"id": "rc1-t5-screen", "conf_template": "configs/base.conf", "repeats": repeats, "env": {"AS_SEND_LAT": 3000},
+         "cases": cs}
+    (Path(__file__).parent / "spec.yaml").write_text(yaml.safe_dump(d, sort_keys=False))
+    print(len(cs), "cases,", repeats, "SEED(s) each")

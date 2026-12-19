@@ -9,3 +9,6 @@ __pycache__/
 .DS_Store
 # screening batches with hundreds of cases: manifest.json holds the whole spec (~270 KB each); summary.json and run.conf are kept
 runs/*/*-rc1-t5-screen-s1*/*/s*/manifest.json
+runs/*/*-rc1-t5-screen-k3*/*/s*/manifest.json
+runs/*/*-rc1-t5-prune-*tor/*/s*/manifest.json
+runs/*/*-rc1-t5-prune-*ro51/*/s*/manifest.json

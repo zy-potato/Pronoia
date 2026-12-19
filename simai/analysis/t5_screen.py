@@ -22,7 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fairness, rev_summary, t5_train  # noqa: E402
 
 NAME = re.compile(r"^(?P<base>.+?)-(?P<v>pronoia[^-]*)(?P<ecn>-e05)?(-trace\d)?$")
-ORDER = ("cp", "win", "f")
+ORDER = ("cp", "win", "f", "a", "noprior")
 
 
 def canon(v):

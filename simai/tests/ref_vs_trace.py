@@ -72,6 +72,10 @@ def main():
             if line.startswith("Pronoia: PRONOIA_FAIR ") and "PRONOIA_TX_TS" in line:
                 tx_ts = int(line.split()[6])
         HDR = 52 if tx_ts else 60
+        abl = 0                                          # T5 P1: PRONOIA_ABL, printed since M1
+        for line in open(run / "raw" / "stdout.log"):
+            if line.startswith("Pronoia: PRONOIA_FAIR ") and "PRONOIA_ABL" in line:
+                abl = int(line.split()[12])
         win = int(c.get("PRONOIA_WIN", ["0"])[0])           # T5 fix plan C1: the window, checked per batch
         r_min = rate(c["MIN_RATE"][0])
         net_rtt = None
@@ -120,7 +124,7 @@ def main():
                     nic = a.nic_rate
                     p = Pronoia(C, rtt0, ecn_at(c, "KMIN_MAP", nic) * 1000, ecn_at(c, "KMAX_MAP", nic) * 1000,
                                 ecn_at(c, "PMAX_MAP", nic), MTU + HDR, r_min=r_min, fair=fair, net_rtt=net_rtt,
-                                owd=bool(owd), fwd0=fwd0, hdr=HDR, win=win)
+                                owd=bool(owd), fwd0=fwd0, hdr=HDR, win=win, abl=abl)
                     p.start(now, MTU)            # sets the state; rate and batch reference from the trace:
                     p.R, p.b0 = R0, b0
                     if len(v) > 9:
