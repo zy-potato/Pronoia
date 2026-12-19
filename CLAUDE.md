@@ -25,7 +25,7 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
 4. **先验证，发现错误立刻停下**；`deploy/check.sh` 不全部通过，就不使用该部署产生的任何结果。
 5. **基线**只有 DCQCN、TIMELY、HPCC，用 SimAI-E2E 中的实现与 HPCC 论文参数，**不改算法、不调参**（SimAI-E2E 规则 7）。
 6. **不编造数据**：没有跑出来的数字不写；单个 SEED 不能下结论。正式结果每组 ≥5 个 SEED，报告均值、P50、P99 和置信区间，对照组的拓扑、负载、监控设置、SEED 集合必须相同。
-7. **算法的简洁性**：控制律中的**数值常数**（如 $x=0.2y$ 的 0.2）必须有文献出处（原控制律为 4 个：RTT₀/2、3 个 ACK、0.001 来自 OSCAR，1/16 来自 DCTCP；候选 m22 去掉了 0.001）；不加无出处的经验值和额外变量。**结构性设计**（如 $R_0=C\cdot S/B$、$u=1-(d-D)/T$）是 Pronoia 自己的贡献，不需要出处，审阅时也不要因为"找出处"而把它们说成别人的方法、降低创新性（用户 2026-12-17）。改控制律前先问用户。
+7. **算法的简洁性**：控制律中的**数值常数**（如 $x=0.2y$ 的 0.2）必须有文献出处（最终控制律 4 个，都来自 OSCAR：RTT₀/2、3 个 ACK、0.001、$D\le$ RTT_max/2；DCTCP 的 1/16 随 ECN 上界在 T5 删除）；不加无出处的经验值和额外变量。**结构性设计**（如 $R_0=C\cdot S/B$、$u=1-(d-D)/T$）是 Pronoia 自己的贡献，不需要出处，审阅时也不要因为"找出处"而把它们说成别人的方法、降低创新性（用户 2026-12-17）。改控制律前先问用户。
 8. **同步**（用户 2026-12-18 精简）：改动算法或 SimAI 实现时同时更新——**分支代码**（`pronoia` 分支上提交）+ [docs/code-map.md](docs/code-map.md)（文件、函数、配置键有变化时）+ `docs/design-overview.md`（控制律变化时）+ `deploy/expected.txt`（指纹变化时，附原因）+ `src/reference/pronoia.py`（控制律变化时）。验证按下面的"最小验证集"；`simai/tests/ref_vs_trace.py` 只在控制律改动时跑 1 个用例。
 9. **实验场景以主环境文档为准**（用户 2026-12-17）：设计任何实验（含微基准、诊断用例）之前，先读 [docs/experiments.md](docs/experiments.md) 列出的主环境文档，至少 `~/research/projects/network-sim/docs/scenario-plan.md` 第 2–4 节与 `s5-matrix.md` 第 4–5 节；规格中写明对应 4.4 节哪一行、哪个 `p0-s5-*` 批次，输入与之相同；真实栈中通常不出现的流量（如 T-RO51 跨 rail）只作机制分析并写明条件。
 
@@ -56,7 +56,8 @@ python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim <批目录> [--ref <p
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --coflows <s5/in-mb2 生成目录> <运行目录>...
 python3 simai/analysis/rc1_pronoia.py --e2e ../network-sim --fct-hash <运行目录>...
 python3 simai/analysis/fairness.py <rc1-pronoia-fair 批目录>   # 两流份额比、Jain、收敛时间；Incast 指标
-python3 simai/tests/ref_vs_trace.py <运行目录>          # 参考实现逐批对照（控制律改动时 1 个用例，需 PRONOIA_TRACE 2）
+python3 simai/tests/ref_vs_trace.py <运行目录>          # 参考实现逐批对照（控制律改动时 1 个用例，需 PRONOIA_TRACE 2；只认代码收敛后的插桩格式）
+python3 simai/analysis/t5_prune.py --base <变体> --item <变体> <批目录>...   # 剪枝判定（门限见 decisions.md U8）
 python3 simai/tests/coll_prior_check.py <运行目录>      # 集合通信 B 的独立核对（先验通道改动时）
 python3 simai/analysis/t5_train.py <批或运行目录>        # 训练指标：迭代时间、CCT、队列峰值、PFC
 python3 simai/analysis/t5_event_replay.py <运行> <工作目录>   # 一次 ECMP 冲突的回放与候选推演（需 PRONOIA_TRACE 2、QLEN 1 µs）

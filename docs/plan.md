@@ -8,7 +8,7 @@
 | T2 | 公平收敛：机理（平台强制 `GLOBAL_T 1` → 主环境 FIX-032）、候选 l → m22；代码迁到 fork 的 `pronoia` 分支 | `reports/2026-12-17-fairness.md`、`-stage4.md`、`-stage4b.md` | 完成 2026-12-18 |
 | T3 | m22 的遗留问题：0.5 BDP 基线、mb2-rr KV 机理、T-ToR Incast 尾部、HPCC ECN 少流数峰值、反向时延量化、参考实现逐批对照测试 | `reports/2026-12-18-step3.md`；候选 23–29 与诊断键在分支上（默认不变） | 完成 2026-12-18（U7） |
 | T4 | **候选定型**：m29（= m27 + 按先验的整流节奏上限）5 SEED 全量确认；反向时延解法二选一（U7-3：单向时延 / 交换机 ACK 优先）并实现为正式协议；同步四处（分支默认 + 参考实现 + docs + `expected.txt`） | 新默认在全部微基准与 mb2-rr 上比三种基线好；`check.sh --infer`、`ref_vs_trace.py` 通过 | 完成 2026-12-18（`reports/2026-12-18-t4.md`）：默认 m29 + 单向时延（ACK 携带接收时刻 4 B）；Incast 全过，剩长流常驻队列、无先验加入流、mb2-rr 峰值队列；平台缺陷 FIX-033 |
-| **T5** | 打通 SimCCL → 先验（U3）：集合通信每条消息带 $B$（同一接收端、同一步的字节和），投递到空闲 QP 时按 $C\cdot S/B$ 起步、m29 的节奏上限按消息生效 | 方案【停】→ 实现；DCQCN/TIMELY/HPCC 逐字节不变 | **已实现并验证**（`reports/2026-12-18-t5.md`）；1 SEED 区分不出 0/1/2。**诊断**（`reports/2026-12-18-t5-diagnosis.md`，用户 2026-12-18：先找原因，不跑 5 SEED）：T-RO51 差距 = 线上字节；T-ToR 峰值与 PFC 在 ECMP 冲突的交换机间链路（模块二）；空闲 QP 重新起步全是 $B=S$ 的线速重启（T5 规则缺陷）。**修改方案**（`reports/2026-12-18-t5-fix-plan.md`，纯推演）：A 发送时刻本地记录（`PRONOIA_TX_TS`）；B $B=S$ 不重启；C 冲突来自线速起步的新 QP，候选 C1 OSCAR 窗口（回放峰值 1.61 → 1.17 MB，不再触发 PFC）、C2、C3-b 单向时延下去掉 ECN 上界；D 消融 `PRONOIA_PRIOR 0`；实验清单 E1–E4。**实现与筛选**（`reports/2026-12-19-t5-screen.md`）：A–D 已实现并验证（E1a、E1b 通过，分支已推送）；C 小规模筛选 S1 + S2 完成：带窗口的候选使 TR-M × T-ToR PFC 归零、峰值约 1.0 MB，但窗口使 mb2rr KV 传输变慢（HPCC ECN 下慢于 DCQCN）；推荐 WIN 1 + FAIR 30；用户要求 E3 改为逐项消融剪枝、KV 必须诊断（`reports/2026-12-19-t5-prune-plan.md`，清单【停，等批准】）；E2（5 SEED）、E3（消融）、E4 待做 |
+| **T5** | 打通 SimCCL → 先验（U3）：集合通信每条消息带 $B$（同一接收端、同一步的字节和），投递到空闲 QP 时按 $C\cdot S/B$ 起步、m29 的节奏上限按消息生效 | 方案【停】→ 实现；DCQCN/TIMELY/HPCC 逐字节不变 | **已实现并验证**（`reports/2026-12-18-t5.md`）；1 SEED 区分不出 0/1/2。**诊断**（`reports/2026-12-18-t5-diagnosis.md`，用户 2026-12-18：先找原因，不跑 5 SEED）：T-RO51 差距 = 线上字节；T-ToR 峰值与 PFC 在 ECMP 冲突的交换机间链路（模块二）；空闲 QP 重新起步全是 $B=S$ 的线速重启（T5 规则缺陷）。**修改方案**（`reports/2026-12-18-t5-fix-plan.md`，纯推演）：A 发送时刻本地记录（`PRONOIA_TX_TS`）；B $B=S$ 不重启；C 冲突来自线速起步的新 QP，候选 C1 OSCAR 窗口（回放峰值 1.61 → 1.17 MB，不再触发 PFC）、C2、C3-b 单向时延下去掉 ECN 上界；D 消融 `PRONOIA_PRIOR 0`；实验清单 E1–E4。**实现与筛选**（`reports/2026-12-19-t5-screen.md`）：A–D 已实现并验证（E1a、E1b 通过，分支已推送）；C 小规模筛选 S1 + S2 完成：带窗口的候选使 TR-M × T-ToR PFC 归零、峰值约 1.0 MB，但窗口使 mb2rr KV 传输变慢（HPCC ECN 下慢于 DCQCN）；推荐 WIN 1 + FAIR 30；用户要求 E3 改为逐项消融剪枝、KV 必须诊断（`reports/2026-12-19-t5-prune-plan.md`）。**诊断与剪枝**（2026-12-19，自主推进）：K1/K2 查明 KV 变慢 = 窗口与控制律重复减速（`reports/2026-12-19-t5-kv.md`）；K3 两个候选都不能同时满足训练与推理，剪枝基准 win1_f30；P0（M1、`PRONOIA_ABL`）验证通过；P1 11 项逐项消融**全部保留**，最终控制律 = win1_f30；**代码收敛**完成（只剩最终控制律，check.sh 用例逐流相同，`reports/2026-12-19-t5-prune.md`）。【停】KV 修正候选（KV-1 推荐）待用户定；之后 E2（5 SEED）、E3′（先验消融 5 SEED）、E4 |
 | T6 | 正式评估（另含 T5 发现的三项：TR-M/TR-D × T-ToR 队列峰值与 PFC 高于 HPCC、TR-M × T-RO51 迭代时间比 DCQCN 长 0.081 ms；0.5 BDP 训练基线）；（真实训推负载，用户定的指标）：训练 TR-M、TR-D × T-ToR、T-RO51 × 两种 ECN（CCT、队列峰值、PFC、迭代时间）；推理 IN-128 的 mb1、mb2、KV 加重（TTFT、TPOT 均值与 P99、1 张 CDF）；同时看多跳份额与稳定性 | 5 SEED，与三种基线逐项比较；推理优势不明显时口径收敛到训练（用户 2026-12-18） | 待做（T5 之后） |
 | T7 | 推理 combine 落后基线（U4）：按"是否与 KV 共享链路"拆分、查原因、修 | 报告 | 待做 |
 | T8 | 消融：无先验、$B\times0.5/\times2$、过期先验，各新增结构（E/K/A/M、单向时延）去掉一项 | 报告 | 待做 |
@@ -17,7 +17,7 @@
 
 ## 规则（不常变）
 
-- 改控制律：先以配置键试验（`PRONOIA_FAIR` 新值），SimAI 多 SEED 比较，汇报后由用户决定是否成为默认（CLAUDE.md 规则 7、8）。
+- 改控制律：先以临时配置键试验（代码收敛后已没有 `PRONOIA_FAIR`；新候选临时加键，定下后再收敛），SimAI 比较，汇报后由用户决定是否成为默认（CLAUDE.md 规则 7、8）。
 - 每个任务开工前列实验清单，用户批准后再跑；验证按 CLAUDE.md 最小验证集；命名按 `docs/naming.md`（用户 2026-12-18）。
 - 评判：在用户定的训推指标上比 DCQCN、TIMELY、HPCC 都好（同拓扑、同负载、同 ECN、同 SEED）；微基准指标作机制证据。
 - 论文与报告不写"局限"：问题要解决，部署前提按文献的标准做法陈述（用户 2026-12-18）。

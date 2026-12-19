@@ -1,4 +1,15 @@
 # case  sha256 of sorted fct.txt (16 hex), SEED 1. Equal hashes mean the run is identical flow by flow.
+# 2026-12-19 (T5 code convergence): only the final law is left in the code (PRONOIA_FAIR 30 with the OSCAR window,
+# PRONOIA_WIN 1, as default; the keys FAIR, ABL, WIN, OWD, TX_TS, WIRE, ACK_SWITCH_PRIO and every other candidate
+# removed). Proof that the convergence only deletes code: these hashes are those of the same three cases run with
+# PRONOIA_FAIR 30 PRONOIA_WIN 1 on the build before it (SimAI-Sender f5ffb54, ns-3 bb9481f;
+# runs/202612/1219-rc1-t5-prune-conv), and check.sh on the converged build reproduces them (the sorted fct.txt of
+# all three identical flow by flow). The control law changed from the previous default (m29, no window) to the pruning
+# result (reports/2026-12-19-t5-prune.md); the two incast cases are unchanged by it (the window and the missing ECN cap
+# do not act there: rc1-t5-screen S1 gives one result for all four variants), mb2-rr changes.
+# Previous hashes (m29, T5 A default): f950e0b369173d98, 1b5bc405fbb78a61, 0fed803a414733ef.
+#
+# Before that:
 # 2026-12-18 (T5 fix plan A): the sender keeps the send time of every packet in flight (TIMELY SIGCOMM'15 3.1, Swift
 # SIGCOMM'20 3.2): PRONOIA_TX_TS 1 (default), data-packet headers 52 B instead of 60 B, ACKs 60 B instead of 62 B; the
 # control law reads the same send and receiver times. Proof: with PRONOIA_TX_TS 0 (send time also in the packet, every
@@ -18,4 +29,4 @@
 # they are reproduced by this build with PRONOIA_FAIR 0 and PRONOIA_OWD 0 (runs/202612/1218-rc1-pronoia-step3-t4oldkeys).
 tor-n64-4m-pronoia        f950e0b369173d98
 ro51-n8-16m-pronoia-e05   1b5bc405fbb78a61
-mb2-rr-pronoia-e05        0fed803a414733ef
+mb2-rr-pronoia-e05        6d2675953956f776
