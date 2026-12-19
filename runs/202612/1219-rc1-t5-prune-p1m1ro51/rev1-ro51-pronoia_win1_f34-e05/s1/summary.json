@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1219-rc1-t5-prune-p1m1ro51/rev1-ro51-pronoia_win1_f34-e05/s1",
+ "exp_id": "rc1-t5-prune",
+ "case": "rev1-ro51-pronoia_win1_f34-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 2761808,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 60,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

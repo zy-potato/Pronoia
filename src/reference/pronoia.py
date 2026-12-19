@@ -220,7 +220,8 @@ class Pronoia:
 
     def _m1(self, now):
         """fair 34 (M1, prune plan 3.3): 30 as one expression per step; abl: the PRONOIA_ABL bits (1 Dt = D, 2 a C only
-        when u >= 1, 4 no a C, 8 dq = d, 16 no lag in the horizon, 32 the raw slope, 64 no pace cap, 128 no fresh batch)"""
+        when u >= 1, 4 no a C, 8 dq = d, 16 no lag in the horizon, 32 the raw slope, 64 no pace cap, 128 no fresh batch;
+        256 the empty-queue probe and 512 the increase step's max as in 30: fair 34 with abl 768 = fair 30)"""
         (x1, y1, _), (x2, d) = self.first, self.last
         a, lag, T = self.abl, now - x2, now - self.b0
         r = self.bytes * 8e9 / (x2 - self.b0)
@@ -233,8 +234,13 @@ class Pronoia:
         share = not a & 1 and d > self.pkt and dq <= self.D
         Dt = self.pkt + (self.D - self.pkt) * (1 - r / (rho * self.C)) if share else self.D
         u = 1.0 + (Dt - dq) / (T - d + max(Dt, dq) + (0.0 if a & 16 else lag))
+        if a & 256 and d <= self.pkt:
+            u = 1.0 + (self.D - d) / (T - d + self.D)
         ai = 0.0 if a & 4 or (a & 2 and u < 1.0) else self.A * self.C * min(now - self.t_upd, T) / (self.rtt0 + self.W)
-        self.R = min(self.C, max(self.r_min, u * r / rho + ai))
+        R = u * r / rho
+        if a & 512 and u >= max(1.0, rho):
+            R = max(self.R, R)
+        self.R = min(self.C, max(self.r_min, R + ai))
         if not a & 64 and self.t_dl and now < self.t_dl and self.unsent is not None:
             self.R = min(self.R, max(self.r_min, self.unsent * 8e9 / (self.t_dl - now)))
         self.decided = {"d": d, "r": r, "rho": rho, "u": u, "R": self.R, "inc": int(u >= max(1.0, rho)),
