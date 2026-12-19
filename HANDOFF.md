@@ -14,19 +14,20 @@
   - 窗口使 TR-M × T-ToR 在两种 ECN 下 PFC = 0、峰值约 1.0 MB（v0 1.98 / 2.38 MB）；WIN 3 淘汰；
   - **但窗口使 mb2rr KV 传输变慢**：win1_f30 HPCC ECN 2.983 / 9.618 ms，DCQCN 2.681 / 7.824 ms（5 SEED 均值）；
   - TR-D 峰值 1.16 MB，仍高于 HPCC 0.83 MB。
-- **【停】等用户**：报告第 5 节。
+- **【停】等用户**：用户 2026-12-19 要求 E3 改为逐项消融剪枝（判据与门限已定，`docs/decisions.md`），KV 必须诊断；方案与清单 `reports/2026-12-19-t5-prune-plan.md`（第 1 节解释 win1_f30 在 `join4-tor` 不收敛：3/5 个 SEED 残余 1–3% 且持续摆动，根源是均衡力弱，窗口只是暴露它）。K1、K2 用户选择**先不跑**。
 
 ## 下一步（用户决定之后）
 
-1. 若批准 KV 诊断清单（约 30 min）：mb2rr × HPCC ECN，v0 与 win1_f30 各 1 次 `PRONOIA_TRACE 2`，再加两个修正候选 × 两种 ECN；修正改了控制律或窗口时，按最小验证集（编译、`check.sh --infer`、`ref_vs_trace.py` 1 例）。
-2. 定默认值后：按"控制律改动"更新默认、`expected.txt`（写原因）、design-overview 常数表（C3-b 去掉 $g$）、`pronoia.py` 默认；然后 E2（9.4 h，5 SEED，`--jobs 1` 除非用户关 VSCode）、E3 消融（`pronoia_pr0`）。
-3. E4（0.5 BDP 训练基线）由用户定何时跑。
+1. 用户批准后跑 K1、K2（剪枝方案第 4 节），汇报诊断与修正方案【停】；再 K3。
+2. 剪枝：实现 `PRONOIA_ABL`（按位）与合并式 M1 → P0 验证（编译、`check.sh --infer`、`ref_vs_trace` 1 例）→ P1 逐项消融（A2–A11），按已定门限决定删留。建议顺序 K → 剪枝 → E2，9.4 h 只在最终算法上跑一次。
+3. 定默认值后：按"控制律改动"更新默认、`expected.txt`（写原因）、design-overview 常数表（C3-b 去掉 $g$）、`pronoia.py` 默认；然后 E2（9.4 h，5 SEED，`--jobs 1` 除非用户关 VSCode）、E3 消融（`pronoia_pr0`）。
+4. E4（0.5 BDP 训练基线）由用户定何时跑。
 
-## 待用户决定（报告第 5 节）
+## 待用户决定
 
-1. 默认候选：推荐 WIN 1 + FAIR 30（C1 + C3-b），FAIR 31 作对照。
-2. KV 变慢的诊断清单是否批准（修正候选的具体形式随诊断定）。
-3. E2 / E3 / E4 的时间安排。
+1. 何时跑 K1、K2（约 10 min，插桩只读）。
+2. 剪枝方案第 4 节的清单（P0、P1）与顺序（推荐 K → 剪枝 → E2）。
+3. 剪枝基准：推荐 win1_f30（m29 + C3-b + C1 窗口）；E4 何时跑。
 
 ## 注意
 
