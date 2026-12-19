@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1219-rc1-t5-prune-p1a2ro51/inc4x4m-ro51-pronoia_win1_f34_a769-e05/s1",
+ "exp_id": "rc1-t5-prune",
+ "case": "inc4x4m-ro51-pronoia_win1_f34_a769-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 343748,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 12444,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 4,
+ "size_bytes": 4194304,
+ "makespan_ns": 343996,
+ "makespan_over_ideal": 1.0094631225334627,
+ "ideal_wire_ns": 343966.12
+}

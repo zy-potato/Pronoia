@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1219-rc1-t5-prune-p1a6tor/join4-tor-pronoia_win1_f34_a800/s1",
+ "exp_id": "rc1-t5-prune",
+ "case": "join4-tor-pronoia_win1_f34_a800",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 10896598,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 763232,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0006718377817139,
+  "max_over_mean_mean": 1.0006718377817139
+ }
+}

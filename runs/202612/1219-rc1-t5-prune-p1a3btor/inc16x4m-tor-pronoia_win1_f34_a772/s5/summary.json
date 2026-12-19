@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1219-rc1-t5-prune-p1a3btor/inc16x4m-tor-pronoia_win1_f34_a772/s5",
+ "exp_id": "rc1-t5-prune",
+ "case": "inc16x4m-tor-pronoia_win1_f34_a772",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 1368124,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 53924,
+ "links": {
+  "switches": 9,
+  "max_over_mean_max": 2.062247273618429,
+  "max_over_mean_mean": 1.9507187964935544
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 1368124,
+ "makespan_over_ideal": 1.0122508242659516,
+ "ideal_wire_ns": 1367540.6
+}

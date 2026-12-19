@@ -1,0 +1,12 @@
+a9: pronoia_win1_f34_a256 vs pronoia_win1_f30: FAIL -> kept
+a7: pronoia_win1_f34_a512 vs pronoia_win1_f30: FAIL -> kept
+a2: pronoia_win1_f34_a769 vs pronoia_win1_f30: FAIL -> kept
+a3b: pronoia_win1_f34_a772 vs pronoia_win1_f30: FAIL -> kept
+a3a: pronoia_win1_f34_a770 vs pronoia_win1_f30: FAIL -> kept
+a4: pronoia_win1_f34_a776 vs pronoia_win1_f30: FAIL -> kept
+a5: pronoia_win1_f34_a784 vs pronoia_win1_f30: FAIL -> kept
+a6: pronoia_win1_f34_a800 vs pronoia_win1_f30: FAIL -> kept
+a8: pronoia_win1_f34_a832 vs pronoia_win1_f30: FAIL -> kept
+a10: pronoia_win1_f34_a896 vs pronoia_win1_f30: FAIL -> kept
+a11: pronoia_win1_f34_a768_noprior vs pronoia_win1_f30: FAIL -> kept
+final: pronoia_win1_f30  (batches runs/202612/1218-rc1-t5-screen-s1tor runs/202612/1218-rc1-t5-screen-s1ro51 runs/202612/1218-rc1-t5-screen-s2trm runs/202612/1219-rc1-t5-screen-s2mb2 runs/202612/1219-rc1-t5-screen-s2trd)

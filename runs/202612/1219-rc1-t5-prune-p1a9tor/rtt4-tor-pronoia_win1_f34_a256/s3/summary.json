@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1219-rc1-t5-prune-p1a9tor/rtt4-tor-pronoia_win1_f34_a256/s3",
+ "exp_id": "rc1-t5-prune",
+ "case": "rtt4-tor-pronoia_win1_f34_a256",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 10881850,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 12444,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.9714828897338403,
+  "max_over_mean_mean": 1.4857414448669202
+ }
+}

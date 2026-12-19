@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1219-rc1-t5-prune-p1a8s2/trm-tor-pronoia_cp2_win1_f34_a832-e05/s1",
+ "exp_id": "rc1-t5-prune",
+ "case": "trm-tor-pronoia_cp2_win1_f34_a832-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 183384399,
+ "pfc_pauses": 0,
+ "cnps": 47119,
+ "peak_qlen_bytes": 1236104,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 2.590789772520846,
+  "max_over_mean_mean": 1.8133911725044014
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 18879.431,
+   "exposed_us": 18879.431
+  },
+  "ig": {
+   "total_us": 25251.568,
+   "exposed_us": 25251.568
+  },
+  "wg": {
+   "total_us": 322768.141,
+   "exposed_us": 53485.625
+  }
+ },
+ "train_end_ns": 183384299
+}

@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1219-rc1-t5-prune-p1a11ro51/stagger1234-ro51-pronoia_win1_f34_a768_noprior/s1",
+ "exp_id": "rc1-t5-prune",
+ "case": "stagger1234-ro51-pronoia_win1_f34_a768_noprior",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5445141,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 311100,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}
