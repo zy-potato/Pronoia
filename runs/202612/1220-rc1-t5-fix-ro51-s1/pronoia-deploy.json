@@ -1,0 +1,10 @@
+{
+ "pronoia_repo": "d55fceaff69bd7ceaae01dc9937d157d66342bc5",
+ "pronoia_repo_dirty": true,
+ "simai_e2e": "bf94a61305b63a534bc2992c986fa502a19df181",
+ "simai": "8687415b12cfe057351bb4e5f42c3f6b8cbf5eac",
+ "simai_branch": "pronoia",
+ "ns3": "668fb9abb6a1969552ab0a8d3b4d8655a5f38060",
+ "ns3_branch": "pronoia",
+ "pronoia_sources_dirty": false
+}

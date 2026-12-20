@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1220-rc1-t5-fix-s1-5/trd-tor-pronoia_cp2-e05/s2",
+ "exp_id": "rc1-t5-fix",
+ "case": "trd-tor-pronoia_cp2-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 178800771,
+ "pfc_pauses": 0,
+ "cnps": 33870,
+ "peak_qlen_bytes": 1242464,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 3.7143536121673004,
+  "max_over_mean_mean": 2.2558243474983652
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 5658.486,
+   "exposed_us": 5658.486
+  },
+  "ig": {
+   "total_us": 5669.969,
+   "exposed_us": 5669.969
+  },
+  "wg": {
+   "total_us": 621255.879,
+   "exposed_us": 61497.024
+  }
+ },
+ "train_end_ns": 178800671
+}

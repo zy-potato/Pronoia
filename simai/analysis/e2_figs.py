@@ -44,7 +44,7 @@ T95 = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365, 9:
 L = {
     "zh": dict(dcqcn="DCQCN", timely="TIMELY", hpcc="HPCC", pronoia="Pronoia", noprior="Pronoia（无先验）",
                iter="迭代时间（ms）", peak="交换机队列峰值（MB）", pfc="PFC 暂停帧数", pfc_log="PFC 暂停帧数（+1，对数刻度）",
-               paper="HPCC 论文 ECN", e05="0.5 BDP ECN", cct="集合通信完成时间（ms）", makespan="完成时间（ms）",
+               paper="HPCC 论文 ECN", peak_s="队列峰值（MB）", pfc_s="PFC（+1）", e05="0.5 BDP ECN", cct="集合通信完成时间（ms）", makespan="完成时间（ms）",
                ideal="理想（线速）", slow="FCT 减速比", size="流大小", ttft="TTFT（ms）", tpot="TPOT（ms）",
                kv="KV 传输时间（ms）", cdf="累积比例", mean="均值", p99="P99", p50="P50", wg="权重梯度", ig="输入梯度",
                fwd="前向", total="通信总时长（ms）", exposed="未掩盖", on="有先验", off="无先验", case="用例",
@@ -55,7 +55,7 @@ L = {
                e3_title="先验消融（E3′）：有先验与无先验", no_base="基线无原始数据，未绘出"),
     "en": dict(dcqcn="DCQCN", timely="TIMELY", hpcc="HPCC", pronoia="Pronoia", noprior="Pronoia (no prior)",
                iter="Iteration time (ms)", peak="Peak switch queue (MB)", pfc="PFC pause frames",
-               pfc_log="PFC pause frames (+1, log)", paper="HPCC-paper ECN", e05="0.5 BDP ECN",
+               pfc_log="PFC pause frames (+1, log)", peak_s="Peak queue (MB)", pfc_s="PFC (+1)", paper="HPCC-paper ECN", e05="0.5 BDP ECN",
                cct="Collective completion time (ms)", makespan="Completion time (ms)", ideal="Ideal (line rate)",
                slow="FCT slowdown", size="Flow size", ttft="TTFT (ms)", tpot="TPOT (ms)", kv="KV transfer time (ms)",
                cdf="CDF", mean="Mean", p99="P99", p50="P50", wg="Weight grad.", ig="Input grad.", fwd="Forward",
@@ -68,8 +68,8 @@ L = {
                incast_title="TR-μ: N-to-1 incast (5 SEEDs)", e3_title="Prior ablation (E3′): prior on vs. off",
                no_base="no raw baseline data"),
 }
-SCEN = {"zh": {"trm-tor": "TR-M × T-ToR", "trd-tor": "TR-D × T-ToR", "trm-ro51": "TR-M × T-RO51"},
-        "en": {"trm-tor": "TR-M × T-ToR", "trd-tor": "TR-D × T-ToR", "trm-ro51": "TR-M × T-RO51"}}
+SCEN = {"zh": {"trm-tor": "TR-M\nT-ToR", "trd-tor": "TR-D\nT-ToR", "trm-ro51": "TR-M\nT-RO51"},
+        "en": {"trm-tor": "TR-M\nT-ToR", "trd-tor": "TR-D\nT-ToR", "trm-ro51": "TR-M\nT-RO51"}}
 COLL = {"ALLTOALL_EP": "EP All-to-All", "ALLGATHER": "DP AllGather", "REDUCESCATTER": "DP ReduceScatter",
         "ALLGATHER_DP_EP": "DP_EP AllGather", "REDUCESCATTER_DP_EP": "DP_EP ReduceScatter"}
 SIZE_BINS = [(0, 1), (1, 4), (4, 16), (16, 64), (64, 1e9)]   # MiB
@@ -218,7 +218,7 @@ def fig_train(d, lang, out, table):
         ax.set_xticklabels([sc[g] for g in scens], fontsize=7)
         if key == "iter":
             lo = min(stat(d.train(g, "", c), f)[0] for g in scens for c in CCS if d.train(g, "", c))
-            ax.set_ylim(lo * 0.9, None)
+            ax.set_ylim(lo * 0.6, None)
         for g in scens:
             for c in CCS + ["noprior"]:
                 for ecn in ("", "-e05"):
@@ -350,9 +350,6 @@ def fig_infer(d, lang, out, table):
             bars(ax, ["mean", "p99"], CCS, get, lab, lab[name])
             ax.set_xticklabels([lab["mean"], lab["p99"]])
             ax.set_title(lab["paper"] if not ecn else lab["e05"], fontsize=7.5)
-            if name in ("ttft", "tpot"):
-                vals = [get(s, c)[0] for s in ("mean", "p99") for c in CCS if d.infer(ecn, c)]
-                ax.set_ylim(min(vals) * 0.98, max(vals) * 1.01)
             for stt in ("mean", "p99"):
                 for c in CCS:
                     m, e, n = get(stt, c)
@@ -375,7 +372,7 @@ def infer_lists(runs):
                 res.setdefault("lists", []).append(list(v))
                 return orig(v, p)
             IM.percentile = grab
-            IM.metrics(gen, r)
+            IM.metrics(gen, r / "raw")
         finally:
             IM.percentile = orig
         lists = res["lists"]       # kv_fct (p50, p99), kv_slow (p50, p99), ttft (p50, p99), tpot (p50, p99)
@@ -413,8 +410,8 @@ def fig_incast(d, lang, out, table, series=CCS, name="incast", ecns=("", "-e05")
     clab = [f"{'R' if t == 'ro51' else 'T'}{n}×{s}M" for t, n, s in cases]
     fig, axs = plt.subplots(len(ecns) * 3, 1, figsize=(7.16, 2.0 * len(ecns) * 3 / 1.6), constrained_layout=True, sharex=True)
     for e_i, ecn in enumerate(ecns):
-        for k, (key, yl, log) in enumerate([("makespan", lab["makespan"], False), ("peak", lab["peak"], False),
-                                            ("pfc", lab["pfc_log"], True)]):
+        for k, (key, yl, log) in enumerate([("makespan", lab["makespan"], False), ("peak", lab["peak_s"], False),
+                                            ("pfc", lab["pfc_s"], True)]):
             ax = axs[e_i * 3 + k]
 
             def get(case, c, key=key):
@@ -432,13 +429,19 @@ def fig_incast(d, lang, out, table, series=CCS, name="incast", ecns=("", "-e05")
                         ideal = incast_extra(pr[0]["_run"])[1] / 1e6
                         ax.hlines(ideal, i - 0.42, i + 0.42, color="#303030", lw=1.0)
                 ax.set_yscale("log")
-            ax.set_title(lab["paper"] if not ecn else lab["e05"], fontsize=7.5, loc="left") if k == 0 else None
+                ax.set_ylim(0.15, None)
+            if key == "peak":
+                ax.set_yscale("log")
+                ax.set_ylim(0.01, None)
+            if k == 0:
+                ax.set_title(lab["paper"] if not ecn else lab["e05"], fontsize=7.5, loc="left")
             for case, cl in zip(cases, clab):
                 for c in series:
                     m, e, n = get(case, c)
                     if n:
                         table.append(["incast", cl, ecn or "paper", c, key, f"{m:.6g}", f"{e:.3g}", n])
     axs[-1].set_xticklabels(clab, rotation=0, fontsize=6.5)
+    fig.align_ylabels(axs)
     handles = [Patch(label=lab[s], lw=0.6, **STYLE[s]) for s in series]
     handles.append(plt.Line2D([], [], color="#303030", lw=1.0, label=lab["ideal"]))
     fig.legend(handles=handles, loc="lower center", bbox_to_anchor=(0.5, 1.0), ncol=len(handles), frameon=False)

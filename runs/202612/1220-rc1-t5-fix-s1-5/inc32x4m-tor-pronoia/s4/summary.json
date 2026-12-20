@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1220-rc1-t5-fix-s1-5/inc32x4m-tor-pronoia/s4",
+ "exp_id": "rc1-t5-fix",
+ "case": "inc32x4m-tor-pronoia",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 2728145,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 103700,
+ "links": {
+  "switches": 15,
+  "max_over_mean_max": 2.9742540239758,
+  "max_over_mean_mean": 2.3855924747611024
+ },
+ "n": 32,
+ "size_bytes": 4194304,
+ "makespan_ns": 2728228,
+ "makespan_over_ideal": 1.0128017089437187,
+ "ideal_wire_ns": 2731836.28
+}

@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1220-rc1-t5-fix-s1-5/inc15x16m-ro51-pronoia-e05/s5",
+ "exp_id": "rc1-t5-fix",
+ "case": "inc15x16m-ro51-pronoia-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 5101416,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 49776,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 15,
+ "size_bytes": 16777216,
+ "makespan_ns": 5101582,
+ "makespan_over_ideal": 1.0119001271203028,
+ "ideal_wire_ns": 5110399.28
+}

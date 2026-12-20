@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1220-rc1-t5-fix-s1-5/inc64x16m-tor-pronoia-e05/s2",
+ "exp_id": "rc1-t5-fix",
+ "case": "inc64x16m-tor-pronoia-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 21757038,
+ "pfc_pauses": 0,
+ "cnps": 1,
+ "peak_qlen_bytes": 240584,
+ "links": {
+  "switches": 19,
+  "max_over_mean_max": 4.928721522114459,
+  "max_over_mean_mean": 3.053385514891527
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 21757038,
+ "makespan_over_ideal": 1.0125477064250787,
+ "ideal_wire_ns": 21797077.759999998
+}
