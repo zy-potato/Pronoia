@@ -1,0 +1,45 @@
+# oscar-swift-repro：OSCAR 与 Swift 新基线的移植与逐点对照
+
+**用途。** 用户 2026-12-20 要求把 OSCAR（NSDI'26）和 Swift（SIGCOMM'20）加成新基线，在云端复现、推到新分支待审（不开 PR、不合并）。用户同意安装 Boost，用作者原版仿真器跑官方配置，与移植版逐点对照。
+
+## 代码在哪
+
+| 仓库 | 分支 | 提交 | 内容 |
+| --- | --- | --- | --- |
+| ns-3-alibabacloud-e2e | `pronoia-oscar-swift`（从 pronoia `668fb9a` 分出） | `de8d165` | `rdma-hw.cc/.h`、`rdma-queue-pair.h`：CC_MODE 13 OSCAR、14 Swift |
+| SimAI-Sender | `pronoia-oscar-swift`（从 pronoia `8687415` 分出） | `5686147` | `common.h`：`OSCAR_AI`、`OSCAR_TAU_NS` 两个键（默认 = 论文 Table 4）；ns-3 子模块指针 |
+| Pronoia | `pronoia-oscar-swift` | 本目录 | `simai/configs/oscar.conf`、`swift.conf`；复现脚本与结果 |
+
+**来源。** OSCAR 逐行移植自作者代码 github.com/NASA-NJU/OSCAR `b26a1b7`（GPL-2.0，`src/dcb/model/rocev2-oscar.cc/.h`，论文参考文献 [90]）。Swift 没有 Google 官方代码；移植自同一仓库中 OSCAR 作者评测所用的 `rocev2-swift.cc/.h`（OSCAR 论文图 10 的 Swift 即它）。两者与 SimAI 的 ns-3 都是 GPL-2.0。
+
+**参数（不为 Pronoia 调）。**
+
+- OSCAR：RTT 信号（作者所有仿真配置都是 `SignalType RTT`）；D_target = 1.5 RTT_base，即目标队列 0.5 倍基础 BDP；τ = 0.5 RTT_base；U_AI 0.001；U_HAI 0.01；线速起步；每窗至少 3 个 ACK。以上来自论文 Table 4 和作者配置。1 µs、0.5 µs 余量和 −0.9 下限照抄作者代码。
+- Swift：用 OSCAR 作者的 Swift 配置（`fig10*/swift-25.json`）：ai 0.001 倍基础 BDP、β 0.8、max_mdf 0.5、base target 25 µs。其余取代码默认：fs_range 4、fs_min 0.1、MinRateRatio 0.001。
+
+**与作者代码的差别（控制律没有差别）。**
+
+1. 发送时刻留在发送端（同 Swift §3.2 和 Pronoia），不在线上加 2 B 数据头；包头仍是 52 B，与 DCQCN 相同。
+2. OSCAR 估计器里作者写死了 `m_lineRate = 100e9`，这里用网卡实际线速。在 100G 下两者相同。
+3. 默认关闭的实验性三点 BLS（`ThreePointBls`）没有移植。
+
+## 逐点对照：OSCAR 论文图 9b 微突发
+
+场景照 `fig9b.json`：星型拓扑，100 Gb/s 链路、单段 3 µs，载荷 1000 B。host 0 → 15 一条长流，100 µs 后 host 1、2 → 15 各来 600 KB（4 倍基础 BDP）。OSCAR 用该配置自己的 RateAIRatio 0.0012 和 BlsDuration 5 µs（经 `OSCAR_AI`、`OSCAR_TAU_NS` 设置）；Swift 换成作者的 Swift 配置。作者原版仿真器用的配置在 `authors-configs/`，输出 JSON 的 sha256 在结果目录里。
+
+```bash
+# 作者仿真器（另开目录，ns-3.40 + Boost 1.83）：./ns3 configure -d release --enable-mtp ...; ./build/scratch/ns3.40-rdma-simulator <cfg>.json
+simai/experiments/oscar-swift-repro/run.sh <按 pronoia-oscar-swift 编译的 SimAI-E2E> <输出目录>
+python3 simai/experiments/oscar-swift-repro/compare.py --ref <作者输出目录> --port <输出目录> --out <结果目录>
+python3 simai/experiments/oscar-swift-repro/replay_oscar.py <作者输出的 oscar.json>
+```
+
+**结论：移植的控制律与作者代码一致。Swift 的轨迹逐点吻合；OSCAR 在突发期吻合，约 200 µs 以后因两个仿真器的包级时序不同而分叉。**
+
+1. **控制律一致。** `replay_oscar.py` 按读到的 OSCAR 控制律，独立重放作者仿真器记录的长流逐包样本，输出的 26 次速率变化与作者仿真器自己记录的逐个相同（`replay_oscar_authors.txt` = `authors_rate_trace.txt`）。同一重放用在移植版的逐包样本上（用一份不提交的临时逐 ACK 打点取得），199 次更新与移植版的决定差别不超过 5×10⁻⁵，即打点保留 4 位小数造成的舍入。所以移植版对同样的样本做出同样的决定。
+2. **Swift（`repro_swift.png`）：** 100–300 µs 队列逐点平均差 1.41 KB。突发期队列均值 274.8 KB，作者为 275.2 KB；短流 FCT 163.9 µs，作者为 164.1 µs。
+3. **OSCAR（`repro_oscar.png`）：** 突发头 50 µs 的队列峰值 306.1 KB，作者为 306.3 KB；均值 210.8 KB，作者为 207.9 KB。约 150 µs 后降到约 50 KB 的平台，两边相同。之后有分叉：50–160 µs 的队列均值 59.4 KB，作者为 66.5 KB；短流 FCT 159.1 µs，作者为 166.8 µs；突发结束后长流回到线速较慢。原因是在 SimAI 里两条短流先后结束（作者仿真器里同时结束），排空较缓，估计器测到的时延斜率不够陡，没有走梯度快速恢复，只按 U_HAI 0.01 每 5 µs 爬升。这是两个仿真器包级时序的差别，第 1 点已排除控制律差别。估计窗口的相位会改变分支：OSCAR 对它很敏感，作者仿真器里也是如此。
+
+**不改原有算法。** 用新分支编译的二进制重跑 12-20 的 6 个核对用例（`tor-n16-4m-dcqcn`、`ro51-n8-4m-hpcc`、`tor-n32-4m-timely`、`tor-n64-4m-pronoia`、`ro51-n8-16m-pronoia-e05`、`mb2-rr-pronoia-e05`），fct.txt 排序后与 `runs/202612/1220-rc1-pronoia-*-check-062901` 逐流相同。没有跑 determinism.py。
+
+**还没做（等用户审核和确认）：** OSCAR、Swift 在 TR-M × T-ToR 和 TR-μ 上的正式对比。`deploy/*.sh` 只认 `pronoia` 分支，所以要么先合并，要么从审核分支的构建直接跑；后一种做法会把分支记录在每次运行的 manifest 里。

@@ -1,0 +1,17 @@
+cc,metric,authors,port,port - authors
+oscar,qmean_burst_0_50_KB,207.93,210.82,+2.89
+oscar,qpeak_burst_0_50_KB,306.34,306.13,-0.21
+oscar,qmean_burst_50_160_KB,66.50,59.40,-7.10
+oscar,qpeak_burst_50_160_KB,82.68,93.63,+10.95
+oscar,qmean_after_KB,0.00,0.00,+0.00
+oscar,qpeak_after_KB,0.00,0.00,+0.00
+oscar,short_fct_mean_us,166.79,159.14,-7.65
+oscar,queue_abs_diff_mean_100_300us_KB,,,11.78
+swift,qmean_burst_0_50_KB,249.28,247.14,-2.15
+swift,qpeak_burst_0_50_KB,307.77,307.18,-0.58
+swift,qmean_burst_50_160_KB,275.19,274.79,-0.40
+swift,qpeak_burst_50_160_KB,307.77,308.24,+0.47
+swift,qmean_after_KB,2.71,2.45,-0.26
+swift,qpeak_after_KB,3.16,3.16,-0.01
+swift,short_fct_mean_us,164.08,163.94,-0.14
+swift,queue_abs_diff_mean_100_300us_KB,,,1.41
