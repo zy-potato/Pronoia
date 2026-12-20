@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1220-rc1-t5-ablate/trm-tor-pronoia_cp2_pr0/s3",
+ "exp_id": "rc1-t5-ablate",
+ "case": "trm-tor-pronoia_cp2_pr0",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 182474777,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1037000,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 2.381854276774974,
+  "max_over_mean_mean": 1.7931628099398855
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 18886.729,
+   "exposed_us": 18886.729
+  },
+  "ig": {
+   "total_us": 30900.679,
+   "exposed_us": 30900.679
+  },
+  "wg": {
+   "total_us": 391554.99,
+   "exposed_us": 47477.599
+  }
+ },
+ "train_end_ns": 182474677
+}

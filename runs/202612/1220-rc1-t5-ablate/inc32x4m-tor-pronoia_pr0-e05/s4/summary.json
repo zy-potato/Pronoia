@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1220-rc1-t5-ablate/inc32x4m-tor-pronoia_pr0-e05/s4",
+ "exp_id": "rc1-t5-ablate",
+ "case": "inc32x4m-tor-pronoia_pr0-e05",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 2780628,
+ "pfc_pauses": 16,
+ "cnps": 9666,
+ "peak_qlen_bytes": 15725068,
+ "links": {
+  "switches": 16,
+  "max_over_mean_max": 2.9999392603606996,
+  "max_over_mean_mean": 2.4355595607788847
+ },
+ "n": 32,
+ "size_bytes": 4194304,
+ "makespan_ns": 2780628,
+ "makespan_over_ideal": 1.0322541922217479,
+ "ideal_wire_ns": 2731836.28
+}

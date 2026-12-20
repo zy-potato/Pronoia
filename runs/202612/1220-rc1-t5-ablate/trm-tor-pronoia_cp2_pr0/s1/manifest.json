@@ -1,0 +1,613 @@
+{
+  "exp_id": "rc1-t5-ablate",
+  "run_id": "202612/1220-rc1-t5-ablate/trm-tor-pronoia_cp2_pr0/s1",
+  "case": "trm-tor-pronoia_cp2_pr0",
+  "repeat": 1,
+  "seed": 1,
+  "tag": null,
+  "status": "finished",
+  "started": "2026-12-20T10:55:25",
+  "host": "vm",
+  "command": [
+    "/home/claude/work/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "4",
+    "-w",
+    "/home/claude/work/network-sim/SimAI-exp/workloads/generated/s3-train/tr-m_128g/workload.txt",
+    "-n",
+    "/home/claude/work/network-sim/SimAI-exp/topo/s1/T-ToR_128g",
+    "-c",
+    "/home/claude/pronoia/runs/202612/1220-rc1-t5-ablate/trm-tor-pronoia_cp2_pr0/s1/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/claude/pronoia/runs/202612/1220-rc1-t5-ablate/trm-tor-pronoia_cp2_pr0/s1/raw",
+  "timeout_s": 14400,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "8687415b12cfe057351bb4e5f42c3f6b8cbf5eac",
+      "dirty": false,
+      "changes": []
+    },
+    "ns3": {
+      "commit": "668fb9abb6a1969552ab0a8d3b4d8655a5f38060",
+      "dirty": false,
+      "changes": []
+    },
+    "simccl": {
+      "commit": "c5a553894a73f7553b8edb104f950abb3ba15d69",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "1e34bf2109e9c9b03f089f33ac94f7e097e79d766cdc49cc4d79ed4334ad779d",
+  "topology_sha256": "5f6b1f02ca27546b2d3274be86a75d1ab4072e7c34ca87d03d0fa433536ad28f",
+  "workload_sha256": "478e4945b4d3fd6df273b5947ff55747139fe8836898ef032182c9011c37f319",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": null,
+  "flow_file_sha256": null,
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/claude/work/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/claude/pronoia/simai/configs/pronoia.conf": "6c045c122ad2c7857b216f87a3176632dbc308ff917a4b27b70e5819e9d668b8"
+  },
+  "spec": {
+    "id": "rc1-t5-ablate",
+    "conf_template": "configs/base.conf",
+    "repeats": 5,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "cases": [
+      {
+        "name": "inc4x4m-ro51-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc16x4m-tor-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc16x4m-tor-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc16x16m-tor-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc16x16m-tor-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc32x4m-tor-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc32x4m-tor-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc32x16m-tor-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc32x16m-tor-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc64x4m-tor-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc64x4m-tor-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc64x16m-tor-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "inc64x16m-tor-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "trm-tor-pronoia_cp2_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "trm-tor-pronoia_cp2_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "trm-tor-pronoia_cp2_pr0",
+    "conf_files": [
+      "/home/claude/pronoia/simai/configs/pronoia.conf"
+    ],
+    "topology": "topo/s1/T-ToR_128g",
+    "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+    "threads": 4,
+    "timeout_s": 14400,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 1000000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 100,
+      "QP_MON_INTERVAL": 1000,
+      "PRONOIA_COLL_PRIOR": 2,
+      "PRONOIA_PRIOR": 0
+    }
+  },
+  "returncode": 0,
+  "wall_s": 491.6,
+  "ended": "2026-12-20T11:06:13",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 924499,
+    "flow.txt": 2,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 14723347,
+    "monitor/cnp.csv": 49,
+    "monitor/conn.txt": 35012,
+    "monitor/meta.csv": 227,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 295632271,
+    "monitor/rate.csv": 1451535,
+    "ncclFlowModel_EndToEnd.csv": 2463,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 1300504,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 630079,
+    "send.txt": 0,
+    "stdout.log": 39786,
+    "trace.txt": 2
+  }
+}

@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1220-rc1-t5-ablate/inc16x16m-tor-pronoia_pr0/s2",
+ "exp_id": "rc1-t5-ablate",
+ "case": "inc16x16m-tor-pronoia_pr0",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5465501,
+ "pfc_pauses": 0,
+ "cnps": 962,
+ "peak_qlen_bytes": 8461920,
+ "links": {
+  "switches": 9,
+  "max_over_mean_max": 1.9856390617520345,
+  "max_over_mean_mean": 1.8909896559279629
+ },
+ "n": 16,
+ "size_bytes": 16777216,
+ "makespan_ns": 5465501,
+ "makespan_over_ideal": 1.0156483215334426,
+ "ideal_wire_ns": 5455020.800000001
+}

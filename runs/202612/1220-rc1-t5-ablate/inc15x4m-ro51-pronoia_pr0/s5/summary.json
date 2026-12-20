@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1220-rc1-t5-ablate/inc15x4m-ro51-pronoia_pr0/s5",
+ "exp_id": "rc1-t5-ablate",
+ "case": "inc15x4m-ro51-pronoia_pr0",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 1291559,
+ "pfc_pauses": 0,
+ "cnps": 91,
+ "peak_qlen_bytes": 5077152,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 15,
+ "size_bytes": 4194304,
+ "makespan_ns": 1291559,
+ "makespan_over_ideal": 1.0221927011224816,
+ "ideal_wire_ns": 1280721.32
+}
