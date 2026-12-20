@@ -15,3 +15,4 @@ runs/*/*-rc1-t5-prune-*ro51/*/s*/manifest.json
 # simai/experiments/rc1-t5-fix/launch.sh: pid of the detached E2/E3' chain
 runs/.e2e3.pid
 runs/.base.pid
+runs/.static.pid

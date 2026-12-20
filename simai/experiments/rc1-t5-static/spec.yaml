@@ -1,0 +1,750 @@
+id: rc1-t5-static
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+cases:
+- name: inc4x4m-ro51-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc4x4m-ro51-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc4x4m-ro51-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc4x4m-ro51-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc4x16m-ro51-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc4x16m-ro51-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc4x16m-ro51-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc4x16m-ro51-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n4-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 4
+- name: inc8x4m-ro51-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc8x4m-ro51-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc8x4m-ro51-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc8x4m-ro51-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc8x16m-ro51-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc8x16m-ro51-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc8x16m-ro51-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc8x16m-ro51-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 8
+- name: inc15x4m-ro51-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc15x4m-ro51-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc15x4m-ro51-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc15x4m-ro51-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc15x16m-ro51-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc15x16m-ro51-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc15x16m-ro51-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc15x16m-ro51-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n15-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 15
+- name: inc16x4m-tor-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc16x4m-tor-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc16x4m-tor-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc16x4m-tor-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc16x16m-tor-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc16x16m-tor-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc16x16m-tor-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc16x16m-tor-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 16
+- name: inc32x4m-tor-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc32x4m-tor-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc32x4m-tor-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc32x4m-tor-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc32x16m-tor-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc32x16m-tor-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc32x16m-tor-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc32x16m-tor-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n32-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 32
+- name: inc64x4m-tor-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
+- name: inc64x4m-tor-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
+- name: inc64x4m-tor-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
+- name: inc64x4m-tor-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
+- name: inc64x16m-tor-dcqcn_cn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
+- name: inc64x16m-tor-dcqcn_cn-e05
+  conf_files:
+  - configs/cc/dcqcn.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
+- name: inc64x16m-tor-hpcc_cn
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
+- name: inc64x16m-tor-hpcc_cn-e05
+  conf_files:
+  - configs/cc/hpcc.conf
+  - configs/cc/ecn-halfbdp.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-16m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    INIT_RATE_N: 64
