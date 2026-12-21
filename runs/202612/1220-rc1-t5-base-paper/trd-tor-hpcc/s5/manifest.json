@@ -5,7 +5,7 @@
   "repeat": 5,
   "seed": 5,
   "tag": "paper",
-  "status": "running",
+  "status": "finished",
   "started": "2026-12-21T01:55:50",
   "host": "vm",
   "command": [
@@ -515,5 +515,29 @@
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
     }
+  },
+  "returncode": 0,
+  "wall_s": 962.8,
+  "ended": "2026-12-21T03:26:45",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 14610185,
+    "flow.txt": 2,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 11862005,
+    "monitor/cnp.csv": 49,
+    "monitor/conn.txt": 35012,
+    "monitor/meta.csv": 227,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 76122781,
+    "monitor/rate.csv": 826970,
+    "ncclFlowModel_EndToEnd.csv": 4962,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 20545162,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 471453,
+    "send.txt": 0,
+    "stdout.log": 60030,
+    "trace.txt": 2
   }
 }

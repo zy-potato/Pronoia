@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1220-rc1-t5-base-paper/trm-tor-hpcc/s1",
+ "exp_id": "rc1-t5-base",
+ "case": "trm-tor-hpcc",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 199037307,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1395262,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 2.577410560499814,
+  "max_over_mean_mean": 1.8060085967434019
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 20595.932,
+   "exposed_us": 20595.932
+  },
+  "ig": {
+   "total_us": 28444.862,
+   "exposed_us": 28444.862
+  },
+  "wg": {
+   "total_us": 365513.597,
+   "exposed_us": 64776.759
+  }
+ },
+ "train_end_ns": 199037207
+}

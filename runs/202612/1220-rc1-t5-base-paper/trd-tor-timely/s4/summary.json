@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1220-rc1-t5-base-paper/trd-tor-timely/s4",
+ "exp_id": "rc1-t5-base",
+ "case": "trd-tor-timely",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 211650776,
+ "pfc_pauses": 136,
+ "cnps": 111054,
+ "peak_qlen_bytes": 9037476,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 4.535703149360773,
+  "max_over_mean_mean": 2.312967769825605
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 5610.458,
+   "exposed_us": 5610.458
+  },
+  "ig": {
+   "total_us": 5602.726,
+   "exposed_us": 5602.726
+  },
+  "wg": {
+   "total_us": 1253625.447,
+   "exposed_us": 125381.672
+  }
+ },
+ "train_end_ns": 211650676
+}
