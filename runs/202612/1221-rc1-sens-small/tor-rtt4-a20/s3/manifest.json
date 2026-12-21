@@ -1,0 +1,1372 @@
+{
+  "exp_id": "rc1-sens",
+  "run_id": "202612/1221-rc1-sens-small/tor-rtt4-a20/s3",
+  "case": "tor-rtt4-a20",
+  "repeat": 3,
+  "seed": 3,
+  "tag": "small",
+  "status": "finished",
+  "started": "2026-12-21T20:13:02",
+  "host": "vm",
+  "command": [
+    "/home/claude/work2/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "2",
+    "-w",
+    "/home/claude/work2/network-sim/SimAI-exp/workloads/generated/s5/idle_128g/workload.txt",
+    "-n",
+    "/home/claude/work2/network-sim/SimAI-exp/topo/s1/T-ToR_128g",
+    "-c",
+    "/home/claude/pronoia/runs/202612/1221-rc1-sens-small/tor-rtt4-a20/s3/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/claude/pronoia/runs/202612/1221-rc1-sens-small/tor-rtt4-a20/s3/raw",
+  "timeout_s": 1800,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "94575388689a0c13f0ec807a048863b818fa7050",
+      "dirty": false,
+      "changes": []
+    },
+    "ns3": {
+      "commit": "dc6a382e662b618df7ab96562da193d25d6d2779",
+      "dirty": false,
+      "changes": []
+    },
+    "simccl": {
+      "commit": "c5a553894a73f7553b8edb104f950abb3ba15d69",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "274726964a45bbdc54078962bed5f0a574e6fc47c259f7374dc409511062901d",
+  "topology_sha256": "5f6b1f02ca27546b2d3274be86a75d1ab4072e7c34ca87d03d0fa433536ad28f",
+  "workload_sha256": "e0ec9e3bddd386e820f28338c97901ee2c9c6921559a13067020d2948bf7702d",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+  "flow_file_sha256": "4302341788be403778a4fdb0cc4b5b836a2b3fa05119b227bbd1374171d93f28",
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/claude/work2/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/claude/pronoia/simai/configs/pronoia.conf": "6c045c122ad2c7857b216f87a3176632dbc308ff917a4b27b70e5819e9d668b8"
+  },
+  "spec": {
+    "id": "rc1-sens",
+    "conf_template": "configs/base.conf",
+    "repeats": 5,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "cases": [
+      {
+        "name": "tor-n16-4m-def",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "tor-n64-4m-def",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "ro51-n8-4m-def",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "tor-rtt4-def",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "tor-join4-def",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "tor-burst-def",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "trm-tor-def",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "tor-n16-4m-w25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 0.25
+        }
+      },
+      {
+        "name": "tor-n64-4m-w25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 0.25
+        }
+      },
+      {
+        "name": "ro51-n8-4m-w25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 0.25
+        }
+      },
+      {
+        "name": "tor-rtt4-w25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 0.25
+        }
+      },
+      {
+        "name": "tor-join4-w25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 0.25
+        }
+      },
+      {
+        "name": "tor-burst-w25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 0.25
+        }
+      },
+      {
+        "name": "trm-tor-w25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 0.25
+        }
+      },
+      {
+        "name": "tor-n16-4m-w100",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 1.0
+        }
+      },
+      {
+        "name": "tor-n64-4m-w100",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 1.0
+        }
+      },
+      {
+        "name": "ro51-n8-4m-w100",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 1.0
+        }
+      },
+      {
+        "name": "tor-rtt4-w100",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 1.0
+        }
+      },
+      {
+        "name": "tor-join4-w100",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 1.0
+        }
+      },
+      {
+        "name": "tor-burst-w100",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 1.0
+        }
+      },
+      {
+        "name": "trm-tor-w100",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_W": 1.0
+        }
+      },
+      {
+        "name": "tor-n16-4m-n2",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 2
+        }
+      },
+      {
+        "name": "tor-n64-4m-n2",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 2
+        }
+      },
+      {
+        "name": "ro51-n8-4m-n2",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 2
+        }
+      },
+      {
+        "name": "tor-rtt4-n2",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 2
+        }
+      },
+      {
+        "name": "tor-join4-n2",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 2
+        }
+      },
+      {
+        "name": "tor-burst-n2",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 2
+        }
+      },
+      {
+        "name": "trm-tor-n2",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 2
+        }
+      },
+      {
+        "name": "tor-n16-4m-n5",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 5
+        }
+      },
+      {
+        "name": "tor-n64-4m-n5",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 5
+        }
+      },
+      {
+        "name": "ro51-n8-4m-n5",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 5
+        }
+      },
+      {
+        "name": "tor-rtt4-n5",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 5
+        }
+      },
+      {
+        "name": "tor-join4-n5",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 5
+        }
+      },
+      {
+        "name": "tor-burst-n5",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 5
+        }
+      },
+      {
+        "name": "trm-tor-n5",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_N_MIN": 5
+        }
+      },
+      {
+        "name": "tor-n16-4m-a05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.0005
+        }
+      },
+      {
+        "name": "tor-n64-4m-a05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.0005
+        }
+      },
+      {
+        "name": "ro51-n8-4m-a05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.0005
+        }
+      },
+      {
+        "name": "tor-rtt4-a05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.0005
+        }
+      },
+      {
+        "name": "tor-join4-a05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.0005
+        }
+      },
+      {
+        "name": "tor-burst-a05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.0005
+        }
+      },
+      {
+        "name": "trm-tor-a05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.0005
+        }
+      },
+      {
+        "name": "tor-n16-4m-a20",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.002
+        }
+      },
+      {
+        "name": "tor-n64-4m-a20",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.002
+        }
+      },
+      {
+        "name": "ro51-n8-4m-a20",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.002
+        }
+      },
+      {
+        "name": "tor-rtt4-a20",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.002
+        }
+      },
+      {
+        "name": "tor-join4-a20",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.002
+        }
+      },
+      {
+        "name": "tor-burst-a20",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.002
+        }
+      },
+      {
+        "name": "trm-tor-a20",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_A": 0.002
+        }
+      },
+      {
+        "name": "tor-n16-4m-d25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.25
+        }
+      },
+      {
+        "name": "tor-n64-4m-d25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.25
+        }
+      },
+      {
+        "name": "ro51-n8-4m-d25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.25
+        }
+      },
+      {
+        "name": "tor-rtt4-d25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.25
+        }
+      },
+      {
+        "name": "tor-join4-d25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.25
+        }
+      },
+      {
+        "name": "tor-burst-d25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.25
+        }
+      },
+      {
+        "name": "trm-tor-d25",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.25
+        }
+      },
+      {
+        "name": "tor-n16-4m-d75",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.75
+        }
+      },
+      {
+        "name": "tor-n64-4m-d75",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.75
+        }
+      },
+      {
+        "name": "ro51-n8-4m-d75",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.75
+        }
+      },
+      {
+        "name": "tor-rtt4-d75",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.75
+        }
+      },
+      {
+        "name": "tor-join4-d75",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-join4.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.75
+        }
+      },
+      {
+        "name": "tor-burst-d75",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-burst.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.75
+        }
+      },
+      {
+        "name": "trm-tor-d75",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "PRONOIA_COLL_PRIOR": 2,
+          "PRONOIA_PRIOR": 0,
+          "PRONOIA_D_FRAC": 0.75
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "tor-rtt4-a20",
+    "conf_files": [
+      "/home/claude/pronoia/simai/configs/pronoia.conf"
+    ],
+    "topology": "topo/s1/T-ToR_128g",
+    "workload": "workloads/generated/s5/idle_128g/workload.txt",
+    "flow_file": "/home/claude/pronoia/simai/experiments/rc1-sens/flows/tor-rtt4.txt",
+    "threads": 2,
+    "timeout_s": 1800,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 100000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 10,
+      "QP_MON_INTERVAL": 10,
+      "PRONOIA_PRIOR": 0,
+      "PRONOIA_A": 0.002
+    }
+  },
+  "returncode": 0,
+  "wall_s": 3.1,
+  "ended": "2026-12-21T20:19:28",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 228,
+    "flow.txt": 132,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 456214,
+    "monitor/cnp.csv": 49,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 219,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 73997,
+    "monitor/rate.csv": 152010,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3539,
+    "trace.txt": 2
+  }
+}

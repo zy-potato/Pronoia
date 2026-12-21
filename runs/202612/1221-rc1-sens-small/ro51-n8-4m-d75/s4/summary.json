@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-sens-small/ro51-n8-4m-d75/s4",
+ "exp_id": "rc1-sens",
+ "case": "ro51-n8-4m-d75",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 686817,
+ "pfc_pauses": 0,
+ "cnps": 6,
+ "peak_qlen_bytes": 2472208,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 8,
+ "size_bytes": 4194304,
+ "makespan_ns": 686817,
+ "makespan_over_ideal": 1.0155274262801228,
+ "ideal_wire_ns": 684917.16
+}

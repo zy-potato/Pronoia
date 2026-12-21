@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-sens-small/tor-burst-a05/s3",
+ "exp_id": "rc1-sens",
+ "case": "tor-burst-a05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 3166594,
+ "pfc_pauses": 0,
+ "cnps": 1232,
+ "peak_qlen_bytes": 9063380,
+ "links": {
+  "switches": 10,
+  "max_over_mean_max": 8.887561108093426,
+  "max_over_mean_mean": 2.659644474796214
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-sens-small/tor-burst-d75/s3",
+ "exp_id": "rc1-sens",
+ "case": "tor-burst-d75",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 3109647,
+ "pfc_pauses": 0,
+ "cnps": 1577,
+ "peak_qlen_bytes": 9988384,
+ "links": {
+  "switches": 10,
+  "max_over_mean_max": 8.88644210640785,
+  "max_over_mean_mean": 2.6595326652474705
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-sens-small/tor-n16-4m-n5/s5",
+ "exp_id": "rc1-sens",
+ "case": "tor-n16-4m-n5",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 1386298,
+ "pfc_pauses": 0,
+ "cnps": 958,
+ "peak_qlen_bytes": 8457772,
+ "links": {
+  "switches": 9,
+  "max_over_mean_max": 2.0641378046545724,
+  "max_over_mean_mean": 1.9508658795240439
+ },
+ "n": 16,
+ "size_bytes": 4194304,
+ "makespan_ns": 1386298,
+ "makespan_over_ideal": 1.0256974464143895,
+ "ideal_wire_ns": 1369998.2000000002
+}

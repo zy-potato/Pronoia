@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-sens-small/tor-join4-n2/s5",
+ "exp_id": "rc1-sens",
+ "case": "tor-join4-n2",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 10885192,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 833748,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0,
+  "max_over_mean_mean": 1.0
+ }
+}
