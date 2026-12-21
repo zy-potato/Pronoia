@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-t5-static-s1-5/inc15x4m-ro51-hpcc_cn/s3",
+ "exp_id": "rc1-t5-static",
+ "case": "inc15x4m-ro51-hpcc_cn",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 1390804,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 54470,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 15,
+ "size_bytes": 4194304,
+ "makespan_ns": 1390804,
+ "makespan_over_ideal": 1.1007392596791568,
+ "ideal_wire_ns": 1280721.32
+}

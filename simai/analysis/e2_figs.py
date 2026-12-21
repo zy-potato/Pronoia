@@ -36,13 +36,18 @@ STYLE = {  # SimAI-E2E s5_figures.py for the baselines; Pronoia added in the sam
     "hpcc": dict(facecolor="#E7F4EA", edgecolor="#3F8F5A", hatch="xx"),
     "pronoia": dict(facecolor="#F7E1EA", edgecolor="#A8325E", hatch="\\\\"),
     "noprior": dict(facecolor="#EEEAF6", edgecolor="#5E4B99", hatch="--"),
+    # rc1-t5-static: the baseline's colour, solid fill (same hue, start rate C/N set by hand)
+    "dcqcn_cn": dict(facecolor="#9DBCE3", edgecolor="#3B6FB6", hatch="//"),
+    "hpcc_cn": dict(facecolor="#A6D3B2", edgecolor="#3F8F5A", hatch="xx"),
 }
-LINE = {"dcqcn": "#3B6FB6", "timely": "#C97A3D", "hpcc": "#3F8F5A", "pronoia": "#A8325E", "noprior": "#5E4B99"}
+LINE = {"dcqcn": "#3B6FB6", "timely": "#C97A3D", "hpcc": "#3F8F5A", "pronoia": "#A8325E", "noprior": "#5E4B99",
+        "dcqcn_cn": "#3B6FB6", "hpcc_cn": "#3F8F5A"}
 DASH = {"dcqcn": (0, (4, 2)), "timely": (0, (1, 1.5)), "hpcc": (0, (6, 2, 1, 2)), "pronoia": "-", "noprior": (0, (3, 1, 1, 1))}
 T95 = {2: 12.706, 3: 4.303, 4: 3.182, 5: 2.776, 6: 2.571, 7: 2.447, 8: 2.365, 9: 2.306, 10: 2.262}
 
 L = {
-    "zh": dict(dcqcn="DCQCN", timely="TIMELY", hpcc="HPCC", pronoia="Pronoia", noprior="Pronoia（无先验）",
+    "zh": dict(dcqcn="DCQCN", timely="TIMELY", hpcc="HPCC", pronoia="Pronoia", noprior="Pronoia（无先验）", dcqcn_cn="DCQCN + 静态 C/N", hpcc_cn="HPCC + 静态 C/N",
+               static_title="TR-μ：基线加静态 C/N 起步（5 SEED）",
                iter="迭代时间（ms）", peak="交换机队列峰值（MB）", pfc="PFC 暂停帧数", pfc_log="PFC 暂停帧数（+1，对数刻度）",
                paper="HPCC 论文 ECN", peak_s="队列峰值（MB）", pfc_s="PFC（+1）", e05="0.5 BDP ECN", cct="集合通信完成时间（ms）", makespan="完成时间（ms）",
                ideal="理想（线速）", slow="FCT 减速比", size="流大小", ttft="TTFT（ms）", tpot="TPOT（ms）",
@@ -53,7 +58,8 @@ L = {
                fct_title="训练：按流大小的 FCT 减速比（Pronoia，5 SEED 合并）", infer_title="推理 IN-128 mb2-rr（T-RO51，5 SEED）",
                cdf_title="推理：TTFT 与 TPOT 的分布（5 SEED 合并）", incast_title="TR-μ：N 打 1（5 SEED）",
                e3_title="先验消融（E3′）：有先验与无先验", no_base="基线无原始数据，未绘出"),
-    "en": dict(dcqcn="DCQCN", timely="TIMELY", hpcc="HPCC", pronoia="Pronoia", noprior="Pronoia (no prior)",
+    "en": dict(dcqcn="DCQCN", timely="TIMELY", hpcc="HPCC", pronoia="Pronoia", noprior="Pronoia (no prior)", dcqcn_cn="DCQCN + static C/N", hpcc_cn="HPCC + static C/N",
+               static_title="TR-μ: baselines with a static C/N start (5 SEEDs)",
                iter="Iteration time (ms)", peak="Peak switch queue (MB)", pfc="PFC pause frames",
                pfc_log="PFC pause frames (+1, log)", peak_s="Peak queue (MB)", pfc_s="PFC (+1)", paper="HPCC-paper ECN", e05="0.5 BDP ECN",
                cct="Collective completion time (ms)", makespan="Completion time (ms)", ideal="Ideal (line rate)",
@@ -132,6 +138,7 @@ class Data:
     def __init__(self, a):
         self.pn = {**summaries(a.e2), **summaries(a.e2ro51)}
         self.np = summaries(a.e3) if a.e3 else {}
+        self.st = summaries(a.static) if a.static else {}     # rc1-t5-static
         r = E2E / "SimAI-runs" / "202612"
         self.b_train, self.b_inc, self.b_inf = summaries(r / "1212-p0-s5-train"), summaries(r / "1213-p0-s5-incast"), summaries(r / "1213-p0-s5-infer")
         self.b05 = summaries(REPO / "runs" / "202612" / "1218-rc1-pronoia-base05")
@@ -145,6 +152,8 @@ class Data:
             return self.pn.get(f"{scen}-pronoia_cp2{ecn}", [])
         if cc == "noprior":
             return self.np.get(f"{scen}-pronoia_cp2_pr0{ecn}", [])
+        if f"{scen}-{cc}{ecn}" in self.extra:          # rc1-t5-base reruns (raw kept; the only 0.5 BDP training baselines)
+            return self.extra[f"{scen}-{cc}{ecn}"]
         name = f"{scen.replace('-tor', '-tor-ecmp')}-{cc}" if scen.endswith("-tor") else f"{scen}-{cc}"
         return self.b_train.get(name, []) if not ecn else []
 
@@ -153,12 +162,16 @@ class Data:
             return self.pn.get(f"inc{n}x{size}m-{topo}-pronoia{ecn}", [])
         if cc == "noprior":
             return self.np.get(f"inc{n}x{size}m-{topo}-pronoia_pr0{ecn}", [])
+        if cc.endswith("_cn"):
+            return self.st.get(f"inc{n}x{size}m-{topo}-{cc}{ecn}", [])
         name = f"{topo}-n{n}-{size}m-{cc}"
         return (self.b05.get(name + "-e05", []) if ecn else self.b_inc.get(name, []))
 
     def infer(self, ecn, cc):
         if cc == "pronoia":
             return self.pn.get(f"mb2rr-ro51-pronoia{ecn}", [])
+        if f"mb2rr-ro51-{cc}{ecn}" in self.extra:
+            return self.extra[f"mb2rr-ro51-{cc}{ecn}"]
         return self.b05.get(f"mb2-rr-{cc}-e05", []) if ecn else self.b_inf.get(f"mb2-rr-{cc}", [])
 
     def raw_runs(self, runs):
@@ -166,7 +179,7 @@ class Data:
 
     def base_raw(self, kind, scen, ecn, cc):
         """baseline runs with raw/ from --base batches (case names as SimAI-E2E's or this repository's)"""
-        names = {"train": [f"{scen.replace('-tor', '-tor-ecmp')}-{cc}{ecn}", f"{scen}-{cc}{ecn}"],
+        names = {"train": [f"{scen}-{cc}{ecn}", f"{scen.replace('-tor', '-tor-ecmp')}-{cc}{ecn}"],
                  "infer": [f"mb2-rr-{cc}{ecn}", f"mb2rr-ro51-{cc}{ecn}"]}[kind]
         for n in names:
             if n in self.extra:
@@ -473,12 +486,18 @@ def fig_e3(d, lang, out, table):
     save(fig, out, "e3_train")
 
 
+def fig_static(d, lang, out, table):
+    if d.st:
+        fig_incast(d, lang, out, table, series=["dcqcn", "dcqcn_cn", "hpcc", "hpcc_cn", "pronoia"], name="static_incast")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--e2", required=True)
     ap.add_argument("--e2ro51", required=True)
     ap.add_argument("--e3")
     ap.add_argument("--base", nargs="*")
+    ap.add_argument("--static", help="rc1-t5-static batch (baselines with INIT_RATE_N = N)")
     ap.add_argument("--out", default=str(REPO / "results" / "simai" / "2026-12-20-e2-e3"))
     a = ap.parse_args()
     d = Data(a)
@@ -487,7 +506,7 @@ def main():
         setup(lang)
         table = []
         fo = out / "figures" / lang
-        for f in (fig_train, fig_comm, fig_cct, fig_fct, fig_infer, fig_incast, fig_e3):
+        for f in (fig_train, fig_comm, fig_cct, fig_fct, fig_infer, fig_incast, fig_e3, fig_static):
             f(d, lang, fo, table)
         fig_cdf(d, lang, fo)
         print("wrote", fo)

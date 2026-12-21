@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-t5-static-s1-5/inc64x16m-tor-dcqcn_cn-e05/s2",
+ "exp_id": "rc1-t5-static",
+ "case": "inc64x16m-tor-dcqcn_cn-e05",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 24360277,
+ "pfc_pauses": 0,
+ "cnps": 15921,
+ "peak_qlen_bytes": 995520,
+ "links": {
+  "switches": 19,
+  "max_over_mean_max": 4.928707224334601,
+  "max_over_mean_mean": 3.0533765000314896
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 24360277,
+ "makespan_over_ideal": 1.133699477117685,
+ "ideal_wire_ns": 21797077.759999998
+}

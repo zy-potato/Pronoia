@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-t5-static-s1-5/inc32x4m-tor-hpcc_cn/s1",
+ "exp_id": "rc1-t5-static",
+ "case": "inc32x4m-tor-hpcc_cn",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 2952743,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 108940,
+ "links": {
+  "switches": 17,
+  "max_over_mean_max": 2.95678194645868,
+  "max_over_mean_mean": 2.0877789478335793
+ },
+ "n": 32,
+ "size_bytes": 4194304,
+ "makespan_ns": 2952743,
+ "makespan_over_ideal": 1.0961485464087324,
+ "ideal_wire_ns": 2731836.28
+}

@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-t5-static-s1-5/inc64x16m-tor-hpcc_cn/s3",
+ "exp_id": "rc1-t5-static",
+ "case": "inc64x16m-tor-hpcc_cn",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 22912579,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 230450,
+ "links": {
+  "switches": 20,
+  "max_over_mean_max": 4.866434378629501,
+  "max_over_mean_mean": 3.2198611249680424
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 22912579,
+ "makespan_over_ideal": 1.0663252651732016,
+ "ideal_wire_ns": 21797077.759999998
+}

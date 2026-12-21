@@ -16,3 +16,5 @@ runs/*/*-rc1-t5-prune-*ro51/*/s*/manifest.json
 runs/.e2e3.pid
 runs/.base.pid
 runs/.static.pid
+runs/.abandoned/
+runs/.resume/

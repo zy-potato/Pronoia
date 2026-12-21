@@ -1,0 +1,1054 @@
+{
+  "exp_id": "rc1-t5-static",
+  "run_id": "202612/1221-rc1-t5-static-s1-5/inc16x16m-tor-dcqcn_cn/s3",
+  "case": "inc16x16m-tor-dcqcn_cn",
+  "repeat": 3,
+  "seed": 3,
+  "tag": "s1-5",
+  "status": "finished",
+  "started": "2026-12-21T02:05:08",
+  "host": "vm",
+  "command": [
+    "/home/claude/work2/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "2",
+    "-w",
+    "/home/claude/work2/network-sim/SimAI-exp/workloads/generated/s5/idle_128g/workload.txt",
+    "-n",
+    "/home/claude/work2/network-sim/SimAI-exp/topo/s1/T-ToR_128g",
+    "-c",
+    "/home/claude/pronoia/runs/202612/1221-rc1-t5-static-s1-5/inc16x16m-tor-dcqcn_cn/s3/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/claude/pronoia/runs/202612/1221-rc1-t5-static-s1-5/inc16x16m-tor-dcqcn_cn/s3/raw",
+  "timeout_s": 1800,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "67b4342886783f6f2d6359f0e4321fdeceb9b11c",
+      "dirty": false,
+      "changes": []
+    },
+    "ns3": {
+      "commit": "b9b035e017afc5dd3248941074fb7a3aa7776203",
+      "dirty": false,
+      "changes": []
+    },
+    "simccl": {
+      "commit": "c5a553894a73f7553b8edb104f950abb3ba15d69",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "87073675d97cd879d840ae3089a113c64c375eec8bfb01ab868781cbe284bfe1",
+  "topology_sha256": "5f6b1f02ca27546b2d3274be86a75d1ab4072e7c34ca87d03d0fa433536ad28f",
+  "workload_sha256": "e0ec9e3bddd386e820f28338c97901ee2c9c6921559a13067020d2948bf7702d",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": "/home/claude/work2/network-sim/SimAI-exp/workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+  "flow_file_sha256": "0c3f8143084bff5c2f8e0b2b5cc142eb70b93c01663a66c0936603965b18c39b",
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/claude/work2/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/claude/work2/network-sim/SimAI-exp/configs/cc/dcqcn.conf": "88df80d786db4d3086c562c2d1b70d73922e70ac2681c947dfaaa9646cf0a613"
+  },
+  "spec": {
+    "id": "rc1-t5-static",
+    "conf_template": "configs/base.conf",
+    "repeats": 5,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "cases": [
+      {
+        "name": "inc4x4m-ro51-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "inc16x4m-tor-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc16x4m-tor-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc16x4m-tor-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc16x4m-tor-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc16x16m-tor-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc16x16m-tor-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc16x16m-tor-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc16x16m-tor-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 16
+        }
+      },
+      {
+        "name": "inc32x4m-tor-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc32x4m-tor-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc32x4m-tor-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc32x4m-tor-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc32x16m-tor-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc32x16m-tor-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc32x16m-tor-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc32x16m-tor-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "inc64x4m-tor-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "inc64x4m-tor-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "inc64x4m-tor-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "inc64x4m-tor-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "inc64x16m-tor-dcqcn_cn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "inc64x16m-tor-dcqcn_cn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "inc64x16m-tor-hpcc_cn",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "inc64x16m-tor-hpcc_cn-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "inc16x16m-tor-dcqcn_cn",
+    "conf_files": [
+      "configs/cc/dcqcn.conf"
+    ],
+    "topology": "topo/s1/T-ToR_128g",
+    "workload": "workloads/generated/s5/idle_128g/workload.txt",
+    "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+    "threads": 2,
+    "timeout_s": 1800,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 100000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 10,
+      "QP_MON_INTERVAL": 10,
+      "INIT_RATE_N": 16
+    }
+  },
+  "returncode": 0,
+  "wall_s": 2.2,
+  "ended": "2026-12-21T02:06:13",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 864,
+    "flow.txt": 515,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 943490,
+    "monitor/cnp.csv": 49,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 215,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 243350,
+    "monitor/rate.csv": 720,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3475,
+    "trace.txt": 2
+  }
+}

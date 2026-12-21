@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-t5-static-s1-5/inc15x16m-ro51-dcqcn_cn-e05/s1",
+ "exp_id": "rc1-t5-static",
+ "case": "inc15x16m-ro51-dcqcn_cn-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5101147,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 58072,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 15,
+ "size_bytes": 16777216,
+ "makespan_ns": 5101147,
+ "makespan_over_ideal": 1.0118138447562641,
+ "ideal_wire_ns": 5110399.28
+}
