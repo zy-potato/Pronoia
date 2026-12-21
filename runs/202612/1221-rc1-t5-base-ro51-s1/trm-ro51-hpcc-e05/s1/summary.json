@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1221-rc1-t5-base-ro51-s1/trm-ro51-hpcc-e05/s1",
+ "exp_id": "rc1-t5-base",
+ "case": "trm-ro51-hpcc-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 123635376,
+ "pfc_pauses": 0,
+ "cnps": 34,
+ "peak_qlen_bytes": 323684,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 14221.252,
+   "exposed_us": 14221.252
+  },
+  "ig": {
+   "total_us": 20007.573,
+   "exposed_us": 20007.573
+  },
+  "wg": {
+   "total_us": 70825.227,
+   "exposed_us": 4149.011
+  }
+ },
+ "train_end_ns": 123635276
+}
