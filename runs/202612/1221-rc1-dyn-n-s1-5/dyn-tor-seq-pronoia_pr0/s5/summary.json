@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-dyn-n-s1-5/dyn-tor-seq-pronoia_pr0/s5",
+ "exp_id": "rc1-dyn-n",
+ "case": "dyn-tor-seq-pronoia_pr0",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 22134885,
+ "pfc_pauses": 1756,
+ "cnps": 189928,
+ "peak_qlen_bytes": 25377464,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 7.945550618735473,
+  "max_over_mean_mean": 5.516858976976359
+ },
+ "n": 260,
+ "size_bytes": 4194304,
+ "makespan_ns": 22134885,
+ "makespan_over_ideal": 1.0144417326142157,
+ "ideal_wire_ns": 22138028.92
+}

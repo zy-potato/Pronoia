@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-dyn-n-s1-5/dyn-ro51-ovl-dcqcn_cn8-e05/s1",
+ "exp_id": "rc1-dyn-n",
+ "case": "dyn-ro51-ovl-dcqcn_cn8-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 7986127,
+ "pfc_pauses": 0,
+ "cnps": 9525,
+ "peak_qlen_bytes": 3596316,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 65,
+ "size_bytes": 4194304,
+ "makespan_ns": 7986127,
+ "makespan_over_ideal": 1.4632442803027812,
+ "ideal_wire_ns": 5536465.32
+}

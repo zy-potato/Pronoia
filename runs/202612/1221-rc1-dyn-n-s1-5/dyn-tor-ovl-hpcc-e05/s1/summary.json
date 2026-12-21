@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-dyn-n-s1-5/dyn-tor-ovl-hpcc-e05/s1",
+ "exp_id": "rc1-dyn-n",
+ "case": "dyn-tor-ovl-hpcc-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 23016111,
+ "pfc_pauses": 48,
+ "cnps": 31235,
+ "peak_qlen_bytes": 23308970,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 7.861900741157707,
+  "max_over_mean_mean": 5.47961523792711
+ },
+ "n": 260,
+ "size_bytes": 4194304,
+ "makespan_ns": 23016111,
+ "makespan_over_ideal": 1.0548283183256253,
+ "ideal_wire_ns": 22138028.92
+}

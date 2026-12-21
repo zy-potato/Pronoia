@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-dyn-n-s1-5/dyn-tor-seq-dcqcn-e05/s3",
+ "exp_id": "rc1-dyn-n",
+ "case": "dyn-tor-seq-dcqcn-e05",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 22884234,
+ "pfc_pauses": 9986,
+ "cnps": 264552,
+ "peak_qlen_bytes": 28563128,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 7.915458638907194,
+  "max_over_mean_mean": 5.95934621702693
+ },
+ "n": 260,
+ "size_bytes": 4194304,
+ "makespan_ns": 22884400,
+ "makespan_over_ideal": 1.0487920034749112,
+ "ideal_wire_ns": 22138028.92
+}
