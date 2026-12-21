@@ -5,8 +5,8 @@
   "repeat": 4,
   "seed": 4,
   "tag": "infer",
-  "status": "prepared",
-  "started": "2026-12-21T04:34:09",
+  "status": "finished",
+  "started": "2026-12-21T19:17:41",
   "host": "vm",
   "command": [
     "/home/claude/work/network-sim/SimAI/bin/SimAI_simulator",
@@ -516,5 +516,28 @@
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
     }
+  },
+  "returncode": 0,
+  "wall_s": 291.2,
+  "ended": "2026-12-21T19:25:43",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 91250592,
+    "flow.txt": 98514940,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 7756710,
+    "monitor/cnp.csv": 63628,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 224,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 6350040,
+    "monitor/rate.csv": 1738876,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3444,
+    "trace.txt": 2
   }
 }
