@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-oscar-swift-incast/inc64x16m-tor-swift25-e05/s5",
+ "exp_id": "rc1-oscar-swift",
+ "case": "inc64x16m-tor-swift25-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 21791190,
+ "pfc_pauses": 30,
+ "cnps": 261701,
+ "peak_qlen_bytes": 22142024,
+ "links": {
+  "switches": 21,
+  "max_over_mean_max": 4.971219304091421,
+  "max_over_mean_mean": 3.262856943263949
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 21791190,
+ "makespan_over_ideal": 1.014137101510468,
+ "ideal_wire_ns": 21797077.759999998
+}

@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-oscar-swift-incast/inc15x4m-ro51-swift6/s1",
+ "exp_id": "rc1-oscar-swift",
+ "case": "inc15x4m-ro51-swift6",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 1278699,
+ "pfc_pauses": 0,
+ "cnps": 20,
+ "peak_qlen_bytes": 2965820,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "n": 15,
+ "size_bytes": 4194304,
+ "makespan_ns": 1278699,
+ "makespan_over_ideal": 1.0120147703144928,
+ "ideal_wire_ns": 1280721.32
+}

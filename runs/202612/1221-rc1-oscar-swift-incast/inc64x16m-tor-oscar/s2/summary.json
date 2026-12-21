@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-oscar-swift-incast/inc64x16m-tor-oscar/s2",
+ "exp_id": "rc1-oscar-swift",
+ "case": "inc64x16m-tor-oscar",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 21772917,
+ "pfc_pauses": 64,
+ "cnps": 8241,
+ "peak_qlen_bytes": 23689228,
+ "links": {
+  "switches": 19,
+  "max_over_mean_max": 4.928707224334601,
+  "max_over_mean_mean": 3.071420123514708
+ },
+ "n": 64,
+ "size_bytes": 16777216,
+ "makespan_ns": 21772917,
+ "makespan_over_ideal": 1.0132866969545031,
+ "ideal_wire_ns": 21797077.759999998
+}

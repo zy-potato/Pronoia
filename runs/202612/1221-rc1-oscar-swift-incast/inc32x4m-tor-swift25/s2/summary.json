@@ -1,0 +1,21 @@
+{
+ "run_id": "202612/1221-rc1-oscar-swift-incast/inc32x4m-tor-swift25/s2",
+ "exp_id": "rc1-oscar-swift",
+ "case": "inc32x4m-tor-swift25",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 2729788,
+ "pfc_pauses": 0,
+ "cnps": 2760,
+ "peak_qlen_bytes": 12933464,
+ "links": {
+  "switches": 16,
+  "max_over_mean_max": 2.971318963561453,
+  "max_over_mean_mean": 2.146955321712243
+ },
+ "n": 32,
+ "size_bytes": 4194304,
+ "makespan_ns": 2729788,
+ "makespan_over_ideal": 1.0133808286748966,
+ "ideal_wire_ns": 2731836.28
+}

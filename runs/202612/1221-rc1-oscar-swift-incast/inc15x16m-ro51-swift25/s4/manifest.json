@@ -1,0 +1,1907 @@
+{
+  "exp_id": "rc1-oscar-swift",
+  "run_id": "202612/1221-rc1-oscar-swift-incast/inc15x16m-ro51-swift25/s4",
+  "case": "inc15x16m-ro51-swift25",
+  "repeat": 4,
+  "seed": 4,
+  "tag": "incast",
+  "status": "finished",
+  "started": "2026-12-21T19:44:20",
+  "host": "vm",
+  "command": [
+    "/home/claude/work3/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "2",
+    "-w",
+    "/home/claude/work3/network-sim/SimAI-exp/workloads/generated/s5/idle_128g/workload.txt",
+    "-n",
+    "/home/claude/work3/network-sim/SimAI-exp/topo/s1/T-RO51_128g",
+    "-c",
+    "/home/claude/pronoia-osc/runs/202612/1221-rc1-oscar-swift-incast/inc15x16m-ro51-swift25/s4/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/claude/pronoia-osc/runs/202612/1221-rc1-oscar-swift-incast/inc15x16m-ro51-swift25/s4/raw",
+  "timeout_s": 1800,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "13ec42205048be16d0c451f5c3574f859ddf1dc9",
+      "dirty": false,
+      "changes": []
+    },
+    "ns3": {
+      "commit": "f67637545823aeec7f21a082e0546d65b039bee7",
+      "dirty": false,
+      "changes": []
+    },
+    "simccl": {
+      "commit": "13ec42205048be16d0c451f5c3574f859ddf1dc9",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "6c4a50a416b3698513a73bc1be4cb7d7a021fba3e3a3a3d2d5c362ce006cb40d",
+  "topology_sha256": "086f9804b05a332c8047d3f9957c07ca6822f4bc060cebde4a84358cf7dcac59",
+  "workload_sha256": "e0ec9e3bddd386e820f28338c97901ee2c9c6921559a13067020d2948bf7702d",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": "/home/claude/work3/network-sim/SimAI-exp/workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+  "flow_file_sha256": "b4575364e779e81dfc6e6c05b976c99ce88ae0a78bd9c4d6d5190a320a414a29",
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/claude/work3/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/claude/pronoia-osc/simai/configs/swift.conf": "23d3dab7dfcad1f0967696abcbe51e1f3815a04d9d1dbaa895754e8900e94dbd"
+  },
+  "spec": {
+    "id": "rc1-oscar-swift",
+    "conf_template": "configs/base.conf",
+    "repeats": 5,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "cases": [
+      {
+        "name": "inc4x4m-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc4x4m-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc4x16m-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n4-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc8x4m-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc8x16m-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n8-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc15x4m-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc15x16m-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc16x4m-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x4m-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x4m-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x4m-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x4m-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc16x4m-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc16x16m-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x16m-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x16m-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x16m-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc16x16m-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc16x16m-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n16-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc32x4m-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x4m-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x4m-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x4m-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x4m-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc32x4m-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc32x16m-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x16m-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x16m-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x16m-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc32x16m-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc32x16m-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n32-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc64x4m-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x4m-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x4m-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x4m-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x4m-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc64x4m-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-4m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc64x16m-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x16m-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x16m-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x16m-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "inc64x16m-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "inc64x16m-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/incast-tor-n64-16m/flow.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "trm-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "trm-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "trd-tor-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-d_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trd-tor-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-d_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trd-tor-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-d_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trd-tor-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-d_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trd-tor-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-d_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "trd-tor-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-d_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "trm-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "trm-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s3-train/tr-m_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 14400,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "mb2rr-ro51-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "threads": 4,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "mb2rr-ro51-oscar-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "threads": 4,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "mb2rr-ro51-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "threads": 4,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "mb2rr-ro51-swift25-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "threads": 4,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "mb2rr-ro51-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "threads": 4,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "mb2rr-ro51-swift6-e05",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf",
+          "/home/claude/pronoia-osc/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "workloads/generated/s5/in-mb2/flow.txt",
+        "threads": 4,
+        "timeout_s": 7200,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 1000000,
+          "QLEN_MON_INTERVAL": 10,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "inc15x16m-ro51-swift25",
+    "conf_files": [
+      "/home/claude/pronoia-osc/simai/configs/swift.conf"
+    ],
+    "topology": "topo/s1/T-RO51_128g",
+    "workload": "workloads/generated/s5/idle_128g/workload.txt",
+    "flow_file": "workloads/generated/s5/incast-ro51-n15-16m/flow.txt",
+    "threads": 2,
+    "timeout_s": 1800,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 100000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 10,
+      "QP_MON_INTERVAL": 10
+    }
+  },
+  "returncode": 0,
+  "wall_s": 1.6,
+  "ended": "2026-12-21T19:45:17",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 810,
+    "flow.txt": 485,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 374233,
+    "monitor/cnp.csv": 1865,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 215,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 23199,
+    "monitor/rate.csv": 695,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3463,
+    "trace.txt": 2
+  }
+}
