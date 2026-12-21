@@ -5,7 +5,7 @@
   "repeat": 3,
   "seed": 3,
   "tag": "infer",
-  "status": "running",
+  "status": "finished",
   "started": "2026-12-21T19:31:15",
   "host": "vm",
   "command": [
@@ -518,5 +518,28 @@
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
     }
+  },
+  "returncode": 0,
+  "wall_s": 278.6,
+  "ended": "2026-12-21T21:14:41",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 91250839,
+    "flow.txt": 98514940,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 7738444,
+    "monitor/cnp.csv": 9817436,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 224,
+    "monitor/pfc.csv": 1473,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 6345167,
+    "monitor/rate.csv": 1736583,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3444,
+    "trace.txt": 2
   }
 }
