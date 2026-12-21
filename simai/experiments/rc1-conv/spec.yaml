@@ -1,0 +1,489 @@
+id: rc1-conv
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 2
+timeout_s: 1800
+cases:
+- name: stagger0-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: stagger0-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: stagger0-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: stagger0-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: stagger0-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: stagger0-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: stagger0-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/stagger0.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: join-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: join-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: join-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: join-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: join-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: join-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: join-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/join.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: rtt-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: rtt-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: rtt-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: rtt-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: rtt-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: rtt-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: rtt-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rtt.txt
+  coflow_file: flows/coflow-pair.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: tor-rtt4-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-rtt4-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-rtt4-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-rtt4-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-rtt4-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: tor-rtt4-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-rtt4-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-rtt4.txt
+  coflow_file: flows/coflow-4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: tor-join4-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-join4-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-join4-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-join4-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-join4-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: tor-join4-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-join4-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-join4.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: tor-burst-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-burst-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-burst-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-burst-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-burst-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: tor-burst-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: tor-burst-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/tor-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0

@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/tor-join4-dcqcn/s1",
+ "exp_id": "rc1-conv",
+ "case": "tor-join4-dcqcn",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 12168429,
+ "pfc_pauses": 0,
+ "cnps": 722,
+ "peak_qlen_bytes": 4201924,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.000290001068425,
+  "max_over_mean_mean": 1.000290001068425
+ }
+}

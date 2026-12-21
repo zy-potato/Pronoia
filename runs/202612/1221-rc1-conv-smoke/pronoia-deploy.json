@@ -1,0 +1,10 @@
+{
+ "pronoia_repo": "25548704149008c7042b62b77c40bdd02e6c6287",
+ "pronoia_repo_dirty": true,
+ "simai_e2e": "bf94a61305b63a534bc2992c986fa502a19df181",
+ "simai": "77115e9a5929928b0ad293cc90aebcdb2e3048f7",
+ "simai_branch": "pronoia-oscar-swift",
+ "ns3": "26e6cbe290c387f33adb7d44502159170dbfe8a1",
+ "ns3_branch": "pronoia-oscar-swift",
+ "pronoia_sources_dirty": false
+}

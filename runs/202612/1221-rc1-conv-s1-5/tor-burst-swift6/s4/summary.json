@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/tor-burst-swift6/s4",
+ "exp_id": "rc1-conv",
+ "case": "tor-burst-swift6",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 5523229,
+ "pfc_pauses": 0,
+ "cnps": 173,
+ "peak_qlen_bytes": 6304960,
+ "links": {
+  "switches": 8,
+  "max_over_mean_max": 9.930468516860639,
+  "max_over_mean_mean": 3.124683014637127
+ }
+}

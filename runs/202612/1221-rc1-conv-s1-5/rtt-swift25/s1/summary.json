@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/rtt-swift25/s1",
+ "exp_id": "rc1-conv",
+ "case": "rtt-swift25",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5440951,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 472872,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

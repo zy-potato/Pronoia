@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/tor-burst-dcqcn/s1",
+ "exp_id": "rc1-conv",
+ "case": "tor-burst-dcqcn",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 3613186,
+ "pfc_pauses": 4,
+ "cnps": 2914,
+ "peak_qlen_bytes": 14866432,
+ "links": {
+  "switches": 10,
+  "max_over_mean_max": 9.026645653229458,
+  "max_over_mean_mean": 2.615915747283057
+ }
+}

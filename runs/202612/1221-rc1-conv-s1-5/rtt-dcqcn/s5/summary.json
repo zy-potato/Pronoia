@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/rtt-dcqcn/s5",
+ "exp_id": "rc1-conv",
+ "case": "rtt-dcqcn",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 6278484,
+ "pfc_pauses": 0,
+ "cnps": 296,
+ "peak_qlen_bytes": 2969968,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

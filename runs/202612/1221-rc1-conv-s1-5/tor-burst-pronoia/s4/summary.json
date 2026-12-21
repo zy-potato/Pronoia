@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/tor-burst-pronoia/s4",
+ "exp_id": "rc1-conv",
+ "case": "tor-burst-pronoia",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 3097789,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 671976,
+ "links": {
+  "switches": 8,
+  "max_over_mean_max": 9.92887029288703,
+  "max_over_mean_mean": 3.1244905872318056
+ }
+}

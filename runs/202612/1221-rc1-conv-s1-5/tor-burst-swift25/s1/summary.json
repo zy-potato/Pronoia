@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/tor-burst-swift25/s1",
+ "exp_id": "rc1-conv",
+ "case": "tor-burst-swift25",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 4689164,
+ "pfc_pauses": 0,
+ "cnps": 825,
+ "peak_qlen_bytes": 6744648,
+ "links": {
+  "switches": 10,
+  "max_over_mean_max": 9.026615969581748,
+  "max_over_mean_mean": 2.6158265751940255
+ }
+}

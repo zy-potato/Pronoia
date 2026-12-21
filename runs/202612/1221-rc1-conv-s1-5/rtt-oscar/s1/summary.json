@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/rtt-oscar/s1",
+ "exp_id": "rc1-conv",
+ "case": "rtt-oscar",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 5515611,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 315248,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}

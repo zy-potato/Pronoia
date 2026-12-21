@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-s1-5/tor-burst-hpcc/s2",
+ "exp_id": "rc1-conv",
+ "case": "tor-burst-hpcc",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 3384844,
+ "pfc_pauses": 0,
+ "cnps": 123,
+ "peak_qlen_bytes": 6025220,
+ "links": {
+  "switches": 8,
+  "max_over_mean_max": 8.124501262112206,
+  "max_over_mean_mean": 2.8385774318856316
+ }
+}
