@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-share-swift6/s4",
+ "exp_id": "rc1-mjob",
+ "case": "mj-share-swift6",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 13598847,
+ "pfc_pauses": 0,
+ "cnps": 6,
+ "peak_qlen_bytes": 2103036,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.9714828897338403,
+  "max_over_mean_mean": 1.4857414448669202
+ }
+}

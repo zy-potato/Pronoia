@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-share-oscar/s3",
+ "exp_id": "rc1-mjob",
+ "case": "mj-share-oscar",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 13655837,
+ "pfc_pauses": 0,
+ "cnps": 11,
+ "peak_qlen_bytes": 2094740,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.971563532276821,
+  "max_over_mean_mean": 1.4863163948006168
+ }
+}

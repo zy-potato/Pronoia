@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-share-hpcc/s4",
+ "exp_id": "rc1-mjob",
+ "case": "mj-share-hpcc",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 14510460,
+ "pfc_pauses": 0,
+ "cnps": 9,
+ "peak_qlen_bytes": 2715120,
+ "links": {
+  "switches": 2,
+  "max_over_mean_max": 1.957029425502102,
+  "max_over_mean_mean": 1.478514712751051
+ }
+}

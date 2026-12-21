@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-burst-oscar/s5",
+ "exp_id": "rc1-mjob",
+ "case": "mj-burst-oscar",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 6562408,
+ "pfc_pauses": 0,
+ "cnps": 2646,
+ "peak_qlen_bytes": 6923012,
+ "links": {
+  "switches": 17,
+  "max_over_mean_max": 3.4539473684210518,
+  "max_over_mean_mean": 2.1406691976681707
+ }
+}

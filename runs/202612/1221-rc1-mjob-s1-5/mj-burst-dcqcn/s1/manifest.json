@@ -1,0 +1,331 @@
+{
+  "exp_id": "rc1-mjob",
+  "run_id": "202612/1221-rc1-mjob-s1-5/mj-burst-dcqcn/s1",
+  "case": "mj-burst-dcqcn",
+  "repeat": 1,
+  "seed": 1,
+  "tag": "s1-5",
+  "status": "finished",
+  "started": "2026-12-21T19:58:06",
+  "host": "vm",
+  "command": [
+    "/home/claude/work3/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "2",
+    "-w",
+    "/home/claude/work3/network-sim/SimAI-exp/workloads/generated/s5/idle_128g/workload.txt",
+    "-n",
+    "/home/claude/work3/network-sim/SimAI-exp/topo/s1/T-ToR_128g",
+    "-c",
+    "/home/claude/pronoia-osc/runs/202612/1221-rc1-mjob-s1-5/mj-burst-dcqcn/s1/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/claude/pronoia-osc/runs/202612/1221-rc1-mjob-s1-5/mj-burst-dcqcn/s1/raw",
+  "timeout_s": 1800,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "13ec42205048be16d0c451f5c3574f859ddf1dc9",
+      "dirty": false,
+      "changes": []
+    },
+    "ns3": {
+      "commit": "f67637545823aeec7f21a082e0546d65b039bee7",
+      "dirty": false,
+      "changes": []
+    },
+    "simccl": {
+      "commit": "13ec42205048be16d0c451f5c3574f859ddf1dc9",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "6c4a50a416b3698513a73bc1be4cb7d7a021fba3e3a3a3d2d5c362ce006cb40d",
+  "topology_sha256": "5f6b1f02ca27546b2d3274be86a75d1ab4072e7c34ca87d03d0fa433536ad28f",
+  "workload_sha256": "e0ec9e3bddd386e820f28338c97901ee2c9c6921559a13067020d2948bf7702d",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+  "flow_file_sha256": "257b10091c564b6e4c0f0bd3206fc337a3787344cfba70e3eeed6646b1117660",
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/claude/work3/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/claude/work3/network-sim/SimAI-exp/configs/cc/dcqcn.conf": "88df80d786db4d3086c562c2d1b70d73922e70ac2681c947dfaaa9646cf0a613"
+  },
+  "spec": {
+    "id": "rc1-mjob",
+    "conf_template": "configs/base.conf",
+    "repeats": 5,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "workload": "workloads/generated/s5/idle_128g/workload.txt",
+    "threads": 2,
+    "timeout_s": 1800,
+    "cases": [
+      {
+        "name": "mj-share-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-share.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-share-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-share.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-share-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-share.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-share-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-share.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-share-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-share.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "mj-share-pronoia",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-share.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-share-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-share.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "mj-burst-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-burst-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-burst-oscar",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/oscar.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-burst-swift25",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-burst-swift6",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/swift.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "SWIFT_BASE_TARGET_NS": 6250
+        }
+      },
+      {
+        "name": "mj-burst-pronoia",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "mj-burst-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia-osc/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "mj-burst-dcqcn",
+    "conf_files": [
+      "configs/cc/dcqcn.conf"
+    ],
+    "topology": "topo/s1/T-ToR_128g",
+    "flow_file": "/home/claude/pronoia-osc/simai/experiments/rc1-mjob/flows/mj-burst.txt",
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 100000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 10,
+      "QP_MON_INTERVAL": 10
+    }
+  },
+  "returncode": 0,
+  "wall_s": 3.0,
+  "ended": "2026-12-21T20:00:31",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 2960,
+    "flow.txt": 1655,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 714618,
+    "monitor/cnp.csv": 428545,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 219,
+    "monitor/pfc.csv": 1325,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 145521,
+    "monitor/rate.csv": 39035,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3435,
+    "trace.txt": 2
+  }
+}

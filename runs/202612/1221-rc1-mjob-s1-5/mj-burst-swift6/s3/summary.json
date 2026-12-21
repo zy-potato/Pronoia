@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-burst-swift6/s3",
+ "exp_id": "rc1-mjob",
+ "case": "mj-burst-swift6",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 7593053,
+ "pfc_pauses": 0,
+ "cnps": 765,
+ "peak_qlen_bytes": 6819312,
+ "links": {
+  "switches": 17,
+  "max_over_mean_max": 3.4539917505107742,
+  "max_over_mean_mean": 2.164562945832503
+ }
+}

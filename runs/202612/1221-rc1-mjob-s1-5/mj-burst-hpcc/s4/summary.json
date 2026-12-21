@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-burst-hpcc/s4",
+ "exp_id": "rc1-mjob",
+ "case": "mj-burst-hpcc",
+ "seed": 4,
+ "status": "finished",
+ "end_ns": 7230924,
+ "pfc_pauses": 0,
+ "cnps": 416,
+ "peak_qlen_bytes": 6368800,
+ "links": {
+  "switches": 18,
+  "max_over_mean_max": 6.947368421052632,
+  "max_over_mean_mean": 2.326426531703177
+ }
+}

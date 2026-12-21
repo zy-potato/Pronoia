@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-burst-dcqcn/s5",
+ "exp_id": "rc1-mjob",
+ "case": "mj-burst-dcqcn",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 12159691,
+ "pfc_pauses": 16,
+ "cnps": 12220,
+ "peak_qlen_bytes": 16102536,
+ "links": {
+  "switches": 17,
+  "max_over_mean_max": 3.4544624854171344,
+  "max_over_mean_mean": 2.140726307075102
+ }
+}

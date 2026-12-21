@@ -1,0 +1,167 @@
+id: rc1-mjob
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 2
+timeout_s: 1800
+cases:
+- name: mj-share-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-share.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-share-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-share.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-share-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-share.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-share-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-share.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-share-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-share.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: mj-share-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-share.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-share-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-share.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: mj-burst-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-burst-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-burst-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-burst-swift25
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-burst-swift6
+  conf_files:
+  - configs/cc/swift.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    SWIFT_BASE_TARGET_NS: 6250
+- name: mj-burst-pronoia
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+- name: mj-burst-pronoia_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/mj-burst.txt
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0

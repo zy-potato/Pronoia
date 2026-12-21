@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-mjob-s1-5/mj-burst-pronoia_pr0/s2",
+ "exp_id": "rc1-mjob",
+ "case": "mj-burst-pronoia_pr0",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 6559555,
+ "pfc_pauses": 0,
+ "cnps": 4822,
+ "peak_qlen_bytes": 10411480,
+ "links": {
+  "switches": 17,
+  "max_over_mean_max": 6.615667468082645,
+  "max_over_mean_mean": 2.3728372202486754
+ }
+}
