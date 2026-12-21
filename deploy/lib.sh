@@ -3,7 +3,7 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Pronoia's C++ code lives on branch 'pronoia' of the forks SimAI-Sender (SimAI/) and ns-3-alibabacloud-e2e
 # (SimAI/ns-3-alibabacloud/) (user decision 2026-12-17; until then src/simai/patches/). e2e-main stays untouched.
-BRANCH=pronoia
+BRANCH="${PRONOIA_BRANCH:-pronoia}"   # PRONOIA_BRANCH: run from another branch of the forks (rc1-oscar-swift: the review branch, user 2026-12-21)
 # e2e-main commits merged into the branch (FIX-033, 2026-12-18; SimAI-E2E BASE_E2E points at them)
 BASE_E2E=bf94a61
 BASE_SIMAI=a8ba6ac
