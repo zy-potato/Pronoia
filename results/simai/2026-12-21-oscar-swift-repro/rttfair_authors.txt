@@ -9,3 +9,6 @@ perflow  short 1.8 1.7    long 55.9 46.4  ratio 32.9  overall 2.9 3.1 46.4 41.3
 aaa851b28f1858da306f9288264ca22c1cc5c52764faac90f77a2f7a7926ae32  fixed.json
 2b0d0da0b05c6111545c69e9acb7ec18abe96c934cb50a228fb0b65d0c832773  perflow.json
 # port (rc1-conv, tor-rtt4-oscar s1, Gb/s): GPU 16, 32 (8.32 us) 184 each, GPU 8, 9 (4.17 us) 16 each; rtt-oscar: GPU 9 313, GPU 8 87
+# port after the fix (ns-3 6d53d76), same 100G star (star16 with hosts 2,3 on 9 us links), OSCAR_TARGET_Q_BYTES 75000, OSCAR_TAU_NS 5000, OSCAR_AI 0.0012,
+# bw.csv mean over [1.5, 2.9] ms (Gb/s, headers included): short 33.4 41.4  long 11.5 13.9  ratio 3.6
+# authors' sentPkt payload Gb/s over the same window: fixed short 34.9 28.5 long 16.0 14.7 ratio 2.37

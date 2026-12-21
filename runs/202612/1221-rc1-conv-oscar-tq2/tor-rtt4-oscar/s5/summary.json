@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-oscar-tq2/tor-rtt4-oscar/s5",
+ "exp_id": "rc1-conv",
+ "case": "tor-rtt4-oscar",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 10884826,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 995520,
+ "links": {
+  "switches": 1,
+  "max_over_mean_max": 1.0003358060872485,
+  "max_over_mean_mean": 1.0003358060872485
+ }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Convergence and stability metrics of an rc1-conv batch (simai/experiments/rc1-conv), every algorithm side by side.
 
-    python3 simai/analysis/conv.py <batch dir> [--csv out.csv]
+    python3 simai/analysis/conv.py <batch dir> [<batch dir> ...] [--csv out.csv]   (a later batch's case replaces an earlier one's)
 
 Shared-bottleneck cases (stagger0, join, rtt, tor-rtt4, tor-join4): fairness.py's definitions (window from the last start
 to 50 us before the first end; ratio and Jain of the senders' mean rates over the second half; conv = time after the last
@@ -85,13 +85,18 @@ def ci(xs):
 
 
 def main():
-    batch = Path(sys.argv[1])
-    out_csv = sys.argv[sys.argv.index("--csv") + 1] if "--csv" in sys.argv else None
-    rows = collections.defaultdict(list)
-    for run in sorted(p for p in batch.glob("*/s*") if p.name[1:].isdigit()):
-        if (run / "summary.json").is_file():
-            c = run.parent.name
-            rows[c].append(burst(run) if c.startswith("tor-burst") else shared(run))
+    args = sys.argv[1:]
+    out_csv = None
+    if "--csv" in args:
+        i = args.index("--csv"); out_csv = args[i + 1]; del args[i:i + 2]
+    rows = {}
+    for batch in map(Path, args):
+        got = collections.defaultdict(list)
+        for run in sorted(p for p in batch.glob("*/s*") if p.name[1:].isdigit()):
+            if (run / "summary.json").is_file():
+                c = run.parent.name
+                got[c].append(burst(run) if c.startswith("tor-burst") else shared(run))
+        rows.update(got)
     table = []
     for c in sorted(rows):
         r = rows[c]

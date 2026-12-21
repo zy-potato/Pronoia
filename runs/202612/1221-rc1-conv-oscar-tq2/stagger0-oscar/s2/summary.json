@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-oscar-tq2/stagger0-oscar/s2",
+ "exp_id": "rc1-conv",
+ "case": "stagger0-oscar",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 5440867,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 215696,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ }
+}
