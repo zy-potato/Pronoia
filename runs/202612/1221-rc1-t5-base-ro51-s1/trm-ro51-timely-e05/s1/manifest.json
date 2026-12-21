@@ -5,7 +5,7 @@
   "repeat": 1,
   "seed": 1,
   "tag": "ro51-s1",
-  "status": "running",
+  "status": "finished",
   "started": "2026-12-21T03:28:40",
   "host": "vm",
   "command": [
@@ -517,5 +517,29 @@
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
     }
+  },
+  "returncode": 0,
+  "wall_s": 728.9,
+  "ended": "2026-12-21T04:24:15",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 918272,
+    "flow.txt": 2,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 3977132,
+    "monitor/cnp.csv": 49,
+    "monitor/conn.txt": 35012,
+    "monitor/meta.csv": 227,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 106933424,
+    "monitor/rate.csv": 410816,
+    "ncclFlowModel_EndToEnd.csv": 2466,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 1300504,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 397340,
+    "send.txt": 0,
+    "stdout.log": 39735,
+    "trace.txt": 2
   }
 }
