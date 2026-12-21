@@ -1,0 +1,16 @@
+{
+ "run_id": "202612/1221-rc1-conv-oscar-tq3/tor-burst-oscar/s2",
+ "exp_id": "rc1-conv",
+ "case": "tor-burst-oscar",
+ "seed": 2,
+ "status": "finished",
+ "end_ns": 3225206,
+ "pfc_pauses": 0,
+ "cnps": 685,
+ "peak_qlen_bytes": 6707316,
+ "links": {
+  "switches": 8,
+  "max_over_mean_max": 8.124358661128756,
+  "max_over_mean_mean": 2.8582515672190554
+ }
+}
