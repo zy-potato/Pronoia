@@ -5,7 +5,7 @@
   "repeat": 1,
   "seed": 1,
   "tag": "s1-5",
-  "status": "prepared",
+  "status": "finished",
   "started": "2026-12-21T02:31:03",
   "host": "vm",
   "command": [
@@ -1619,5 +1619,28 @@
       "QP_MON_INTERVAL": 10,
       "PRONOIA_PRIOR": 0
     }
+  },
+  "returncode": 0,
+  "wall_s": 5.7,
+  "ended": "2026-12-21T02:46:54",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 15114,
+    "flow.txt": 8131,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 5057673,
+    "monitor/cnp.csv": 9121613,
+    "monitor/conn.txt": 0,
+    "monitor/meta.csv": 219,
+    "monitor/pfc.csv": 241760,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 3392192,
+    "monitor/rate.csv": 143675,
+    "ncclFlowModel_EndToEnd.csv": 781,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 36,
+    "send.txt": 0,
+    "stdout.log": 3482,
+    "trace.txt": 2
   }
 }
