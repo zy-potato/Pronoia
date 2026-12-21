@@ -19,3 +19,4 @@ runs/.static.pid
 runs/.abandoned/
 runs/.resume/
 runs/.ablate2.pid
+runs/.dyn.pid
