@@ -5,7 +5,7 @@
   "repeat": 2,
   "seed": 2,
   "tag": "e05",
-  "status": "prepared",
+  "status": "running",
   "started": "2026-12-21T21:59:56",
   "host": "vm",
   "command": [
