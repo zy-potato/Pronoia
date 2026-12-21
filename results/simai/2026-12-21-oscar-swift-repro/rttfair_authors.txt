@@ -1,0 +1,11 @@
+# OSCAR RTT fairness in the authors' simulator (NASA-NJU/OSCAR b26a1b7, ns3.40-rdma-simulator), 2026-12-21
+# star, 100 Gb/s; hosts 0,1 on 3 us links (base RTT 12 us), hosts 2,3 on 9 us links (24 us); all -> host 4 for 3 ms
+# fixed:   TargetQueueLength 75KB for every flow (the authors' scheme: one byte target per experiment)
+# perflow: 75KB for the 12 us flows, 150KB for the 24 us flows (0.5 x each flow's own base BDP: the port's scheme)
+# rate = time mean of ccRate over [1.5, 2.9] ms after start (Gb/s); overall = overallFlowRate
+fixed    short 38.7 31.8  long 19.0 17.5  ratio 2.21  overall 27.7 23.6 22.4 20.1
+perflow  short 1.8 1.7    long 55.9 46.4  ratio 32.9  overall 2.9 3.1 46.4 41.3
+# sha256 of the outputs
+aaa851b28f1858da306f9288264ca22c1cc5c52764faac90f77a2f7a7926ae32  fixed.json
+2b0d0da0b05c6111545c69e9acb7ec18abe96c934cb50a228fb0b65d0c832773  perflow.json
+# port (rc1-conv, tor-rtt4-oscar s1, Gb/s): GPU 16, 32 (8.32 us) 184 each, GPU 8, 9 (4.17 us) 16 each; rtt-oscar: GPU 9 313, GPU 8 87
