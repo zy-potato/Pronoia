@@ -20,3 +20,4 @@ runs/.abandoned/
 runs/.resume/
 runs/.ablate2.pid
 runs/.dyn.pid
+runs/.sens.pid

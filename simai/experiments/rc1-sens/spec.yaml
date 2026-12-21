@@ -1,0 +1,1007 @@
+id: rc1-sens
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+cases:
+- name: tor-n16-4m-def
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: tor-n64-4m-def
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: ro51-n8-4m-def
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: tor-rtt4-def
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: tor-join4-def
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: tor-burst-def
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+- name: trm-tor-def
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+- name: tor-n16-4m-w25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 0.25
+- name: tor-n64-4m-w25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 0.25
+- name: ro51-n8-4m-w25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 0.25
+- name: tor-rtt4-w25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 0.25
+- name: tor-join4-w25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 0.25
+- name: tor-burst-w25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 0.25
+- name: trm-tor-w25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 0.25
+- name: tor-n16-4m-w100
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 1.0
+- name: tor-n64-4m-w100
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 1.0
+- name: ro51-n8-4m-w100
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 1.0
+- name: tor-rtt4-w100
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 1.0
+- name: tor-join4-w100
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 1.0
+- name: tor-burst-w100
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 1.0
+- name: trm-tor-w100
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_W: 1.0
+- name: tor-n16-4m-n2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 2
+- name: tor-n64-4m-n2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 2
+- name: ro51-n8-4m-n2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 2
+- name: tor-rtt4-n2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 2
+- name: tor-join4-n2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 2
+- name: tor-burst-n2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 2
+- name: trm-tor-n2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 2
+- name: tor-n16-4m-n5
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 5
+- name: tor-n64-4m-n5
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 5
+- name: ro51-n8-4m-n5
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 5
+- name: tor-rtt4-n5
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 5
+- name: tor-join4-n5
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 5
+- name: tor-burst-n5
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 5
+- name: trm-tor-n5
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_N_MIN: 5
+- name: tor-n16-4m-a05
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.0005
+- name: tor-n64-4m-a05
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.0005
+- name: ro51-n8-4m-a05
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.0005
+- name: tor-rtt4-a05
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.0005
+- name: tor-join4-a05
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.0005
+- name: tor-burst-a05
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.0005
+- name: trm-tor-a05
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.0005
+- name: tor-n16-4m-a20
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.002
+- name: tor-n64-4m-a20
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.002
+- name: ro51-n8-4m-a20
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.002
+- name: tor-rtt4-a20
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.002
+- name: tor-join4-a20
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.002
+- name: tor-burst-a20
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.002
+- name: trm-tor-a20
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_A: 0.002
+- name: tor-n16-4m-d25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.25
+- name: tor-n64-4m-d25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.25
+- name: ro51-n8-4m-d25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.25
+- name: tor-rtt4-d25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.25
+- name: tor-join4-d25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.25
+- name: tor-burst-d25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.25
+- name: trm-tor-d25
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.25
+- name: tor-n16-4m-d75
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n16-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.75
+- name: tor-n64-4m-d75
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-tor-n64-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.75
+- name: ro51-n8-4m-d75
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-RO51_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: workloads/generated/s5/incast-ro51-n8-4m/flow.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.75
+- name: tor-rtt4-d75
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-rtt4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.75
+- name: tor-join4-d75
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-join4.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.75
+- name: tor-burst-d75
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s5/idle_128g/workload.txt
+  flow_file: flows/tor-burst.txt
+  threads: 2
+  timeout_s: 1800
+  conf:
+    MON_START: 0
+    MON_END: 100000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 10
+    QP_MON_INTERVAL: 10
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.75
+- name: trm-tor-d75
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m_128g/workload.txt
+  threads: 4
+  timeout_s: 14400
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+    PRONOIA_D_FRAC: 0.75
