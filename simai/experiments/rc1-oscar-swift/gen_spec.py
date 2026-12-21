@@ -4,11 +4,11 @@ and 6.25 us) on the E2 scenarios, from the review branch pronoia-oscar-swift (us
 branch, Swift both targets; not merged). Configs simai/configs/oscar.conf, swift.conf (not tuned); -e05 adds
 configs/cc/ecn-halfbdp.conf after them, as rc1-t5-base. Inputs and monitors as rc1-t5-fix (Pronoia) and rc1-t5-base
 (baselines) for the same scenario. Groups:
-  incast   TR-mu, the 12 cases x both ECN, SEED 1-5                      (approved, queued)
-  trm-tor  TR-M x T-ToR, both ECN, SEED 1-5                              (approved, queued)
-  trd-tor  TR-D x T-ToR, both ECN, SEED 1-5                              (not run unless the user asks)
-  trm-ro51 TR-M x T-RO51, both ECN, SEED 1 (no ECMP)                     (not run unless the user asks)
-  infer    IN-128 mb2-rr x T-RO51, both ECN, SEED 1-5                    (not run unless the user asks)
+  incast   TR-mu, the 12 cases x both ECN, SEED 1-5                      (approved)
+  trm-tor  TR-M x T-ToR, both ECN, SEED 1-5                              (approved)
+  trd-tor  TR-D x T-ToR, both ECN, SEED 1-5                              (approved 2026-12-21)
+  trm-ro51 TR-M x T-RO51, both ECN, SEED 1 (no ECMP)                     (approved 2026-12-21)
+  infer    IN-128 mb2-rr x T-RO51, both ECN, SEED 1-5                    (approved 2026-12-21)
 
     python3 simai/experiments/rc1-oscar-swift/gen_spec.py [--names GROUP] [--check]
 """

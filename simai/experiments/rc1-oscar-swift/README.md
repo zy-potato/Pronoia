@@ -6,8 +6,8 @@
 | --- | --- | --- | --- |
 | incast | TR-μ 12 例 × 3 变体 × 2 ECN × SEED 1–5 | 360 | 已批准，排在静态 C/N 对照之后 |
 | trm-tor | TR-M × T-ToR × 3 × 2 × SEED 1–5 | 30 | 已批准 |
-| trd-tor | TR-D × T-ToR × 3 × 2 × SEED 1–5 | 30 | 未批准，不跑 |
-| trm-ro51 | TR-M × T-RO51 × 3 × 2 × SEED 1 | 6 | 未批准，不跑 |
-| infer | IN-128 mb2-rr × 3 × 2 × SEED 1–5 | 30 | 未批准，不跑 |
+| trd-tor | TR-D × T-ToR × 3 × 2 × SEED 1–5 | 30 | 已批准（2026-12-21，两套图补齐场景） |
+| trm-ro51 | TR-M × T-RO51 × 3 × 2 × SEED 1 | 6 | 已批准 |
+| infer | IN-128 mb2-rr × 3 × 2 × SEED 1–5 | 30 | 已批准 |
 
 `deploy/lib.sh` 的 `BRANCH` 可由 `PRONOIA_BRANCH` 覆盖（默认仍为 `pronoia`）；`launch.sh` 设为 `pronoia-oscar-swift`，等前一条链的 pid 文件消失后开跑。`1221-rc1-oscar-swift-smoke` 是开跑前的 4 次冒烟测试，不进结果。
