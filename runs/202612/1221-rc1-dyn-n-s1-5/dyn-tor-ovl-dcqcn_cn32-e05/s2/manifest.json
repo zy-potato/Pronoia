@@ -1,0 +1,1625 @@
+{
+  "exp_id": "rc1-dyn-n",
+  "run_id": "202612/1221-rc1-dyn-n-s1-5/dyn-tor-ovl-dcqcn_cn32-e05/s2",
+  "case": "dyn-tor-ovl-dcqcn_cn32-e05",
+  "repeat": 2,
+  "seed": 2,
+  "tag": "s1-5",
+  "status": "prepared",
+  "started": "2026-12-21T02:31:03",
+  "host": "vm",
+  "command": [
+    "/home/claude/work2/network-sim/SimAI/bin/SimAI_simulator",
+    "-t",
+    "2",
+    "-w",
+    "/home/claude/work2/network-sim/SimAI-exp/workloads/generated/s5/idle_128g/workload.txt",
+    "-n",
+    "/home/claude/work2/network-sim/SimAI-exp/topo/s1/T-ToR_128g",
+    "-c",
+    "/home/claude/pronoia/runs/202612/1221-rc1-dyn-n-s1-5/dyn-tor-ovl-dcqcn_cn32-e05/s2/run.conf"
+  ],
+  "env": {
+    "AS_SEND_LAT": "3000"
+  },
+  "cwd": "/home/claude/pronoia/runs/202612/1221-rc1-dyn-n-s1-5/dyn-tor-ovl-dcqcn_cn32-e05/s2/raw",
+  "timeout_s": 1800,
+  "allow_dirty": true,
+  "repos": {
+    "root": {
+      "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
+      "dirty": true,
+      "changes": [
+        " M SimAI"
+      ]
+    },
+    "simai": {
+      "commit": "67b4342886783f6f2d6359f0e4321fdeceb9b11c",
+      "dirty": false,
+      "changes": []
+    },
+    "ns3": {
+      "commit": "b9b035e017afc5dd3248941074fb7a3aa7776203",
+      "dirty": false,
+      "changes": []
+    },
+    "simccl": {
+      "commit": "c5a553894a73f7553b8edb104f950abb3ba15d69",
+      "dirty": false,
+      "changes": []
+    }
+  },
+  "simulator_sha256": "87073675d97cd879d840ae3089a113c64c375eec8bfb01ab868781cbe284bfe1",
+  "topology_sha256": "5f6b1f02ca27546b2d3274be86a75d1ab4072e7c34ca87d03d0fa433536ad28f",
+  "workload_sha256": "e0ec9e3bddd386e820f28338c97901ee2c9c6921559a13067020d2948bf7702d",
+  "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+  "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+  "flow_file_sha256": "148361e52c31359e12ecf36a85d439ab0fe0f7dfa3e3ea9a2a6ab0a94bb00a21",
+  "sport_plan": null,
+  "coflow_file": null,
+  "sport_plan_sha256": null,
+  "coflow_file_sha256": null,
+  "conf_inputs_sha256": {
+    "/home/claude/work2/network-sim/SimAI-exp/configs/base.conf": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
+    "/home/claude/work2/network-sim/SimAI-exp/configs/cc/dcqcn.conf": "88df80d786db4d3086c562c2d1b70d73922e70ac2681c947dfaaa9646cf0a613",
+    "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf": "be9c330d58d718b1fd3e2e6fee3ecf630e60814e2b8087c08ceaf69b745191a8"
+  },
+  "spec": {
+    "id": "rc1-dyn-n",
+    "conf_template": "configs/base.conf",
+    "repeats": 5,
+    "env": {
+      "AS_SEND_LAT": 3000
+    },
+    "cases": [
+      {
+        "name": "dyn-tor-seq-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-seq-dcqcn_cn4",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-seq-dcqcn_cn32",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-seq-dcqcn_cn64",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc_cn4",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc_cn32",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc_cn64",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-seq-pronoia",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-seq-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "dyn-tor-seq-dcqcn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-seq-dcqcn_cn4-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-seq-dcqcn_cn32-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-seq-dcqcn_cn64-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc_cn4-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc_cn32-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-seq-hpcc_cn64-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-seq-pronoia-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-seq-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn_cn4",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn_cn32",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn_cn64",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc_cn4",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc_cn32",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc_cn64",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-pronoia",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn_cn4-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn_cn32-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-dcqcn_cn64-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc_cn4-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 4
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc_cn32-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 32
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-hpcc_cn64-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 64
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-pronoia-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-tor-ovl-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn_cn2",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn_cn8",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn_cn15",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc_cn2",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc_cn8",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc_cn15",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-pronoia",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn_cn2-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn_cn8-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-dcqcn_cn15-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc_cn2-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc_cn8-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-hpcc_cn15-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-pronoia-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-seq-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-seq.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn_cn2",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn_cn8",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn_cn15",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc_cn2",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc_cn8",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc_cn15",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-pronoia",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-pronoia_pr0",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn_cn2-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn_cn8-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-dcqcn_cn15-e05",
+        "conf_files": [
+          "configs/cc/dcqcn.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc_cn2-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 2
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc_cn8-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 8
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-hpcc_cn15-e05",
+        "conf_files": [
+          "configs/cc/hpcc.conf",
+          "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "INIT_RATE_N": 15
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-pronoia-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10
+        }
+      },
+      {
+        "name": "dyn-ro51-ovl-pronoia_pr0-e05",
+        "conf_files": [
+          "/home/claude/pronoia/simai/configs/pronoia-ecn-halfbdp.conf"
+        ],
+        "topology": "topo/s1/T-RO51_128g",
+        "workload": "workloads/generated/s5/idle_128g/workload.txt",
+        "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-ro51-ovl.txt",
+        "threads": 2,
+        "timeout_s": 1800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 100000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 10,
+          "QP_MON_INTERVAL": 10,
+          "PRONOIA_PRIOR": 0
+        }
+      }
+    ]
+  },
+  "case_settings": {
+    "name": "dyn-tor-ovl-dcqcn_cn32-e05",
+    "conf_files": [
+      "configs/cc/dcqcn.conf",
+      "/home/claude/pronoia/simai/configs/ecn-halfbdp.conf"
+    ],
+    "topology": "topo/s1/T-ToR_128g",
+    "workload": "workloads/generated/s5/idle_128g/workload.txt",
+    "flow_file": "/home/claude/pronoia/simai/experiments/rc1-dyn-n/flows/incast-dyn-tor-ovl.txt",
+    "threads": 2,
+    "timeout_s": 1800,
+    "conf": {
+      "MON_START": 0,
+      "MON_END": 100000,
+      "QLEN_MON_INTERVAL": 1,
+      "BW_MON_INTERVAL": 10,
+      "QP_MON_INTERVAL": 10,
+      "INIT_RATE_N": 32
+    }
+  }
+}
