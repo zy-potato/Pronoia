@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Writes spec.yaml of rc1-scale: TR-M x T-ToR at 512 GPUs (user 2026-12-21, extra experiment 6, scale-up; the user asked
+not to be woken, the thread decides and README.md records it). Inputs as rc1-t5-fix / rc1-t5-base at 128 GPUs with the
+512-GPU topology (SimAI-exp topo/s1/T-ToR_512g) and workload (workloads/generated/s3-train/tr-m_512g). HPCC-paper ECN.
+First a timing run (pronoia_cp2, SEED 1); the rest is run only if the time and memory allow.
+  trm-tor512-pronoia_cp2       Pronoia (PRONOIA_COLL_PRIOR 2, as every training run)
+  trm-tor512-pronoia_cp2_pr0   closed loop only
+  trm-tor512-<cc>              dcqcn, timely, hpcc (SimAI-E2E configs, not tuned)
+
+    python3 simai/experiments/rc1-scale/gen_spec.py [--check]
+"""
+import argparse, importlib.util, yaml
+from pathlib import Path
+here = Path(__file__).parent
+_s = importlib.util.spec_from_file_location("screen", here.parent / "rc1-t5-screen" / "gen_spec.py")
+sc = importlib.util.module_from_spec(_s)
+_s.loader.exec_module(sc)
+BASE = {"topology": "topo/s1/T-ToR_512g", "workload": "workloads/generated/s3-train/tr-m_512g/workload.txt", "threads": 4,
+        "timeout_s": 172800}
+
+
+def cases():
+    out = [{"name": "trm-tor512-pronoia_cp2", "conf_files": [sc.PN[""]], **BASE, "conf": {**sc.MON_TRAIN, "PRONOIA_COLL_PRIOR": 2}},
+           {"name": "trm-tor512-pronoia_cp2_pr0", "conf_files": [sc.PN[""]], **BASE,
+            "conf": {**sc.MON_TRAIN, "PRONOIA_COLL_PRIOR": 2, "PRONOIA_PRIOR": 0}}]
+    for cc in ("dcqcn", "timely", "hpcc"):
+        out.append({"name": f"trm-tor512-{cc}", "conf_files": [f"configs/cc/{cc}.conf"], **BASE, "conf": dict(sc.MON_TRAIN)})
+    return out
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--check", action="store_true"); a = ap.parse_args()
+    text = yaml.safe_dump({"id": "rc1-scale", "conf_template": "configs/base.conf", "repeats": 1, "env": {"AS_SEND_LAT": 3000},
+                           "cases": cases()}, sort_keys=False)
+    if a.check:
+        same = (here / "spec.yaml").read_text() == text
+        print("spec.yaml of rc1-scale is", "up to date" if same else "NOT the output of gen_spec.py"); raise SystemExit(0 if same else 1)
+    (here / "spec.yaml").write_text(text); print(len(cases()), "cases")
