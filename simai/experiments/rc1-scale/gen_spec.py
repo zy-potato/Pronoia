@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes spec.yaml of rc1-scale: TR-M x T-ToR at 512 and 256 GPUs (256 added 2026-12-22 at the user's ask for 128/256/512/1024) (user 2026-12-21, extra experiment 6, scale-up; the user asked
+"""Writes spec.yaml of rc1-scale: TR-M x T-ToR at 512 and 256 GPUs and TR-D x T-ToR at 256 GPUs (256 added 2026-12-22 at the user's ask for 128/256/512/1024) (user 2026-12-21, extra experiment 6, scale-up; the user asked
 not to be woken, the thread decides and README.md records it). Inputs as rc1-t5-fix / rc1-t5-base at 128 GPUs with the
 512-GPU topology (SimAI-exp topo/s1/T-ToR_512g) and workload (workloads/generated/s3-train/tr-m_512g). HPCC-paper ECN.
 First a timing run (pronoia_cp2, SEED 1); the rest is run only if the time and memory allow.
@@ -15,20 +15,20 @@ here = Path(__file__).parent
 _s = importlib.util.spec_from_file_location("screen", here.parent / "rc1-t5-screen" / "gen_spec.py")
 sc = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(sc)
-def base(n):
-    return {"topology": f"topo/s1/T-ToR_{n}g", "workload": f"workloads/generated/s3-train/tr-m_{n}g/workload.txt", "threads": 4,
-            "timeout_s": 172800}
+def base(load, n):
+    return {"topology": f"topo/s1/T-ToR_{n}g", "workload": f"workloads/generated/s3-train/tr-{load}_{n}g/workload.txt",
+            "threads": 4, "timeout_s": 172800}
 
 
 def cases():
     out = []
-    for n in (512, 256):   # 512 first: the case names that were already run keep their place
-        B = base(n)
-        out += [{"name": f"trm-tor{n}-pronoia_cp2", "conf_files": [sc.PN[""]], **B, "conf": {**sc.MON_TRAIN, "PRONOIA_COLL_PRIOR": 2}},
-                {"name": f"trm-tor{n}-pronoia_cp2_pr0", "conf_files": [sc.PN[""]], **B,
+    for load, n in (("m", 512), ("m", 256), ("d", 256)):   # TR-M 512 first: the case names already run keep their place
+        B = base(load, n)
+        out += [{"name": f"tr{load}-tor{n}-pronoia_cp2", "conf_files": [sc.PN[""]], **B, "conf": {**sc.MON_TRAIN, "PRONOIA_COLL_PRIOR": 2}},
+                {"name": f"tr{load}-tor{n}-pronoia_cp2_pr0", "conf_files": [sc.PN[""]], **B,
                  "conf": {**sc.MON_TRAIN, "PRONOIA_COLL_PRIOR": 2, "PRONOIA_PRIOR": 0}}]
         for cc in ("dcqcn", "timely", "hpcc"):
-            out.append({"name": f"trm-tor{n}-{cc}", "conf_files": [f"configs/cc/{cc}.conf"], **B, "conf": dict(sc.MON_TRAIN)})
+            out.append({"name": f"tr{load}-tor{n}-{cc}", "conf_files": [f"configs/cc/{cc}.conf"], **B, "conf": dict(sc.MON_TRAIN)})
     return out
 
 
