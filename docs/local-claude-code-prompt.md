@@ -1,6 +1,6 @@
 # 给本地 Ubuntu 上 Claude Code 的提示词
 
-在本地电脑的 `~` 目录启动 Claude Code，把下面整段粘贴进去。命令与云端在全新目录里走通的相同。
+在本地电脑的 `SimAI-Pronoia` 文件夹里启动 Claude Code（`claude` 或 `claude remote-control`），把下面整段粘贴进去。命令与云端在全新目录里走通的相同。
 
 ````text
 你在我的 Ubuntu 电脑上跑 Pronoia 闭环拥塞控制的正式实验。全程用中文回复，先给结论。
@@ -16,14 +16,15 @@ Pronoia 是 RoCEv2 发送端的拥塞控制算法，这一版只有闭环，没�
 - 平台 simai-e2e：提交 bf94a61，只读
 
 【目录和机器】
-- 所有东西放在 ~/SimAI-Pronoia。绝对不要读写 ~/SimAI，那是我毕业论文专用的。
+- 你是在我的 SimAI-Pronoia 文件夹里启动的。所有东西放在它下面新建的子目录 closed-loop 里，下文的命令都在这个子目录里运行。文件夹里原有的东西只看，不改、不删、不移动。绝对不要读写 ~/SimAI，那是我毕业论文专用的。
 - 这台电脑 8 核，能用的内存大约 7–8 GB。先用 nproc、free -g、df -h ~ 看实际情况，再定并行数。脚本默认按空闲内存和核数算并行数；要自己定，用 --jobs N。每个小场景约 0.15 GB、2 到 18 秒，每个训练约 0.2 GB、45 到 90 分钟，另占 0.3 GB 磁盘。内存不够时先减并行数，不要关我的程序。
 
 【步骤】每一步通过了才做下一步。
 1. 取代码：
-   mkdir -p ~/SimAI-Pronoia && cd ~/SimAI-Pronoia
+   pwd    # 应该以 SimAI-Pronoia 结尾；不是就停下问我
+   mkdir -p closed-loop && cd closed-loop
    git clone -b pronoia-closed-loop https://github.com/zy-potato/Pronoia.git
-   如果目录已经存在，先看里面是什么，不要覆盖，问我。
+   如果 closed-loop 已经存在，先看里面是什么，不要覆盖，问我。
 2. 读 Pronoia/docs/local-experiments.md（实验清单、命令、调参规则）和 Pronoia/docs/design-overview.md（算法）。
 3. 编译：
    Pronoia/local/setup.sh

@@ -12,7 +12,7 @@ Pronoia/local/setup.sh                        # 克隆平台，编译两个仿�
 python3 Pronoia/local/bench.py selftest       # 与云端逐流对照，必须 12 项全部 same
 ```
 
-所有东西都在 `~/SimAI-Pronoia` 里：`Pronoia/`（本仓库）、`network-sim/`（SimAI-E2E、SimAI-Sender、ns-3）、`bin/`（两个仿真器）、`runs/`（每次运行的原始结果）。`~/SimAI` 不会被碰到，脚本不装任何软件、不改系统设置、不删文件。缺依赖时 `setup.sh` 只列出名字。
+所有东西都在 `Pronoia/` 的上一级目录里（上面是 `~/SimAI-Pronoia`，换成别的目录也一样）：`Pronoia/`（本仓库）、`network-sim/`（SimAI-E2E、SimAI-Sender、ns-3）、`bin/`（两个仿真器）、`runs/`（每次运行的原始结果）。`~/SimAI` 不会被碰到，脚本不装任何软件、不改系统设置、不删文件。缺依赖时 `setup.sh` 只列出名字。
 
 **OSCAR 怎么来。** `setup.sh` 从 `pronoia-oscar-swift` 分支取固定的提交（`local/versions.env`），在编译目录里打上 `local/patches/oscar-shared-target.patch`，编译成单独的 `bin/oscar`。不改那条分支，本地克隆的推送地址也已关掉。补丁是必须的：GitHub 上那条分支停在更正之前（ns-3 `26e6cbe`，每条流用自己的目标队列，四流先后加入时吞吐最大与最小相差 12 倍）；更正后的提交（ns-3 `f676375`、SimAI-Sender `13ec422`，所有流共用一个目标队列和估计周期）没有推上来。补丁照该分支 `oscar-swift-repro/README.md` 写的更正重做，6 个收敛场景（SEED 1）的结束时刻和峰值队列与更正后的已有结果完全相同；DeepSeek-V3 训练 5 个 SEED 的迭代时间也逐个相同。DCQCN、HPCC、Pronoia 用同一个仿真器 `bin/pronoia`，因为新分支上三种基线的结果与原来逐字节相同（`deploy/check.sh`）。
 
