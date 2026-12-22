@@ -5,7 +5,7 @@
   "repeat": 1,
   "seed": 1,
   "tag": "s1",
-  "status": "running",
+  "status": "finished",
   "started": "2026-12-22T11:18:39",
   "host": "vm",
   "command": [
@@ -353,5 +353,29 @@
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
     }
+  },
+  "returncode": 0,
+  "wall_s": 4000.2,
+  "ended": "2026-12-22T12:25:21",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 2918379,
+    "flow.txt": 2,
+    "mix.tr": 16904,
+    "monitor/bw.csv": 47261848,
+    "monitor/cnp.csv": 125373700,
+    "monitor/conn.txt": 72004,
+    "monitor/meta.csv": 227,
+    "monitor/pfc.csv": 13910616,
+    "monitor/ports.csv": 66616,
+    "monitor/qlen.csv": 676411113,
+    "monitor/rate.csv": 3466820,
+    "ncclFlowModel_EndToEnd.csv": 2473,
+    "ncclFlowModel_detailed_288.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 4196976,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 1035664,
+    "send.txt": 0,
+    "stdout.log": 63566,
+    "trace.txt": 2
   }
 }
