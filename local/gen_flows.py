@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""Writes local/flows/: the scenarios that local/bench.py adds to those of simai/experiments/rc1-loop-steps/flows.
+
+    python3 local/gen_flows.py [<SimAI-E2E root>]
+incN-j0        N = 4, 12, 24, 48 to 1, 4 MiB (T-ToR): the first N senders of the 64-to-1 flow file (robustness: flow count)
+<scen>-j3..j5  the scenarios of rc1-loop-steps with new start times, each flow moved by its own 0-1 us (confirmation: starts
+               that no choice was made on)
+mj-share, mj-burst: two jobs on one link, copied from simai/experiments/rc1-mjob of branch pronoia-oscar-swift."""
+import random, sys
+from pathlib import Path
+HERE = Path(__file__).resolve().parent
+E2E = Path(sys.argv[1] if len(sys.argv) > 1 else HERE.parents[1] / "network-sim")
+OUT, STEPS = HERE / "flows", HERE.parent / "simai/experiments/rc1-loop-steps/flows"
+
+
+def moved(name, lines, j):
+    rng, out = random.Random(f"{name}-{j}"), [lines[0]]
+    for l in lines[1:]:
+        f = l.split()
+        if len(f) >= 6:
+            f[5] = f"{float(f[5]) + rng.randrange(1000) * 1e-9:.9f}"
+        out.append(" ".join(f))
+    return out
+
+
+OUT.mkdir(exist_ok=True)
+for name in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc16x16m", "inc32x16m", "join4", "rtt4", "burst", "rev4"):
+    base = (STEPS / f"{name}-j0.txt").read_text().splitlines()
+    for j in (3, 4, 5):
+        (OUT / f"{name}-j{j}.txt").write_text("\n".join(moved(name, base, j)) + "\n")
+n64 = (E2E / "SimAI-exp/workloads/generated/s5/incast-tor-n64-4m/flow.txt").read_text().splitlines()
+for n in (4, 12, 24, 48):
+    (OUT / f"inc{n}x4m-j0.txt").write_text("\n".join([str(n)] + n64[1:n + 1]) + "\n")

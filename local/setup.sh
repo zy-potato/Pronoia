@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Set up the local experiments: clone the platform beside this repository and build two simulators.
+#   git clone -b pronoia-closed-loop https://github.com/zy-potato/Pronoia.git ~/SimAI-Pronoia/Pronoia
+#   ~/SimAI-Pronoia/Pronoia/local/setup.sh
+# Everything stays in the directory that holds this repository (~/SimAI-Pronoia): network-sim/ (SimAI-E2E, SimAI-Sender,
+# ns-3), bin/<name>-<commits>/ (simulators; bin/pronoia and bin/oscar link to the current ones), runs/ (results).
+# ~/SimAI is never touched; nothing is installed or changed in the system. This script deletes nothing of yours.
+# Safe to run again: finished steps are skipped. --rebuild builds both simulators again.
+set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(dirname "$HERE")"; ROOT="$(dirname "$REPO")"
+. "$HERE/versions.env"
+REBUILD=0; [ "${1:-}" = "--rebuild" ] && REBUILD=1
+die() { echo "error: $*" >&2; exit 1; }
+case "$ROOT/" in "$HOME/SimAI/"*) die "this repository is inside ~/SimAI; clone it into ~/SimAI-Pronoia instead" ;; esac
+
+missing=""; for t in git cmake g++ make python3; do command -v $t >/dev/null || missing="$missing $t"; done
+python3 -c "import yaml, numpy" 2>/dev/null || missing="$missing python3-yaml python3-numpy"
+[ -z "$missing" ] || die "missing:$missing. Install them yourself, e.g.  sudo apt install git cmake g++ make python3-yaml python3-numpy"
+free_gb=$(df -BG --output=avail "$ROOT" | tail -1 | tr -dc 0-9)
+[ "$free_gb" -ge 15 ] || die "only $free_gb GB free under $ROOT; 15 GB needed (about 40 GB with every full training run)"
+
+E2E="$ROOT/network-sim"
+if [ ! -d "$E2E/.git" ]; then echo "== cloning SimAI-E2E into $E2E"; git clone -q "$E2E_REPO" "$E2E"; fi
+git -C "$E2E" checkout -q "$E2E_COMMIT"
+SIMAI="$E2E/SimAI"; NS3="$SIMAI/ns-3-alibabacloud"
+[ -e "$SIMAI/.git" ] || git -C "$E2E" submodule update -q --init SimAI
+[ -e "$NS3/.git" ] && [ -e "$SIMAI/SimCCL/.git" ] || git -C "$SIMAI" submodule update -q --init ns-3-alibabacloud SimCCL
+for r in "$E2E" "$SIMAI" "$NS3" "$SIMAI/SimCCL"; do git -C "$r" remote set-url --push origin DISABLED; done   # read only here
+
+# memory cap for the build where systemd --user is available
+cap() {
+  if systemd-run --user --scope -q true 2>/dev/null; then systemd-run --user --scope -q -p MemoryMax=7G -p MemorySwapMax=0 "$@"
+  else "$@"; fi
+}
+
+build() {   # <name> <branch> <SimAI commit> <ns-3 commit>
+  local out="$ROOT/bin/$1-$3-$4" log="$ROOT/build-$1.log"
+  if [ "$REBUILD" = 1 ] || [ ! -f "$out/VERSION" ]; then
+    echo "== building $1: SimAI-Sender $3, ns-3 $4 (branch $2); log $log"
+    git -C "$SIMAI" fetch -q origin "$2"; git -C "$NS3" fetch -q origin "$2"
+    git -C "$NS3" checkout -q "$4"; git -C "$SIMAI" checkout -q "$3"
+    (cd "$SIMAI" && cap ./scripts/build.sh -c ns3) > "$log" 2>&1 || { tail -20 "$log"; die "build of $1 failed"; }
+    local b="$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation/build"
+    [ -x "$b/scratch/ns3.36.1-AstraSimNetwork" ] || { tail -20 "$log"; die "no simulator after the build of $1"; }
+    mkdir -p "$out"
+    cp -L "$b/scratch/ns3.36.1-AstraSimNetwork" "$out/SimAI_simulator"
+    cp "$b"/lib/*.so "$out/"
+    echo "SimAI-Sender $3 ns-3 $4" > "$out/VERSION"
+  else
+    echo "== $1 is up to date ($(cat "$out/VERSION"))"
+  fi
+  ln -sfn "$(basename "$out")" "$ROOT/bin/$1"
+}
+mkdir -p "$ROOT/bin"
+build oscar pronoia-oscar-swift "$OSCAR_SIMAI" "$OSCAR_NS3"
+build pronoia pronoia-closed-loop "$PRONOIA_SIMAI" "$PRONOIA_NS3"
+echo "== done. Next:  python3 $HERE/bench.py selftest"

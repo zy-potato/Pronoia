@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""Local experiments of the closed-loop paper: DCQCN, HPCC, OSCAR and Pronoia. Run local/setup.sh first.
+
+    python3 local/bench.py selftest            is this machine's simulator the same as the cloud's? (about 1 minute)
+    python3 local/bench.py run <group> [...]   run a group; run it again after an interruption and it continues
+    python3 local/bench.py status              what is finished
+    python3 local/bench.py table [<group>]     tables and figure data from what is finished: results/local/ in this repository
+
+Options of run: --jobs N (default: from the cores and the free memory), --seeds 1-5, --only <text in the case name>, --dry-run.
+Groups:
+"""
+import argparse, csv, hashlib, importlib.util, json, math, os, re, statistics as st, subprocess, sys
+from collections import defaultdict
+from pathlib import Path
+import yaml
+
+HERE = Path(__file__).resolve().parent
+REPO, ROOT = HERE.parent, HERE.parents[1]
+E2E, RUNS, OUT = ROOT / "network-sim", ROOT / "runs", REPO / "results/local"
+STEPS, FLOWS, DYN = REPO / "simai/experiments/rc1-loop-steps/flows", HERE / "flows", REPO / "simai/experiments/rc1-dyn-n/flows"
+TOR, RO51 = "topo/s1/T-ToR_128g", "topo/s1/T-RO51_128g"
+IDLE = "workloads/generated/s5/idle_128g/workload.txt"
+CONF = {"pronoia": str(REPO / "simai/configs/pronoia.conf"), "dcqcn": "configs/cc/dcqcn.conf", "hpcc": "configs/cc/hpcc.conf",
+        "oscar": str(HERE / "ref/oscar.conf")}
+ALGOS = ("dcqcn", "hpcc", "oscar", "pronoia")
+# what one run needs (GB, measured in the cloud, rounded up) -> the default number of parallel runs
+MEM = {"small": 0.3, "train": 0.5}
+
+# ---- groups ---------------------------------------------------------------------------------------------------------
+INCAST = [f"inc{n}x{m}m-j{j}" for n in (8, 16, 32) for m in (4, 16) for j in (0, 1, 2)]
+CONV = [f"{s}-j{j}" for s in ("join4", "rtt4", "burst") for j in (0, 1, 2)]
+CORE = [f"inc{n}x4m-j{j}" for n in (8, 16, 32) for j in (0, 1, 2)] + CONV      # what the ablation and the sweeps run
+NEW = [f"{s}-j{j}" for s in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc16x16m", "inc32x16m", "join4", "rtt4", "burst", "rev4")
+       for j in (3, 4, 5)]
+ROBUST = [f"inc{n}x4m-j0" for n in (4, 12, 24, 48)] + ["mj-share", "mj-burst", "dyn-tor-seq", "dyn-tor-ovl"]
+ABLATION = {"start1bdp": {"PRONOIA_START": 1}, "sametarget": {"PRONOIA_P": 0}, "oneloop": {"PRONOIA_LOOPS": 1}}
+SWEEP = {"w025": {"PRONOIA_W": 0.25}, "w100": {"PRONOIA_W": 1}, "n2": {"PRONOIA_N_MIN": 2}, "n6": {"PRONOIA_N_MIN": 6}, "n12": {"PRONOIA_N_MIN": 12},
+         "d010": {"PRONOIA_D_FRAC": 0.1}, "d020": {"PRONOIA_D_FRAC": 0.2}, "d025": {"PRONOIA_D_FRAC": 0.25},
+         "l15": {"PRONOIA_LOOPS": 1.5}, "l30": {"PRONOIA_LOOPS": 3}}
+TUNE = {"w025": {"PRONOIA_W": 0.25}, "d020": {"PRONOIA_D_FRAC": 0.2}, "w025d020n6": {"PRONOIA_W": 0.25, "PRONOIA_D_FRAC": 0.2, "PRONOIA_N_MIN": 6}}
+
+
+def cross(cases, algos, variants=None):
+    """[(case, algorithm, variant, keys)]"""
+    return [(c, a, v, k) for c in cases for a in algos for v, k in ((variants or {"": {}}).items() if a == "pronoia" else {"": {}}.items())]
+
+
+GROUPS = {
+    "incast": ("8, 16, 32 to 1, 4 and 16 MiB, 3 sets of start times", cross(INCAST, ALGOS)),
+    "convergence": ("four flows joining, four flows with two RTTs, a burst into a long flow", cross(CONV, ALGOS)),
+    "robust": ("other flow counts, two jobs on one link, a flow count that changes by wave", cross(ROBUST, ALGOS)),
+    "confirm": ("the recommended version on starts it was not chosen on (use --seeds 6-10)", cross(NEW, ("pronoia",))),
+    "ablation": ("one design point removed at a time, small scenarios", cross(CORE, ("pronoia",), {"": {}, **ABLATION})),
+    "sweep": ("every constant around its default, small scenarios", cross(CORE, ("pronoia",), {"": {}, **SWEEP})),
+    "train": ("DeepSeek-V3 and Llama 3 on T-ToR, Pronoia", cross(["trm", "trd"], ("pronoia",))),
+    "train-oscar-llama": ("Llama 3, OSCAR: the only training result that does not exist yet", cross(["trd"], ("oscar",))),
+    "train-base": ("DCQCN, HPCC (both models), OSCAR (DeepSeek-V3) again: only for FCT in ms, the rest is in ref/train-baselines.csv",
+                   cross(["trm", "trd"], ("dcqcn", "hpcc")) + cross(["trm"], ("oscar",))),
+    "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), TUNE)),
+    "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), ABLATION)),
+}
+__doc__ += "\n".join(f"  {g:18s} {d}, {len(c) * 5} runs" for g, (d, c) in GROUPS.items())
+
+
+def is_train(case):
+    return case in ("trm", "trd")
+
+
+def case_name(case, algo, variant):
+    return f"{case}-{algo}" + (f"_{variant}" if variant else "")
+
+
+def settings(case, algo, variant, keys):
+    c = {"name": case_name(case, algo, variant), "conf_files": [CONF[algo]]}
+    if is_train(case):
+        c.update(topology=TOR, workload=f"workloads/generated/s3-train/{'tr-m' if case == 'trm' else 'tr-d'}_128g/workload.txt", timeout_s=43200,
+                 conf={"MON_START": 0, "MON_END": 1000000, "QLEN_MON_INTERVAL": 1, "BW_MON_INTERVAL": 100, "QP_MON_INTERVAL": 1000, **keys})
+        return c
+    flow = DYN / f"incast-{case}.txt" if case.startswith("dyn") else next(d / f"{case}.txt" for d in (STEPS, FLOWS) if (d / f"{case}.txt").is_file())
+    c.update(topology=RO51 if re.match(r"inc8x|rev", case) else TOR, workload=IDLE, flow_file=str(flow), timeout_s=3600,
+             conf={"MON_START": 0, "MON_END": 100000, "QLEN_MON_INTERVAL": 1, "BW_MON_INTERVAL": 10, "QP_MON_INTERVAL": 1000, **keys})
+    return c
+
+
+# ---- running --------------------------------------------------------------------------------------------------------
+def batch(exp, site):
+    found = sorted(RUNS.glob(f"*/*-{exp}-{site}"))
+    return found[-1] if found else None
+
+
+def state(b, name, seed):
+    m = b and b / name / f"s{seed}" / "manifest.json"
+    if not m or not m.is_file():
+        return None
+    try:
+        return json.loads(m.read_text()).get("status")
+    except ValueError:
+        return "broken"
+
+
+def free_gb():
+    for l in open("/proc/meminfo"):
+        if l.startswith("MemAvailable"):
+            return int(l.split()[1]) / 1e6
+    return 4.0
+
+
+def default_jobs(kind):
+    return max(1, min((os.cpu_count() or 2) - 1, int((free_gb() - 1.5) / MEM[kind])))
+
+
+def seeds_of(text):
+    a, _, b = text.partition("-")
+    return list(range(int(a), int(b or a) + 1))
+
+
+def runner(exp, site, cases, seeds, jobs, dry):
+    """One call of SimAI-E2E's runner for each set of cases that miss the same seeds."""
+    simdir = ROOT / "bin" / site
+    if not (simdir / "VERSION").is_file():
+        sys.exit(f"error: no simulator {simdir}; run local/setup.sh")
+    b = batch(exp, site)
+    missing = defaultdict(list)
+    for c in cases:
+        s = tuple(x for x in seeds if state(b, c["name"], x) != "finished")
+        if s:
+            missing[s].append(c["name"])
+    todo = sum(len(s) * len(n) for s, n in missing.items())
+    print(f"== {exp} on {site}: {len(cases) * len(seeds) - todo} of {len(cases) * len(seeds)} runs finished, {todo} to run, {jobs} at a time", flush=True)
+    if dry or not todo:
+        return
+    if b and (old := next(b.glob("*/s*/manifest.json"), None)) and json.loads(old.read_text())["spec"].get("env", {}).get("PN_BUILD") != (simdir / "VERSION").read_text().strip():
+        sys.exit(f"error: {b} was run with another simulator build; move it away (mv) and run again")
+    spec = dict(id=exp, conf_template="configs/base.conf", repeats=5, env=dict(AS_SEND_LAT=3000, PN_BUILD=(simdir / "VERSION").read_text().strip()),
+                topology=TOR, workload=IDLE, threads=1, timeout_s=3600, cases=cases)
+    path = RUNS / ".specs" / f"{exp}-{site}.yaml"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(yaml.safe_dump(spec, sort_keys=False))
+    env = {**os.environ, "SIMAI_E2E": str(E2E), "LD_LIBRARY_PATH": str(simdir)}
+    cap = []
+    if subprocess.run(["systemd-run", "--user", "--scope", "-q", "true"], capture_output=True).returncode == 0:
+        cap = ["systemd-run", "--user", "--scope", "-q", "-p", f"MemoryMax={max(2, int(free_gb() - 1))}G", "-p", "MemorySwapMax=0"]
+    for s, names in missing.items():
+        for lo, hi in blocks(s):
+            cmd = cap + [sys.executable, str(E2E / "SimAI-exp/tools/run_experiment.py"), exp, "--spec", str(path), "--runs-root", str(RUNS), "--allow-dirty",
+                         "--simulator", str(simdir / "SimAI_simulator"), "--tag", site, "--jobs", str(jobs), "--only", ",".join(names),
+                         "--repeats", f"{lo}-{hi}", "--force"]
+            if b := batch(exp, site):
+                cmd += ["--date", b.name[:4]]
+            r = subprocess.run(cmd, env=env)
+            if r.returncode:
+                print(f"note: the runner ended with code {r.returncode}; run the same command again to continue", flush=True)
+
+
+def blocks(seeds):
+    out = []
+    for s in sorted(seeds):
+        if out and out[-1][1] == s - 1:
+            out[-1][1] = s
+        else:
+            out.append([s, s])
+    return out
+
+
+def plan(group, only=""):
+    """{(experiment id, simulator): [case settings]}; training and small scenarios are separate experiments"""
+    out = defaultdict(list)
+    for case, algo, variant, keys in GROUPS[group][1]:
+        c = settings(case, algo, variant, keys)
+        if only in c["name"]:
+            out[f"rc1-local-{'train' if is_train(case) else 'small'}", "oscar" if algo == "oscar" else "pronoia"].append(c)
+    return out
+
+
+def run(group, a):
+    kind = "train" if group.startswith("train") else "small"
+    jobs = a.jobs or default_jobs(kind)
+    for (exp, site), cases in plan(group, a.only or "").items():
+        runner(exp, site, cases, seeds_of(a.seeds), jobs, a.dry_run)
+    if not a.dry_run:
+        table(group)
+
+
+# ---- metrics --------------------------------------------------------------------------------------------------------
+def module(name, path):
+    s = importlib.util.spec_from_file_location(name, path)
+    m = importlib.util.module_from_spec(s)
+    s.loader.exec_module(m)
+    return m
+
+
+def tools():
+    sys.path[:0] = [str(REPO / "simai/analysis"), str(E2E / "SimAI-runs/analysis")]
+    import conv, s5, t5_train
+    return conv, s5, t5_train
+
+
+def measure(run, case):
+    """measured values of one finished run; cached in <run>/metrics.json"""
+    cache = run / "metrics.json"
+    if cache.is_file():
+        return json.loads(cache.read_text())
+    conv, s5, t5 = tools()
+    if not (run / "summary.json").is_file():
+        (run / "summary.json").write_text(json.dumps(s5.run_metrics(run)))
+    s = json.loads((run / "summary.json").read_text())
+    f = conv.fa.flows(run)
+    fct = sorted(x["fct"] / 1e6 for x in f)
+    m = dict(peak_MB=s["peak_qlen_bytes"] / 1e6, pfc=s["pfc_pauses"])
+    if is_train(case):
+        cct = t5.metrics(run)["cct"]
+        m.update(iteration_ms=s["train_end_ns"] / 1e6, collective_ms=st.fmean(st.fmean(v) for v in cct.values()),
+                 fct_p99_ms=fct[math.ceil(0.99 * len(fct)) - 1], fct_mean_ms=st.fmean(fct))
+        m.update({f"collective_{k.lower()}_ms": st.fmean(v) for k, v in cct.items()})
+    elif re.match(r"join4|rtt4", case):
+        c = conv.shared(run)
+        # mean rate of every sender over the second half of the time all four send
+        r = conv.fa.host_rates(run, [x["src"] for x in f])
+        t0 = (max(x["start"] for x in f) + conv.BIN - 1) // conv.BIN * conv.BIN
+        t1 = (min(x["end"] for x in f) - conv.WIN) // conv.BIN * conv.BIN
+        v = [conv.fa.mean_rate(r[x["src"]], t0 + (t1 - t0) // 2 // conv.BIN * conv.BIN, t1) for x in f]
+        m.update(converge_ms=None if c["conv_us"] is None else c["conv_us"] / 1e3, fastest_gbps=max(v), slowest_gbps=min(v), queue_mean_KB=c["q_kb"])
+    elif case.startswith("burst"):
+        c = conv.burst(run)
+        m.update(burst_done_ms=c["burst_ms"], recover_ms=None if math.isnan(c["rec_us"]) else c["rec_us"] / 1e3)
+    else:
+        m.update(fct_slowest_ms=fct[-1], fct_fastest_ms=fct[0], all_done_ms=(max(x["end"] for x in f) - min(x["start"] for x in f)) / 1e6)
+    cache.write_text(json.dumps(m))
+    return m
+
+
+def rows(group):
+    for (exp, site), cases in plan(group).items():
+        b = batch(exp, site)
+        for c in cases:
+            for r in sorted((b / c["name"]).glob("s*")) if b else []:
+                if re.fullmatch(r"s\d+", r.name) and state(b, c["name"], int(r.name[1:])) == "finished":
+                    case, label = re.fullmatch(r"(.+)-((?:dcqcn|hpcc|oscar|pronoia).*)", c["name"]).groups()
+                    yield case, label, int(r.name[1:]), measure(r, case), r
+
+
+def mean_ci(v):
+    t = {1: 12.71, 2: 4.30, 3: 3.18, 4: 2.78, 9: 2.26, 14: 2.14}
+    h = t.get(len(v) - 1, 2.0) * st.stdev(v) / math.sqrt(len(v)) if len(v) > 1 else 0.0
+    return st.fmean(v), h
+
+
+def table(group):
+    data, series = defaultdict(lambda: defaultdict(list)), []
+    raw = []
+    for case, label, seed, m, r in rows(group):
+        raw += [[case, label, seed, k, v] for k, v in m.items()]
+        scen = re.sub(r"-j\d$", "", case)
+        for k, v in m.items():
+            data[scen, label][k].append(v)
+        if group == "convergence" and seed == 1 and case in ("join4-j0", "rtt4-j0"):
+            series.append((case[:-3], label, r))
+    if group == "train":          # stored cloud results of the baselines (FCT in ms was not stored)
+        with open(HERE / "ref/train-baselines.csv") as f:
+            for x in csv.DictReader(f):
+                if not data.get((x["case"], x["algo"])) or x["metric"] not in data[x["case"], x["algo"]] or x["seed"] != "1":
+                    data[x["case"], x["algo"] + " (cloud)"][x["metric"]].append(float(x["value"]))
+    if not data:
+        print(f"{group}: nothing finished yet")
+        return
+    OUT.mkdir(parents=True, exist_ok=True)
+    with open(OUT / f"{group}-runs.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["case", "algorithm", "seed", "metric", "value"]); w.writerows(raw)
+    with open(OUT / f"{group}.csv", "w", newline="") as f:      # figure data: one row per bar or point
+        w = csv.writer(f); w.writerow(["scenario", "algorithm", "metric", "mean", "ci95", "runs", "runs_without_value"])
+        for (scen, label), ms in sorted(data.items()):
+            for k, v in ms.items():
+                x = [i for i in v if i is not None]
+                if x:
+                    w.writerow([scen, label, k, *(f"{y:.6g}" for y in mean_ci(x)), len(x), len(v) - len(x)])
+                else:
+                    w.writerow([scen, label, k, "", "", 0, len(v)])
+    text = [f"# {group}: {GROUPS[group][0]}", "", "Mean ± 95% interval over the runs, measured values. “–”: not reached in any run (convergence, recovery) or not measured.", ""]
+    for scen in dict.fromkeys(s for s, _ in sorted(data)):
+        cols = list(dict.fromkeys(k for (s, _), ms in data.items() if s == scen for k in ms))
+        text += [f"## {scen}", "", "| algorithm | runs | " + " | ".join(cols) + " |", "|---" * (len(cols) + 2) + "|"]
+        for (s, label), ms in sorted(data.items()):
+            if s != scen:
+                continue
+            cells = []
+            for k in cols:
+                x = [i for i in ms.get(k, []) if i is not None]
+                a, h = mean_ci(x) if x else (None, None)
+                cells.append("–" if a is None else f"{a:.4g} ± {h:.2g}" + (f" ({len(x)} of {len(ms[k])})" if len(x) < len(ms[k]) else ""))
+            text.append(f"| {label} | {max(len(v) for v in ms.values())} | " + " | ".join(cells) + " |")
+        text.append("")
+    (OUT / f"{group}.md").write_text("\n".join(text) + "\n")
+    if series:                    # rate of every sender over time, for the convergence figure
+        conv, _, _ = tools()
+        with open(OUT / "convergence-rates.csv", "w", newline="") as f:
+            w = csv.writer(f); w.writerow(["scenario", "algorithm", "sender", "time_ms", "gbps"])
+            for scen, label, r in series:
+                src = [x["src"] for x in conv.fa.flows(r)]
+                for s, v in conv.fa.host_rates(r, src).items():
+                    w.writerows([scen, label, s, f"{t / 1e6:.3f}", f"{g:.2f}"] for t, g in sorted(v.items()))
+    print("\n".join(text))
+    print(f"written: {OUT}/{group}.md, {group}.csv (figure data), {group}-runs.csv (every run)")
+
+
+def status():
+    for g in GROUPS:
+        n = done = 0
+        for (exp, site), cases in plan(g).items():
+            b = batch(exp, site)
+            n += 5 * len(cases)
+            done += sum(len({p.parent.name for p in (b / c["name"]).glob("s*/manifest.json") if re.fullmatch(r"s\d+", p.parent.name)
+                             and state(b, c["name"], int(p.parent.name[1:])) == "finished"}) for c in cases) if b else 0
+        print(f"{g:18s} {done:4d} finished, {n} planned with 5 seeds")
+
+
+# ---- self-test ------------------------------------------------------------------------------------------------------
+SELF = [("inc8x4m-j0", "pronoia"), ("inc16x4m-j1", "pronoia"), ("inc32x4m-j0", "pronoia"), ("inc32x16m-j2", "pronoia"), ("join4-j0", "pronoia"),
+        ("rtt4-j1", "pronoia"), ("burst-j0", "pronoia"), ("inc16x4m-j0", "dcqcn"), ("inc16x4m-j0", "hpcc"), ("join4-j0", "hpcc"),
+        ("inc16x4m-j0", "oscar"), ("join4-j0", "oscar")]
+
+
+def selftest(a):
+    ref = HERE / "ref/selftest"
+    todo = defaultdict(list)
+    for case, algo in SELF:
+        todo["oscar" if algo == "oscar" else "pronoia"].append(settings(case, algo, "", {}))
+    for site, cases in todo.items():
+        runner("rc1-local-small", site, cases, [1], a.jobs or default_jobs("small"), False)
+    bad = 0
+    for case, algo in SELF:
+        name = case_name(case, algo, "")
+        b = batch("rc1-local-small", "oscar" if algo == "oscar" else "pronoia")
+        if state(b, name, 1) != "finished":
+            print(f"FAIL  {name}: the run did not finish"); bad += 1
+            continue
+        got = sorted((b / name / "s1/raw/fct.txt").read_text().splitlines())
+        want = ref / f"{name}.txt"
+        if a.save:
+            ref.mkdir(parents=True, exist_ok=True); want.write_text("\n".join(got) + "\n")
+            continue
+        exp = want.read_text().splitlines()
+        if got == exp:
+            print(f"same  {name}: {len(got)} flows identical")
+        else:
+            bad += 1
+            d = [abs(int(x.split()[6]) / int(y.split()[6]) - 1) for x, y in zip(got, exp)]
+            print(f"DIFF  {name}: {sum(x != y for x, y in zip(got, exp))} of {len(exp)} flows differ, FCT by up to {100 * max(d):.3f} %")
+    if a.save:
+        print("saved", ref)
+    elif bad:
+        print(f"\n{bad} of {len(SELF)} cases differ from the cloud. Do not start the long runs; send this output back first.")
+        sys.exit(1)
+    else:
+        print("\nAll cases are identical to the cloud results, flow by flow. The long runs can start.")
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    s = p.add_subparsers(dest="cmd", required=True)
+    q = s.add_parser("selftest"); q.add_argument("--jobs", type=int); q.add_argument("--save", action="store_true", help=argparse.SUPPRESS)
+    q = s.add_parser("run"); q.add_argument("group", nargs="+", choices=GROUPS)
+    q.add_argument("--jobs", type=int); q.add_argument("--seeds", default="1-5"); q.add_argument("--only"); q.add_argument("--dry-run", action="store_true")
+    s.add_parser("status")
+    q = s.add_parser("table"); q.add_argument("group", nargs="*")
+    a = p.parse_args()
+    if not (E2E / "SimAI-exp/tools/run_experiment.py").is_file():
+        sys.exit(f"error: {E2E} is not there; run local/setup.sh first")
+    if a.cmd == "selftest":
+        selftest(a)
+    elif a.cmd == "run":
+        for g in a.group:
+            run(g, a)
+    elif a.cmd == "status":
+        status()
+    else:
+        for g in a.group or GROUPS:
+            table(g)
+
+
+if __name__ == "__main__":
+    main()
