@@ -5,6 +5,7 @@
 incN-j0        N = 4, 12, 24, 48 to 1, 4 MiB (T-ToR): the first N senders of the 64-to-1 flow file (robustness: flow count)
 <scen>-j3..j5  the scenarios of rc1-loop-steps with new start times, each flow moved by its own 0-1 us (confirmation: starts
                that no choice was made on)
+<scen>-j6..j14 more start times for the scenarios with one path, where SEED changes nothing
 mj-share, mj-burst: two jobs on one link, copied from simai/experiments/rc1-mjob of branch pronoia-oscar-swift."""
 import random, sys
 from pathlib import Path
@@ -26,7 +27,7 @@ def moved(name, lines, j):
 OUT.mkdir(exist_ok=True)
 for name in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc16x16m", "inc32x16m", "join4", "rtt4", "burst", "rev4"):
     base = (STEPS / f"{name}-j0.txt").read_text().splitlines()
-    for j in (3, 4, 5):
+    for j in range(3, 15 if name in ("inc8x4m", "inc8x16m", "join4", "rtt4") else 6):
         (OUT / f"{name}-j{j}.txt").write_text("\n".join(moved(name, base, j)) + "\n")
 n64 = (E2E / "SimAI-exp/workloads/generated/s5/incast-tor-n64-4m/flow.txt").read_text().splitlines()
 for n in (4, 12, 24, 48):

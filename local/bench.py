@@ -28,9 +28,16 @@ ALGOS = ("dcqcn", "hpcc", "oscar", "pronoia")
 MEM = {"small": 0.3, "train": 0.5}
 
 # ---- groups ---------------------------------------------------------------------------------------------------------
-INCAST = [f"inc{n}x{m}m-j{j}" for n in (8, 16, 32) for m in (4, 16) for j in (0, 1, 2)]
-CONV = [f"{s}-j{j}" for s in ("join4", "rtt4", "burst") for j in (0, 1, 2)]
-CORE = [f"inc{n}x4m-j{j}" for n in (8, 16, 32) for j in (0, 1, 2)] + CONV      # what the ablation and the sweeps run
+# SEED only picks the ECMP paths. These scenarios have one path, so another SEED repeats the same run: they get 15 sets of
+# start times with one SEED each; the others get 3 sets of start times with 5 SEEDs. Both give 15 different runs.
+ONE_PATH = re.compile(r"inc8x|join4|rtt4|mj-share")
+def starts(*scenarios):
+    return [f"{s}-j{j}" for s in scenarios for j in range(15 if ONE_PATH.match(s) else 3)]
+def seeds_for(case, seeds):
+    return list(seeds)[:1] if ONE_PATH.match(case) else list(seeds)
+INCAST = starts(*(f"inc{n}x{m}m" for n in (8, 16, 32) for m in (4, 16)))
+CONV = starts("join4", "rtt4", "burst")
+CORE = starts("inc8x4m", "inc16x4m", "inc32x4m") + CONV      # what the ablation and the sweeps run
 NEW = [f"{s}-j{j}" for s in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc16x16m", "inc32x16m", "join4", "rtt4", "burst", "rev4")
        for j in (3, 4, 5)]
 ROBUST = [f"inc{n}x4m-j0" for n in (4, 12, 24, 48)] + ["mj-share", "mj-burst", "dyn-tor-seq", "dyn-tor-ovl"]
@@ -47,7 +54,7 @@ def cross(cases, algos, variants=None):
 
 
 GROUPS = {
-    "incast": ("8, 16, 32 to 1, 4 and 16 MiB, 3 sets of start times", cross(INCAST, ALGOS)),
+    "incast": ("8, 16, 32 to 1, 4 and 16 MiB", cross(INCAST, ALGOS)),
     "convergence": ("four flows joining, four flows with two RTTs, a burst into a long flow", cross(CONV, ALGOS)),
     "robust": ("other flow counts, two jobs on one link, a flow count that changes by wave", cross(ROBUST, ALGOS)),
     "confirm": ("the recommended version on starts it was not chosen on (use --seeds 6-10)", cross(NEW, ("pronoia",))),
@@ -60,7 +67,7 @@ GROUPS = {
     "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), {"": {}, **TUNE})),
     "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
 }
-__doc__ += "\n".join(f"  {g:18s} {d}, {len(c) * 5} runs" for g, (d, c) in GROUPS.items())
+__doc__ += "\n".join(f"  {g:18s} {d}, {sum(len(seeds_for(x[0], range(5))) for x in c)} runs" for g, (d, c) in GROUPS.items())
 
 
 def is_train(case):
@@ -142,11 +149,11 @@ def runner(exp, site, cases, seeds, jobs, dry):
         sys.exit(f"error: {old}\nmove these away (nothing has to be deleted) and run again")
     missing = defaultdict(list)
     for c in cases:
-        s = tuple(x for x in seeds if state(b, c["name"], x) != "finished")
+        s = tuple(x for x in seeds_for(c["name"], seeds) if state(b, c["name"], x) != "finished")
         if s:
             missing[s].append(c["name"])
-    todo = sum(len(s) * len(n) for s, n in missing.items())
-    print(f"== {exp} on {site}: {len(cases) * len(seeds) - todo} of {len(cases) * len(seeds)} runs finished, {todo} to run, {jobs} at a time", flush=True)
+    todo, n = sum(len(s) * len(n) for s, n in missing.items()), sum(len(seeds_for(c["name"], seeds)) for c in cases)
+    print(f"== {exp} on {site}: {n - todo} of {n} runs finished, {todo} to run, {jobs} at a time", flush=True)
     if dry or not todo:
         return
     spec = dict(id=exp, conf_template="configs/base.conf", repeats=5, env=dict(AS_SEND_LAT=3000, PN_BUILD=(simdir / "VERSION").read_text().strip()),
@@ -251,10 +258,10 @@ def rows(group):
     for (exp, site), cases in plan(group).items():
         b = batch(exp, site)
         for c in cases:
-            for r in sorted((b / c["name"]).glob("s*")) if b else []:
-                if re.fullmatch(r"s\d+", r.name) and state(b, c["name"], int(r.name[1:])) == "finished":
-                    case, label = re.fullmatch(r"(.+)-((?:dcqcn|hpcc|oscar|pronoia).*)", c["name"]).groups()
-                    todo.append((case, label, int(r.name[1:]), r))
+            done = sorted(int(r.name[1:]) for r in (b / c["name"]).glob("s*") if re.fullmatch(r"s\d+", r.name)) if b else []
+            for seed in seeds_for(c["name"], [x for x in done if state(b, c["name"], x) == "finished"]):
+                case, label = re.fullmatch(r"(.+)-((?:dcqcn|hpcc|oscar|pronoia).*)", c["name"]).groups()
+                todo.append((case, label, seed, b / c["name"] / f"s{seed}"))
     with ProcessPoolExecutor(default_jobs("train")) as pool:
         for (case, label, seed, r), m in zip(todo, pool.map(measure, [t[3] for t in todo], [t[0] for t in todo])):
             yield case, label, seed, m, r
@@ -271,7 +278,7 @@ def table(group):
     raw, one = [], defaultdict(dict)          # one[scenario, metric, (case, seed)][algorithm] = value
     for case, label, seed, m, r in rows(group):
         raw += [[case, label, seed, k, v] for k, v in m.items()]
-        scen = re.sub(r"-j\d$", "", case)
+        scen = re.sub(r"-j\d+$", "", case)
         for k, v in m.items():
             data[scen, label][k].append(v)
             one[scen, k, (case, seed)][label] = v
@@ -342,7 +349,7 @@ def status():
         n = done = 0
         for (exp, site), cases in plan(g).items():
             b = batch(exp, site)
-            n += 5 * len(cases)
+            n += sum(len(seeds_for(c["name"], range(5))) for c in cases)
             done += sum(len({p.parent.name for p in (b / c["name"]).glob("s*/manifest.json") if re.fullmatch(r"s\d+", p.parent.name)
                              and state(b, c["name"], int(p.parent.name[1:])) == "finished"}) for c in cases) if b else 0
         print(f"{g:18s} {done:4d} finished, {n} planned with 5 seeds")
