@@ -7,8 +7,8 @@
 | 文件 | 位置 | 作用 |
 |---|---|---|
 | `point-to-point/model/rdma-hw.cc` | `HandleAckPronoia` | 控制律：取发送时刻，攒一批，然后测量、目标、速率三步 |
+| | `PronoiaSendTime` | 按 ACK 序号取包的发送时刻 |
 | | `PronoiaStart` | 新 QP：线速起步，窗口一个 BDP |
-| | `PronoiaWindow` | 更新后的在途上限 |
 | | `PostMessage` | QP 发空后又来消息时重新开始一批 |
 | | `GetNxtPacket`、`RecoverQueue` | 记录、清空在途包的发送时刻 `pn.tx` |
 | | `ReceiveUdp` | 接收端把到达时刻写进 ACK |

@@ -27,7 +27,7 @@ $$q^*=D\Big(1-\frac{\mu}{C}\Big),\qquad D=\tfrac12\,RTT_{max}$$
 
 $$R=\min\Big(C,\ \mu\Big(1+\frac{q^*-y_2}{T}\Big)+aC\Big),\qquad T=(t-x_1)+(t-x_2)$$
 
-起步速率是 $C$，起步窗口是一个 BDP（$CT_0$）。更新后的在途上限是 $\max(R(T_0+D),\ CT_0)$，再加上 ACK 回程排队期间发出的 $R\,y_{rev}$。
+起步速率是 $C$，起步窗口是一个 BDP（$CT_0$）。更新后的在途上限是 $\max(R(T_0+D),\ CT_0)$（OSCAR 算法 2 第 12 行）。
 
 ## 3. 为什么这样能工作
 

@@ -13,8 +13,8 @@ a = 0.001 (U_AI), D = RTT_max / 2 (D_target = 1.5 RTT_base, section 4).
 
 
 class Pronoia:
-    def __init__(self, C, T0, F0, rtt_max, mtu=4096, hdr=52, r_min=1e9, W=0.5, n_min=3, a=0.001, d=0.5):
-        self.C, self.T0, self.F0, self.mtu, self.hdr, self.r_min = C, T0, F0, mtu, hdr, r_min
+    def __init__(self, C, T0, F0, rtt_max, hdr=52, r_min=1e9, W=0.5, n_min=3, a=0.001, d=0.5):
+        self.C, self.T0, self.F0, self.hdr, self.r_min = C, T0, F0, hdr, r_min
         self.W = W * T0                     # a batch spans at least W of sending time
         self.n_min = n_min                  # and holds at least n_min ACKs
         self.a = a                          # additive increase per update, a fraction of C
@@ -25,8 +25,7 @@ class Pronoia:
 
     def on_ack(self, t, x, rx, seq):
         """An ACK at time t for the packet sent at x, received at rx, ending at byte seq. True when the rate changed."""
-        y = max(0.0, rx - x - self.F0)                      # queueing delay of the packet
-        y_rev = max(0.0, t - rx - (self.T0 - self.F0))      # queueing delay of the ACK
+        y = max(0.0, rx - x - self.F0)                      # its queueing delay
         if x < self.t_upd:                                  # sent before the last update: one update per loop
             return False
         if self.n == 0:
@@ -45,12 +44,7 @@ class Pronoia:
         u = 1 + (q - y) / T
         self.R = min(self.C, max(self.r_min, u * mu + self.a * self.C))
 
-        self.win = self.window(self.R, y_rev)
+        self.win = int(max(self.R * (self.T0 + self.D), self.C * self.T0) / 8e9)   # bytes in flight (OSCAR Alg. 2)
         self.sample = dict(y=y, mu=mu, q=q, T=T, u=u)
         self.t_upd, self.n = t, 0
         return True
-
-    def window(self, R, y_rev):
-        """Bytes in flight at rate R: OSCAR's max(R (T0 + D), C T0), plus what waits behind reverse traffic."""
-        w = max(R * (self.T0 + self.D), self.C * self.T0) + R * y_rev
-        return max(self.mtu, int(w / 8e9))
