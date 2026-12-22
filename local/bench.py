@@ -6,7 +6,7 @@
     python3 local/bench.py status              what is finished
     python3 local/bench.py table [<group>]     tables and figure data from what is finished: results/local/ in this repository
 
-Options of run: --jobs N (default: from the cores and the free memory), --seeds 1-5, --only <text in the case name>, --dry-run.
+Options of run: --jobs N (default: from the cores and the free memory), --seeds 1-5, --only <regular expression on the case name>, --dry-run.
 Groups:
 """
 import argparse, csv, hashlib, importlib.util, json, math, os, re, statistics as st, subprocess, sys
@@ -37,7 +37,7 @@ ABLATION = {"start1bdp": {"PRONOIA_START": 1}, "sametarget": {"PRONOIA_P": 0}, "
 SWEEP = {"w025": {"PRONOIA_W": 0.25}, "w100": {"PRONOIA_W": 1}, "n2": {"PRONOIA_N_MIN": 2}, "n6": {"PRONOIA_N_MIN": 6}, "n12": {"PRONOIA_N_MIN": 12},
          "d010": {"PRONOIA_D_FRAC": 0.1}, "d020": {"PRONOIA_D_FRAC": 0.2}, "d025": {"PRONOIA_D_FRAC": 0.25},
          "l15": {"PRONOIA_LOOPS": 1.5}, "l30": {"PRONOIA_LOOPS": 3}}
-TUNE = {"w025": {"PRONOIA_W": 0.25}, "d020": {"PRONOIA_D_FRAC": 0.2}, "w025d020n6": {"PRONOIA_W": 0.25, "PRONOIA_D_FRAC": 0.2, "PRONOIA_N_MIN": 6}}
+TUNE = {"w025": {"PRONOIA_W": 0.25}, "d025": {"PRONOIA_D_FRAC": 0.25}, "w025d025": {"PRONOIA_W": 0.25, "PRONOIA_D_FRAC": 0.25}}
 
 
 def cross(cases, algos, variants=None):
@@ -56,8 +56,8 @@ GROUPS = {
     "train-oscar-llama": ("Llama 3, OSCAR: the only training result that does not exist yet", cross(["trd"], ("oscar",))),
     "train-base": ("DCQCN, HPCC (both models), OSCAR (DeepSeek-V3) again: only for FCT in ms, the rest is in ref/train-baselines.csv",
                    cross(["trm", "trd"], ("dcqcn", "hpcc")) + cross(["trm"], ("oscar",))),
-    "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), TUNE)),
-    "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), ABLATION)),
+    "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), {"": {}, **TUNE})),
+    "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
 }
 __doc__ += "\n".join(f"  {g:18s} {d}, {len(c) * 5} runs" for g, (d, c) in GROUPS.items())
 
@@ -167,7 +167,7 @@ def plan(group, only=""):
     out = defaultdict(list)
     for case, algo, variant, keys in GROUPS[group][1]:
         c = settings(case, algo, variant, keys)
-        if only in c["name"]:
+        if re.search(only, c["name"]):
             out[f"rc1-local-{'train' if is_train(case) else 'small'}", "oscar" if algo == "oscar" else "pronoia"].append(c)
     return out
 
@@ -247,19 +247,21 @@ def mean_ci(v):
 
 def table(group):
     data, series = defaultdict(lambda: defaultdict(list)), []
-    raw = []
+    raw, one = [], defaultdict(dict)          # one[scenario, metric, (case, seed)][algorithm] = value
     for case, label, seed, m, r in rows(group):
         raw += [[case, label, seed, k, v] for k, v in m.items()]
         scen = re.sub(r"-j\d$", "", case)
         for k, v in m.items():
             data[scen, label][k].append(v)
+            one[scen, k, (case, seed)][label] = v
         if group == "convergence" and seed == 1 and case in ("join4-j0", "rtt4-j0"):
             series.append((case[:-3], label, r))
-    if group == "train":          # stored cloud results of the baselines (FCT in ms was not stored)
+    if group.startswith("train"):          # stored cloud results of the baselines (FCT in ms was not stored)
         with open(HERE / "ref/train-baselines.csv") as f:
             for x in csv.DictReader(f):
-                if not data.get((x["case"], x["algo"])) or x["metric"] not in data[x["case"], x["algo"]] or x["seed"] != "1":
+                if any(s == x["case"] for s, _ in data):
                     data[x["case"], x["algo"] + " (cloud)"][x["metric"]].append(float(x["value"]))
+                    one[x["case"], x["metric"], (x["case"], int(x["seed"]))][x["algo"] + " (cloud)"] = float(x["value"])
     if not data:
         print(f"{group}: nothing finished yet")
         return
@@ -289,6 +291,18 @@ def table(group):
                 cells.append("–" if a is None else f"{a:.4g} ± {h:.2g}" + (f" ({len(x)} of {len(ms[k])})" if len(x) < len(ms[k]) else ""))
             text.append(f"| {label} | {max(len(v) for v in ms.values())} | " + " | ".join(cells) + " |")
         text.append("")
+        diff = defaultdict(lambda: defaultdict(list))
+        for (s, k, _), v in one.items():
+            if s == scen and v.get("pronoia") is not None:
+                for label, x in v.items():
+                    if label != "pronoia" and x is not None:
+                        diff[label][k].append(x - v["pronoia"])
+        if diff:
+            text += ["Difference from pronoia in the same case and seed (positive: pronoia is lower), mean ± 95% interval:", "",
+                     "| algorithm | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
+            for label, ms in sorted(diff.items()):
+                text.append(f"| {label} | " + " | ".join("–" if not ms.get(k) else "{:+.4g} ± {:.2g}".format(*mean_ci(ms[k])) for k in cols) + " |")
+            text.append("")
     (OUT / f"{group}.md").write_text("\n".join(text) + "\n")
     if series:                    # rate of every sender over time, for the convergence figure
         conv, _, _ = tools()
