@@ -156,3 +156,5 @@ T5 修改方案 A–D（`reports/2026-12-18-t5-fix-plan.md` 第 7 节，用户 2
 **U16 去掉 Swift，图中基线只放 DCQCN、HPCC、OSCAR（2026-12-22）**　Swift 两档还没跑的训练对比（TR-M × T-ToR 余下的 Swift 6.25µs、TR-D × T-ToR 和 T-RO51 的 Swift）不再跑；已跑完的 Swift 数据保留，不进图。OSCAR 照常跑完。0.5 BDP 基线补跑里 TIMELY 排到最后。训练主图为横跨双栏的 1×4：四个指标各一个子图，每个子图里两种训练负载并排，不画误差线。
 
 **U17 CCT 口径待重算（2026-12-22）**　`t5_train.py` 的 CCT 取自 `ncclFlowModel_EndToEnd.csv`，只有 rank 0 的视角。新口径（全部 rank、全部通信组，逐流数据）出来之前，现有 CCT 一律标为“rank 0 口径，待重算”，不进结论；训练 raw 保留不删，磁盘紧张时只压缩。
+
+**U18 TIMELY 的 TR-D 0.5 BDP 不跑（2026-12-22）**　`1221-rc1-t5-base-e05` 里 `trd-tor-timely-e05` 的 5 次没有实跑（协调会话的安排）：TIMELY 不进第一篇的图；而且已跑完的 TR-M 0.5 BDP 中，TIMELY 和 HPCC 每次的迭代时间、峰值、PFC 都与论文 ECN 逐次相同（两者都不看 ECN 标记，只有 CNP 计数不同），TR-D 的 HPCC 也逐次相同。所以 TR-D 的 TIMELY 0.5 BDP 只是按此推断与论文 ECN 相同，没有实测，结果表里不填。以后需要再补跑。
