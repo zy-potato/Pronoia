@@ -5,8 +5,8 @@
   "repeat": 1,
   "seed": 1,
   "tag": "trm-tor",
-  "status": "prepared",
-  "started": "2026-12-21T19:52:00",
+  "status": "running",
+  "started": "2026-12-22T03:55:40",
   "host": "vm",
   "command": [
     "/home/claude/work3/network-sim/SimAI/bin/SimAI_simulator",
