@@ -32,7 +32,7 @@
 
 ## 3. 正在跑、排队、压后（2026-12-22 02:00Z）
 
-- **正在跑**（2026-12-22 05:50Z）：0.5 BDP 基线训练 `1221-rc1-t5-base-e05`（30 次中 16 次完成；TR-D 的 DCQCN、HPCC 在跑，TIMELY 排最后）；审核分支 OSCAR 对比 `rc1-oscar-swift`：TR-M × T-ToR 完成，TR-D × T-ToR（`1222-rc1-oscar-swift-trd-tor`，10 次）在跑，其后 TR-M × T-RO51（SEED 1，2 次）。Swift 不再跑（U16），已跑完的 Swift 数据保留不进图；推理对比暂不跑（U14）。
+- **正在跑**（2026-12-22 11:50Z）：0.5 BDP 基线 `1221-rc1-t5-base-e05` 的 DCQCN、HPCC 20 次已完成（只有 DCQCN 受门限影响；HPCC、TIMELY 与论文 ECN 逐次相同），TIMELY 的 TR-D 5 次不跑（U18）；审核分支 OSCAR：TR-M × T-ToR、TR-D × T-ToR（`1222-rc1-oscar-swift-trd-tor`，两种门限逐次相同）完成，TR-M × T-RO51 SEED 1 在跑，其后 256 卡 OSCAR（`scale` 组）；主分支 `rc1-scale` 256 卡 SEED 1（`1222-rc1-scale-s1`：TR-M、TR-D × DCQCN、HPCC）在跑，其后 512 卡 HPCC 计时。Swift 不再跑（U16），推理对比暂不跑（U14）。
 - **排队**：`rc1-scale` 512 卡计时一次，用 HPCC（基线不受精简影响），在 0.5 BDP 基线之后。
 - **压后（U12）**：只闭环补齐 `rc1-t5-ablate2`（22 次）、敏感性训练 `rc1-sens` 的 train（9 次），等精简后的公式定稿。`rc1-t5-ablate2` 里含推理用例，开跑前先和用户确认是否保留。
 - **还没做**：最终中英文两套图（U11；指标用实际测量值，不用比值，U15），训练数据齐了以后扩展 `simai/analysis/e2_figs.py` 出图；1024 卡（还没有拓扑和负载）。
