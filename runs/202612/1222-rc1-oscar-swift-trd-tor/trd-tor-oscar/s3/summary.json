@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1222-rc1-oscar-swift-trd-tor/trd-tor-oscar/s3",
+ "exp_id": "rc1-oscar-swift",
+ "case": "trd-tor-oscar",
+ "seed": 3,
+ "status": "finished",
+ "end_ns": 181128908,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 833748,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 3.6965304182509504,
+  "max_over_mean_mean": 2.1968143725529736
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 5659.892,
+   "exposed_us": 5659.892
+  },
+  "ig": {
+   "total_us": 5658.748,
+   "exposed_us": 5658.748
+  },
+  "wg": {
+   "total_us": 705500.6089999999,
+   "exposed_us": 63437.803
+  }
+ },
+ "train_end_ns": 181128808
+}
