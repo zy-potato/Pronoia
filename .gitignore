@@ -23,3 +23,5 @@ runs/.dyn.pid
 runs/.sens.pid
 runs/.scale.pid
 runs/.kd.log
+runs/.backup.log
+runs/.mem.log
