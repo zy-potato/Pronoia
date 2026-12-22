@@ -46,15 +46,11 @@ def seeds_for(case, seeds):
     return list(seeds)[:1] if ONE_PATH.match(case) else list(seeds)
 INCAST = starts(*(f"inc{n}{m}m" for n in ("8tor", "16x", "32x") for m in (4, 16)))
 CONV = starts("join4", "rtt4", "burst")
-CORE = starts("inc8tor4m", "inc16x4m", "inc32x4m") + CONV      # what the ablation and the sweeps run
+CORE = starts("inc8tor4m", "inc16x4m", "inc32x4m") + CONV      # what the ablation runs
 NEW = [f"{s}-j{j}" for s in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc16x16m", "inc32x16m", "join4", "rtt4", "burst", "rev4")
        for j in (3, 4, 5)]
-ROBUST = [f"inc{n}x4m-j0" for n in (4, 12, 24, 48)] + ["mj-share", "mj-burst", "dyn-tor-seq", "dyn-tor-ovl"]
-ABLATION = {"start1bdp": {"PRONOIA_START": 1}, "sametarget": {"PRONOIA_P": 0}, "oneloop": {"PRONOIA_LOOPS": 1}}
-SWEEP = {"w0125": {"PRONOIA_W": 0.125}, "w050": {"PRONOIA_W": 0.5}, "w100": {"PRONOIA_W": 1}, "n6": {"PRONOIA_N_MIN": 6}, "n12": {"PRONOIA_N_MIN": 12},
-         "d010": {"PRONOIA_D_FRAC": 0.1}, "d020": {"PRONOIA_D_FRAC": 0.2}, "d025": {"PRONOIA_D_FRAC": 0.25},
-         "l15": {"PRONOIA_LOOPS": 1.5}, "l30": {"PRONOIA_LOOPS": 3}}
-TUNE = {"w0125": {"PRONOIA_W": 0.125}, "d010": {"PRONOIA_D_FRAC": 0.1}, "n6": {"PRONOIA_N_MIN": 6}}
+ROBUST = [f"inc{n}x4m-j0" for n in (4, 12, 24, 48, 64, 112)] + ["mj-share", "mj-burst", "dyn-tor-seq", "dyn-tor-ovl"]
+ABLATION = {"start1bdp": {"PRONOIA_START": 1}, "onceperloop": {"PRONOIA_ONCE": 1}, "sametarget": {"PRONOIA_P": 0}, "twoloops": {"PRONOIA_LOOPS": 2}}
 
 
 def cross(cases, algos, variants=None):
@@ -70,12 +66,10 @@ GROUPS = {
     "tune": ("while the algorithm changes (--debug): the small scenarios of the ablation and one flow against 4 reverse flows",
              cross(CORE + starts("rev4"), ALGOS[2:])),
     "ablation": ("one design point removed at a time, small scenarios", cross(CORE, ("pronoia",), {"": {}, **ABLATION})),
-    "sweep": ("every constant around its default, small scenarios", cross(CORE, ("pronoia",), {"": {}, **SWEEP})),
     "train": ("DeepSeek-V3 and Llama 3 on T-ToR, Pronoia", cross(["trm", "trd"], ("pronoia",))),
     "train-oscar-llama": ("Llama 3, OSCAR", cross(["trd"], ("oscar",))),
     "train-base": ("DCQCN and HPCC, both models, again: only for the time of all collectives, the rest is in ref/train-baselines.csv",
                    cross(["trm", "trd"], ("dcqcn", "hpcc"))),
-    "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), {"": {}, **TUNE})),
     "scale": ("DeepSeek-V3 on 256 GPUs, 4 threads a run (use --seeds 1-3)", cross(["trm256"], ALGOS)),
     "scale512": ("DeepSeek-V3 on 512 GPUs, 4 threads a run (use --seeds 1)", cross(["trm512"], ALGOS)),
     "scale-check": ("HPCC on 128 GPUs with 4 threads, to compare with 1 thread (use --seeds 1)", cross(["trm4t"], ("hpcc",))),

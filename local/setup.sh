@@ -53,7 +53,8 @@ build() {   # <name> <branch> <SimAI commit> <ns-3 commit> [<patch for the ns-3 
   [ -z "${5:-}" ] || { id="$id + $(basename "$5" .patch) $(sha256sum "$5" | cut -c1-8)"; out="$out-$(sha256sum "$5" | cut -c1-8)"; }
   if [ "$REBUILD" = 1 ] || [ ! -f "$out/VERSION" ]; then
     echo "== building $1: SimAI-Sender $3, ns-3 $4 (branch $2); log $log"
-    git -C "$SIMAI" fetch -q origin "$2"; git -C "$NS3" fetch -q origin "$2"
+    git -C "$SIMAI" cat-file -e "$3^{commit}" 2>/dev/null || git -C "$SIMAI" fetch -q origin "$2"
+    git -C "$NS3" cat-file -e "$4^{commit}" 2>/dev/null || git -C "$NS3" fetch -q origin "$2"
     git -C "$NS3" checkout -q "$4"; git -C "$SIMAI" checkout -q "$3"
     local tree="$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation" b
     b="$tree/build"

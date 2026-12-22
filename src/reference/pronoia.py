@@ -7,18 +7,17 @@ The sender knows, for every acknowledged packet, when it was sent (x, its own re
 (rx, carried by the ACK; synchronized clocks, e.g. PTP), and for the path F0, the forward base one-way delay, and T0, the
 base RTT. RTT_max is the network's largest base RTT. No switch support, no ECN, no prior knowledge of the traffic.
 
-Units: ns, bit/s, bytes. Constants: a batch is N packets (sensitivity); D = RTT_max / 7 (DCTCP, SIGCOMM'10, eq. 13); the gap
-is closed in 2 loops (stability, docs/design-overview.md section 5). The square root in the target follows Swift (SIGCOMM'20, 3.5).
+Units: ns, bit/s, bytes. Constants: a batch is N packets (sensitivity); D = RTT_max / 7 (DCTCP, SIGCOMM'10, eq. 13). The square root in the target follows Swift (SIGCOMM'20, 3.5).
 """
 import math
 
 
 class Pronoia:
-    def __init__(self, C, T0, F0, rtt_max, hdr=52, mtu=4096, r_min=1e9, N=8, d=1 / 7, loops=2):
+    def __init__(self, C, T0, F0, rtt_max, hdr=52, mtu=4096, r_min=1e9, N=8, d=1 / 7, loops=0):
         self.C, self.T0, self.F0, self.hdr, self.r_min = C, T0, F0, hdr, r_min
         self.N = N                          # packets in a batch
         self.D = d * rtt_max                # target queueing delay of a flow alone
-        self.loops = loops                  # the gap is closed within this many loops
+        self.loops = loops                  # ablation: close the gap within this many loops; 0: T = t - x1, the algorithm
         self.R = C                          # start at line rate, with the first batch only
         self.win = N * mtu
         self.t_new = self.n = 0             # packets sent before t_new are not sampled; ACKs in the batch
@@ -33,7 +32,7 @@ class Pronoia:
         if x < self.t_new:                                  # sent before the pause
             return False
         if self.n == 0:
-            self.rx1, self.s1 = rx, seq
+            self.x1, self.rx1, self.s1 = x, rx, seq
         self.n += 1
         if self.n < self.N:
             return False
@@ -43,8 +42,8 @@ class Pronoia:
         mu = min(self.C, 8e9 * B / (rx - self.rx1))
         # 2. target: the queueing delay this flow aims at, lower for a flow with a larger share
         q = self.D * math.sqrt(self.C / mu)
-        # 3. rate: close the gap q - y within two loops
-        T = self.loops * (t - x)
+        # 3. rate: close the gap q - y within T, the time since the batch began to be sent: its length plus one loop
+        T = self.loops * (t - x) if self.loops else t - self.x1
         u = 1 + (q - y) / T
         self.R = min(self.C, max(self.r_min, u * mu))
 
