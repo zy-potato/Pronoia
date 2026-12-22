@@ -5,7 +5,7 @@
   "repeat": 2,
   "seed": 2,
   "tag": "trm-tor",
-  "status": "running",
+  "status": "finished",
   "started": "2026-12-22T03:55:40",
   "host": "vm",
   "command": [
@@ -1880,5 +1880,29 @@
       "QP_MON_INTERVAL": 1000,
       "SWIFT_BASE_TARGET_NS": 6250
     }
+  },
+  "returncode": 0,
+  "wall_s": 932.2,
+  "ended": "2026-12-22T04:34:10",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 924613,
+    "flow.txt": 2,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 14209610,
+    "monitor/cnp.csv": 688,
+    "monitor/conn.txt": 35012,
+    "monitor/meta.csv": 227,
+    "monitor/pfc.csv": 651,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 325663383,
+    "monitor/rate.csv": 403778,
+    "ncclFlowModel_EndToEnd.csv": 2463,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 1300504,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 599651,
+    "send.txt": 0,
+    "stdout.log": 39768,
+    "trace.txt": 2
   }
 }
