@@ -32,7 +32,7 @@
 
 ## 3. 正在跑、排队、压后（2026-12-22 02:00Z）
 
-- **正在跑**（2026-12-22 16:10Z）：没有。已完成：0.5 BDP 基线 DCQCN、HPCC 20 次（TIMELY 的 TR-D 5 次不跑，U18）；OSCAR 128 卡全部；256 卡 SEED 1 六次基线（`1222-rc1-scale-s1`、审核分支 `1222-rc1-oscar-swift-scale-s1`）；512 卡 HPCC 计时（`1222-rc1-scale-t512`）。结果与 1024 卡估算见 `simai/experiments/rc1-scale/README.md`。**等决定**：256 卡其余 SEED（24 次，约 12 小时）、512 卡其余运行；Pronoia 与只闭环的运行等闭环算法定稿。Swift 不再跑（U16），推理对比暂不跑（U14）。重算 CCT 用的 raw（fct.txt、ncclFlowModel_detailed_flows.csv、flow.txt）另有备份在项目共享文件夹（不在仓库里）。
+- **正在跑**（2026-12-22 22:00Z）：没有。已完成：0.5 BDP 基线 DCQCN、HPCC 20 次（TIMELY 的 TR-D 5 次不跑，U18）；OSCAR 128 卡全部；256 卡 TR-M × 三个基线 SEED 1–3、TR-D × 三个基线 SEED 1（`1222-rc1-scale-s1`、审核分支 `1222-rc1-oscar-swift-scale-s1`）；512 卡 TR-M × 三个基线 SEED 1（`1222-rc1-scale-t512`、审核分支同上）。结果与 1024 卡估算见 `simai/experiments/rc1-scale/README.md`。**等决定**：256 卡 TR-D 其余 SEED、TR-M SEED 4–5、1024 卡；Pronoia 与只闭环的运行等闭环算法定稿。Swift 不再跑（U16），推理对比暂不跑（U14）。重算 CCT 用的 raw 另有备份在项目共享文件夹（不在仓库里）。
 - **排队**：`rc1-scale` 512 卡计时一次，用 HPCC（基线不受精简影响），在 0.5 BDP 基线之后。
 - **压后（U12）**：只闭环补齐 `rc1-t5-ablate2`（22 次）、敏感性训练 `rc1-sens` 的 train（9 次），等精简后的公式定稿。`rc1-t5-ablate2` 里含推理用例，开跑前先和用户确认是否保留。
 - **还没做**：最终中英文两套图（U11；指标用实际测量值，不用比值，U15），训练数据齐了以后扩展 `simai/analysis/e2_figs.py` 出图；1024 卡（还没有拓扑和负载）。
