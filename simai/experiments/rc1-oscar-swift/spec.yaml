@@ -1347,6 +1347,19 @@ cases:
     QLEN_MON_INTERVAL: 1
     BW_MON_INTERVAL: 100
     QP_MON_INTERVAL: 1000
+- name: trm-tor512-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_512g
+  workload: workloads/generated/s3-train/tr-m_512g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
 - name: mb2rr-ro51-oscar
   conf_files:
   - configs/cc/oscar.conf

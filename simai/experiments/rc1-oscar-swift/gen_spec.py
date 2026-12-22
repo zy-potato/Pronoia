@@ -9,7 +9,7 @@ configs/cc/ecn-halfbdp.conf after them, as rc1-t5-base. Inputs and monitors as r
   trd-tor  TR-D x T-ToR, both ECN, SEED 1-5                              (approved 2026-12-21)
   trm-ro51 TR-M x T-RO51, both ECN, SEED 1 (no ECMP)                     (approved 2026-12-21)
   infer    IN-128 mb2-rr x T-RO51, both ECN, SEED 1-5                    (approved 2026-12-21)
-  scale    OSCAR only, TR-M and TR-D x T-ToR at 256 GPUs, HPCC-paper ECN, SEED 1 first (user 2026-12-22: 128/256/512/1024
+  scale    OSCAR only, TR-M and TR-D x T-ToR at 256 GPUs and TR-M at 512 (added 2026-12-22), HPCC-paper ECN, SEED 1 first (user 2026-12-22: 128/256/512/1024
            as an extension, 256 maybe as the main size; Swift dropped)
 
     python3 simai/experiments/rc1-oscar-swift/gen_spec.py [--names GROUP] [--check]
@@ -50,9 +50,9 @@ def cases():
                 out.append({"name": f"{load}-{topo}-{cc}{ecn}", "conf_files": files(cc, ecn), "topology": f"topo/s1/{topo_dir}",
                             "workload": f"workloads/generated/s3-train/{wl}/workload.txt", "threads": 4, "timeout_s": 14400,
                             "conf": {**bs.MON_TRAIN, **CCS[cc][1]}})
-    for load in ("trm", "trd"):
-        out.append({"name": f"{load}-tor256-oscar", "conf_files": files("oscar", ""), "topology": "topo/s1/T-ToR_256g",
-                    "workload": f"workloads/generated/s3-train/tr-{load[2]}_256g/workload.txt", "threads": 4,
+    for load, n in (("trm", 256), ("trd", 256), ("trm", 512)):
+        out.append({"name": f"{load}-tor{n}-oscar", "conf_files": files("oscar", ""), "topology": f"topo/s1/T-ToR_{n}g",
+                    "workload": f"workloads/generated/s3-train/tr-{load[2]}_{n}g/workload.txt", "threads": 4,
                     "timeout_s": 172800, "conf": dict(bs.MON_TRAIN)})
     for cc in CCS:
         for ecn in fx.ECNS:
@@ -65,7 +65,7 @@ def cases():
 GROUPS = {"incast": lambda n: n.startswith("inc"), "trm-tor": lambda n: n.startswith("trm-tor-"),
           "trd-tor": lambda n: n.startswith("trd-tor-"), "trm-ro51": lambda n: n.startswith("trm-ro51-"),
           "infer": lambda n: n.startswith("mb2rr-"),
-          "scale": lambda n: "-tor256-" in n}
+          "scale": lambda n: "-tor256-" in n or "-tor512-" in n}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
