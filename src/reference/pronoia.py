@@ -7,20 +7,22 @@ The sender knows, for every acknowledged packet, when it was sent (x, its own re
 (rx, carried by the ACK; synchronized clocks, e.g. PTP), and for the path F0, the forward base one-way delay, and T0, the
 base RTT. RTT_max is the network's largest base RTT. No switch support, no ECN, no prior knowledge of the traffic.
 
-Units: ns, bit/s, bytes. The four constants are OSCAR's (NSDI'26): W = T0 / 2 (Table 4), 3 ACKs (Alg. 1),
-a = 0.001 (U_AI), D = RTT_max / 2 (D_target = 1.5 RTT_base, section 4).
+Units: ns, bit/s, bytes. Constants: a batch spans W = T0 / 2 and 3 ACKs (OSCAR, NSDI'26, Table 4 and Alg. 1);
+D = RTT_max / 7 (DCTCP, SIGCOMM'10, eq. 13); the gap is closed in 2 loops (stability, docs/design-overview.md section 5);
+at most 2 BDP in flight (BBR's cwnd_gain). The square root in the target follows Swift (SIGCOMM'20, section 3.5).
 """
+import math
 
 
 class Pronoia:
-    def __init__(self, C, T0, F0, rtt_max, hdr=52, r_min=1e9, W=0.5, n_min=3, a=0.001, d=0.5):
+    def __init__(self, C, T0, F0, rtt_max, hdr=52, mtu=4096, r_min=1e9, W=0.5, n_min=3, d=1 / 7, loops=2):
         self.C, self.T0, self.F0, self.hdr, self.r_min = C, T0, F0, hdr, r_min
         self.W = W * T0                     # a batch spans at least W of sending time
         self.n_min = n_min                  # and holds at least n_min ACKs
-        self.a = a                          # additive increase per update, a fraction of C
-        self.D = d * rtt_max                # target queueing delay
-        self.R = C                          # start at line rate, with one BDP in flight
-        self.win = int(C * T0 / 8e9)
+        self.D = d * rtt_max                # target queueing delay of a flow alone
+        self.loops = loops                  # the gap is closed within this many loops
+        self.R = C                          # start at line rate with the first batch only (+ 1 packet: it must span W)
+        self.win = int(self.W * C / 8e9 + mtu)
         self.t_upd = self.n = 0             # time of the last update; ACKs in the batch
 
     def on_resume(self, t):
@@ -42,13 +44,13 @@ class Pronoia:
         B = seq - self.s1 + (self.n - 1) * self.hdr
         mu = min(self.C, 8e9 * B / (rx - self.rx1))
         # 2. target: the queueing delay this flow aims at, lower for a flow with a larger share
-        q = self.D * (1 - mu / self.C)
-        # 3. rate: close the gap q - y within one loop T, from the first sample until a new rate shows
-        T = (t - self.x1) + (t - x)
+        q = self.D * math.sqrt(self.C / mu)
+        # 3. rate: close the gap q - y within two loops, one to see a new rate and one to act on it
+        T = self.loops * (t - x)
         u = 1 + (q - y) / T
-        self.R = min(self.C, max(self.r_min, u * mu + self.a * self.C))
+        self.R = min(self.C, max(self.r_min, u * mu))
 
-        self.win = int(max(self.R * (self.T0 + self.D), self.C * self.T0) / 8e9)   # bytes in flight (OSCAR Alg. 2)
+        self.win = int(2 * self.C * self.T0 / 8e9)          # the rate is in control now; two BDP for late ACKs
         self.sample = dict(y=y, mu=mu, q=q, T=T, u=u)
         self.t_upd, self.n = t, 0
         return True

@@ -38,7 +38,7 @@ deploy/undeploy.sh --build                # 还原
 | `simai/configs/` | `pronoia.conf`（ECN 同基线）、`pronoia-ecn-halfbdp.conf`（$K_{min}=0.5$ BDP） |
 | `simai/experiments/` | 实验规格（每个目录有 README：场景对应、复现命令）：`rc1-pronoia-{incast,train,infer}` 初步验证，`-fair*`、`-conv*`、`-diag` 公平收敛，`-step3`、`-base05`、`-rev` T3/T4，`-t5` T5；新实验命名 `rc1-<T>-<目的>` |
 | `simai/analysis/` | 指标（`rc1_pronoia.py`、`step3.py` 实际时间 + 含包头理想时间）、逐项对照基线（`verdict.py`）、插桩分析（`trace.py`、`kv_trace.py`、`revdelay.py`） |
-| `simai/tests/` | `ref_vs_trace.py`：SimAI 插桩与参考实现逐批对照；`coll_prior_check.py`：集合通信 $B$ 的独立核对 |
+| `simai/tests/` | `ref_vs_trace.py`：SimAI 插桩与参考实现逐批对照 |
 | `deploy/` | `deploy.sh`、`check.sh`、`run.sh`、`undeploy.sh`；`expected.txt` 已验证运行的指纹 |
 | `archive/` | 停用的微模型与结果（2026-12-17 起结论一律来自 SimAI）、第一次建环境的任务提示词 |
 | `results/simai/` | SimAI 结果表 |

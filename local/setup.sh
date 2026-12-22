@@ -5,7 +5,7 @@
 # Everything stays in the directory that holds this repository (~/SimAI-Pronoia): network-sim/ (SimAI-E2E, SimAI-Sender,
 # ns-3), bin/<name>-<commits>/ (simulators; bin/pronoia and bin/oscar link to the current ones), runs/ (results).
 # ~/SimAI is never touched; nothing is installed or changed in the system. This script deletes nothing of yours.
-# Safe to run again: finished steps are skipped. --rebuild builds both simulators again.
+# Safe to run again: finished steps are skipped. The first build takes 10-25 minutes, the second a few. --rebuild builds again.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(dirname "$HERE")"; ROOT="$(dirname "$REPO")"
 . "$HERE/versions.env"
@@ -33,14 +33,35 @@ cap() {
   else "$@"; fi
 }
 
+# copy every source file that differs into the build tree, to the places SimAI's own build script copies it to
+copy_changed() {   # <from directory> <to directory>
+  (cd "$1" && find . -type f) | while read -r f; do
+    cmp -s "$1/$f" "$2/$f" || { mkdir -p "$2/$(dirname "$f")"; cp "$1/$f" "$2/$f"; }
+  done
+}
+sync_tree() {
+  local a="$SIMAI/astra-sim-alibabacloud/astra-sim" f
+  copy_changed "$NS3/simulation/src" "$1/src"
+  copy_changed "$a" "$1/src/applications/astra-sim"
+  for f in "$a"/network_frontend/ns3/*.h "$a/network_frontend/ns3/AstraSimNetwork.cc"; do
+    cmp -s "$f" "$1/scratch/$(basename "$f")" || cp "$f" "$1/scratch/"
+  done
+}
+
 build() {   # <name> <branch> <SimAI commit> <ns-3 commit>
   local out="$ROOT/bin/$1-$3-$4" log="$ROOT/build-$1.log"
   if [ "$REBUILD" = 1 ] || [ ! -f "$out/VERSION" ]; then
     echo "== building $1: SimAI-Sender $3, ns-3 $4 (branch $2); log $log"
     git -C "$SIMAI" fetch -q origin "$2"; git -C "$NS3" fetch -q origin "$2"
     git -C "$NS3" checkout -q "$4"; git -C "$SIMAI" checkout -q "$3"
-    (cd "$SIMAI" && cap ./scripts/build.sh -c ns3) > "$log" 2>&1 || { tail -20 "$log"; die "build of $1 failed"; }
-    local b="$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation/build"
+    local tree="$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation" b
+    b="$tree/build"
+    if [ -f "$ROOT/.built_once" ] && [ -d "$tree/cmake-cache" ]; then   # the tree is built: refresh changed files only
+      sync_tree "$tree"; (cd "$tree" && cap ./ns3 build) > "$log" 2>&1 || { tail -20 "$log"; die "build of $1 failed"; }
+    else
+      (cd "$SIMAI" && cap ./scripts/build.sh -c ns3) > "$log" 2>&1 || { tail -20 "$log"; die "build of $1 failed"; }
+      touch "$ROOT/.built_once"
+    fi
     [ -x "$b/scratch/ns3.36.1-AstraSimNetwork" ] || { tail -20 "$log"; die "no simulator after the build of $1"; }
     mkdir -p "$out"
     cp -L "$b/scratch/ns3.36.1-AstraSimNetwork" "$out/SimAI_simulator"

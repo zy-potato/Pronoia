@@ -8,7 +8,7 @@
 |---|---|---|
 | `point-to-point/model/rdma-hw.cc` | `HandleAckPronoia` | 控制律：取发送时刻，攒一批，然后测量、目标、速率三步 |
 | | `PronoiaSendTime` | 按 ACK 序号取包的发送时刻 |
-| | `PronoiaStart` | 新 QP：线速起步，窗口一个 BDP |
+| | `PronoiaStart` | 新 QP：线速起步，只发第一批（$T_0/2$） |
 | | `PronoiaResume`（`PostMessage` 调用） | QP 发空后又来消息时重新开始一批 |
 | | `GetNxtPacket`、`RecoverQueue` | 记录、清空在途包的发送时刻 `pn.tx` |
 | | `ReceiveUdp` | 接收端把到达时刻写进 ACK |
@@ -25,7 +25,8 @@
 | 配置键 | 默认 | 作用 |
 |---|---|---|
 | `CC_MODE 12` | | 选 Pronoia |
-| `PRONOIA_W`、`PRONOIA_N_MIN`、`PRONOIA_A`、`PRONOIA_D_FRAC` | 0.5、3、0.001、0.5 | 四个常数，敏感性实验用 |
+| `PRONOIA_W`、`PRONOIA_N_MIN`、`PRONOIA_D_FRAC`、`PRONOIA_LOOPS` | 0.5、3、1/7、2 | 四个常数，敏感性实验用 |
+| `PRONOIA_START`、`PRONOIA_P` | 0、0.5 | 只供消融：起步窗口（BDP 的倍数，0 为一批）、目标的指数（0 为各流目标相同） |
 | `PRONOIA_TRACE` | 0 | 1：每次更新一行 `pronoia_trace.txt`；2：另写每次起步、恢复发送和每个 ACK `pronoia_acks.txt` |
 
 ## 核对

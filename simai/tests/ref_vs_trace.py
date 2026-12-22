@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/reference"))
 from pronoia import Pronoia  # noqa: E402
 
-KEYS = {"PRONOIA_W": "W", "PRONOIA_N_MIN": "n_min", "PRONOIA_A": "a", "PRONOIA_D_FRAC": "d"}
+KEYS = {"PRONOIA_W": "W", "PRONOIA_N_MIN": "n_min", "PRONOIA_D_FRAC": "d", "PRONOIA_LOOPS": "loops"}
 
 
 def check(run):
