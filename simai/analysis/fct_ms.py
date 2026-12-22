@@ -16,7 +16,7 @@ ALGS = {"trm-tor": [("DCQCN", R / "1220-rc1-t5-base-paper/trm-tor-dcqcn"), ("HPC
                     ("OSCAR", O / "1221-rc1-oscar-swift-trm-tor/trm-tor-oscar"),
                     ("只闭环", R / "1220-rc1-t5-ablate/trm-tor-pronoia_cp2_pr0"), ("完整 Pronoia", R / "1220-rc1-t5-fix-s1-5/trm-tor-pronoia_cp2")],
         "trd-tor": [("DCQCN", R / "1220-rc1-t5-base-paper/trd-tor-dcqcn"), ("HPCC", R / "1220-rc1-t5-base-paper/trd-tor-hpcc"),
-                    ("OSCAR", None), ("只闭环", None), ("完整 Pronoia", R / "1220-rc1-t5-fix-s1-5/trd-tor-pronoia_cp2")]}
+                    ("OSCAR", O / "1222-rc1-oscar-swift-trd-tor/trd-tor-oscar"), ("只闭环", None), ("完整 Pronoia", R / "1220-rc1-t5-fix-s1-5/trd-tor-pronoia_cp2")]}
 NAME = {"trm-tor": "TR-M（DeepSeek-V3）× T-ToR", "trd-tor": "TR-D（Llama 3 70B）× T-ToR"}
 
 
