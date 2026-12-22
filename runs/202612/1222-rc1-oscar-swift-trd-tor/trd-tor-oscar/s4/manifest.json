@@ -5,7 +5,7 @@
   "repeat": 4,
   "seed": 4,
   "tag": "trd-tor",
-  "status": "prepared",
+  "status": "running",
   "started": "2026-12-22T05:42:55",
   "host": "vm",
   "command": [
