@@ -31,7 +31,7 @@ NB, LO, HI = 2000, 0.0, 4.0   # log10 range
 
 def hist(runs_fct):
     h = {i: {"counts": [0] * NB, "under": 0, "over": 0} for i in range(len(F.SIZE_BINS))}
-    for line in open(runs_fct):
+    for line in op(runs_fct):
         x = line.split()
         size, dur, alone = int(x[4]) / 2 ** 20, int(x[6]), int(x[7])
         if alone <= 0:
@@ -56,6 +56,10 @@ def op(p):
         if q.is_file():
             return gzip.open(q, "rt") if q.suffix == ".gz" else open(q)
     return None
+
+
+def has(p):
+    return p.is_file() or Path(str(p) + ".gz").is_file()
 
 
 def meta(run):
@@ -92,7 +96,7 @@ def qstats(v):
 
 
 def window(run, summ):
-    st = min(int(l.split()[5]) for l in open(run / "raw/fct.txt"))
+    st = min(int(l.split()[5]) for l in op(run / "raw/fct.txt"))
     return st, int(summ.get("train_end_ns") or summ.get("end_ns") or meta(run)["end_ns"])
 
 
@@ -174,7 +178,7 @@ def hot(run, K, integ, t0, t1, b):
 def v2_train(run, summ):
     out = {}
     per = collections.defaultdict(list); allv = []
-    for line in open(run / "raw/fct.txt"):
+    for line in op(run / "raw/fct.txt"):
         x = line.split(); ms = int(x[6]) / 1e6; size = int(x[4]) / 2 ** 20
         b = next(i for i, (lo, hi) in enumerate(F.SIZE_BINS) if lo <= size < hi)
         per[b].append(ms); allv.append(ms)
@@ -202,7 +206,7 @@ def v2_short(run, summ, rates):
     K, integ, _ = scan(run, t0, t1, False)
     out["hot"] = hot(run, K, integ, t0, t1, 10_000)
     if rates:
-        fl = [l.split() for l in open(run / "raw/fct.txt")]
+        fl = [l.split() for l in op(run / "raw/fct.txt")]
         node = lambda h: int(h, 16) >> 8 & 0xffff
         src = sorted({node(x[0]) for x in fl})
         bint = int(meta(run).get("bw_interval_ns", 10_000))
@@ -233,13 +237,13 @@ for batch in args:
         if old is not None and old.get("v", 1) >= 2:
             continue
         summ = json.loads((run / "summary.json").read_text())
-        if summ.get("status") != "finished" or not (run / "raw" / "fct.txt").is_file():
+        if summ.get("status") != "finished" or not has(run / "raw" / "fct.txt"):
             continue
         man = json.loads((run / "manifest.json").read_text())
         flow = str(man.get("flow_file") or "")
         d = old or {"bins_log10": [LO, HI, NB], "size_bins_mib": F.SIZE_BINS}
         try:
-            if (run / "raw" / "ncclFlowModel_EndToEnd.csv").is_file() and not flow:
+            if has(run / "raw" / "ncclFlowModel_EndToEnd.csv") and not flow:
                 if old is None:
                     d["cct"] = F.t5_train.metrics(run)["cct"]
                     d["fct_hist"] = hist(run / "raw" / "fct.txt")
@@ -250,10 +254,10 @@ for batch in args:
                     d["ttft_ms"], d["tpot_ms"] = t, p
             elif "incast" in flow:
                 if old is None:
-                    d["fct"] = open(run / "raw" / "fct.txt").read().splitlines()
+                    d["fct"] = op(run / "raw" / "fct.txt").read().splitlines()
                 d.update(v2_short(run, summ, rates=False))
             elif "/rc1-conv/" in flow or "/rc1-mjob/" in flow:
-                d["fct"] = d.get("fct") or open(run / "raw" / "fct.txt").read().splitlines()
+                d["fct"] = d.get("fct") or op(run / "raw" / "fct.txt").read().splitlines()
                 d.update(v2_short(run, summ, rates=True))
             else:
                 continue
