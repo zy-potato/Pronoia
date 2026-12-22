@@ -3,6 +3,9 @@
 PFC pause frames. SimAI's own measures: the iteration is summary.json train_end_ns (the workload's end); the CCT of a
 collective is SimAI's "total comm" of its layer and pass (raw/ncclFlowModel_EndToEnd.csv, rank 0's view), typed by the
 workload file (the layer's fwd / ig / wg communication column).
+NOTE (2026-12-22): this CCT is rank 0's view only, not the whole job; treat it as "rank 0 view, to be recomputed" until
+the all-rank, all-group script (branch pronoia-closed-loop, from per-flow data) replaces it. Iteration time, queue and PFC
+are not affected.
 
     python3 simai/analysis/t5_train.py <batch, case or run dir> [...] [--csv out.csv]
 

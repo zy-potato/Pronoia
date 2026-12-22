@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Keeps, beside each finished run's summary.json, the small part of raw/ that the paper figures need, so that the
 figures survive a loss of raw/ (raw/ is not committed: up to ~380 MB a run). Writes <run>/derived.json:
-  training (ncclFlowModel_EndToEnd.csv present): "cct" = t5_train.metrics(run)["cct"] (ms per collective, by type)
+  training (ncclFlowModel_EndToEnd.csv present): "cct" = t5_train.metrics(run)["cct"] (ms per collective, by type; rank 0's view only,
+                                                 to be recomputed: see t5_train.py)
                                                  "fct_hist" = per size bin of e2_figs.SIZE_BINS, counts of FCT slowdown
                                                  (FCT / standalone FCT, fct.txt col 7 / col 8) in 2000 log bins on [1, 1e4)
                                                  plus "under" (< 1) and "over" (>= 1e4); quantiles from it are within 0.5%

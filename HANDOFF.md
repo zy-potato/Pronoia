@@ -39,6 +39,7 @@
 
 ## 4. 注意
 
+- **CCT 口径待重算（2026-12-22）**：现有各表、图和 `derived.json` 里的 CCT（`t5_train.py`，取自 `raw/ncclFlowModel_EndToEnd.csv`）只是 rank 0 的视角，不能代表整个作业，一律视为“rank 0 口径，待重算”，不写进结论。新口径（全部 rank、全部通信组，由逐流数据重算）在 `pronoia-closed-loop` 分支编写中。迭代时间、P99 FCT、队列不受影响。论文训练批次的 raw（`fct.txt`、`ncclFlowModel_detailed_flows.csv` 等）都保留，不删。
 - 云端机器只在实验会话工作时开着，会话停下约 10 分钟就被回收；长批次用 `setsid nohup` 脱离会话，回收后从断点续跑（未完成的运行目录移到 `runs/.abandoned/`，否则 `rc1_pronoia.py` 遇到 `.old-*` 目录会出错）。
 - 训练运行 `--jobs 1`；基线不改算法、不调参；SimAI-E2E 本身不提交任何东西。
 - 旧规格（`rc1-t5-screen`、`-kv`、`-prune` 等用 `PRONOIA_FAIR`/`WIN`/`ABL` 的）只能在收敛前的提交上重跑（各 README 已写明）。
