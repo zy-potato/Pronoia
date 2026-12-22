@@ -2,6 +2,7 @@
 """Writes local/flows/: the scenarios that local/bench.py adds to those of simai/experiments/rc1-loop-steps/flows.
 
     python3 local/gen_flows.py [<SimAI-E2E root>]
+inc8tor4m-j0..j2, inc8tor16m-j0..j2   8 to 1 on T-ToR: the first 8 senders of inc16x4m, inc16x16m
 incN-j0        N = 4, 12, 24, 48 to 1, 4 MiB (T-ToR): the first N senders of the 64-to-1 flow file (robustness: flow count)
 <scen>-j3..j5  the scenarios of rc1-loop-steps with new start times, each flow moved by its own 0-1 us (confirmation: starts
                that no choice was made on)
@@ -32,3 +33,7 @@ for name in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc16x16m", "inc32x
 n64 = (E2E / "SimAI-exp/workloads/generated/s5/incast-tor-n64-4m/flow.txt").read_text().splitlines()
 for n in (4, 12, 24, 48):
     (OUT / f"inc{n}x4m-j0.txt").write_text("\n".join([str(n)] + n64[1:n + 1]) + "\n")
+for m in (4, 16):
+    for j in range(3):
+        n16 = (STEPS / f"inc16x{m}m-j{j}.txt").read_text().splitlines()
+        (OUT / f"inc8tor{m}m-j{j}.txt").write_text("\n".join(["8"] + n16[1:9]) + "\n")

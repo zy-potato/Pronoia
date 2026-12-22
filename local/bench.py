@@ -7,6 +7,10 @@
     python3 local/bench.py table [<group>]     tables and figure data from what is finished: results/local/ in this repository
 
 Options of run: --jobs N (default: from the cores and the free memory), --seeds 1-5, --only <regular expression on the case name>, --dry-run.
+While the algorithm changes (run and table): --debug <directory in bin/> runs Pronoia with that simulator; results go to
+rc1-debug-* batches and to results-调试/<directory>/ beside this repository, never to results/local/.
+--variant NAME:KEY=VALUE[,KEY=VALUE] (repeatable, only with --debug) adds a Pronoia variant to every scenario of the group.
+Simulators: bin/base (DCQCN, HPCC; a fixed copy of the self-tested build, never rebuilt), bin/oscar, bin/pronoia.
 Groups:
 """
 import argparse, csv, hashlib, importlib.util, json, math, os, re, statistics as st, subprocess, sys
@@ -24,8 +28,11 @@ IDLE = "workloads/generated/s5/idle_128g/workload.txt"
 CONF = {"pronoia": str(REPO / "simai/configs/pronoia.conf"), "dcqcn": "configs/cc/dcqcn.conf", "hpcc": "configs/cc/hpcc.conf",
         "oscar": str(HERE / "ref/oscar.conf")}
 ALGOS = ("dcqcn", "hpcc", "oscar", "pronoia")
+SITE = {"dcqcn": "base", "hpcc": "base", "oscar": "oscar", "pronoia": "pronoia"}
+DEBUG, VARIANTS = "", {}
 # what one run needs (GB, measured in the cloud, rounded up) -> the default number of parallel runs
-MEM = {"small": 0.3, "train": 0.5}
+MEM = {"small": 0.3, "train": 0.5, "scale": 1.0}
+THREADS = {"scale": 4}        # threads of one simulation; 1 elsewhere
 
 # ---- groups ---------------------------------------------------------------------------------------------------------
 # SEED only picks the ECMP paths. In these scenarios another SEED gives the same run or one of two: they get 15 sets of
@@ -35,9 +42,9 @@ def starts(*scenarios):
     return [f"{s}-j{j}" for s in scenarios for j in range(15 if ONE_PATH.match(s) else 3)]
 def seeds_for(case, seeds):
     return list(seeds)[:1] if ONE_PATH.match(case) else list(seeds)
-INCAST = starts(*(f"inc{n}x{m}m" for n in (8, 16, 32) for m in (4, 16)))
+INCAST = starts(*(f"inc{n}{m}m" for n in ("8tor", "16x", "32x") for m in (4, 16)))
 CONV = starts("join4", "rtt4", "burst")
-CORE = starts("inc8x4m", "inc16x4m", "inc32x4m") + CONV      # what the ablation and the sweeps run
+CORE = starts("inc8tor4m", "inc16x4m", "inc32x4m") + CONV      # what the ablation and the sweeps run
 NEW = [f"{s}-j{j}" for s in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc16x16m", "inc32x16m", "join4", "rtt4", "burst", "rev4")
        for j in (3, 4, 5)]
 ROBUST = [f"inc{n}x4m-j0" for n in (4, 12, 24, 48)] + ["mj-share", "mj-burst", "dyn-tor-seq", "dyn-tor-ovl"]
@@ -65,13 +72,20 @@ GROUPS = {
     "train-base": ("DCQCN and HPCC, both models, again: only for the time of all collectives, the rest is in ref/train-baselines.csv",
                    cross(["trm", "trd"], ("dcqcn", "hpcc"))),
     "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), {"": {}, **TUNE})),
+    "scale": ("DeepSeek-V3 on 256 GPUs, 4 threads a run (use --seeds 1-3)", cross(["trm256"], ALGOS)),
+    "scale512": ("DeepSeek-V3 on 512 GPUs, 4 threads a run (use --seeds 1)", cross(["trm512"], ALGOS)),
+    "scale-check": ("HPCC on 128 GPUs with 4 threads, to compare with 1 thread (use --seeds 1)", cross(["trm4t"], ("hpcc",))),
     "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
 }
 __doc__ += "\n".join(f"  {g:18s} {d}, {sum(len(seeds_for(x[0], range(5))) for x in c)} runs" for g, (d, c) in GROUPS.items())
 
 
 def is_train(case):
-    return case in ("trm", "trd")
+    return re.fullmatch(r"tr[md](\d+t?)?", case) is not None
+
+
+def kind_of(group):
+    return "scale" if group.startswith("scale") else "train" if group.startswith("train") else "small"
 
 
 def case_name(case, algo, variant):
@@ -81,7 +95,11 @@ def case_name(case, algo, variant):
 def settings(case, algo, variant, keys):
     c = {"name": case_name(case, algo, variant), "conf_files": [CONF[algo]]}
     if is_train(case):
-        c.update(topology=TOR, workload=f"workloads/generated/s3-train/{'tr-m' if case == 'trm' else 'tr-d'}_128g/workload.txt", timeout_s=43200,
+        gpus = "128" if case.endswith("t") else case[3:] or "128"
+        if case[3:]:
+            c.update(threads=THREADS["scale"])
+        c.update(topology=TOR.replace("128", gpus), workload=f"workloads/generated/s3-train/{'tr-m' if case.startswith('trm') else 'tr-d'}_{gpus}g/workload.txt",
+                 timeout_s=172800 if case[3:] else 43200,
                  conf={"MON_START": 0, "MON_END": 1000000, "QLEN_MON_INTERVAL": 1, "BW_MON_INTERVAL": 100, "QP_MON_INTERVAL": 1000, **keys})
         return c
     flow = DYN / f"incast-{case}.txt" if case.startswith("dyn") else next(d / f"{case}.txt" for d in (STEPS, FLOWS) if (d / f"{case}.txt").is_file())
@@ -114,7 +132,8 @@ def free_gb():
 
 
 def default_jobs(kind):
-    return max(1, min((os.cpu_count() or 2) - 1, int((free_gb() - 1.5) / MEM[kind])))
+    n = THREADS.get(kind, 1)
+    return max(1, min((os.cpu_count() or 2) // n - (n == 1), int((free_gb() - 1.5) / MEM[kind])))
 
 
 def seeds_of(text):
@@ -124,11 +143,12 @@ def seeds_of(text):
 
 def stale(b, cases, build):
     """why finished runs do not belong to the current simulator or parameters, or None"""
-    for m in b.glob("*/s*/manifest.json"):
+    for m in b.glob("*/s*/manifest.json"):          # every run, so that no other version gets into a table
+        if not re.fullmatch(r"s\d+", m.parent.name):
+            continue
         x = json.loads(m.read_text())["spec"].get("env", {}).get("PN_BUILD")
         if x != build:
-            return f"{b} was run with another simulator build ({x}, now {build})"
-        break
+            return f"{b} was run with another simulator build ({x}, now {build}): {m.parent}"
     keys = lambda text: {l.split()[0]: " ".join(l.split()[1:]) for l in text.splitlines() if l.startswith("PRONOIA_")}
     for c in cases:
         want = {**keys(Path(c["conf_files"][0]).read_text() if c["conf_files"][0].startswith("/") else ""),
@@ -190,16 +210,18 @@ def blocks(seeds):
 def plan(group, only=""):
     """{(experiment id, simulator): [case settings]}; training and small scenarios are separate experiments"""
     out = defaultdict(list)
-    for case, algo, variant, keys in GROUPS[group][1]:
+    cases = list(GROUPS[group][1])
+    cases += [(c, a, v, k) for c, a, v0, _ in GROUPS[group][1] if a == "pronoia" and not v0 for v, k in VARIANTS.items()]
+    for case, algo, variant, keys in cases:
         c = settings(case, algo, variant, keys)
+        debug = DEBUG and algo == "pronoia"
         if re.search(only, c["name"]):
-            out[f"rc1-local-{'train' if is_train(case) else 'small'}", "oscar" if algo == "oscar" else "pronoia"].append(c)
+            out[f"rc1-{'debug' if debug else 'local'}-{'train' if is_train(case) else 'small'}", DEBUG if debug else SITE[algo]].append(c)
     return out
 
 
 def run(group, a):
-    kind = "train" if group.startswith("train") else "small"
-    jobs = a.jobs or default_jobs(kind)
+    jobs = a.jobs or default_jobs(kind_of(group))
     for (exp, site), cases in plan(group, a.only or "").items():
         runner(exp, site, cases, seeds_of(a.seeds), jobs, a.dry_run)
     if not a.dry_run:
@@ -258,6 +280,8 @@ def rows(group):
     todo = []
     for (exp, site), cases in plan(group).items():
         b = batch(exp, site)
+        if b and (old := stale(b, cases, (ROOT / "bin" / site / "VERSION").read_text().strip())):
+            sys.exit(f"error: no table: {old}")
         for c in cases:
             done = sorted(int(r.name[1:]) for r in (b / c["name"]).glob("s*") if re.fullmatch(r"s\d+", r.name)) if b else []
             for seed in seeds_for(c["name"], [x for x in done if state(b, c["name"], x) == "finished"]):
@@ -408,13 +432,13 @@ def selftest(a):
     ref = HERE / "ref/selftest"
     todo = defaultdict(list)
     for case, algo in SELF:
-        todo["oscar" if algo == "oscar" else "pronoia"].append(settings(case, algo, "", {}))
+        todo[SITE[algo]].append(settings(case, algo, "", {}))
     for site, cases in todo.items():
         runner("rc1-local-small", site, cases, [1], a.jobs or default_jobs("small"), False)
     bad = 0
     for case, algo in SELF:
         name = case_name(case, algo, "")
-        b = batch("rc1-local-small", "oscar" if algo == "oscar" else "pronoia")
+        b = batch("rc1-local-small", SITE[algo])
         if state(b, name, 1) != "finished":
             print(f"FAIL  {name}: the run did not finish"); bad += 1
             continue
@@ -446,8 +470,17 @@ def main():
     q = s.add_parser("run"); q.add_argument("group", nargs="+", choices=GROUPS)
     q.add_argument("--jobs", type=int); q.add_argument("--seeds", default="1-5"); q.add_argument("--only"); q.add_argument("--dry-run", action="store_true")
     s.add_parser("status")
-    q = s.add_parser("table"); q.add_argument("group", nargs="*")
+    t = s.add_parser("table"); t.add_argument("group", nargs="*")
+    for x in (q, t):
+        x.add_argument("--debug", default=""); x.add_argument("--variant", action="append", default=[])
     a = p.parse_args()
+    global DEBUG, VARIANTS, OUT
+    DEBUG = getattr(a, "debug", "")
+    if DEBUG:
+        OUT = ROOT / "results-调试" / DEBUG
+        VARIANTS = {n: dict(kv.split("=") for kv in ks.split(",")) for n, _, ks in (v.partition(":") for v in a.variant)}
+    elif getattr(a, "variant", None):
+        sys.exit("error: --variant only with --debug")
     if not (E2E / "SimAI-exp/tools/run_experiment.py").is_file():
         sys.exit(f"error: {E2E} is not there; run local/setup.sh first")
     if a.cmd == "selftest":
