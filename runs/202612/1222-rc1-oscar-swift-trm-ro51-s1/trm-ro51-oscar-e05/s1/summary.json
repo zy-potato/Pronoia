@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1222-rc1-oscar-swift-trm-ro51-s1/trm-ro51-oscar-e05/s1",
+ "exp_id": "rc1-oscar-swift",
+ "case": "trm-ro51-oscar-e05",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 119568199,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 25008,
+ "links": {
+  "switches": 0,
+  "max_over_mean_max": null,
+  "max_over_mean_mean": null
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 12684.779,
+   "exposed_us": 12684.779
+  },
+  "ig": {
+   "total_us": 17922.292999999998,
+   "exposed_us": 17922.292999999998
+  },
+  "wg": {
+   "total_us": 65374.751000000004,
+   "exposed_us": 3754.447
+  }
+ },
+ "train_end_ns": 119568296
+}
