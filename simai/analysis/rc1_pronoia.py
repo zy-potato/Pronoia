@@ -149,8 +149,12 @@ def main():
         for run in sorted(p for p in batch.glob("*/s*") if p.name[1:].isdigit()):  # not s<N>.old-<time> (runner --force)
             if not (run / "manifest.json").exists():
                 continue
-            m = metrics(run)
-            (run / "summary.json").write_text(json.dumps(m, indent=1))
+            packed = (run / "summary.json").exists() and not (run / "raw" / "monitor" / "qlen.csv").exists()
+            if packed:   # raw/ was gzip-packed after its summary was written: keep that summary
+                m = json.loads((run / "summary.json").read_text())
+            else:
+                m = metrics(run)
+                (run / "summary.json").write_text(json.dumps(m, indent=1))
             print(row(m))
             if a.ref and "pronoia" not in m["case"]:
                 ref = a.ref / m["case"] / f"s{m['seed']}" / "summary.json"
