@@ -30,6 +30,8 @@ CONF = {"pronoia": str(REPO / "simai/configs/pronoia.conf"), "dcqcn": "configs/c
 ALGOS = ("dcqcn", "hpcc", "oscar", "pronoia")
 SITE = {"dcqcn": "base", "hpcc": "base", "oscar": "oscar", "pronoia": "pronoia"}
 DEBUG, VARIANTS = "", {}
+# 1 once the algorithm is final (local/versions.env); until then no Pronoia run enters rc1-local-* or results/local/
+FINAL = re.search(r"^PRONOIA_FINAL=1", (HERE / "versions.env").read_text(), re.M) is not None
 # what one run needs (GB, measured in the cloud, rounded up) -> the default number of parallel runs
 MEM = {"small": 0.3, "train": 0.5, "scale": 1.0}
 THREADS = {"scale": 4}        # threads of one simulation; 1 elsewhere
@@ -65,6 +67,8 @@ GROUPS = {
     "convergence": ("four flows joining, four flows with two RTTs, a burst into a long flow", cross(CONV, ALGOS)),
     "robust": ("other flow counts, two jobs on one link, a flow count that changes by wave", cross(ROBUST, ALGOS)),
     "confirm": ("the recommended version on starts it was not chosen on (use --seeds 6-10)", cross(NEW, ("pronoia",))),
+    "tune": ("while the algorithm changes (--debug): the small scenarios of the ablation and one flow against 4 reverse flows",
+             cross(CORE + starts("rev4"), ALGOS[2:])),
     "ablation": ("one design point removed at a time, small scenarios", cross(CORE, ("pronoia",), {"": {}, **ABLATION})),
     "sweep": ("every constant around its default, small scenarios", cross(CORE, ("pronoia",), {"": {}, **SWEEP})),
     "train": ("DeepSeek-V3 and Llama 3 on T-ToR, Pronoia", cross(["trm", "trd"], ("pronoia",))),
@@ -215,6 +219,8 @@ def plan(group, only=""):
     for case, algo, variant, keys in cases:
         c = settings(case, algo, variant, keys)
         debug = DEBUG and algo == "pronoia"
+        if algo == "pronoia" and not (debug or FINAL):
+            continue
         if re.search(only, c["name"]):
             out[f"rc1-{'debug' if debug else 'local'}-{'train' if is_train(case) else 'small'}", DEBUG if debug else SITE[algo]].append(c)
     return out
@@ -434,11 +440,11 @@ def selftest(a):
     for case, algo in SELF:
         todo[SITE[algo]].append(settings(case, algo, "", {}))
     for site, cases in todo.items():
-        runner("rc1-local-small", site, cases, [1], a.jobs or default_jobs("small"), False)
+        runner("rc1-selftest", site, cases, [1], a.jobs or default_jobs("small"), False)
     bad = 0
     for case, algo in SELF:
         name = case_name(case, algo, "")
-        b = batch("rc1-local-small", SITE[algo])
+        b = batch("rc1-selftest", SITE[algo])
         if state(b, name, 1) != "finished":
             print(f"FAIL  {name}: the run did not finish"); bad += 1
             continue
