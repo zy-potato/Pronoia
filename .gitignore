@@ -17,3 +17,5 @@ runs/.e2e3.pid
 runs/.base.pid
 runs/.static.pid
 runs/.oscar-swift.pid
+runs/.abandoned/
+runs/.stop-before-infer.sh
