@@ -50,7 +50,7 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 |---|---|
 | 训练主图：迭代时间、集合通信、P99 流完成时间 | `train.csv` |
 | 训练主图：队列长度的累积分布 | `train-queue-cdf.csv`：交换机全部出端口、按时间加权、含空队列 |
-| DeepSeek-V3 细看：按流大小分档的 P99 | `train-by-size.csv`：毫秒和 slowdown 都有 |
+| DeepSeek-V3 细看：按流大小分档的 P99 | `train-by-size.csv`：毫秒和 slowdown 都有。用户 2026-12-22 倾向不画小于 4 MiB 的一档（DeepSeek-V3 里 3840 条，DCQCN 在这一档最好），数据照样算出来，图注写明范围 |
 | DeepSeek-V3 细看：队列、吞吐随时间 | `train-busiest-ports.csv`：最忙的 5 个端口，每 100 µs 一个点 |
 | 收敛 | `convergence-rates.csv` |
 | 参数敏感性：DeepSeek-V3 的迭代时间 | 起步窗口 $T_0/4$ 是 188.5 ms，$T_0/2$ 是 188.9 ms（云端各 5 次，`results/simai/2026-12-22-round2/train-trm-runs.csv`）；$T_0/8$ 由 `train-tune` 给出，没跑 |
