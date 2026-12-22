@@ -5,7 +5,7 @@
   "repeat": 1,
   "seed": 1,
   "tag": "trd-tor",
-  "status": "running",
+  "status": "finished",
   "started": "2026-12-22T05:42:55",
   "host": "vm",
   "command": [
@@ -1879,5 +1879,29 @@
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
     }
+  },
+  "returncode": 0,
+  "wall_s": 1726.9,
+  "ended": "2026-12-22T06:11:42",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 14610009,
+    "flow.txt": 2,
+    "mix.tr": 8456,
+    "monitor/bw.csv": 11893565,
+    "monitor/cnp.csv": 49,
+    "monitor/conn.txt": 35012,
+    "monitor/meta.csv": 227,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 76379484,
+    "monitor/rate.csv": 678870,
+    "ncclFlowModel_EndToEnd.csv": 4973,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 20545162,
+    "ncclFlowModel_test1_dimension_utilization_0.csv": 684459,
+    "send.txt": 0,
+    "stdout.log": 60123,
+    "trace.txt": 2
   }
 }
