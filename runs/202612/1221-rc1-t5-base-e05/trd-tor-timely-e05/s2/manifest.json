@@ -5,8 +5,8 @@
   "repeat": 2,
   "seed": 2,
   "tag": "e05",
-  "status": "prepared",
-  "started": "2026-12-21T21:59:56",
+  "status": "interrupted",
+  "started": "2026-12-22T11:18:20",
   "host": "vm",
   "command": [
     "/home/claude/work/network-sim/SimAI/bin/SimAI_simulator",
@@ -517,5 +517,27 @@
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
     }
+  },
+  "returncode": -9,
+  "wall_s": 0.5,
+  "ended": "2026-12-22T11:18:25",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 0,
+    "flow.txt": 2,
+    "mix.tr": 8192,
+    "monitor/bw.csv": 26,
+    "monitor/cnp.csv": 49,
+    "monitor/meta.csv": 0,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 2478,
+    "monitor/rate.csv": 48,
+    "ncclFlowModel_EndToEnd.csv": 0,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 537282,
+    "send.txt": 0,
+    "stdout.log": 3303,
+    "trace.txt": 2
   }
 }
