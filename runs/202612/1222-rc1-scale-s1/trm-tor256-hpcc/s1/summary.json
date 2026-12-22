@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1222-rc1-scale-s1/trm-tor256-hpcc/s1",
+ "exp_id": "rc1-scale",
+ "case": "trm-tor256-hpcc",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 282384509,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1494292,
+ "links": {
+  "switches": 32,
+  "max_over_mean_max": 3.264355994104862,
+  "max_over_mean_mean": 2.217063774148762
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 22658.995,
+   "exposed_us": 22658.995
+  },
+  "ig": {
+   "total_us": 34917.369999999995,
+   "exposed_us": 34917.369999999995
+  },
+  "wg": {
+   "total_us": 833803.115,
+   "exposed_us": 138440.711
+  }
+ },
+ "train_end_ns": 282384409
+}
