@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1221-rc1-t5-base-e05/trm-tor-dcqcn-e05/s5",
+ "exp_id": "rc1-t5-base",
+ "case": "trm-tor-dcqcn-e05",
+ "seed": 5,
+ "status": "finished",
+ "end_ns": 257163900,
+ "pfc_pauses": 2878,
+ "cnps": 2525036,
+ "peak_qlen_bytes": 8358312,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 2.6631054735163353,
+  "max_over_mean_mean": 1.802739665222301
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 31085.212,
+   "exposed_us": 31085.212
+  },
+  "ig": {
+   "total_us": 38202.443,
+   "exposed_us": 38202.443
+  },
+  "wg": {
+   "total_us": 579164.5160000001,
+   "exposed_us": 77104.773
+  }
+ },
+ "train_end_ns": 257163800
+}

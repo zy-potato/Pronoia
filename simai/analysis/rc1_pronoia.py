@@ -65,7 +65,7 @@ def metrics(run):
 
 
 def row(m):
-    head = f"{m['case']:28s} s{m['seed']} {m.get('status'):8s}"
+    head = f"{m['case']:28s} s{m['seed']} {m.get('status') or '-':8s}"
     if m.get("status") != "finished":
         return head
     tail = f"  PFC {m.get('pfc_pauses'):7d}  peakQ {m.get('peak_qlen_bytes', 0) / 1e6:6.2f} MB  CNP {m.get('cnps')}"
