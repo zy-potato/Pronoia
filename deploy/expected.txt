@@ -1,4 +1,11 @@
 # case  sha256 of sorted fct.txt (16 hex), SEED 1. Equal hashes mean the run is identical flow by flow.
+# 2026-12-22 (branch pronoia-closed-loop: closed loop only, no prior, shortened law): a control-law change, not an
+# implementation fix. The cleanup before it (prior and dead code removed, ns-3 c943dd8) reproduces the previous law flow
+# by flow (180/180 small runs, simai/experiments/rc1-loop-steps). SimAI-Sender 8bfffdb, ns-3 47e52d5; determinism PASS,
+# the 3 baselines IDENTICAL. mb2-rr (inference) is not a case of this branch.
+# Previous hashes (branch pronoia, with the prior): f950e0b369173d98, 1b5bc405fbb78a61, 6d2675953956f776.
+#
+# Before that:
 # 2026-12-19 (T5 code convergence): only the final law is left in the code (PRONOIA_FAIR 30 with the OSCAR window,
 # PRONOIA_WIN 1, as default; the keys FAIR, ABL, WIN, OWD, TX_TS, WIRE, ACK_SWITCH_PRIO and every other candidate
 # removed). Proof that the convergence only deletes code: these hashes are those of the same three cases run with
@@ -27,6 +34,5 @@
 # -t4formal, 200/200 runs); mb2-rr differs because the 2 extra ACK bytes share links with data.
 # Previous hashes (law as first designed, PRONOIA_FAIR 0, RTT): 4e5cdabf56b138ff, fdf2830740e41746, 4680be2031840af1;
 # they are reproduced by this build with PRONOIA_FAIR 0 and PRONOIA_OWD 0 (runs/202612/1218-rc1-pronoia-step3-t4oldkeys).
-tor-n64-4m-pronoia        f950e0b369173d98
-ro51-n8-16m-pronoia-e05   1b5bc405fbb78a61
-mb2-rr-pronoia-e05        6d2675953956f776
+tor-n64-4m-pronoia        3fbc2b99c7bb9ff7
+ro51-n8-16m-pronoia-e05   d0c2064a6ce6d426
