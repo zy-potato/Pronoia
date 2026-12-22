@@ -35,10 +35,10 @@ NEW = [f"{s}-j{j}" for s in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc
        for j in (3, 4, 5)]
 ROBUST = [f"inc{n}x4m-j0" for n in (4, 12, 24, 48)] + ["mj-share", "mj-burst", "dyn-tor-seq", "dyn-tor-ovl"]
 ABLATION = {"start1bdp": {"PRONOIA_START": 1}, "sametarget": {"PRONOIA_P": 0}, "oneloop": {"PRONOIA_LOOPS": 1}}
-SWEEP = {"w025": {"PRONOIA_W": 0.25}, "w100": {"PRONOIA_W": 1}, "n2": {"PRONOIA_N_MIN": 2}, "n6": {"PRONOIA_N_MIN": 6}, "n12": {"PRONOIA_N_MIN": 12},
+SWEEP = {"w0125": {"PRONOIA_W": 0.125}, "w050": {"PRONOIA_W": 0.5}, "w100": {"PRONOIA_W": 1}, "n6": {"PRONOIA_N_MIN": 6}, "n12": {"PRONOIA_N_MIN": 12},
          "d010": {"PRONOIA_D_FRAC": 0.1}, "d020": {"PRONOIA_D_FRAC": 0.2}, "d025": {"PRONOIA_D_FRAC": 0.25},
          "l15": {"PRONOIA_LOOPS": 1.5}, "l30": {"PRONOIA_LOOPS": 3}}
-TUNE = {"w025": {"PRONOIA_W": 0.25}, "d025": {"PRONOIA_D_FRAC": 0.25}, "w025d025": {"PRONOIA_W": 0.25, "PRONOIA_D_FRAC": 0.25}}
+TUNE = {"w0125": {"PRONOIA_W": 0.125}, "d010": {"PRONOIA_D_FRAC": 0.1}, "n6": {"PRONOIA_N_MIN": 6}}
 
 
 def cross(cases, algos, variants=None):
@@ -54,9 +54,9 @@ GROUPS = {
     "ablation": ("one design point removed at a time, small scenarios", cross(CORE, ("pronoia",), {"": {}, **ABLATION})),
     "sweep": ("every constant around its default, small scenarios", cross(CORE, ("pronoia",), {"": {}, **SWEEP})),
     "train": ("DeepSeek-V3 and Llama 3 on T-ToR, Pronoia", cross(["trm", "trd"], ("pronoia",))),
-    "train-oscar-llama": ("Llama 3, OSCAR: the only training result that does not exist yet", cross(["trd"], ("oscar",))),
-    "train-base": ("DCQCN, HPCC (both models), OSCAR (DeepSeek-V3) again: only for the time of all collectives, the rest is in ref/train-baselines.csv",
-                   cross(["trm", "trd"], ("dcqcn", "hpcc")) + cross(["trm"], ("oscar",))),
+    "train-oscar-llama": ("Llama 3, OSCAR", cross(["trd"], ("oscar",))),
+    "train-base": ("DCQCN and HPCC, both models, again: only for the time of all collectives, the rest is in ref/train-baselines.csv",
+                   cross(["trm", "trd"], ("dcqcn", "hpcc"))),
     "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), {"": {}, **TUNE})),
     "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
 }

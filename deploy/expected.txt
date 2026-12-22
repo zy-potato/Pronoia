@@ -1,4 +1,10 @@
 # case  sha256 of sorted fct.txt (16 hex), SEED 1. Equal hashes mean the run is identical flow by flow.
+# 2026-12-22, second round (target D sqrt(C / mu), gap closed in two loops, no additive term, start with one batch of T0 / 4):
+# a control-law change, simai/experiments/rc1-loop-steps/README.md. SimAI-Sender e6e8353, ns-3 878938c; determinism PASS, the
+# 3 baselines IDENTICAL. The 8 to 1 case keeps its hash: all flows start together and share the full link evenly in both laws.
+# Previous hash of the 64 to 1 case: 3fbc2b99c7bb9ff7.
+#
+# Before that:
 # 2026-12-22 (branch pronoia-closed-loop: closed loop only, no prior, shortened law): a control-law change, not an
 # implementation fix. The cleanup before it (prior and dead code removed, ns-3 c943dd8) reproduces the previous law flow
 # by flow (180/180 small runs, simai/experiments/rc1-loop-steps). SimAI-Sender 8bfffdb, ns-3 47e52d5; determinism PASS,
@@ -34,5 +40,5 @@
 # -t4formal, 200/200 runs); mb2-rr differs because the 2 extra ACK bytes share links with data.
 # Previous hashes (law as first designed, PRONOIA_FAIR 0, RTT): 4e5cdabf56b138ff, fdf2830740e41746, 4680be2031840af1;
 # they are reproduced by this build with PRONOIA_FAIR 0 and PRONOIA_OWD 0 (runs/202612/1218-rc1-pronoia-step3-t4oldkeys).
-tor-n64-4m-pronoia        3fbc2b99c7bb9ff7
+tor-n64-4m-pronoia        9fdbe25efb36a12c
 ro51-n8-16m-pronoia-e05   d0c2064a6ce6d426
