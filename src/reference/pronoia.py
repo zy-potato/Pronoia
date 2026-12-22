@@ -23,6 +23,10 @@ class Pronoia:
         self.win = int(C * T0 / 8e9)
         self.t_upd = self.n = 0             # time of the last update; ACKs in the batch
 
+    def on_resume(self, t):
+        """A message is posted after everything had been sent: start a new batch, so that none spans the pause."""
+        self.t_upd, self.n = t, 0
+
     def on_ack(self, t, x, rx, seq):
         """An ACK at time t for the packet sent at x, received at rx, ending at byte seq. True when the rate changed."""
         y = max(0.0, rx - x - self.F0)                      # its queueing delay

@@ -37,7 +37,7 @@ def check(run):
             if p.win != win:
                 bad.append(f"{key} t={t}: start window SimAI {win} ref {p.win}")
         elif v[0] == "P":
-            ref[key].on_post(t)
+            ref[key].on_resume(t)
         elif ref[key].on_ack(t, *map(int, v[5:8])):
             n += 1
             r, p = rows[key].popleft() if rows[key] else {"now": "none"}, ref[key]
