@@ -1,5 +1,7 @@
 # HANDOFF（Pronoia 仓库）
 
+> **本分支 `pronoia-closed-loop`**（2026-12-22）：只有闭环的 Pronoia，面向 AI 训练，没有先验。算法见 [docs/design-overview.md](docs/design-overview.md)，代码见 [docs/code-map.md](docs/code-map.md)，精简过程和数据见 [simai/experiments/rc1-loop-steps/README.md](simai/experiments/rc1-loop-steps/README.md)。C++ 在 SimAI-Sender 与 ns-3-alibabacloud-e2e 的同名分支。下文写的是带先验的主线版本，未随本分支改。
+
 > 先读 [CLAUDE.md](CLAUDE.md)（规则、最小验证集、实验清单、命名），再读本页；文档用途见 [docs/README.md](docs/README.md)，用户的决定见 [docs/decisions.md](docs/decisions.md)（U9 起为 2026-12-20 以后）。会话在 `~/research/projects/SimAI-Pronoia` 启动（主环境 `~/research/projects/network-sim` 只读，`--add-dir` 加入）。
 > **本页在分支 `e2-e3-specs`**（`main` 停在 2026-12-19 的 `7c680a6a`）。OSCAR、Swift 相关的实验和结果在审核分支 **`pronoia-oscar-swift`**（同一仓库）。读之前先 `git fetch && git checkout <分支>`；两个分支都没有合并进 `main`。
 > 本页只写现状与指针；数字和细节在每条后面的文件里。读表用 `results/` 下的 csv 和 `simai/analysis/*.py`，不要把 `runs/` 全读进来。

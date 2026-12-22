@@ -1,16 +1,16 @@
 # Shared by deploy.sh, undeploy.sh, run.sh, check.sh. Source it; do not run it.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-# Pronoia's C++ code lives on branch 'pronoia' of the forks SimAI-Sender (SimAI/) and ns-3-alibabacloud-e2e
+# Pronoia's closed-loop C++ code lives on branch 'pronoia-closed-loop' of the forks SimAI-Sender (SimAI/) and ns-3-alibabacloud-e2e
 # (SimAI/ns-3-alibabacloud/) (user decision 2026-12-17; until then src/simai/patches/). e2e-main stays untouched.
-BRANCH=pronoia
+BRANCH=pronoia-closed-loop
 # e2e-main commits merged into the branch (FIX-033, 2026-12-18; SimAI-E2E BASE_E2E points at them)
 BASE_E2E=bf94a61
 BASE_SIMAI=a8ba6ac
 BASE_NS3=52fe1cb
 # the files the branch changes (binary_current; docs/code-map.md lists what each one does)
 PN_FILES_NS3="simulation/src/point-to-point/model/rdma-hw.cc simulation/src/point-to-point/model/rdma-hw.h simulation/src/point-to-point/model/rdma-queue-pair.h simulation/src/point-to-point/model/qbb-header.cc simulation/src/point-to-point/model/qbb-header.h simulation/src/network/utils/custom-header.cc simulation/src/network/utils/custom-header.h"
-PN_FILES_SIMAI="astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h astra-sim-alibabacloud/astra-sim/network_frontend/ns3/entry.h astra-sim-alibabacloud/astra-sim/system/Sys.cc astra-sim-alibabacloud/astra-sim/system/Sys.hh astra-sim-alibabacloud/astra-sim/system/AstraNetworkAPI.hh astra-sim-alibabacloud/astra-sim/system/collective/NcclFlowModel.cc astra-sim-alibabacloud/astra-sim/system/collective/NcclFlowModel.hh"
+PN_FILES_SIMAI="astra-sim-alibabacloud/astra-sim/network_frontend/ns3/common.h"
 
 die() { echo "error: $*" >&2; exit 1; }
 say() { echo "== $*"; }

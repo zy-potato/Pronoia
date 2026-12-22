@@ -1,188 +1,60 @@
 #!/usr/bin/env python3
-"""Batch-by-batch comparison of the SimAI implementation with the reference implementation (src/reference/pronoia.py).
+"""Update-by-update comparison of the SimAI implementation with the reference (src/reference/pronoia.py).
 
-    python3 simai/tests/ref_vs_trace.py <run dir> [<run dir> ...] [--tol 1e-9] [--show 5]
+    python3 simai/tests/ref_vs_trace.py <run dir> [<run dir> ...]
 
-A run with PRONOIA_TRACE 2 writes every ACK as HandleAckPronoia receives it, every flow start (rate, batch reference)
-and every post to an existing QP (since T5 with the message's S and prior B, and the rate, batch reference and wave
-end after it; raw/pronoia_acks.txt), and one line per closed batch (raw/pronoia_trace.txt). This test
-feeds each flow's ACKs, in order, to a fresh reference object started with the same rate and batch reference, and
-checks that the reference closes its batches at exactly the same ACKs and computes the same d, r, rho, u and new rate
-R (relative tolerance --tol; the simulator keeps R as an integer bit/s, the reference as a float). It checks the
-control law and its batch formation, not the frontend's prior (the start rate is taken from the trace); for a message
-posted with a prior (T5) it checks the restart rate C S / B and the wave's end against the reference.
-Exit status 0 only if every batch of every flow matches. Runs from before the T5 code convergence (2026-12-19) have
-another trace format and law: check them with the commit that made them.
+A run with PRONOIA_TRACE 2 writes every flow start and ACK (raw/pronoia_acks.txt) and one line per rate update
+(raw/pronoia_trace.txt). Each flow's ACKs go, in order, through a fresh reference object; it must update at exactly the
+same ACKs and compute the same y, mu, q, T, u and R, to the precision the trace prints. Exit status 0 only if all match.
 """
-import argparse, collections, math, sys
+import collections, sys
 from pathlib import Path
-REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "src" / "reference"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src/reference"))
 from pronoia import Pronoia  # noqa: E402
 
-COLS = "now node dip sport n x1 y1 x2 y2 b0 d r rho u inc R_old R ai win".split()  # since the T5 code convergence
-MTU, HDR = 4096, 52  # payload and the whole data-packet header (PPP 14, IPv4 20, UDP 8, SeqTs 8 + 2)
+KEYS = {"PRONOIA_W": "W", "PRONOIA_N_MIN": "n_min", "PRONOIA_A": "a", "PRONOIA_D_FRAC": "d"}
 
 
-def conf(run):
-    out = {}
-    for line in open(run / "run.conf"):
-        x = line.split()
-        if x:
-            out[x[0]] = x[1:]
-    return out
-
-
-def ecn_at(c, key, C):
-    m = c[key]
-    vals = dict(zip(m[1::2], m[2::2]))
-    return float(vals[str(int(C))])
-
-
-def rate(s):
-    v, unit = float("".join(ch for ch in s if ch.isdigit() or ch == ".")), s.lstrip("0123456789.")
-    return v * {"Gb/s": 1e9, "Mb/s": 1e6, "Kb/s": 1e3, "b/s": 1}[unit]
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("runs", type=Path, nargs="+")
-    ap.add_argument("--tol", type=float, default=1e-9)
-    ap.add_argument("--show", type=int, default=5)
-    ap.add_argument("--nic-rate", type=float, default=400e9, help="the hosts' NIC rate: SimAI sets K_min/K_max/P_max of "
-                    "every QP from the ECN maps at this rate (rate2kmin[nic_rate]), also for NVLink QPs")
-    ap.add_argument("--parts", type=int, default=1, help="check the flows in this many passes (memory of large runs)")
-    a = ap.parse_args()
-    bad_all = 0
-    for run, part in [(r, k) for r in a.runs for k in range(a.parts)]:
-        mine = lambda key: (key[0] * 7919 + key[1] * 104729 + key[2]) % a.parts == part
-        c = conf(run)
-        coll = int(c.get("PRONOIA_COLL_PRIOR", ["0"])[0])   # what a collective message's prior does (2: with M)
-        r_min = rate(c["MIN_RATE"][0])
-        net_rtt = None
-        for line in open(run / "raw" / "stdout.log"):
-            if line.startswith("maxRtt="):
-                net_rtt = float(line.split()[0].split("=")[1])
-        trace = collections.defaultdict(list)
-        with open(run / "raw" / "pronoia_trace.txt") as fh:
-            next(fh)
-            for line in fh:
-                v = line.split()
-                key = (int(v[1]), int(v[2]), int(v[3]))
-                if not mine(key):
-                    continue
-                # only what is compared (now, d, r, rho, u, R): a large run has millions of batches
-                trace[key].append((float(v[0]), float(v[10]), float(v[11]), float(v[12]),
-                                   float(v[13]), float(v[16]), int(v[18])))
-        flows = {}       # key -> (Pronoia, index of the next trace row)
-        pending = {}     # key -> time at which SimAI closed a batch that the reference has not closed (yet)
-        stats = collections.Counter()
-        shown = 0
-        worst = collections.defaultdict(float)
-
-        def fail(msg):
-            nonlocal shown
-            stats["mismatch"] += 1
-            if shown < a.show:
-                print("   ", msg)
-                shown += 1
-
-        with open(run / "raw" / "pronoia_acks.txt") as fh:
-            for line in fh:
-                v = line.split()
-                if v[0] == "#":
-                    continue
-                key = (int(v[2]), int(v[3]), int(v[4]))
-                if not mine(key):
-                    continue
-                now = int(v[1])
-                if v[0] == "S":
-                    R0, b0, C, rtt0 = float(v[5]), int(v[6]), float(v[7]), float(v[8])
-                    fwd0 = int(v[10])                    # forward base delay
-                    if key in flows:
-                        stats["restarted"] += 1
-                    nic = a.nic_rate
-                    p = Pronoia(C, rtt0, ecn_at(c, "KMIN_MAP", nic) * 1000, MTU + HDR, fwd0, net_rtt, r_min=r_min, hdr=HDR)
-                    p.start(now, MTU)            # sets the state; rate and batch reference from the trace:
-                    p.R, p.b0 = R0, b0
-                    p.t_dl = int(v[9]) or None           # the wave's ideal end
-                    flows[key] = [p, flows[key][1] if key in flows else 0]
-                    stats["flows"] += 1
-                    continue
-                if key not in flows:
-                    stats["no start"] += 1
-                    continue
-                p, i = flows[key]
-                rows = trace[key]
-                if key in pending and pending[key] != now:   # SimAI closed a batch at an earlier time, the reference did not
-                    del pending[key]
-                    fail(f"{key} t={rows[i][0]:.0f}: SimAI closed a batch, the reference did not")
-                    flows[key][1] = i = i + 1
-                if v[0] == "P":
-                    idle, S, B = v[5] == "1", int(v[6]), int(v[7])
-                    out = p.on_post(now, idle, S, B if B else None, pace=coll == 2)
-                    R, b0, t_dl = float(v[8]), int(v[9]), int(v[10])
-                    if B:
-                        stats["posts with a prior"] += 1
-                        # the restart rate C S / B and the wave's end are the reference's own; SimAI keeps the rate as
-                        # an integer bit/s and the end as integer ns
-                        if out is not None and abs(out - R) > 1.0 + 1e-9 * R:
-                            fail(f"{key} t={now}: restart rate SimAI {R:.9g} ref {out:.9g}")
-                        if abs((p.t_dl or 0) - t_dl) > 1.0:
-                            fail(f"{key} t={now}: wave end SimAI {t_dl} ref {p.t_dl}")
-                        if out is not None:
-                            stats["restarts"] += 1
-                            p.R, p.b0 = R, b0       # as at a start: the exact values from the trace
-                        p.t_dl = t_dl or None
-                    continue
-                ts, acked = int(v[5]), int(v[7])
-                wirebytes = acked + -(-acked // MTU) * HDR
-                stats["acks"] += 1
-                rx = now - int(v[8])             # rev = now - receiver time
-                out = p.on_ack(now, ts, rx, wirebytes, int(v[9]))
-                if out is None:
-                    # SimAI closed a batch at this time: the reference must close it at an ACK of the same time
-                    # (several ACKs can arrive in the same nanosecond); decided at the next ACK of another time
-                    if i < len(rows) and rows[i][0] == now:
-                        pending[key] = now
-                    continue
-                pending.pop(key, None)
-                stats["batches"] += 1
-                if i >= len(rows) or rows[i][0] != now:
-                    fail(f"{key} t={now}: the reference closed a batch, SimAI did not (next SimAI batch at "
-                         f"{rows[i][0] if i < len(rows) else 'none'})")
-                    continue
-                row, got = rows[i], p.decided
-                flows[key][1] = i + 1
-                ok = True
-                row = dict(zip(("now", "d", "r", "rho", "u", "R", "win"), row))
-                stats["windows"] += 1                     # integer bytes on both sides, from R as a double (truncation)
-                if abs(row["win"] - got["win"]) > 1:
-                    ok = False
-                for name in ("d", "r", "rho", "u", "R"):
-                    x, y = row[name], got[name]
-                    err = abs(x - y) / max(abs(x), abs(y), 1e-300) if name != "d" else abs(x - y) / max(abs(x), 1.0)
-                    worst[name] = max(worst[name], err)
-                    # the trace prints %.1f / %.6g / %.6f: compare at the printed precision
-                    prec = {"d": 0.05 / max(abs(x), 1.0) + a.tol, "r": 5e-6, "rho": 5e-6 / max(abs(x), 1e-9) + a.tol,
-                            "u": 5e-6 / max(abs(x), 1e-9) + a.tol, "R": 5e-6}[name]
-                    if err > prec:
-                        ok = False
-                if not ok:
-                    fail(f"{key} t={now}: " + ", ".join(f"{n} SimAI {row[n]:.9g} ref {got[n]:.9g}" for n in ("d", "r", "rho", "u", "R"))
-                         + f", win SimAI {row['win']} ref {got['win']}")
-                else:
-                    stats["matched"] += 1
-        for key in pending:
-            fail(f"{key}: SimAI closed a batch at the flow's last ACK time, the reference did not")
-        left = sum(len(trace[k]) - flows[k][1] for k in flows if k in trace) - len(pending)
-        stats["SimAI batches not reached"] = left
-        good = stats["mismatch"] == 0 and left == 0 and stats["batches"] > 0
-        bad_all += not good
-        print(f"{'PASS' if good else 'FAIL'} {run}{f' part {part + 1}/{a.parts}' if a.parts > 1 else ''}  " + "  ".join(f"{k} {v}" for k, v in stats.items())
-              + "  worst rel. diff " + " ".join(f"{k} {v:.1e}" for k, v in worst.items()))
-    sys.exit(1 if bad_all else 0)
+def check(run):
+    conf = {l.split()[0]: l.split()[1] for l in open(run / "run.conf") if len(l.split()) > 1}
+    kw = {v: float(conf[k]) for k, v in KEYS.items() if k in conf}
+    rtt_max = next(int(l.split()[0].split("=")[1]) for l in open(run / "raw/stdout.log") if l.startswith("maxRtt="))
+    with open(run / "raw/pronoia_trace.txt") as f:
+        cols = f.readline().split()
+        rows = collections.defaultdict(collections.deque)
+        for l in f:
+            r = dict(zip(cols, l.split()))
+            rows[r["node"], r["dip"], r["sport"]].append(r)
+    ref, n, bad = {}, 0, []
+    for l in open(run / "raw/pronoia_acks.txt"):
+        v = l.split()
+        if v[0] == "#":
+            continue
+        t, key = int(v[1]), tuple(v[2:5])
+        if v[0] == "S":
+            C, T0, F0, win = float(v[5]), int(v[6]), int(v[7]), int(v[8])
+            ref[key] = p = Pronoia(C, T0, F0, rtt_max, **kw)
+            if p.win != win:
+                bad.append(f"{key} t={t}: start window SimAI {win} ref {p.win}")
+        elif v[0] == "P":
+            ref[key].on_post(t)
+        elif ref[key].on_ack(t, *map(int, v[5:8])):
+            n += 1
+            r, p = rows[key].popleft() if rows[key] else {"now": "none"}, ref[key]
+            if r["now"] != str(t):
+                bad.append(f"{key} t={t}: the reference updates, SimAI's next update is at {r['now']}")
+                break
+            want = {k: "%.1f" % p.sample[k] for k in ("y", "q", "T")} | {"mu": "%.6g" % p.sample["mu"], "u": "%.6f" % p.sample["u"], "R": "%.6g" % p.R}
+            diff = [k for k in want if abs(float(r[k]) - float(want[k])) > {"y": .11, "q": .11, "T": .11, "u": 2e-6}.get(k, 2e-6 * abs(float(want[k])))]
+            if diff:
+                bad.append(f"{key} t={t}: " + ", ".join(f"{k} SimAI {r[k]} ref {want[k]}" for k in diff))
+    left = sum(map(len, rows.values()))
+    if left:
+        bad.append(f"{left} SimAI updates that the reference did not make")
+    print("FAIL" if bad or not n else "PASS", run, f"{len(ref)} flows, {n} updates")
+    print("\n".join("    " + b for b in bad[:5]), end="\n" if bad else "")
+    return not bad and n > 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(0 if all([check(Path(a)) for a in sys.argv[1:]]) else 1)

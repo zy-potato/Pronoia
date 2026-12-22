@@ -1,5 +1,7 @@
 # Pronoia
 
+> **本分支 `pronoia-closed-loop`**（2026-12-22）：只有闭环的 Pronoia，面向 AI 训练，没有先验。算法见 [docs/design-overview.md](docs/design-overview.md)，代码见 [docs/code-map.md](docs/code-map.md)，精简过程和数据见 [simai/experiments/rc1-loop-steps/README.md](simai/experiments/rc1-loop-steps/README.md)。C++ 在 SimAI-Sender 与 ns-3-alibabacloud-e2e 的同名分支。下文写的是带先验的主线版本，未随本分支改。
+
 面向 AI 训练与推理 RoCEv2 网络的**发送端每 QP 拥塞控制**（开题报告研究内容一）。它分两个模块：流启动前注入一次先验，把起步速率设为 $C\cdot S/B$；之后用一个只依赖 ACK 时间戳与 ECN 的闭环纠正误差。交换机零改造，控制律的数值常数全部有文献出处。
 
 本仓库包含设计文档、参考实现、部署与实验脚本、全部验证结果与报告；SimAI 中的实现在 fork SimAI-Sender 与 ns-3-alibabacloud-e2e 的 `pronoia` 分支上（[docs/code-map.md](docs/code-map.md)）。SimAI 平台本身不在这里：部署时把推敲检出切到 `pronoia` 分支并编译，用完切回。

@@ -1,0 +1,196 @@
+# written by gen_spec.py
+id: rc1-loop-steps
+conf_template: configs/base.conf
+repeats: 5
+env:
+  AS_SEND_LAT: 3000
+workload: workloads/generated/s5/idle_128g/workload.txt
+threads: 1
+timeout_s: 1800
+conf:
+  MON_START: 0
+  MON_END: 100000
+  QLEN_MON_INTERVAL: 1
+  BW_MON_INTERVAL: 10
+  QP_MON_INTERVAL: 1000
+cases:
+- name: inc8x4m-j0
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/inc8x4m-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc8x4m-j1
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/inc8x4m-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc8x4m-j2
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/inc8x4m-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc8x16m-j0
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/inc8x16m-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc8x16m-j1
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/inc8x16m-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc8x16m-j2
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/inc8x16m-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc16x4m-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc16x4m-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc16x4m-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc16x4m-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc16x4m-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc16x4m-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc16x16m-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc16x16m-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc16x16m-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc16x16m-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc16x16m-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc16x16m-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc32x4m-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc32x4m-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc32x4m-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc32x4m-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc32x4m-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc32x4m-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc32x16m-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc32x16m-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc32x16m-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc32x16m-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc32x16m-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc32x16m-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc64x4m-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc64x4m-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc64x4m-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc64x4m-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: inc64x4m-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/inc64x4m-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rtt4-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/rtt4-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rtt4-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/rtt4-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rtt4-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/rtt4-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: join4-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/join4-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: join4-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/join4-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: join4-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/join4-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: burst-j0
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/burst-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: burst-j1
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/burst-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: burst-j2
+  topology: topo/s1/T-ToR_128g
+  flow_file: flows/burst-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rev2-j0
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rev2-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rev2-j1
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rev2-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rev2-j2
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rev2-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rev4-j0
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rev4-j0.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rev4-j1
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rev4-j1.txt
+  conf_files:
+  - configs/cc/pronoia.conf
+- name: rev4-j2
+  topology: topo/s1/T-RO51_128g
+  flow_file: flows/rev4-j2.txt
+  conf_files:
+  - configs/cc/pronoia.conf
