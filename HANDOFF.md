@@ -1,5 +1,7 @@
 # HANDOFF（Pronoia 仓库）
 
+> **2026-12-22：最新的交接页在分支 `e2-e3-specs` 的 HANDOFF.md。** 本分支（`pronoia-oscar-swift`，审核分支）在其上多了 OSCAR、Swift 的移植与实验：`simai/experiments/{oscar-swift-repro,rc1-oscar-swift,rc1-conv,rc1-mjob}/`、`results/simai/2026-12-21-{oscar-swift-repro,conv,mjob}/`。
+
 > 先读 [CLAUDE.md](CLAUDE.md)（规则、最小验证集、实验清单、命名），再读本页；文档用途见 [docs/README.md](docs/README.md)。会话在 `~/research/projects/SimAI-Pronoia` 启动（主环境 `~/research/projects/network-sim` 只读，`--add-dir` 加入）。
 
 ## 当前状态（2026-12-19 晚）
