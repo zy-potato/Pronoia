@@ -5,8 +5,8 @@
   "repeat": 4,
   "seed": 4,
   "tag": "trm-tor",
-  "status": "running",
-  "started": "2026-12-22T03:55:40",
+  "status": "interrupted",
+  "started": "2026-12-22T05:41:50",
   "host": "vm",
   "command": [
     "/home/claude/work3/network-sim/SimAI/bin/SimAI_simulator",
@@ -1880,5 +1880,27 @@
       "QP_MON_INTERVAL": 1000,
       "SWIFT_BASE_TARGET_NS": 6250
     }
+  },
+  "returncode": -9,
+  "wall_s": 41.5,
+  "ended": "2026-12-22T05:42:32",
+  "notes": [],
+  "outputs": {
+    "fct.txt": 33839,
+    "flow.txt": 2,
+    "mix.tr": 8192,
+    "monitor/bw.csv": 282810,
+    "monitor/cnp.csv": 120,
+    "monitor/meta.csv": 0,
+    "monitor/pfc.csv": 33,
+    "monitor/ports.csv": 33000,
+    "monitor/qlen.csv": 16331594,
+    "monitor/rate.csv": 41516,
+    "ncclFlowModel_EndToEnd.csv": 0,
+    "ncclFlowModel_detailed_144.csv": 0,
+    "ncclFlowModel_detailed_flows.csv": 82254,
+    "send.txt": 0,
+    "stdout.log": 2770,
+    "trace.txt": 2
   }
 }
