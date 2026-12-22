@@ -28,7 +28,7 @@ ALGOS = ("dcqcn", "hpcc", "oscar", "pronoia")
 MEM = {"small": 0.3, "train": 0.5}
 
 # ---- groups ---------------------------------------------------------------------------------------------------------
-# SEED only picks the ECMP paths. These scenarios have one path, so another SEED repeats the same run: they get 15 sets of
+# SEED only picks the ECMP paths. In these scenarios another SEED gives the same run or one of two: they get 15 sets of
 # start times with one SEED each; the others get 3 sets of start times with 5 SEEDs. Both give 15 different runs.
 ONE_PATH = re.compile(r"inc8x|join4|rtt4|mj-share")
 def starts(*scenarios):
@@ -216,16 +216,16 @@ def module(name, path):
 
 def tools():
     sys.path[:0] = [str(REPO / "simai/analysis"), str(E2E / "SimAI-runs/analysis")]
-    import collectives, conv, s5
-    return conv, s5, collectives
+    import collectives, conv, s5, train_detail
+    return conv, s5, collectives, train_detail
 
 
 def measure(run, case):
     """measured values of one finished run; cached in <run>/metrics.json"""
     cache = run / "metrics.json"
-    if cache.is_file():
+    if cache.is_file() and (not is_train(case) or (run / "detail.json").is_file()):
         return json.loads(cache.read_text())
-    conv, s5, coll = tools()
+    conv, s5, coll, detail = tools()
     if not (run / "summary.json").is_file():
         (run / "summary.json").write_text(json.dumps(s5.run_metrics(run)))
     s = json.loads((run / "summary.json").read_text())
@@ -235,6 +235,7 @@ def measure(run, case):
     if is_train(case):
         # completion time of every collective of every group (analysis/collectives.py), not rank 0's view of its own 16
         m.update(iteration_ms=s["train_end_ns"] / 1e6, fct_p99_ms=fct[math.ceil(0.99 * len(fct)) - 1], fct_mean_ms=st.fmean(fct), **coll.summary(run)[0])
+        detail.load(run)            # by flow size, queue length distribution, busiest ports: detail.json, used by train_figures()
     elif re.match(r"join4|rtt4", case):
         c = conv.shared(run)
         # mean rate of every sender over the second half of the time all four send
@@ -282,6 +283,8 @@ def table(group):
         for k, v in m.items():
             data[scen, label][k].append(v)
             one[scen, k, (case, seed)][label] = v
+        if is_train(case):
+            series.append((case, label, seed, r))
         if group == "convergence" and seed == 1 and case in ("join4-j0", "rtt4-j0"):
             series.append((case[:-3], label, r))
     if group.startswith("train"):          # stored cloud results of the baselines (they hold no completion times of all collectives)
@@ -331,9 +334,11 @@ def table(group):
             for label, ms in sorted(diff.items()):
                 text.append(f"| {label} | " + " | ".join("–" if not ms.get(k) else "{:+.4g} ± {:.2g}".format(*mean_ci(ms[k])) for k in cols) + " |")
             text.append("")
+    if group.startswith("train"):
+        text += train_figures(group, series)
     (OUT / f"{group}.md").write_text("\n".join(text) + "\n")
-    if series:                    # rate of every sender over time, for the convergence figure
-        conv, _, _ = tools()
+    if group == "convergence" and series:                    # rate of every sender over time, for the convergence figure
+        conv = tools()[0]
         with open(OUT / "convergence-rates.csv", "w", newline="") as f:
             w = csv.writer(f); w.writerow(["scenario", "algorithm", "sender", "time_ms", "gbps"])
             for scen, label, r in series:
@@ -342,6 +347,44 @@ def table(group):
                     w.writerows([scen, label, s, f"{t / 1e6:.3f}", f"{g:.2f}"] for t, g in sorted(v.items()))
     print("\n".join(text))
     print(f"written: {OUT}/{group}.md, {group}.csv (figure data), {group}-runs.csv (every run)")
+
+
+def train_figures(group, runs):
+    """P99 completion time by flow size, queue length distribution (all runs of an algorithm together) and the busiest ports over time"""
+    D = tools()[3]
+    by = defaultdict(list)
+    for case, label, seed, r in runs:
+        by[case, label].append((seed, D.load(r)))
+    size = {k: D.by_size([d for _, d in v]) for k, v in by.items()}
+    cdf = {k: D.queue_cdf([d for _, d in v]) for k, v in by.items()}
+    for x in json.loads((HERE / "ref/train-detail-baselines.json").read_text()):      # stored cloud results of the baselines
+        k = x["case"], x["algo"] + " (cloud)"
+        if any(c == x["case"] for c, _ in by):
+            size[k], cdf[k] = {n: tuple(v) for n, v in x["size"].items()}, D.queue_cdf([x])
+    with open(OUT / f"{group}-by-size.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["case", "algorithm", "flow_size", "flows", "fct_p99_ms", "slowdown_p99"])
+        w.writerows([*k, n, c, f"{a:.4f}", f"{b:.3f}"] for k, v in sorted(size.items()) for n, (c, a, b) in v.items())
+    with open(OUT / f"{group}-queue-cdf.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["case", "algorithm", "queue_KB", "share_of_port_time"])
+        w.writerows([*k, f"{q / 1e3:.4g}", f"{c:.7f}"] for k, v in sorted(cdf.items()) for q, c in v)
+    with open(OUT / f"{group}-busiest-ports.csv", "w", newline="") as f:
+        w = csv.writer(f); w.writerow(["case", "algorithm", "seed", "node", "port", "kind", "time_ms", "queue_KB", "gbps"])
+        for (case, label), v in sorted(by.items()):
+            for seed, d in v:
+                if seed == min(s for s, _ in v):
+                    w.writerows([case, label, seed, p["node"], p["port"], p["kind"], f"{(d['window_ns'][0] + (i + 0.5) * p['bin_ns']) / 1e6:.3f}", f"{q / 1e3:.2f}", g]
+                                for p in d["busiest"] for i, (q, g) in enumerate(zip(p["queue_bytes"], p["gbps"])))
+    text = []
+    for case in dict.fromkeys(c for c, _ in sorted(size)):
+        names = [n for n in D.SIZE_NAMES + ["all"] if any(n in v for (c, _), v in size.items() if c == case)]
+        text += [f"## {case}: P99 completion time by flow size, ms, all runs together (in brackets: P99 slowdown)", "",
+                 "| algorithm | " + " | ".join(names) + " |", "|---" * (len(names) + 1) + "|"]
+        text += [f"| {l} | " + " | ".join(f"{v[n][1]:.4g} ({v[n][2]:.1f})" if n in v else "–" for n in names) + " |" for (c, l), v in sorted(size.items()) if c == case]
+        qs = (.5, .9, .99, .999, .9999)
+        text += ["", f"## {case}: queue length of all switch ports, weighted by time, KB", "",
+                 "| algorithm | empty | " + " | ".join(f"P{100 * q:g}" for q in qs) + " |", "|---" * (len(qs) + 2) + "|"]
+        text += [f"| {l} | {100 * v[0][1]:.1f}% | " + " | ".join(f"{D.at(v, q) / 1e3:.4g}" for q in qs) + " |" for (c, l), v in sorted(cdf.items()) if c == case] + [""]
+    return text
 
 
 def status():

@@ -25,7 +25,7 @@
 | 配置键 | 默认 | 作用 |
 |---|---|---|
 | `CC_MODE 12` | | 选 Pronoia |
-| `PRONOIA_W`、`PRONOIA_N_MIN`、`PRONOIA_D_FRAC`、`PRONOIA_LOOPS` | 0.5、3、1/7、2 | 四个常数，敏感性实验用 |
+| `PRONOIA_W`、`PRONOIA_N_MIN`、`PRONOIA_D_FRAC`、`PRONOIA_LOOPS` | 0.25、3、1/7、2 | 四个常数，敏感性实验用 |
 | `PRONOIA_START`、`PRONOIA_P` | 0、0.5 | 只供消融：起步窗口（BDP 的倍数，0 为一批）、目标的指数（0 为各流目标相同） |
 | `PRONOIA_TRACE` | 0 | 1：每次更新一行 `pronoia_trace.txt`；2：另写每次起步、恢复发送和每个 ACK `pronoia_acks.txt` |
 

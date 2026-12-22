@@ -1,0 +1,37 @@
+case,algorithm,flow_size,flows,fct_p99_ms,slowdown_p99
+trd,dcqcn,1-4 MiB,1185280,0.0579,8.035
+trd,dcqcn,4-16 MiB,76800,5.1582,26.977
+trd,dcqcn,16-64 MiB,38400,8.1752,17.906
+trd,dcqcn,all,1300480,0.8270,9.099
+trd,hpcc,1-4 MiB,1185280,0.0620,8.110
+trd,hpcc,4-16 MiB,76800,4.0973,23.281
+trd,hpcc,16-64 MiB,38400,7.4559,16.331
+trd,hpcc,all,1300480,0.6569,8.147
+trd,oscar,1-4 MiB,1185280,0.0572,8.222
+trd,oscar,4-16 MiB,76800,4.0973,25.527
+trd,oscar,16-64 MiB,38400,8.2699,18.155
+trd,oscar,all,1300480,0.5158,8.851
+trd,pronoia,1-4 MiB,1185280,0.0628,7.978
+trd,pronoia,4-16 MiB,76800,3.6516,21.259
+trd,pronoia,16-64 MiB,38400,6.7087,14.767
+trd,pronoia,all,1300480,0.6039,8.020
+trm,dcqcn,1-4 MiB,19200,1.8302,21.429
+trm,dcqcn,4-16 MiB,28160,4.2904,15.171
+trm,dcqcn,16-64 MiB,26880,8.7599,14.757
+trm,dcqcn,>=64 MiB,2560,71.2033,10.593
+trm,dcqcn,all,76800,18.5140,15.596
+trm,hpcc,1-4 MiB,19200,2.2516,26.363
+trm,hpcc,4-16 MiB,28160,3.7368,14.028
+trm,hpcc,16-64 MiB,26880,8.2699,13.836
+trm,hpcc,>=64 MiB,2560,41.4477,6.531
+trm,hpcc,all,76800,15.3993,15.885
+trm,oscar,1-4 MiB,19200,2.8675,33.497
+trm,oscar,4-16 MiB,28160,3.5686,18.923
+trm,oscar,16-64 MiB,26880,12.0921,20.277
+trm,oscar,>=64 MiB,2560,44.9262,6.653
+trm,oscar,all,76800,14.3714,22.646
+trm,pronoia,1-4 MiB,19200,2.2469,26.204
+trm,pronoia,4-16 MiB,28160,3.5155,18.082
+trm,pronoia,16-64 MiB,26880,7.1790,12.040
+trm,pronoia,>=64 MiB,2560,37.6083,6.190
+trm,pronoia,all,76800,14.1595,16.534
