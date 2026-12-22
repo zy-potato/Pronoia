@@ -32,9 +32,9 @@
 
 ## 3. 正在跑、排队、压后（2026-12-22 02:00Z）
 
-- **正在跑**：0.5 BDP 基线训练 `1221-rc1-t5-base-e05`（30 次，约 1/3）；审核分支 OSCAR/Swift 对比 `rc1-oscar-swift`：TR-M × T-ToR 约一半，其后 TR-D × T-ToR、TR-M × T-RO51（SEED 1）、推理。
+- **正在跑**：0.5 BDP 基线训练 `1221-rc1-t5-base-e05`（30 次，约 1/3）；审核分支 OSCAR/Swift 对比 `rc1-oscar-swift`：TR-M × T-ToR 约一半，其后 TR-D × T-ToR、TR-M × T-RO51（SEED 1）。推理对比暂不跑（U14），已跑完的推理数据保留。
 - **排队**：`rc1-scale` 512 卡计时一次，用 HPCC（基线不受精简影响），在 0.5 BDP 基线之后。
-- **压后（U12）**：只闭环补齐 `rc1-t5-ablate2`（22 次）、敏感性训练 `rc1-sens` 的 train（9 次），等精简后的公式定稿。
+- **压后（U12）**：只闭环补齐 `rc1-t5-ablate2`（22 次）、敏感性训练 `rc1-sens` 的 train（9 次），等精简后的公式定稿。`rc1-t5-ablate2` 里含推理用例，开跑前先和用户确认是否保留。
 - **还没做**：最终中英文两套图（U11），训练数据齐了以后扩展 `simai/analysis/e2_figs.py` 出图；1024 卡（还没有拓扑和负载）。
 
 ## 4. 注意
