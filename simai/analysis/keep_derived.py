@@ -7,7 +7,7 @@ figures survive a loss of raw/ (raw/ is not committed: up to ~380 MB a run). Wri
                                                  plus "under" (< 1) and "over" (>= 1e4); quantiles from it are within 0.5%
   inference (flow file under in-mb*):            "ttft_ms", "tpot_ms" lists (e2_figs.infer_lists, SimAI-E2E definitions)
   incast (flow file under incast-*):             "fct" = the fct.txt lines (n <= 64)
-Version 2 (2026-12-22, "v": 2) adds, from the same raw/ (runs whose raw/ is gone keep version 1):
+Version 3 (2026-12-22, "v": 3; version 2 lacked the series of "top5") adds, from the same raw/ (runs whose raw/ is gone keep version 1):
   training: "fct_ms" exact FCT quantiles in ms (p50, p90, p99, p999, mean, n; fct.txt col 7) for all flows and per size bin;
             "fct_ms_hist" per size bin, counts of FCT in ms in 1400 log bins on [1e-4, 1e3) ms;
             "qlen_cdf" time-weighted queue length of every switch egress port (ports.csv kinds switch-switch and
@@ -15,12 +15,12 @@ Version 2 (2026-12-22, "v": 2) adds, from the same raw/ (runs whose raw/ is gone
             [first flow start, train_end_ns]: per kind, port count, ns at zero, and ns per 1200 log bins of bytes on
             [1e2, 1e8) ("small" = 1..99 B); qlen.csv rows are changes that hold until the next row (1 us sampling);
             "mon" the monitor window and whether it covers [0, end_ns];
-            "hot" the busiest switch port (largest queue-byte-time over the window), the top 5 ports, and its series in
+            "hot" the busiest switch port (largest queue-byte-time over the window) and the top 5 ports, each with its series in
             100 us bins: time-weighted mean and max queue (bytes) and throughput (Gb/s, bw.csv of that port)
   incast (flow under incast-*) and shared-bottleneck runs (rc1-conv, rc1-mjob flows): "hot" as above in 10 us bins;
   shared-bottleneck runs also "rates": per flow (fct.txt order) the sender's throughput in Gb/s per bw.csv bin
             (bw_interval_ns) and the CC rate from rate.csv (Gb/s, by src/dst/sport)
-    python3 simai/analysis/keep_derived.py <batch dir> [...]   (skips runs whose derived.json is already version 2)"""
+    python3 simai/analysis/keep_derived.py <batch dir> [...]   (skips runs whose derived.json is already version 3)"""
 import bisect, collections, csv, gzip, json, math, sys
 from pathlib import Path
 sys.argv, args = sys.argv[:1], sys.argv[1:]
@@ -132,47 +132,51 @@ def scan(run, t0, t1, want_cdf):
     return K, integ, h
 
 
-def series(run, key, t0, t1, b):
-    """time-weighted mean and max of one port's queue (bytes) and its throughput (Gb/s) in bins of b ns over [t0, t1)"""
+def series(run, keys, t0, t1, b):
+    """per port in keys (one pass): time-weighted mean and max of its queue (bytes) in bins of b ns over [t0, t1) and its
+    throughput (Gb/s, bw.csv rows, a row at t covering [t - bw_interval, t)) in bins of max(b, bw_interval)"""
     n = (t1 - t0 + b - 1) // b
-    area, mx = [0.0] * n, [0] * n
-    def add(v, a, c):
+    area = {k: [0.0] * n for k in keys}; mx = {k: [0] * n for k in keys}
+    def add(k, v, a, c):
         a, c = max(a, t0), min(c, t1)
         while a < c:
             i = (a - t0) // b; e = min(c, t0 + (i + 1) * b)
-            area[i] += v * (e - a); mx[i] = max(mx[i], v); a = e
-    prev = None
+            area[k][i] += v * (e - a); mx[k][i] = max(mx[k][i], v); a = e
+    prev = {}
     for t, k, v in qrows(run):
-        if k != key:
+        if k not in area:
             continue
-        if prev:
-            add(prev[1], prev[0], t)
-        prev = (t, v)
-        if t < t1 and t >= t0:
-            i = (t - t0) // b; mx[i] = max(mx[i], v)
-    if prev:
-        add(prev[1], prev[0], t1)
+        if k in prev:
+            add(k, prev[k][1], prev[k][0], t)
+        prev[k] = (t, v)
+        if t0 <= t < t1:
+            i = (t - t0) // b; mx[k][i] = max(mx[k][i], v)
+    for k, (ta, v) in prev.items():
+        add(k, v, ta, t1)
     bint = int(meta(run).get("bw_interval_ns", b))
-    bb = max(b, bint); nbw = (t1 - t0 + bb - 1) // bb; k = bb // bint   # bw rows per throughput bin
-    bw = [0.0] * nbw
+    bb = max(b, bint); nbw = (t1 - t0 + bb - 1) // bb; kk = bb // bint
+    bw = {k: [0.0] * nbw for k in keys}
     rd = csv.reader(op(run / "raw/monitor/bw.csv")); next(rd)
     for t, nd, pt, g in rd:
-        if (int(nd), int(pt)) == key:
-            t = int(t)   # a row at t covers [t - bint, t)
+        k = (int(nd), int(pt))
+        if k in bw:
+            t = int(t)
             if t0 < t <= t1 + bint:
-                bw[min(nbw - 1, (t - 1 - t0) // bb)] += float(g)
-    return {"t0_ns": t0, "bin_ns": b, "q_mean": [round(a / b) for a in area], "q_max": mx,
-            "gbps_bin_ns": bb, "gbps": [round(x / k, 3) for x in bw]}
+                bw[k][min(nbw - 1, (t - 1 - t0) // bb)] += float(g)
+    return {k: {"t0_ns": t0, "bin_ns": b, "q_mean": [round(a / b) for a in area[k]], "q_max": mx[k], "gbps_bin_ns": bb,
+                "gbps": [round(x / kk, 3) for x in bw[k]]} for k in keys}
 
 
 def hot(run, K, integ, t0, t1, b):
+    """the busiest port's series at top level; "top5" lists the five busiest with their series too (the busiest port
+    differs between algorithms, the top five usually share ports, so a figure can pick one port for all algorithms)"""
     top = integ.most_common(5)
     if not top:
         return None
+    S = series(run, [k for k, _ in top], t0, t1, b)
     key = top[0][0]
     return {"node": key[0], "port": key[1], "kind": K[key],
-            "top5": [{"node": k[0], "port": k[1], "kind": K[k], "qbyte_ms": round(v / 1e6)} for k, v in top],
-            **series(run, key, t0, t1, b)}
+            "top5": [{"node": k[0], "port": k[1], "kind": K[k], "qbyte_ms": round(v / 1e6), **S[k]} for k, v in top], **S[key]}
 
 
 def v2_train(run, summ):
@@ -234,7 +238,7 @@ for batch in args:
             continue
         dj = run / "derived.json"
         old = json.loads(dj.read_text()) if dj.is_file() else None
-        if old is not None and old.get("v", 1) >= 2:
+        if old is not None and old.get("v", 1) >= 3:
             continue
         summ = json.loads((run / "summary.json").read_text())
         if summ.get("status") != "finished" or not has(run / "raw" / "fct.txt"):
@@ -244,7 +248,7 @@ for batch in args:
         d = old or {"bins_log10": [LO, HI, NB], "size_bins_mib": F.SIZE_BINS}
         try:
             if has(run / "raw" / "ncclFlowModel_EndToEnd.csv") and not flow:
-                if old is None:
+                if "cct" not in d:
                     d["cct"] = F.t5_train.metrics(run)["cct"]
                     d["fct_hist"] = hist(run / "raw" / "fct.txt")
                 d.update(v2_train(run, summ))
@@ -263,6 +267,6 @@ for batch in args:
                 continue
         except Exception as e:   # a damaged raw/ file: keep what there is, say so
             print("v2 failed", run, repr(e)); continue
-        d["v"] = 2
+        d["v"] = 3
         dj.write_text(json.dumps(d, separators=(",", ":")))
         print("kept", run)
