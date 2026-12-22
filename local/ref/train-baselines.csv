@@ -54,26 +54,66 @@ trm,oscar,1,peak_MB,0.984148,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia
 trm,oscar,1,pfc,0,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,1,fct_p99_ms,14.3101,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,1,fct_mean_ms,2.37067,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
+trm,oscar,1,cct_mean_ms,13.2638,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,1,cct_p99_ms,50.4887,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,1,cct_max_ms,73.2568,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,1,cct DP AllGather mean_ms,36.1856,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,1,cct DP ReduceScatter mean_ms,7.45858,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,1,cct DP_EP AllGather mean_ms,20.3769,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,1,cct DP_EP ReduceScatter mean_ms,8.18853,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,1,cct EP AllToAll mean_ms,9.08643,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
 trm,oscar,2,iteration_ms,185.177,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,2,peak_MB,0.843904,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,2,pfc,0,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,2,fct_p99_ms,14.1311,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,2,fct_mean_ms,2.34002,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
+trm,oscar,2,cct_mean_ms,12.6837,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,2,cct_p99_ms,46.8486,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,2,cct_max_ms,70.7857,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,2,cct DP AllGather mean_ms,33.8045,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,2,cct DP ReduceScatter mean_ms,7.00101,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,2,cct DP_EP AllGather mean_ms,20.3535,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,2,cct DP_EP ReduceScatter mean_ms,7.32478,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,2,cct EP AllToAll mean_ms,8.44319,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
 trm,oscar,3,iteration_ms,192.261,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,3,peak_MB,0.7521,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,3,pfc,0,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,3,fct_p99_ms,14.5158,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,3,fct_mean_ms,2.38458,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
+trm,oscar,3,cct_mean_ms,14.0137,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,3,cct_p99_ms,49.9193,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,3,cct_max_ms,69.5111,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,3,cct DP AllGather mean_ms,35.1069,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,3,cct DP ReduceScatter mean_ms,9.46247,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,3,cct DP_EP AllGather mean_ms,23.0774,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,3,cct DP_EP ReduceScatter mean_ms,7.70258,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,3,cct EP AllToAll mean_ms,9.19322,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
 trm,oscar,4,iteration_ms,194.368,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,4,peak_MB,0.73196,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,4,pfc,0,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,4,fct_p99_ms,13.9052,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,4,fct_mean_ms,2.3243,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
+trm,oscar,4,cct_mean_ms,13.6338,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,4,cct_p99_ms,56.4797,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,4,cct_max_ms,68.645,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,4,cct DP AllGather mean_ms,38.1671,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,4,cct DP ReduceScatter mean_ms,8.38732,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,4,cct DP_EP AllGather mean_ms,21.5641,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,4,cct DP_EP ReduceScatter mean_ms,8.07672,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,4,cct EP AllToAll mean_ms,8.84969,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
 trm,oscar,5,iteration_ms,215.615,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,5,peak_MB,0.825452,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,5,pfc,0,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,5,fct_p99_ms,15.0232,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
 trm,oscar,5,fct_mean_ms,2.40878,1221-rc1-oscar-swift-trm-tor/trm-tor-oscar (pronoia-oscar-swift)
+trm,oscar,5,cct_mean_ms,13.877,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,5,cct_p99_ms,54.1003,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,5,cct_max_ms,74.5445,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,5,cct DP AllGather mean_ms,38.701,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,5,cct DP ReduceScatter mean_ms,7.2544,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,5,cct DP_EP AllGather mean_ms,21.6357,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,5,cct DP_EP ReduceScatter mean_ms,8.06007,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
+trm,oscar,5,cct EP AllToAll mean_ms,9.6601,"1222 cloud rerun, bin/oscar with oscar-shared-target.patch"
 trd,dcqcn,1,iteration_ms,183.717,1220-rc1-t5-base-paper/trd-tor-dcqcn (e2-e3-specs)
 trd,dcqcn,1,peak_MB,3.85349,1220-rc1-t5-base-paper/trd-tor-dcqcn (e2-e3-specs)
 trd,dcqcn,1,pfc,0,1220-rc1-t5-base-paper/trd-tor-dcqcn (e2-e3-specs)
