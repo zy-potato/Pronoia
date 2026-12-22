@@ -72,3 +72,71 @@ cases:
     QLEN_MON_INTERVAL: 1
     BW_MON_INTERVAL: 100
     QP_MON_INTERVAL: 1000
+- name: trm-tor256-pronoia_cp2
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_256g
+  workload: workloads/generated/s3-train/tr-m_256g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+- name: trm-tor256-pronoia_cp2_pr0
+  conf_files:
+  - configs/cc/pronoia.conf
+  topology: topo/s1/T-ToR_256g
+  workload: workloads/generated/s3-train/tr-m_256g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+    PRONOIA_COLL_PRIOR: 2
+    PRONOIA_PRIOR: 0
+- name: trm-tor256-dcqcn
+  conf_files:
+  - configs/cc/dcqcn.conf
+  topology: topo/s1/T-ToR_256g
+  workload: workloads/generated/s3-train/tr-m_256g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+- name: trm-tor256-timely
+  conf_files:
+  - configs/cc/timely.conf
+  topology: topo/s1/T-ToR_256g
+  workload: workloads/generated/s3-train/tr-m_256g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+- name: trm-tor256-hpcc
+  conf_files:
+  - configs/cc/hpcc.conf
+  topology: topo/s1/T-ToR_256g
+  workload: workloads/generated/s3-train/tr-m_256g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 1000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
