@@ -6,7 +6,7 @@
   "seed": 4,
   "tag": "e05",
   "status": "running",
-  "started": "2026-12-21T21:59:56",
+  "started": "2026-12-22T03:21:59",
   "host": "vm",
   "command": [
     "/home/claude/work/network-sim/SimAI/bin/SimAI_simulator",
