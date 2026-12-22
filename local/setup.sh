@@ -13,9 +13,9 @@ REBUILD=0; [ "${1:-}" = "--rebuild" ] && REBUILD=1
 die() { echo "error: $*" >&2; exit 1; }
 case "$ROOT/" in "$HOME/SimAI/"*) die "this repository is inside ~/SimAI; clone it into ~/SimAI-Pronoia instead" ;; esac
 
-missing=""; for t in git cmake g++ make python3; do command -v $t >/dev/null || missing="$missing $t"; done
+missing=""; for t in git cmake g++ make patch python3; do command -v $t >/dev/null || missing="$missing $t"; done
 python3 -c "import yaml, numpy" 2>/dev/null || missing="$missing python3-yaml python3-numpy"
-[ -z "$missing" ] || die "missing:$missing. Install them yourself, e.g.  sudo apt install git cmake g++ make python3-yaml python3-numpy"
+[ -z "$missing" ] || die "missing:$missing. Install them yourself, e.g.  sudo apt install git cmake g++ make patch python3-yaml python3-numpy"
 free_gb=$(df -BG --output=avail "$ROOT" | tail -1 | tr -dc 0-9)
 [ "$free_gb" -ge 15 ] || die "only $free_gb GB free under $ROOT; 15 GB needed (about 40 GB with every full training run)"
 
@@ -48,8 +48,9 @@ sync_tree() {
   done
 }
 
-build() {   # <name> <branch> <SimAI commit> <ns-3 commit>
-  local out="$ROOT/bin/$1-$3-$4" log="$ROOT/build-$1.log"
+build() {   # <name> <branch> <SimAI commit> <ns-3 commit> [<patch for the ns-3 build tree>]
+  local out="$ROOT/bin/$1-$3-$4" log="$ROOT/build-$1.log" id="SimAI-Sender $3 ns-3 $4"
+  [ -z "${5:-}" ] || { id="$id + $(basename "$5" .patch) $(sha256sum "$5" | cut -c1-8)"; out="$out-$(sha256sum "$5" | cut -c1-8)"; }
   if [ "$REBUILD" = 1 ] || [ ! -f "$out/VERSION" ]; then
     echo "== building $1: SimAI-Sender $3, ns-3 $4 (branch $2); log $log"
     git -C "$SIMAI" fetch -q origin "$2"; git -C "$NS3" fetch -q origin "$2"
@@ -57,8 +58,11 @@ build() {   # <name> <branch> <SimAI commit> <ns-3 commit>
     local tree="$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation" b
     b="$tree/build"
     if [ -f "$ROOT/.built_once" ] && [ -d "$tree/cmake-cache" ]; then   # the tree is built: refresh changed files only
-      sync_tree "$tree"; (cd "$tree" && cap ./ns3 build) > "$log" 2>&1 || { tail -20 "$log"; die "build of $1 failed"; }
+      sync_tree "$tree"
+      [ -z "${5:-}" ] || patch -s -p1 -d "$tree" < "$5" || die "the patch $5 does not fit"
+      (cd "$tree" && cap ./ns3 build) > "$log" 2>&1 || { tail -20 "$log"; die "build of $1 failed"; }
     else
+      [ -z "${5:-}" ] || die "the first build must be one without a patch"
       (cd "$SIMAI" && cap ./scripts/build.sh -c ns3) > "$log" 2>&1 || { tail -20 "$log"; die "build of $1 failed"; }
       touch "$ROOT/.built_once"
     fi
@@ -66,13 +70,13 @@ build() {   # <name> <branch> <SimAI commit> <ns-3 commit>
     mkdir -p "$out"
     cp -L "$b/scratch/ns3.36.1-AstraSimNetwork" "$out/SimAI_simulator"
     cp "$b"/lib/*.so "$out/"
-    echo "SimAI-Sender $3 ns-3 $4" > "$out/VERSION"
+    echo "$id" > "$out/VERSION"
   else
     echo "== $1 is up to date ($(cat "$out/VERSION"))"
   fi
   ln -sfn "$(basename "$out")" "$ROOT/bin/$1"
 }
 mkdir -p "$ROOT/bin"
-build oscar pronoia-oscar-swift "$OSCAR_SIMAI" "$OSCAR_NS3"
 build pronoia pronoia-closed-loop "$PRONOIA_SIMAI" "$PRONOIA_NS3"
+build oscar pronoia-oscar-swift "$OSCAR_SIMAI" "$OSCAR_NS3" "$HERE/patches/oscar-shared-target.patch"
 echo "== done. Next:  python3 $HERE/bench.py selftest"

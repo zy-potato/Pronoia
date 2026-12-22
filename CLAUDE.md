@@ -4,6 +4,8 @@ RC1（开题报告研究内容一）的发送端拥塞控制算法 Pronoia：设
 
 **每次会话先读 [HANDOFF.md](HANDOFF.md)**：当前状态、下一步、待决定。本文件只放不常变的规则。任务编号只用 [docs/plan.md](docs/plan.md) 的 T1–T10，决定记在 [docs/decisions.md](docs/decisions.md)（U1–U8），平台一页纸 [docs/platform.md](docs/platform.md)，每份文档的用途见 [docs/README.md](docs/README.md)。
 
+> **本分支 `pronoia-closed-loop` 的例外（用户 2026-12-22）：** 算法只有闭环，见 [docs/design-overview.md](docs/design-overview.md)；本地实验按 [docs/local-experiments.md](docs/local-experiments.md) 用 `local/` 的脚本跑，不经 `deploy/run.sh`。基线是 DCQCN、HPCC、OSCAR。常数要有出处、推导、敏感性三者之一。下面与此不同的，以这里为准。
+
 ## 回复
 
 - 用中文，先给结论；做了什么、改了哪里、影响是什么、怎么跑，说清楚。用户输入法出问题时会用拼音，照常理解。

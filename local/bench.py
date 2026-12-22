@@ -11,6 +11,7 @@ Groups:
 """
 import argparse, csv, hashlib, importlib.util, json, math, os, re, statistics as st, subprocess, sys
 from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import yaml
 
@@ -54,7 +55,7 @@ GROUPS = {
     "sweep": ("every constant around its default, small scenarios", cross(CORE, ("pronoia",), {"": {}, **SWEEP})),
     "train": ("DeepSeek-V3 and Llama 3 on T-ToR, Pronoia", cross(["trm", "trd"], ("pronoia",))),
     "train-oscar-llama": ("Llama 3, OSCAR: the only training result that does not exist yet", cross(["trd"], ("oscar",))),
-    "train-base": ("DCQCN, HPCC (both models), OSCAR (DeepSeek-V3) again: only for FCT in ms, the rest is in ref/train-baselines.csv",
+    "train-base": ("DCQCN, HPCC (both models), OSCAR (DeepSeek-V3) again: only for the time of all collectives, the rest is in ref/train-baselines.csv",
                    cross(["trm", "trd"], ("dcqcn", "hpcc")) + cross(["trm"], ("oscar",))),
     "train-tune": ("DeepSeek-V3 with the tuning candidates of docs/local-experiments.md", cross(["trm"], ("pronoia",), {"": {}, **TUNE})),
     "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
@@ -114,12 +115,31 @@ def seeds_of(text):
     return list(range(int(a), int(b or a) + 1))
 
 
+def stale(b, cases, build):
+    """why finished runs do not belong to the current simulator or parameters, or None"""
+    for m in b.glob("*/s*/manifest.json"):
+        x = json.loads(m.read_text())["spec"].get("env", {}).get("PN_BUILD")
+        if x != build:
+            return f"{b} was run with another simulator build ({x}, now {build})"
+        break
+    keys = lambda text: {l.split()[0]: " ".join(l.split()[1:]) for l in text.splitlines() if l.startswith("PRONOIA_")}
+    for c in cases:
+        want = {**keys(Path(c["conf_files"][0]).read_text() if c["conf_files"][0].startswith("/") else ""),
+                **{k: str(v) for k, v in c["conf"].items() if k.startswith("PRONOIA_")}}
+        for r in (b / c["name"]).glob("s*/run.conf"):
+            if re.fullmatch(r"s\d+", r.parent.name) and keys(r.read_text()) != want:
+                return f"{b}/*-pronoia* : run with other parameters than simai/configs/pronoia.conf has now (first seen: {r.parent})"
+    return None
+
+
 def runner(exp, site, cases, seeds, jobs, dry):
     """One call of SimAI-E2E's runner for each set of cases that miss the same seeds."""
     simdir = ROOT / "bin" / site
     if not (simdir / "VERSION").is_file():
         sys.exit(f"error: no simulator {simdir}; run local/setup.sh")
     b = batch(exp, site)
+    if b and (old := stale(b, cases, (simdir / "VERSION").read_text().strip())):
+        sys.exit(f"error: {old}\nmove these away (nothing has to be deleted) and run again")
     missing = defaultdict(list)
     for c in cases:
         s = tuple(x for x in seeds if state(b, c["name"], x) != "finished")
@@ -129,8 +149,6 @@ def runner(exp, site, cases, seeds, jobs, dry):
     print(f"== {exp} on {site}: {len(cases) * len(seeds) - todo} of {len(cases) * len(seeds)} runs finished, {todo} to run, {jobs} at a time", flush=True)
     if dry or not todo:
         return
-    if b and (old := next(b.glob("*/s*/manifest.json"), None)) and json.loads(old.read_text())["spec"].get("env", {}).get("PN_BUILD") != (simdir / "VERSION").read_text().strip():
-        sys.exit(f"error: {b} was run with another simulator build; move it away (mv) and run again")
     spec = dict(id=exp, conf_template="configs/base.conf", repeats=5, env=dict(AS_SEND_LAT=3000, PN_BUILD=(simdir / "VERSION").read_text().strip()),
                 topology=TOR, workload=IDLE, threads=1, timeout_s=3600, cases=cases)
     path = RUNS / ".specs" / f"{exp}-{site}.yaml"
@@ -191,8 +209,8 @@ def module(name, path):
 
 def tools():
     sys.path[:0] = [str(REPO / "simai/analysis"), str(E2E / "SimAI-runs/analysis")]
-    import conv, s5, t5_train
-    return conv, s5, t5_train
+    import collectives, conv, s5
+    return conv, s5, collectives
 
 
 def measure(run, case):
@@ -200,7 +218,7 @@ def measure(run, case):
     cache = run / "metrics.json"
     if cache.is_file():
         return json.loads(cache.read_text())
-    conv, s5, t5 = tools()
+    conv, s5, coll = tools()
     if not (run / "summary.json").is_file():
         (run / "summary.json").write_text(json.dumps(s5.run_metrics(run)))
     s = json.loads((run / "summary.json").read_text())
@@ -208,10 +226,8 @@ def measure(run, case):
     fct = sorted(x["fct"] / 1e6 for x in f)
     m = dict(peak_MB=s["peak_qlen_bytes"] / 1e6, pfc=s["pfc_pauses"])
     if is_train(case):
-        cct = t5.metrics(run)["cct"]
-        m.update(iteration_ms=s["train_end_ns"] / 1e6, collective_ms=st.fmean(st.fmean(v) for v in cct.values()),
-                 fct_p99_ms=fct[math.ceil(0.99 * len(fct)) - 1], fct_mean_ms=st.fmean(fct))
-        m.update({f"collective_{k.lower()}_ms": st.fmean(v) for k, v in cct.items()})
+        # completion time of every collective of every group (analysis/collectives.py), not rank 0's view of its own 16
+        m.update(iteration_ms=s["train_end_ns"] / 1e6, fct_p99_ms=fct[math.ceil(0.99 * len(fct)) - 1], fct_mean_ms=st.fmean(fct), **coll.summary(run)[0])
     elif re.match(r"join4|rtt4", case):
         c = conv.shared(run)
         # mean rate of every sender over the second half of the time all four send
@@ -230,13 +246,18 @@ def measure(run, case):
 
 
 def rows(group):
+    """(case, algorithm label, seed, metrics, run directory) of every finished run; metrics are computed in parallel"""
+    todo = []
     for (exp, site), cases in plan(group).items():
         b = batch(exp, site)
         for c in cases:
             for r in sorted((b / c["name"]).glob("s*")) if b else []:
                 if re.fullmatch(r"s\d+", r.name) and state(b, c["name"], int(r.name[1:])) == "finished":
                     case, label = re.fullmatch(r"(.+)-((?:dcqcn|hpcc|oscar|pronoia).*)", c["name"]).groups()
-                    yield case, label, int(r.name[1:]), measure(r, case), r
+                    todo.append((case, label, int(r.name[1:]), r))
+    with ProcessPoolExecutor(default_jobs("train")) as pool:
+        for (case, label, seed, r), m in zip(todo, pool.map(measure, [t[3] for t in todo], [t[0] for t in todo])):
+            yield case, label, seed, m, r
 
 
 def mean_ci(v):
@@ -256,7 +277,7 @@ def table(group):
             one[scen, k, (case, seed)][label] = v
         if group == "convergence" and seed == 1 and case in ("join4-j0", "rtt4-j0"):
             series.append((case[:-3], label, r))
-    if group.startswith("train"):          # stored cloud results of the baselines (FCT in ms was not stored)
+    if group.startswith("train"):          # stored cloud results of the baselines (they hold no completion times of all collectives)
         with open(HERE / "ref/train-baselines.csv") as f:
             for x in csv.DictReader(f):
                 if any(s == x["case"] for s, _ in data):

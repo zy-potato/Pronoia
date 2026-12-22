@@ -1,0 +1,56 @@
+diff --git a/src/point-to-point/model/rdma-hw.cc b/src/point-to-point/model/rdma-hw.cc
+index 986bc6d..8eb4091 100644
+--- a/src/point-to-point/model/rdma-hw.cc
++++ b/src/point-to-point/model/rdma-hw.cc
+@@ -846,6 +846,12 @@ void RdmaHw::RedistributeQp(){
+ 	}
+ }
+ 
++// OSCAR's target queue in bytes: one value for all flows, as the authors' TargetQueueLength. Table 4's rule (0.5 x base BDP)
++// taken once for the network, with its largest base RTT
++static double OscarTargetQ(double C){
++	return (double)(uint64_t)(0.5 * C / 8 * (RdmaHw::s_pnNetRtt * 1e-9));
++}
++
+ Ptr<Packet> RdmaHw::GetNxtPacket(Ptr<RdmaQueuePair> qp){
+ 	uint64_t payload_size = qp->MsgEnd(qp->snd_nxt) - qp->snd_nxt; // FIX-025: the bytes left of the current message
+ 	if ((uint64_t)m_mtu < payload_size)
+@@ -885,7 +891,7 @@ Ptr<Packet> RdmaHw::GetNxtPacket(Ptr<RdmaQueuePair> qp){
+ 		// DcbTxBuffer::InflightPkts) / target BDP in packets ((base RTT + target queue) x C / packet size)
+ 		double C = qp->m_max_rate.GetBitRate(), pkt = m_mtu + CustomHeader::GetStaticWholeHeaderSize();
+ 		double inflight = std::ceil((double)(qp->snd_nxt + payload_size - qp->snd_una) / m_mtu);
+-		double wr = inflight / (1.5 * qp->m_baseRtt * 1e-9 * C / 8 / pkt);
++		double wr = inflight / ((qp->m_baseRtt * 1e-9 * C / 8 + OscarTargetQ(C)) / pkt);
+ 		qp->osc.tx.emplace_back(qp->snd_nxt + payload_size, Simulator::Now().GetTimeStep(), wr);
+ 	}else if (m_cc_mode == 14)  // Swift UpdateStateSend: send time per packet
+ 		qp->swf.tx.emplace_back(qp->snd_nxt + payload_size, Simulator::Now().GetTimeStep());
+@@ -1607,9 +1613,9 @@ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader
+  * 2-byte data header and the ACK header of the OWD signal are not on the wire); the estimator uses the NIC's line rate
+  * (their code has 100e9 fixed); the experimental three-point variant (ThreePointBls, off by default) is left out.
+  ********************/
+-static const double OSC_HAI = 0.01, OSC_TAU = 0.5, OSC_Q = 0.5;
++static const double OSC_HAI = 0.01;
+ double RdmaHw::s_oscAi = 0.001;   // U_AI (Table 4); OSCAR_AI sets another value (the Fig. 9 config has 0.0012)
+-uint64_t RdmaHw::s_oscTau = 0;    // estimator period (ns); 0: tau = 0.5 x RTT_base (Table 4); OSCAR_TAU_NS sets a fixed one
++uint64_t RdmaHw::s_oscTau = 0;    // estimator period (ns); 0: 0.5 x the network's largest base RTT; OSCAR_TAU_NS sets another one
+ static const uint32_t OSC_N_MIN = 3;
+ 
+ // RoCEv2Oscar::SetRateRatio (init: RoCEv2CongestionOps::SetRateRatio, cwnd = ratio x base BDP, used in SetReady)
+@@ -1618,7 +1624,7 @@ void RdmaHw::OscarSetRatio(Ptr<RdmaQueuePair> qp, double r, bool init){
+ 	r = std::min(1.0, std::max((double)m_minRate.GetBitRate() / C, r));  // RoCEv2SocketState::CheckRateRatio
+ 	qp->osc.ratio = r;
+ 	double bdp = (double)(uint64_t)(C / 8 * (qp->m_baseRtt * 1e-9));  // GetBaseBdp (bytes)
+-	double cwnd = init ? (double)(uint64_t)(r * bdp) : std::min((double)(uint64_t)(r * (bdp + OSC_Q * bdp)), bdp);
++	double cwnd = init ? (double)(uint64_t)(r * bdp) : std::min((double)(uint64_t)(r * (bdp + OscarTargetQ(C))), bdp);
+ 	// the socket sends while in-flight packets < ceil(cwnd / packet size) (RoCEv2Socket::SendPendingPacket)
+ 	qp->m_win = std::max(1.0, std::ceil(cwnd / pkt)) * m_mtu;
+ 	ChangeRate(qp, DataRate((uint64_t)(r * C)));
+@@ -1639,7 +1645,7 @@ void RdmaHw::HandleAckOscar(Ptr<RdmaQueuePair> qp, Ptr<Packet> p, CustomHeader &
+ 	double now = (double)Simulator::Now().GetTimeStep();
+ 	double delay = now - sendTs;                 // SignalType RTT
+ 	double C = qp->m_max_rate.GetBitRate(), pkt = m_mtu + CustomHeader::GetStaticWholeHeaderSize();
+-	double base = (double)qp->m_baseRtt, target = (1 + OSC_Q) * base, tau = s_oscTau ? (double)s_oscTau : OSC_TAU * base;
++	double base = (double)qp->m_baseRtt, target = base + OscarTargetQ(C) * 8e9 / C, tau = s_oscTau ? (double)s_oscTau : 0.5 * s_pnNetRtt;
+ 
+ 	// OscarBatchedEstimator::Update / Calculate
+ 	bool calc = false;

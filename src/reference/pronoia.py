@@ -7,7 +7,7 @@ The sender knows, for every acknowledged packet, when it was sent (x, its own re
 (rx, carried by the ACK; synchronized clocks, e.g. PTP), and for the path F0, the forward base one-way delay, and T0, the
 base RTT. RTT_max is the network's largest base RTT. No switch support, no ECN, no prior knowledge of the traffic.
 
-Units: ns, bit/s, bytes. Constants: a batch spans W = T0 / 2 and 3 ACKs (OSCAR, NSDI'26, Table 4 and Alg. 1);
+Units: ns, bit/s, bytes. Constants: a batch spans W = T0 / 4 (sensitivity) and 3 ACKs (OSCAR, NSDI'26, Alg. 1);
 D = RTT_max / 7 (DCTCP, SIGCOMM'10, eq. 13); the gap is closed in 2 loops (stability, docs/design-overview.md section 5);
 at most 2 BDP in flight (BBR's cwnd_gain). The square root in the target follows Swift (SIGCOMM'20, section 3.5).
 """
@@ -15,7 +15,7 @@ import math
 
 
 class Pronoia:
-    def __init__(self, C, T0, F0, rtt_max, hdr=52, mtu=4096, r_min=1e9, W=0.5, n_min=3, d=1 / 7, loops=2):
+    def __init__(self, C, T0, F0, rtt_max, hdr=52, mtu=4096, r_min=1e9, W=0.25, n_min=3, d=1 / 7, loops=2):
         self.C, self.T0, self.F0, self.hdr, self.r_min = C, T0, F0, hdr, r_min
         self.W = W * T0                     # a batch spans at least W of sending time
         self.n_min = n_min                  # and holds at least n_min ACKs
