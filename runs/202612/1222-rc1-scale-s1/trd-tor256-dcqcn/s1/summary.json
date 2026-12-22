@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1222-rc1-scale-s1/trd-tor256-dcqcn/s1",
+ "exp_id": "rc1-scale",
+ "case": "trd-tor256-dcqcn",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 199773609,
+ "pfc_pauses": 0,
+ "cnps": 57941,
+ "peak_qlen_bytes": 3904428,
+ "links": {
+  "switches": 32,
+  "max_over_mean_max": 3.69619521055383,
+  "max_over_mean_mean": 2.4439448286474925
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 5660.632,
+   "exposed_us": 5660.632
+  },
+  "ig": {
+   "total_us": 5670.6630000000005,
+   "exposed_us": 5670.6630000000005
+  },
+  "wg": {
+   "total_us": 1169179.502,
+   "exposed_us": 129308.186
+  }
+ },
+ "train_end_ns": 199773509
+}
