@@ -1,3 +1,5 @@
+> **草稿，不进论文。** 指标选取和画法由用户另行决定（2026-12-23）。
+
 # weak scaling 的训练图（每卡 1 条序列）
 
 重画：`python3 local/figs/plot_weak.py 128 256`（数据是 `results/local/train-weak-*.csv`；同一端口的曲线由 `local/figs/one_port.py` 从运行目录取出）。
