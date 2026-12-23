@@ -1,0 +1,10 @@
+case,algo,seed,metric,value
+trm512,dcqcn,1,iteration_ms,315.9
+trm512,dcqcn,1,peak_MB,13.47
+trm512,dcqcn,1,pfc,541076
+trm512,hpcc,1,iteration_ms,298.0
+trm512,hpcc,1,peak_MB,2.00
+trm512,hpcc,1,pfc,0
+trm512,oscar,1,iteration_ms,266.7
+trm512,oscar,1,peak_MB,1.63
+trm512,oscar,1,pfc,0

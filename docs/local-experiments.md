@@ -47,6 +47,17 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 
 `robust` 组（其余并发数、两任务共用链路、流数随波次变化）等用户说要再跑；调试时跑过 Pronoia。`train-base`、`train-oscar-llama` 不用跑。
 
+**weak 和 strong 两组**（用户 2026-12-23）。上表的训练每张卡 1 条序列，是 weak scaling。strong scaling 的总训练量固定，同一个定稿版本，weak 全部跑完后再跑：
+
+| 组 | 每张卡的序列 | 内容 | 次数 |
+|---|---|---|---|
+| `strong128` | 4 | 两种模型 × 4 种算法 × SEED 1–5 | 40 |
+| `strong256` | 2 | 同上，4 线程 | 40 |
+| `strong512` | 1，负载与 weak 相同（`tr-m_512g`） | DeepSeek-V3，Pronoia SEED 1；三个基线用云端结果（`local/ref/train-512-baselines.csv`，取自 `e2-e3-specs` 的 `rc1-scale/README.md`） | 1 |
+| `strong-ablation`、`strong-sens` | 2，256 卡 | DeepSeek-V3，版本和取值同第 3 节，完整版与 `strong256` 共用 | 20 + 20 |
+
+负载在 SimAI-E2E 的 `workloads/generated/s3-train/tr-{m,d}-strong_{128,256}g`（不提交到那边）：`tr-m` 取自 `e2-e3-specs` 提交 `7a073e73`；`tr-d` 用 `train_workload.py tr-d --layers 4 --seed 1 --gpus 128 --mbs 4` 和 `--gpus 256 --mbs 2` 生成。四个 `workload.txt` 的 sha256 都核对过。监控窗口 3 秒。结果文件名写明 `train-weak-<卡数>` 或 `train-strong-<卡数>`，运行目录分别在 `*-rc1-local-train-*` 和 `*-rc1-local-strong-*`。
+
 **集合通信完成时间怎么算**（`simai/analysis/collectives.py`）：一次集合通信是一个通信组的一次操作，从组内第一条流开始，到最后一条流结束，统计全部通信组。DeepSeek-V3 一次迭代 416 次，Llama 3 是 640 次。只看 0 号卡的旧口径不再使用。
 
 **多线程**：HPCC、128 卡、SEED 1 用 4 线程和 1 线程跑，流完成时间、队列、吞吐、PFC 完全相同，所以 `scale` 组用 4 线程。

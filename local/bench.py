@@ -76,15 +76,29 @@ GROUPS = {
     "scale-check": ("HPCC on 128 GPUs with 4 threads, to compare with 1 thread (use --seeds 1)", cross(["trm4t"], ("hpcc",))),
     "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
     "train-sens": ("DeepSeek-V3, both constants around their defaults", cross(["trm"], ("pronoia",), {"": {}, **SENS})),
+    # strong scaling (user, 2026-12-23): the total training work is fixed, 4, 2, 1 sequences per GPU on 128, 256, 512 GPUs.
+    # Everything above is weak scaling: 1 sequence per GPU at every size.
+    "strong128": ("STRONG scaling, 128 GPUs, 4 sequences per GPU", cross(["trm-strong128", "trd-strong128"], ALGOS)),
+    "strong256": ("STRONG scaling, 256 GPUs, 2 sequences per GPU, 4 threads a run", cross(["trm-strong256", "trd-strong256"], ALGOS)),
+    "strong512": ("STRONG scaling, DeepSeek-V3, 512 GPUs, 1 sequence per GPU, 4 threads a run (use --seeds 1)", cross(["trm-strong512"], ("pronoia",))),
+    "strong-ablation": ("STRONG scaling, DeepSeek-V3 on 256 GPUs, ablation variants", cross(["trm-strong256"], ("pronoia",), {"": {}, **ABLATION})),
+    "strong-sens": ("STRONG scaling, DeepSeek-V3 on 256 GPUs, both constants around their defaults", cross(["trm-strong256"], ("pronoia",), {"": {}, **SENS})),
 }
+# names of the result files of the training groups: weak or strong scaling, GPUs
+STEM = {"train": "train-weak-128", "train-ablation": "train-weak-128-ablation", "train-sens": "train-weak-128-sens", "scale": "train-weak-256",
+        "scale512": "train-weak-512", "strong128": "train-strong-128", "strong256": "train-strong-256", "strong512": "train-strong-512",
+        "strong-ablation": "train-strong-256-ablation", "strong-sens": "train-strong-256-sens"}
+FIGURES = ("train", "scale", "strong")      # groups with the training figures (flow sizes, queue distribution, busiest ports)
 __doc__ += "\n".join(f"  {g:18s} {d}, {sum(len(seeds_for(x[0], range(5))) for x in c)} runs" for g, (d, c) in GROUPS.items())
 
 
 def is_train(case):
-    return re.fullmatch(r"tr[md](\d+t?)?", case) is not None
+    return re.fullmatch(r"tr[md](\d+t?|-strong\d+)?", case) is not None
 
 
 def kind_of(group):
+    if group.startswith("strong"):
+        return "train" if group == "strong128" else "scale"
     return "scale" if group.startswith("scale") else "train" if group.startswith("train") else "small"
 
 
@@ -95,12 +109,15 @@ def case_name(case, algo, variant):
 def settings(case, algo, variant, keys):
     c = {"name": case_name(case, algo, variant), "conf_files": [CONF[algo]]}
     if is_train(case):
-        gpus = "128" if case.endswith("t") else case[3:] or "128"
-        if case[3:]:
+        strong = "-strong" in case
+        gpus = "128" if case.endswith("t") else case[3:].replace("-strong", "") or "128"
+        if case[3:] and case != case[:3] + "-strong128":
             c.update(threads=THREADS["scale"])
-        c.update(topology=TOR.replace("128", gpus), workload=f"workloads/generated/s3-train/{'tr-m' if case.startswith('trm') else 'tr-d'}_{gpus}g/workload.txt",
+        load = gpus if not strong or gpus == "512" else "strong_" + gpus       # 512 GPUs, 1 sequence each: the same load in both
+        load = f"{'tr-m' if case.startswith('trm') else 'tr-d'}{'-' if load.startswith('s') else '_'}{load}g"
+        c.update(topology=TOR.replace("128", gpus), workload=f"workloads/generated/s3-train/{load}/workload.txt",
                  timeout_s=172800 if case[3:] else 43200,
-                 conf={"MON_START": 0, "MON_END": 1000000, "QLEN_MON_INTERVAL": 1, "BW_MON_INTERVAL": 100, "QP_MON_INTERVAL": 1000, **keys})
+                 conf={"MON_START": 0, "MON_END": 3000000 if strong else 1000000, "QLEN_MON_INTERVAL": 1, "BW_MON_INTERVAL": 100, "QP_MON_INTERVAL": 1000, **keys})
         return c
     flow = DYN / f"incast-{case}.txt" if case.startswith("dyn") else next(d / f"{case}.txt" for d in (STEPS, FLOWS) if (d / f"{case}.txt").is_file())
     c.update(topology=RO51 if re.match(r"inc8x|rev", case) else TOR, workload=IDLE, flow_file=str(flow), timeout_s=3600,
@@ -178,7 +195,7 @@ def runner(exp, site, cases, seeds, jobs, dry):
         return
     spec = dict(id=exp, conf_template="configs/base.conf", repeats=5, env=dict(AS_SEND_LAT=3000, PN_BUILD=(simdir / "VERSION").read_text().strip()),
                 topology=TOR, workload=IDLE, threads=1, timeout_s=3600, cases=cases)
-    path = RUNS / ".specs" / f"{exp}-{site}.yaml"
+    path = RUNS / ".specs" / f"{exp}-{site}-{os.getpid()}.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(yaml.safe_dump(spec, sort_keys=False))
     env = {**os.environ, "SIMAI_E2E": str(E2E), "LD_LIBRARY_PATH": str(simdir)}
@@ -218,7 +235,7 @@ def plan(group, only=""):
         if algo == "pronoia" and not (debug or FINAL):
             continue
         if re.search(only, c["name"]):
-            out[f"rc1-{'debug' if debug else 'local'}-{'train' if is_train(case) else 'small'}", DEBUG if debug else SITE[algo]].append(c)
+            out[f"rc1-{'debug' if debug else 'local'}-{'strong' if '-strong' in case else 'train' if is_train(case) else 'small'}", DEBUG if debug else SITE[algo]].append(c)
     return out
 
 
@@ -301,6 +318,7 @@ def mean_ci(v):
 
 
 def table(group):
+    stem = STEM.get(group, group)
     data, series = defaultdict(lambda: defaultdict(list)), []
     raw, one = [], defaultdict(dict)          # one[scenario, metric, (case, seed)][algorithm] = value
     for case, label, seed, m, r in rows(group):
@@ -323,9 +341,9 @@ def table(group):
         print(f"{group}: nothing finished yet")
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    with open(OUT / f"{group}-runs.csv", "w", newline="") as f:
+    with open(OUT / f"{stem}-runs.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["case", "algorithm", "seed", "metric", "value"]); w.writerows(raw)
-    with open(OUT / f"{group}.csv", "w", newline="") as f:      # figure data: one row per bar or point
+    with open(OUT / f"{stem}.csv", "w", newline="") as f:      # figure data: one row per bar or point
         w = csv.writer(f); w.writerow(["scenario", "algorithm", "metric", "mean", "ci95", "runs", "runs_without_value"])
         for (scen, label), ms in sorted(data.items()):
             for k, v in ms.items():
@@ -334,7 +352,7 @@ def table(group):
                     w.writerow([scen, label, k, *(f"{y:.6g}" for y in mean_ci(x)), len(x), len(v) - len(x)])
                 else:
                     w.writerow([scen, label, k, "", "", 0, len(v)])
-    text = [f"# {group}: {GROUPS[group][0]}", "", "Mean ± 95% interval over the runs, measured values. “–”: not reached in any run (convergence, recovery) or not measured.", ""]
+    text = [f"# {stem}: {GROUPS[group][0]}", "", "Mean ± 95% interval over the runs, measured values. “–”: not reached in any run (convergence, recovery) or not measured.", ""]
     for scen in dict.fromkeys(s for s, _ in sorted(data)):
         cols = list(dict.fromkeys(k for (s, _), ms in data.items() if s == scen for k in ms))
         text += [f"## {scen}", "", "| algorithm | runs | " + " | ".join(cols) + " |", "|---" * (len(cols) + 2) + "|"]
@@ -360,9 +378,9 @@ def table(group):
             for label, ms in sorted(diff.items()):
                 text.append(f"| {label} | " + " | ".join("–" if not ms.get(k) else "{:+.4g} ± {:.2g}".format(*mean_ci(ms[k])) for k in cols) + " |")
             text.append("")
-    if group.startswith(("train", "scale")):
-        text += train_figures(group, series)
-    (OUT / f"{group}.md").write_text("\n".join(text) + "\n")
+    if group.startswith(FIGURES):
+        text += train_figures(stem, series)
+    (OUT / f"{stem}.md").write_text("\n".join(text) + "\n")
     if group == "convergence" and series:                    # rate of every sender over time, for the convergence figure
         conv = tools()[0]
         with open(OUT / "convergence-rates.csv", "w", newline="") as f:
@@ -372,10 +390,10 @@ def table(group):
                 for s, v in conv.fa.host_rates(r, src).items():
                     w.writerows([scen, label, s, f"{t / 1e6:.3f}", f"{g:.2f}"] for t, g in sorted(v.items()))
     print("\n".join(text))
-    print(f"written: {OUT}/{group}.md, {group}.csv (figure data), {group}-runs.csv (every run)")
+    print(f"written: {OUT}/{stem}.md, {stem}.csv (figure data), {stem}-runs.csv (every run)")
 
 
-def train_figures(group, runs):
+def train_figures(stem, runs):
     """P99 completion time by flow size, queue length distribution (all runs of an algorithm together) and the busiest ports over time"""
     D = tools()[3]
     by = defaultdict(list)
@@ -387,13 +405,13 @@ def train_figures(group, runs):
         k = x["case"], x["algo"] + " (cloud)"
         if any(c == x["case"] for c, _ in by):
             size[k], cdf[k] = {n: tuple(v) for n, v in x["size"].items()}, D.queue_cdf([x])
-    with open(OUT / f"{group}-by-size.csv", "w", newline="") as f:
+    with open(OUT / f"{stem}-by-size.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["case", "algorithm", "flow_size", "flows", "fct_p99_ms", "slowdown_p99"])
         w.writerows([*k, n, c, f"{a:.4f}", f"{b:.3f}"] for k, v in sorted(size.items()) for n, (c, a, b) in v.items())
-    with open(OUT / f"{group}-queue-cdf.csv", "w", newline="") as f:
+    with open(OUT / f"{stem}-queue-cdf.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["case", "algorithm", "queue_KB", "share_of_port_time"])
         w.writerows([*k, f"{q / 1e3:.4g}", f"{c:.7f}"] for k, v in sorted(cdf.items()) for q, c in v)
-    with open(OUT / f"{group}-busiest-ports.csv", "w", newline="") as f:
+    with open(OUT / f"{stem}-busiest-ports.csv", "w", newline="") as f:
         w = csv.writer(f); w.writerow(["case", "algorithm", "seed", "node", "port", "kind", "time_ms", "queue_KB", "gbps"])
         for (case, label), v in sorted(by.items()):
             for seed, d in v:
