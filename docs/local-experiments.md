@@ -40,14 +40,12 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 | `incast` | 8、16、32 打 1，4 和 16 MiB，都在 T-ToR | E2，图 7 | 90，定稿后 | 270，已跑完 |
 | `convergence` | 四流先后加入、两种 RTT、长流遇到突发 | E3，图 6 | 45，定稿后 | 135，已跑完 |
 | `ablation` | 每次去掉一个设计，小场景 | E4 | 每个版本 90，定稿后 | 无 |
-| `train-ablation` | 同上，DeepSeek-V3 | E4 | 每个版本 5，定稿后 | 无 |
-| `train-sens` | 敏感性，DeepSeek-V3 | E5，图 8(a) | 20，定稿后 | 无 |
 | `scale` | DeepSeek-V3 和 Llama 3，256 卡，SEED 1–5，4 线程 | 主实验、E6，图 8(b) | 10，定稿后 | 30，其中 DeepSeek-V3 SEED 2、3 的 6 次已跑完 |
 | `scale512` | 512 卡，SEED 1 | E6 | 等用户通知 | 等用户通知 |
 
 `robust` 组（其余并发数、两任务共用链路、流数随波次变化）等用户说要再跑；调试时跑过 Pronoia。`train-base`、`train-oscar-llama` 不用跑。
 
-**weak 和 strong 两组**（用户 2026-12-23）。上表的训练每张卡 1 条序列，是 weak scaling。strong scaling 的总训练量固定，同一个定稿版本，weak 全部跑完后再跑：
+**weak 和 strong 两组**（用户 2026-12-23）。训练的消融和敏感性只用 strong 256 卡，weak 上不跑。上表的训练每张卡 1 条序列，是 weak scaling。strong scaling 的总训练量固定，同一个定稿版本，weak 全部跑完后再跑：
 
 | 组 | 每张卡的序列 | 内容 | 次数 |
 |---|---|---|---|

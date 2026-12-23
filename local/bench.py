@@ -67,15 +67,13 @@ GROUPS = {
     "tune": ("while the algorithm changes (--debug): the small scenarios of the ablation and one flow against 4 reverse flows",
              cross(CORE + starts("rev4"), ALGOS[2:])),
     "ablation": ("one design point removed at a time, small scenarios", cross(CORE, ("pronoia",), {"": {}, **ABLATION})),
-    "train": ("DeepSeek-V3 and Llama 3 on T-ToR, Pronoia", cross(["trm", "trd"], ("pronoia",))),
+    "train": ("WEAK scaling, DeepSeek-V3 and Llama 3 on 128 GPUs, 1 sequence per GPU, Pronoia", cross(["trm", "trd"], ("pronoia",))),
     "train-oscar-llama": ("Llama 3, OSCAR", cross(["trd"], ("oscar",))),
     "train-base": ("DCQCN and HPCC, both models, again: only for the time of all collectives, the rest is in ref/train-baselines.csv",
                    cross(["trm", "trd"], ("dcqcn", "hpcc"))),
-    "scale": ("DeepSeek-V3 and Llama 3 on 256 GPUs, 4 threads a run", cross(["trm256", "trd256"], ALGOS)),
+    "scale": ("WEAK scaling, DeepSeek-V3 and Llama 3 on 256 GPUs, 1 sequence per GPU, 4 threads a run", cross(["trm256", "trd256"], ALGOS)),
     "scale512": ("DeepSeek-V3 on 512 GPUs, 4 threads a run (use --seeds 1)", cross(["trm512"], ALGOS)),
     "scale-check": ("HPCC on 128 GPUs with 4 threads, to compare with 1 thread (use --seeds 1)", cross(["trm4t"], ("hpcc",))),
-    "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
-    "train-sens": ("DeepSeek-V3, both constants around their defaults", cross(["trm"], ("pronoia",), {"": {}, **SENS})),
     # strong scaling (user, 2026-12-23): the total training work is fixed, 4, 2, 1 sequences per GPU on 128, 256, 512 GPUs.
     # Everything above is weak scaling: 1 sequence per GPU at every size.
     "strong128": ("STRONG scaling, 128 GPUs, 4 sequences per GPU", cross(["trm-strong128", "trd-strong128"], ALGOS)),
@@ -85,7 +83,7 @@ GROUPS = {
     "strong-sens": ("STRONG scaling, DeepSeek-V3 on 256 GPUs, both constants around their defaults", cross(["trm-strong256"], ("pronoia",), {"": {}, **SENS})),
 }
 # names of the result files of the training groups: weak or strong scaling, GPUs
-STEM = {"train": "train-weak-128", "train-ablation": "train-weak-128-ablation", "train-sens": "train-weak-128-sens", "scale": "train-weak-256",
+STEM = {"train": "train-weak-128", "scale": "train-weak-256",
         "scale512": "train-weak-512", "strong128": "train-strong-128", "strong256": "train-strong-256", "strong512": "train-strong-512",
         "strong-ablation": "train-strong-256-ablation", "strong-sens": "train-strong-256-sens"}
 FIGURES = ("train", "scale", "strong")      # groups with the training figures (flow sizes, queue distribution, busiest ports)

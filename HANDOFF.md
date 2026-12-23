@@ -2,7 +2,7 @@
 
 > **本分支 `pronoia-closed-loop`**（2026-12-22）：只有闭环的 Pronoia，面向 AI 训练，没有先验。算法见 [docs/design-overview.md](docs/design-overview.md)，代码见 [docs/code-map.md](docs/code-map.md)，精简过程和数据见 [simai/experiments/rc1-loop-steps/README.md](simai/experiments/rc1-loop-steps/README.md)。本地实验的清单、命令和调参方向见 [docs/local-experiments.md](docs/local-experiments.md)，给本地 Claude Code 的提示词见 [docs/local-claude-code-prompt.md](docs/local-claude-code-prompt.md)。C++ 在 SimAI-Sender 与 ns-3-alibabacloud-e2e 的同名分支。下文写的是带先验的主线版本，未随本分支改。
 
-> **2026-12-23，本地：已定稿**（SimAI-Sender `6ee64c5`、ns-3 `21f3f20`，本地分支 `tune-local`，没有推送）。正在跑全部 Pronoia 正式实验：`closed-loop/logs/final128.sh`（128 卡），完成后自动接 `logs/final256.sh`（256 卡，两种模型、四种算法、SEED 1–5）。中断后把脚本里的命令再跑一次就接着跑。决定和清单见 docs/local-experiments.md 第 2 节。
+> **2026-12-23，本地：已定稿**（SimAI-Sender `6ee64c5`、ns-3 `21f3f20`，本地分支 `tune-local`，没有推送）。小场景和 weak 128 卡训练的正式数据已完成（`results/local/`）。后台按顺序跑：`closed-loop/logs/final256.sh`（weak 256 卡），然后 `logs/strong.sh`（strong；SEED 1 完成时写 `logs/strong-seed1.done`，全部完成写 `logs/strong-all.done`）。训练的消融和敏感性只用 strong 256 卡。中断后把脚本里的命令再跑一次就接着跑。清单见 docs/local-experiments.md 第 2 节。
 
 > 先读 [CLAUDE.md](CLAUDE.md)（规则、最小验证集、实验清单、命名），再读本页；文档用途见 [docs/README.md](docs/README.md)，用户的决定见 [docs/decisions.md](docs/decisions.md)（U9 起为 2026-12-20 以后）。会话在 `~/research/projects/SimAI-Pronoia` 启动（主环境 `~/research/projects/network-sim` 只读，`--add-dir` 加入）。
 > **本页在分支 `e2-e3-specs`**（`main` 停在 2026-12-19 的 `7c680a6a`）。OSCAR、Swift 相关的实验和结果在审核分支 **`pronoia-oscar-swift`**（同一仓库）。读之前先 `git fetch && git checkout <分支>`；两个分支都没有合并进 `main`。

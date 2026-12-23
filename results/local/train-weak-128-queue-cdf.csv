@@ -1,0 +1,4008 @@
+case,algorithm,queue_KB,share_of_port_time
+trd,dcqcn (cloud),0,0.9407023
+trd,dcqcn (cloud),0.1202,0.9479552
+trd,dcqcn (cloud),0.182,0.9479612
+trd,dcqcn (cloud),0.2427,0.9479633
+trd,dcqcn (cloud),0.302,0.9479641
+trd,dcqcn (cloud),0.3631,0.9479646
+trd,dcqcn (cloud),0.4217,0.9479651
+trd,dcqcn (cloud),0.4842,0.9479656
+trd,dcqcn (cloud),0.5433,0.9479661
+trd,dcqcn (cloud),0.6026,0.9479664
+trd,dcqcn (cloud),0.6607,0.9479665
+trd,dcqcn (cloud),0.7244,0.9479667
+trd,dcqcn (cloud),0.7852,0.9479669
+trd,dcqcn (cloud),0.8414,0.9479671
+trd,dcqcn (cloud),0.9016,0.9479673
+trd,dcqcn (cloud),0.9661,0.9479675
+trd,dcqcn (cloud),1.023,0.9479677
+trd,dcqcn (cloud),1.084,0.9479678
+trd,dcqcn (cloud),1.148,0.9479680
+trd,dcqcn (cloud),1.202,0.9479681
+trd,dcqcn (cloud),1.274,0.9479682
+trd,dcqcn (cloud),1.334,0.9479682
+trd,dcqcn (cloud),1.38,0.9479683
+trd,dcqcn (cloud),1.445,0.9479684
+trd,dcqcn (cloud),1.514,0.9479684
+trd,dcqcn (cloud),1.567,0.9479685
+trd,dcqcn (cloud),1.622,0.9479685
+trd,dcqcn (cloud),1.698,0.9479686
+trd,dcqcn (cloud),1.758,0.9479687
+trd,dcqcn (cloud),1.82,0.9479687
+trd,dcqcn (cloud),1.862,0.9479687
+trd,dcqcn (cloud),1.928,0.9479688
+trd,dcqcn (cloud),1.995,0.9479688
+trd,dcqcn (cloud),2.042,0.9479689
+trd,dcqcn (cloud),2.113,0.9479689
+trd,dcqcn (cloud),2.163,0.9479689
+trd,dcqcn (cloud),2.239,0.9479690
+trd,dcqcn (cloud),2.291,0.9479691
+trd,dcqcn (cloud),2.344,0.9479691
+trd,dcqcn (cloud),2.427,0.9479692
+trd,dcqcn (cloud),2.483,0.9479692
+trd,dcqcn (cloud),2.541,0.9479692
+trd,dcqcn (cloud),2.6,0.9479692
+trd,dcqcn (cloud),2.661,0.9479693
+trd,dcqcn (cloud),2.723,0.9479693
+trd,dcqcn (cloud),2.786,0.9479693
+trd,dcqcn (cloud),2.851,0.9479693
+trd,dcqcn (cloud),2.884,0.9479693
+trd,dcqcn (cloud),2.951,0.9479694
+trd,dcqcn (cloud),3.02,0.9479694
+trd,dcqcn (cloud),3.09,0.9479694
+trd,dcqcn (cloud),3.126,0.9479694
+trd,dcqcn (cloud),3.199,0.9479694
+trd,dcqcn (cloud),3.273,0.9479694
+trd,dcqcn (cloud),3.311,0.9479695
+trd,dcqcn (cloud),3.388,0.9479695
+trd,dcqcn (cloud),3.428,0.9479695
+trd,dcqcn (cloud),3.508,0.9479695
+trd,dcqcn (cloud),3.548,0.9479695
+trd,dcqcn (cloud),3.631,0.9479696
+trd,dcqcn (cloud),3.673,0.9479696
+trd,dcqcn (cloud),3.758,0.9479696
+trd,dcqcn (cloud),3.802,0.9479696
+trd,dcqcn (cloud),3.846,0.9479696
+trd,dcqcn (cloud),3.936,0.9479696
+trd,dcqcn (cloud),3.981,0.9479696
+trd,dcqcn (cloud),4.027,0.9479696
+trd,dcqcn (cloud),4.121,0.9479697
+trd,dcqcn (cloud),4.169,0.9503865
+trd,dcqcn (cloud),4.217,0.9526270
+trd,dcqcn (cloud),4.266,0.9526270
+trd,dcqcn (cloud),4.315,0.9535276
+trd,dcqcn (cloud),4.365,0.9535540
+trd,dcqcn (cloud),4.416,0.9535589
+trd,dcqcn (cloud),4.467,0.9535600
+trd,dcqcn (cloud),4.519,0.9535606
+trd,dcqcn (cloud),4.571,0.9535610
+trd,dcqcn (cloud),4.624,0.9535610
+trd,dcqcn (cloud),4.677,0.9535615
+trd,dcqcn (cloud),4.732,0.9535620
+trd,dcqcn (cloud),4.786,0.9535623
+trd,dcqcn (cloud),4.842,0.9535625
+trd,dcqcn (cloud),4.898,0.9535627
+trd,dcqcn (cloud),4.955,0.9535628
+trd,dcqcn (cloud),5.012,0.9535630
+trd,dcqcn (cloud),5.07,0.9535632
+trd,dcqcn (cloud),5.129,0.9535633
+trd,dcqcn (cloud),5.188,0.9535636
+trd,dcqcn (cloud),5.248,0.9535637
+trd,dcqcn (cloud),5.309,0.9535639
+trd,dcqcn (cloud),5.37,0.9535640
+trd,dcqcn (cloud),5.433,0.9535640
+trd,dcqcn (cloud),5.495,0.9535641
+trd,dcqcn (cloud),5.559,0.9535642
+trd,dcqcn (cloud),5.623,0.9535642
+trd,dcqcn (cloud),5.689,0.9535643
+trd,dcqcn (cloud),5.754,0.9535643
+trd,dcqcn (cloud),5.821,0.9535644
+trd,dcqcn (cloud),5.888,0.9535645
+trd,dcqcn (cloud),5.957,0.9535645
+trd,dcqcn (cloud),6.026,0.9535646
+trd,dcqcn (cloud),6.095,0.9535646
+trd,dcqcn (cloud),6.166,0.9535646
+trd,dcqcn (cloud),6.237,0.9535647
+trd,dcqcn (cloud),6.31,0.9535647
+trd,dcqcn (cloud),6.383,0.9535648
+trd,dcqcn (cloud),6.457,0.9535649
+trd,dcqcn (cloud),6.531,0.9535649
+trd,dcqcn (cloud),6.607,0.9535649
+trd,dcqcn (cloud),6.683,0.9535650
+trd,dcqcn (cloud),6.761,0.9535650
+trd,dcqcn (cloud),6.839,0.9535650
+trd,dcqcn (cloud),6.918,0.9535650
+trd,dcqcn (cloud),6.998,0.9535650
+trd,dcqcn (cloud),7.079,0.9535650
+trd,dcqcn (cloud),7.161,0.9535650
+trd,dcqcn (cloud),7.244,0.9535651
+trd,dcqcn (cloud),7.328,0.9535651
+trd,dcqcn (cloud),7.413,0.9535651
+trd,dcqcn (cloud),7.499,0.9535651
+trd,dcqcn (cloud),7.586,0.9535652
+trd,dcqcn (cloud),7.674,0.9535652
+trd,dcqcn (cloud),7.762,0.9535652
+trd,dcqcn (cloud),7.852,0.9535652
+trd,dcqcn (cloud),7.943,0.9535653
+trd,dcqcn (cloud),8.035,0.9535653
+trd,dcqcn (cloud),8.128,0.9535653
+trd,dcqcn (cloud),8.222,0.9535653
+trd,dcqcn (cloud),8.318,0.9544631
+trd,dcqcn (cloud),8.414,0.9554934
+trd,dcqcn (cloud),8.511,0.9567971
+trd,dcqcn (cloud),8.61,0.9568277
+trd,dcqcn (cloud),8.71,0.9568311
+trd,dcqcn (cloud),8.81,0.9568329
+trd,dcqcn (cloud),8.913,0.9568335
+trd,dcqcn (cloud),9.016,0.9568337
+trd,dcqcn (cloud),9.12,0.9568340
+trd,dcqcn (cloud),9.226,0.9568343
+trd,dcqcn (cloud),9.333,0.9568348
+trd,dcqcn (cloud),9.441,0.9568350
+trd,dcqcn (cloud),9.55,0.9568351
+trd,dcqcn (cloud),9.661,0.9568352
+trd,dcqcn (cloud),9.772,0.9568353
+trd,dcqcn (cloud),9.886,0.9568355
+trd,dcqcn (cloud),10,0.9568356
+trd,dcqcn (cloud),10.12,0.9568357
+trd,dcqcn (cloud),10.23,0.9568358
+trd,dcqcn (cloud),10.35,0.9568359
+trd,dcqcn (cloud),10.47,0.9568359
+trd,dcqcn (cloud),10.59,0.9568360
+trd,dcqcn (cloud),10.72,0.9568361
+trd,dcqcn (cloud),10.84,0.9568361
+trd,dcqcn (cloud),10.96,0.9568361
+trd,dcqcn (cloud),11.09,0.9568361
+trd,dcqcn (cloud),11.22,0.9568361
+trd,dcqcn (cloud),11.35,0.9568362
+trd,dcqcn (cloud),11.48,0.9568362
+trd,dcqcn (cloud),11.61,0.9568363
+trd,dcqcn (cloud),11.75,0.9568363
+trd,dcqcn (cloud),11.89,0.9568363
+trd,dcqcn (cloud),12.02,0.9568364
+trd,dcqcn (cloud),12.16,0.9568364
+trd,dcqcn (cloud),12.3,0.9568364
+trd,dcqcn (cloud),12.45,0.9574754
+trd,dcqcn (cloud),12.59,0.9586197
+trd,dcqcn (cloud),12.74,0.9594781
+trd,dcqcn (cloud),12.88,0.9595154
+trd,dcqcn (cloud),13.03,0.9595195
+trd,dcqcn (cloud),13.18,0.9595206
+trd,dcqcn (cloud),13.34,0.9595210
+trd,dcqcn (cloud),13.49,0.9595216
+trd,dcqcn (cloud),13.65,0.9595220
+trd,dcqcn (cloud),13.8,0.9595221
+trd,dcqcn (cloud),13.96,0.9595222
+trd,dcqcn (cloud),14.13,0.9595224
+trd,dcqcn (cloud),14.29,0.9595225
+trd,dcqcn (cloud),14.45,0.9595226
+trd,dcqcn (cloud),14.62,0.9595227
+trd,dcqcn (cloud),14.79,0.9595228
+trd,dcqcn (cloud),14.96,0.9595229
+trd,dcqcn (cloud),15.14,0.9595229
+trd,dcqcn (cloud),15.31,0.9595230
+trd,dcqcn (cloud),15.49,0.9595230
+trd,dcqcn (cloud),15.67,0.9595230
+trd,dcqcn (cloud),15.85,0.9595231
+trd,dcqcn (cloud),16.03,0.9595231
+trd,dcqcn (cloud),16.22,0.9595232
+trd,dcqcn (cloud),16.41,0.9595232
+trd,dcqcn (cloud),16.6,0.9600504
+trd,dcqcn (cloud),16.79,0.9610707
+trd,dcqcn (cloud),16.98,0.9618109
+trd,dcqcn (cloud),17.18,0.9618322
+trd,dcqcn (cloud),17.38,0.9618365
+trd,dcqcn (cloud),17.58,0.9618372
+trd,dcqcn (cloud),17.78,0.9618377
+trd,dcqcn (cloud),17.99,0.9618380
+trd,dcqcn (cloud),18.2,0.9618382
+trd,dcqcn (cloud),18.41,0.9618384
+trd,dcqcn (cloud),18.62,0.9618385
+trd,dcqcn (cloud),18.84,0.9618386
+trd,dcqcn (cloud),19.05,0.9618388
+trd,dcqcn (cloud),19.28,0.9618388
+trd,dcqcn (cloud),19.5,0.9618389
+trd,dcqcn (cloud),19.72,0.9618389
+trd,dcqcn (cloud),19.95,0.9618390
+trd,dcqcn (cloud),20.18,0.9618391
+trd,dcqcn (cloud),20.42,0.9618391
+trd,dcqcn (cloud),20.65,0.9618392
+trd,dcqcn (cloud),20.89,0.9628551
+trd,dcqcn (cloud),21.13,0.9639387
+trd,dcqcn (cloud),21.38,0.9639781
+trd,dcqcn (cloud),21.63,0.9639846
+trd,dcqcn (cloud),21.88,0.9639858
+trd,dcqcn (cloud),22.13,0.9639862
+trd,dcqcn (cloud),22.39,0.9639865
+trd,dcqcn (cloud),22.65,0.9639867
+trd,dcqcn (cloud),22.91,0.9639869
+trd,dcqcn (cloud),23.17,0.9639870
+trd,dcqcn (cloud),23.44,0.9639871
+trd,dcqcn (cloud),23.71,0.9639871
+trd,dcqcn (cloud),23.99,0.9639872
+trd,dcqcn (cloud),24.27,0.9639873
+trd,dcqcn (cloud),24.55,0.9639874
+trd,dcqcn (cloud),24.83,0.9639874
+trd,dcqcn (cloud),25.12,0.9650191
+trd,dcqcn (cloud),25.41,0.9658998
+trd,dcqcn (cloud),25.7,0.9659305
+trd,dcqcn (cloud),26,0.9659349
+trd,dcqcn (cloud),26.3,0.9659355
+trd,dcqcn (cloud),26.61,0.9659358
+trd,dcqcn (cloud),26.92,0.9659360
+trd,dcqcn (cloud),27.23,0.9659363
+trd,dcqcn (cloud),27.54,0.9659364
+trd,dcqcn (cloud),27.86,0.9659365
+trd,dcqcn (cloud),28.18,0.9659366
+trd,dcqcn (cloud),28.51,0.9659367
+trd,dcqcn (cloud),28.84,0.9659367
+trd,dcqcn (cloud),29.17,0.9664456
+trd,dcqcn (cloud),29.51,0.9673254
+trd,dcqcn (cloud),29.85,0.9676465
+trd,dcqcn (cloud),30.2,0.9676564
+trd,dcqcn (cloud),30.55,0.9676574
+trd,dcqcn (cloud),30.9,0.9676577
+trd,dcqcn (cloud),31.26,0.9676580
+trd,dcqcn (cloud),31.62,0.9676581
+trd,dcqcn (cloud),31.99,0.9676582
+trd,dcqcn (cloud),32.36,0.9676583
+trd,dcqcn (cloud),32.73,0.9676584
+trd,dcqcn (cloud),33.11,0.9676585
+trd,dcqcn (cloud),33.5,0.9686203
+trd,dcqcn (cloud),33.88,0.9693095
+trd,dcqcn (cloud),34.28,0.9693396
+trd,dcqcn (cloud),34.67,0.9693415
+trd,dcqcn (cloud),35.08,0.9693420
+trd,dcqcn (cloud),35.48,0.9693424
+trd,dcqcn (cloud),35.89,0.9693426
+trd,dcqcn (cloud),36.31,0.9693427
+trd,dcqcn (cloud),36.73,0.9693428
+trd,dcqcn (cloud),37.15,0.9693429
+trd,dcqcn (cloud),37.58,0.9700706
+trd,dcqcn (cloud),38.02,0.9708571
+trd,dcqcn (cloud),38.46,0.9708899
+trd,dcqcn (cloud),38.9,0.9708964
+trd,dcqcn (cloud),39.36,0.9708968
+trd,dcqcn (cloud),39.81,0.9708972
+trd,dcqcn (cloud),40.27,0.9708973
+trd,dcqcn (cloud),40.74,0.9708975
+trd,dcqcn (cloud),41.21,0.9708976
+trd,dcqcn (cloud),41.69,0.9712975
+trd,dcqcn (cloud),42.17,0.9723632
+trd,dcqcn (cloud),42.66,0.9724025
+trd,dcqcn (cloud),43.15,0.9724111
+trd,dcqcn (cloud),43.65,0.9724118
+trd,dcqcn (cloud),44.16,0.9724121
+trd,dcqcn (cloud),44.67,0.9724123
+trd,dcqcn (cloud),45.19,0.9724124
+trd,dcqcn (cloud),45.71,0.9726894
+trd,dcqcn (cloud),46.24,0.9732178
+trd,dcqcn (cloud),46.77,0.9739545
+trd,dcqcn (cloud),47.32,0.9739648
+trd,dcqcn (cloud),47.86,0.9739658
+trd,dcqcn (cloud),48.42,0.9739661
+trd,dcqcn (cloud),48.98,0.9739663
+trd,dcqcn (cloud),49.55,0.9739665
+trd,dcqcn (cloud),50.12,0.9744965
+trd,dcqcn (cloud),50.7,0.9752475
+trd,dcqcn (cloud),51.29,0.9752785
+trd,dcqcn (cloud),51.88,0.9752823
+trd,dcqcn (cloud),52.48,0.9752828
+trd,dcqcn (cloud),53.09,0.9752830
+trd,dcqcn (cloud),53.7,0.9752831
+trd,dcqcn (cloud),54.33,0.9758061
+trd,dcqcn (cloud),54.95,0.9764416
+trd,dcqcn (cloud),55.59,0.9764683
+trd,dcqcn (cloud),56.23,0.9764719
+trd,dcqcn (cloud),56.89,0.9764723
+trd,dcqcn (cloud),57.54,0.9764725
+trd,dcqcn (cloud),58.21,0.9767079
+trd,dcqcn (cloud),58.88,0.9771018
+trd,dcqcn (cloud),59.57,0.9775647
+trd,dcqcn (cloud),60.26,0.9775742
+trd,dcqcn (cloud),60.95,0.9775750
+trd,dcqcn (cloud),61.66,0.9775752
+trd,dcqcn (cloud),62.37,0.9777827
+trd,dcqcn (cloud),63.1,0.9781480
+trd,dcqcn (cloud),63.83,0.9785801
+trd,dcqcn (cloud),64.57,0.9785892
+trd,dcqcn (cloud),65.31,0.9785898
+trd,dcqcn (cloud),66.07,0.9785901
+trd,dcqcn (cloud),66.83,0.9790427
+trd,dcqcn (cloud),67.61,0.9795879
+trd,dcqcn (cloud),68.39,0.9796149
+trd,dcqcn (cloud),69.18,0.9796182
+trd,dcqcn (cloud),69.98,0.9796185
+trd,dcqcn (cloud),70.79,0.9799453
+trd,dcqcn (cloud),71.61,0.9805249
+trd,dcqcn (cloud),72.44,0.9805525
+trd,dcqcn (cloud),73.28,0.9805598
+trd,dcqcn (cloud),74.13,0.9805604
+trd,dcqcn (cloud),74.99,0.9807598
+trd,dcqcn (cloud),75.86,0.9812415
+trd,dcqcn (cloud),76.74,0.9812674
+trd,dcqcn (cloud),77.62,0.9812746
+trd,dcqcn (cloud),78.52,0.9812749
+trd,dcqcn (cloud),79.43,0.9816297
+trd,dcqcn (cloud),80.35,0.9819036
+trd,dcqcn (cloud),81.28,0.9819275
+trd,dcqcn (cloud),82.22,0.9819290
+trd,dcqcn (cloud),83.18,0.9820766
+trd,dcqcn (cloud),84.14,0.9823078
+trd,dcqcn (cloud),85.11,0.9825084
+trd,dcqcn (cloud),86.1,0.9825159
+trd,dcqcn (cloud),87.1,0.9825166
+trd,dcqcn (cloud),88.1,0.9828548
+trd,dcqcn (cloud),89.13,0.9830494
+trd,dcqcn (cloud),90.16,0.9830590
+trd,dcqcn (cloud),91.2,0.9830602
+trd,dcqcn (cloud),92.26,0.9833744
+trd,dcqcn (cloud),93.33,0.9835532
+trd,dcqcn (cloud),94.41,0.9835634
+trd,dcqcn (cloud),95.5,0.9836782
+trd,dcqcn (cloud),96.61,0.9838687
+trd,dcqcn (cloud),97.72,0.9840459
+trd,dcqcn (cloud),98.86,0.9840540
+trd,dcqcn (cloud),100,0.9841807
+trd,dcqcn (cloud),101.2,0.9844862
+trd,dcqcn (cloud),102.3,0.9845057
+trd,dcqcn (cloud),103.5,0.9845122
+trd,dcqcn (cloud),104.7,0.9847737
+trd,dcqcn (cloud),105.9,0.9849295
+trd,dcqcn (cloud),107.2,0.9849417
+trd,dcqcn (cloud),108.4,0.9850667
+trd,dcqcn (cloud),109.6,0.9853113
+trd,dcqcn (cloud),110.9,0.9853298
+trd,dcqcn (cloud),112.2,0.9854197
+trd,dcqcn (cloud),113.5,0.9855588
+trd,dcqcn (cloud),114.8,0.9856898
+trd,dcqcn (cloud),116.1,0.9857788
+trd,dcqcn (cloud),117.5,0.9859113
+trd,dcqcn (cloud),118.9,0.9860393
+trd,dcqcn (cloud),120.2,0.9860471
+trd,dcqcn (cloud),121.6,0.9862457
+trd,dcqcn (cloud),123,0.9863679
+trd,dcqcn (cloud),124.5,0.9864558
+trd,dcqcn (cloud),125.9,0.9865741
+trd,dcqcn (cloud),127.4,0.9866917
+trd,dcqcn (cloud),128.8,0.9867734
+trd,dcqcn (cloud),130.3,0.9868836
+trd,dcqcn (cloud),131.8,0.9869969
+trd,dcqcn (cloud),133.4,0.9870764
+trd,dcqcn (cloud),134.9,0.9872613
+trd,dcqcn (cloud),136.5,0.9872767
+trd,dcqcn (cloud),138,0.9874290
+trd,dcqcn (cloud),139.6,0.9875409
+trd,dcqcn (cloud),141.3,0.9876160
+trd,dcqcn (cloud),142.9,0.9876953
+trd,dcqcn (cloud),144.5,0.9877932
+trd,dcqcn (cloud),146.2,0.9878893
+trd,dcqcn (cloud),147.9,0.9880102
+trd,dcqcn (cloud),149.6,0.9880902
+trd,dcqcn (cloud),151.4,0.9881545
+trd,dcqcn (cloud),153.1,0.9882440
+trd,dcqcn (cloud),154.9,0.9883492
+trd,dcqcn (cloud),156.7,0.9884362
+trd,dcqcn (cloud),158.5,0.9885130
+trd,dcqcn (cloud),160.3,0.9886222
+trd,dcqcn (cloud),162.2,0.9887406
+trd,dcqcn (cloud),164.1,0.9887912
+trd,dcqcn (cloud),166,0.9888978
+trd,dcqcn (cloud),167.9,0.9889338
+trd,dcqcn (cloud),169.8,0.9890040
+trd,dcqcn (cloud),171.8,0.9890765
+trd,dcqcn (cloud),173.8,0.9891437
+trd,dcqcn (cloud),175.8,0.9892136
+trd,dcqcn (cloud),177.8,0.9892810
+trd,dcqcn (cloud),179.9,0.9893408
+trd,dcqcn (cloud),182,0.9894067
+trd,dcqcn (cloud),184.1,0.9894665
+trd,dcqcn (cloud),186.2,0.9895295
+trd,dcqcn (cloud),188.4,0.9895897
+trd,dcqcn (cloud),190.5,0.9896497
+trd,dcqcn (cloud),192.8,0.9897125
+trd,dcqcn (cloud),195,0.9898089
+trd,dcqcn (cloud),197.2,0.9898307
+trd,dcqcn (cloud),199.5,0.9899208
+trd,dcqcn (cloud),201.8,0.9899398
+trd,dcqcn (cloud),204.2,0.9900263
+trd,dcqcn (cloud),206.5,0.9900894
+trd,dcqcn (cloud),208.9,0.9901403
+trd,dcqcn (cloud),211.3,0.9901964
+trd,dcqcn (cloud),213.8,0.9902568
+trd,dcqcn (cloud),216.3,0.9903380
+trd,dcqcn (cloud),218.8,0.9903653
+trd,dcqcn (cloud),221.3,0.9904440
+trd,dcqcn (cloud),223.9,0.9904971
+trd,dcqcn (cloud),226.5,0.9905518
+trd,dcqcn (cloud),229.1,0.9906300
+trd,dcqcn (cloud),231.7,0.9906829
+trd,dcqcn (cloud),234.4,0.9907300
+trd,dcqcn (cloud),237.1,0.9908059
+trd,dcqcn (cloud),239.9,0.9908513
+trd,dcqcn (cloud),242.7,0.9909034
+trd,dcqcn (cloud),245.5,0.9909704
+trd,dcqcn (cloud),248.3,0.9910136
+trd,dcqcn (cloud),251.2,0.9910605
+trd,dcqcn (cloud),254.1,0.9911276
+trd,dcqcn (cloud),257,0.9911732
+trd,dcqcn (cloud),260,0.9912152
+trd,dcqcn (cloud),263,0.9912885
+trd,dcqcn (cloud),266.1,0.9913533
+trd,dcqcn (cloud),269.2,0.9913723
+trd,dcqcn (cloud),272.3,0.9914403
+trd,dcqcn (cloud),275.4,0.9915050
+trd,dcqcn (cloud),278.6,0.9915680
+trd,dcqcn (cloud),281.8,0.9915860
+trd,dcqcn (cloud),285.1,0.9916477
+trd,dcqcn (cloud),288.4,0.9917085
+trd,dcqcn (cloud),291.7,0.9917638
+trd,dcqcn (cloud),295.1,0.9918221
+trd,dcqcn (cloud),298.5,0.9918367
+trd,dcqcn (cloud),302,0.9918925
+trd,dcqcn (cloud),305.5,0.9919448
+trd,dcqcn (cloud),309,0.9919894
+trd,dcqcn (cloud),312.6,0.9920339
+trd,dcqcn (cloud),316.2,0.9920774
+trd,dcqcn (cloud),319.9,0.9921241
+trd,dcqcn (cloud),323.6,0.9921875
+trd,dcqcn (cloud),327.3,0.9922052
+trd,dcqcn (cloud),331.1,0.9922397
+trd,dcqcn (cloud),335,0.9922720
+trd,dcqcn (cloud),338.8,0.9923051
+trd,dcqcn (cloud),342.8,0.9923385
+trd,dcqcn (cloud),346.7,0.9923691
+trd,dcqcn (cloud),350.8,0.9924003
+trd,dcqcn (cloud),354.8,0.9924326
+trd,dcqcn (cloud),358.9,0.9924653
+trd,dcqcn (cloud),363.1,0.9924958
+trd,dcqcn (cloud),367.3,0.9925275
+trd,dcqcn (cloud),371.5,0.9925598
+trd,dcqcn (cloud),375.8,0.9925919
+trd,dcqcn (cloud),380.2,0.9926230
+trd,dcqcn (cloud),384.6,0.9926535
+trd,dcqcn (cloud),389,0.9926835
+trd,dcqcn (cloud),393.6,0.9927132
+trd,dcqcn (cloud),398.1,0.9927422
+trd,dcqcn (cloud),402.7,0.9927882
+trd,dcqcn (cloud),407.4,0.9928167
+trd,dcqcn (cloud),412.1,0.9928450
+trd,dcqcn (cloud),416.9,0.9928749
+trd,dcqcn (cloud),421.7,0.9929030
+trd,dcqcn (cloud),426.6,0.9929298
+trd,dcqcn (cloud),431.5,0.9929731
+trd,dcqcn (cloud),436.5,0.9930002
+trd,dcqcn (cloud),441.6,0.9930267
+trd,dcqcn (cloud),446.7,0.9930542
+trd,dcqcn (cloud),451.9,0.9930801
+trd,dcqcn (cloud),457.1,0.9931227
+trd,dcqcn (cloud),462.4,0.9931484
+trd,dcqcn (cloud),467.7,0.9931750
+trd,dcqcn (cloud),473.2,0.9932171
+trd,dcqcn (cloud),478.6,0.9932422
+trd,dcqcn (cloud),484.2,0.9932686
+trd,dcqcn (cloud),489.8,0.9933098
+trd,dcqcn (cloud),495.5,0.9933341
+trd,dcqcn (cloud),501.2,0.9933591
+trd,dcqcn (cloud),507,0.9933995
+trd,dcqcn (cloud),512.9,0.9934242
+trd,dcqcn (cloud),518.8,0.9934650
+trd,dcqcn (cloud),524.8,0.9934886
+trd,dcqcn (cloud),530.9,0.9935133
+trd,dcqcn (cloud),537,0.9935522
+trd,dcqcn (cloud),543.3,0.9935775
+trd,dcqcn (cloud),549.5,0.9936162
+trd,dcqcn (cloud),555.9,0.9936565
+trd,dcqcn (cloud),562.3,0.9936799
+trd,dcqcn (cloud),568.9,0.9937204
+trd,dcqcn (cloud),575.4,0.9937438
+trd,dcqcn (cloud),582.1,0.9937849
+trd,dcqcn (cloud),588.8,0.9938095
+trd,dcqcn (cloud),595.7,0.9938480
+trd,dcqcn (cloud),602.6,0.9938876
+trd,dcqcn (cloud),609.5,0.9939108
+trd,dcqcn (cloud),616.6,0.9939505
+trd,dcqcn (cloud),623.7,0.9939910
+trd,dcqcn (cloud),631,0.9940292
+trd,dcqcn (cloud),638.3,0.9940518
+trd,dcqcn (cloud),645.7,0.9940911
+trd,dcqcn (cloud),653.1,0.9941296
+trd,dcqcn (cloud),660.7,0.9941683
+trd,dcqcn (cloud),668.3,0.9942059
+trd,dcqcn (cloud),676.1,0.9942295
+trd,dcqcn (cloud),683.9,0.9942684
+trd,dcqcn (cloud),691.8,0.9943072
+trd,dcqcn (cloud),699.8,0.9943459
+trd,dcqcn (cloud),707.9,0.9943839
+trd,dcqcn (cloud),716.1,0.9944228
+trd,dcqcn (cloud),724.4,0.9944606
+trd,dcqcn (cloud),732.8,0.9944987
+trd,dcqcn (cloud),741.3,0.9945370
+trd,dcqcn (cloud),749.9,0.9945754
+trd,dcqcn (cloud),758.6,0.9946136
+trd,dcqcn (cloud),767.4,0.9946510
+trd,dcqcn (cloud),776.2,0.9947034
+trd,dcqcn (cloud),785.2,0.9947403
+trd,dcqcn (cloud),794.3,0.9947782
+trd,dcqcn (cloud),803.5,0.9948162
+trd,dcqcn (cloud),812.8,0.9948533
+trd,dcqcn (cloud),822.2,0.9949052
+trd,dcqcn (cloud),831.8,0.9949427
+trd,dcqcn (cloud),841.4,0.9949815
+trd,dcqcn (cloud),851.1,0.9950332
+trd,dcqcn (cloud),861,0.9950701
+trd,dcqcn (cloud),871,0.9951080
+trd,dcqcn (cloud),881,0.9951598
+trd,dcqcn (cloud),891.3,0.9951966
+trd,dcqcn (cloud),901.6,0.9952479
+trd,dcqcn (cloud),912,0.9952848
+trd,dcqcn (cloud),922.6,0.9953353
+trd,dcqcn (cloud),933.3,0.9953722
+trd,dcqcn (cloud),944.1,0.9954237
+trd,dcqcn (cloud),955,0.9954745
+trd,dcqcn (cloud),966.1,0.9955112
+trd,dcqcn (cloud),977.2,0.9955612
+trd,dcqcn (cloud),988.6,0.9956100
+trd,dcqcn (cloud),1000,0.9956584
+trd,dcqcn (cloud),1012,0.9956938
+trd,dcqcn (cloud),1023,0.9957417
+trd,dcqcn (cloud),1035,0.9957884
+trd,dcqcn (cloud),1047,0.9958346
+trd,dcqcn (cloud),1059,0.9958814
+trd,dcqcn (cloud),1072,0.9959276
+trd,dcqcn (cloud),1084,0.9959745
+trd,dcqcn (cloud),1096,0.9960211
+trd,dcqcn (cloud),1109,0.9960670
+trd,dcqcn (cloud),1122,0.9961137
+trd,dcqcn (cloud),1135,0.9961602
+trd,dcqcn (cloud),1148,0.9962077
+trd,dcqcn (cloud),1161,0.9962653
+trd,dcqcn (cloud),1175,0.9963123
+trd,dcqcn (cloud),1189,0.9963581
+trd,dcqcn (cloud),1202,0.9964050
+trd,dcqcn (cloud),1216,0.9964633
+trd,dcqcn (cloud),1230,0.9965094
+trd,dcqcn (cloud),1245,0.9965682
+trd,dcqcn (cloud),1259,0.9966136
+trd,dcqcn (cloud),1274,0.9966710
+trd,dcqcn (cloud),1288,0.9967181
+trd,dcqcn (cloud),1303,0.9967747
+trd,dcqcn (cloud),1318,0.9968200
+trd,dcqcn (cloud),1334,0.9968774
+trd,dcqcn (cloud),1349,0.9969341
+trd,dcqcn (cloud),1365,0.9969792
+trd,dcqcn (cloud),1380,0.9970360
+trd,dcqcn (cloud),1396,0.9970924
+trd,dcqcn (cloud),1413,0.9971486
+trd,dcqcn (cloud),1429,0.9972048
+trd,dcqcn (cloud),1445,0.9972609
+trd,dcqcn (cloud),1462,0.9973190
+trd,dcqcn (cloud),1479,0.9973751
+trd,dcqcn (cloud),1496,0.9974315
+trd,dcqcn (cloud),1514,0.9974879
+trd,dcqcn (cloud),1531,0.9975560
+trd,dcqcn (cloud),1549,0.9976121
+trd,dcqcn (cloud),1567,0.9976680
+trd,dcqcn (cloud),1585,0.9977366
+trd,dcqcn (cloud),1603,0.9977921
+trd,dcqcn (cloud),1622,0.9978474
+trd,dcqcn (cloud),1641,0.9979142
+trd,dcqcn (cloud),1660,0.9979803
+trd,dcqcn (cloud),1679,0.9980359
+trd,dcqcn (cloud),1698,0.9981013
+trd,dcqcn (cloud),1718,0.9981671
+trd,dcqcn (cloud),1738,0.9982217
+trd,dcqcn (cloud),1758,0.9982871
+trd,dcqcn (cloud),1778,0.9983530
+trd,dcqcn (cloud),1799,0.9984190
+trd,dcqcn (cloud),1820,0.9984850
+trd,dcqcn (cloud),1841,0.9985515
+trd,dcqcn (cloud),1862,0.9986181
+trd,dcqcn (cloud),1884,0.9986959
+trd,dcqcn (cloud),1905,0.9987642
+trd,dcqcn (cloud),1928,0.9988328
+trd,dcqcn (cloud),1950,0.9989131
+trd,dcqcn (cloud),1972,0.9989841
+trd,dcqcn (cloud),1995,0.9990658
+trd,dcqcn (cloud),2018,0.9991367
+trd,dcqcn (cloud),2042,0.9992141
+trd,dcqcn (cloud),2065,0.9992815
+trd,dcqcn (cloud),2089,0.9993530
+trd,dcqcn (cloud),2113,0.9994186
+trd,dcqcn (cloud),2138,0.9994770
+trd,dcqcn (cloud),2163,0.9995262
+trd,dcqcn (cloud),2188,0.9995713
+trd,dcqcn (cloud),2213,0.9996109
+trd,dcqcn (cloud),2239,0.9996464
+trd,dcqcn (cloud),2265,0.9996783
+trd,dcqcn (cloud),2291,0.9997102
+trd,dcqcn (cloud),2317,0.9997360
+trd,dcqcn (cloud),2344,0.9997627
+trd,dcqcn (cloud),2371,0.9997844
+trd,dcqcn (cloud),2399,0.9998072
+trd,dcqcn (cloud),2427,0.9998263
+trd,dcqcn (cloud),2455,0.9998417
+trd,dcqcn (cloud),2483,0.9998567
+trd,dcqcn (cloud),2512,0.9998711
+trd,dcqcn (cloud),2541,0.9998846
+trd,dcqcn (cloud),2570,0.9998962
+trd,dcqcn (cloud),2600,0.9999076
+trd,dcqcn (cloud),2630,0.9999186
+trd,dcqcn (cloud),2661,0.9999267
+trd,dcqcn (cloud),2692,0.9999340
+trd,dcqcn (cloud),2723,0.9999412
+trd,dcqcn (cloud),2754,0.9999470
+trd,dcqcn (cloud),2786,0.9999529
+trd,dcqcn (cloud),2818,0.9999585
+trd,dcqcn (cloud),2851,0.9999637
+trd,dcqcn (cloud),2884,0.9999683
+trd,dcqcn (cloud),2917,0.9999725
+trd,dcqcn (cloud),2951,0.9999764
+trd,dcqcn (cloud),2985,0.9999796
+trd,dcqcn (cloud),3020,0.9999827
+trd,dcqcn (cloud),3055,0.9999854
+trd,dcqcn (cloud),3090,0.9999880
+trd,dcqcn (cloud),3126,0.9999899
+trd,dcqcn (cloud),3162,0.9999917
+trd,dcqcn (cloud),3199,0.9999934
+trd,dcqcn (cloud),3236,0.9999948
+trd,dcqcn (cloud),3273,0.9999956
+trd,dcqcn (cloud),3311,0.9999962
+trd,dcqcn (cloud),3350,0.9999969
+trd,dcqcn (cloud),3388,0.9999973
+trd,dcqcn (cloud),3428,0.9999979
+trd,dcqcn (cloud),3467,0.9999982
+trd,dcqcn (cloud),3508,0.9999984
+trd,dcqcn (cloud),3548,0.9999986
+trd,dcqcn (cloud),3589,0.9999988
+trd,dcqcn (cloud),3631,0.9999991
+trd,dcqcn (cloud),3673,0.9999994
+trd,dcqcn (cloud),3715,0.9999995
+trd,dcqcn (cloud),3758,0.9999997
+trd,dcqcn (cloud),3802,0.9999998
+trd,dcqcn (cloud),3846,0.9999999
+trd,dcqcn (cloud),3890,1.0000000
+trd,hpcc (cloud),0,0.9743582
+trd,hpcc (cloud),0.1841,0.9953926
+trd,hpcc (cloud),0.2786,0.9954450
+trd,hpcc (cloud),0.3715,0.9954574
+trd,hpcc (cloud),0.4624,0.9954610
+trd,hpcc (cloud),0.5559,0.9954614
+trd,hpcc (cloud),0.6457,0.9954614
+trd,hpcc (cloud),0.7413,0.9954615
+trd,hpcc (cloud),0.8318,0.9954615
+trd,hpcc (cloud),0.9226,0.9954615
+trd,hpcc (cloud),1.023,0.9954615
+trd,hpcc (cloud),1.109,0.9954615
+trd,hpcc (cloud),1.288,0.9954615
+trd,hpcc (cloud),1.38,0.9954615
+trd,hpcc (cloud),1.567,0.9954615
+trd,hpcc (cloud),3.236,0.9954615
+trd,hpcc (cloud),4.217,0.9982874
+trd,hpcc (cloud),4.315,0.9990804
+trd,hpcc (cloud),4.416,0.9992971
+trd,hpcc (cloud),4.467,0.9993126
+trd,hpcc (cloud),4.571,0.9993153
+trd,hpcc (cloud),4.677,0.9993157
+trd,hpcc (cloud),4.786,0.9993160
+trd,hpcc (cloud),4.842,0.9993160
+trd,hpcc (cloud),4.955,0.9993162
+trd,hpcc (cloud),5.07,0.9993162
+trd,hpcc (cloud),5.129,0.9993162
+trd,hpcc (cloud),5.248,0.9993162
+trd,hpcc (cloud),5.309,0.9993162
+trd,hpcc (cloud),5.433,0.9993162
+trd,hpcc (cloud),5.623,0.9993162
+trd,hpcc (cloud),6.095,0.9993163
+trd,hpcc (cloud),6.31,0.9993163
+trd,hpcc (cloud),8.414,0.9993707
+trd,hpcc (cloud),8.511,0.9993974
+trd,hpcc (cloud),8.61,0.9995011
+trd,hpcc (cloud),8.71,0.9995320
+trd,hpcc (cloud),8.81,0.9995385
+trd,hpcc (cloud),8.913,0.9995413
+trd,hpcc (cloud),9.016,0.9995423
+trd,hpcc (cloud),9.12,0.9995426
+trd,hpcc (cloud),9.226,0.9995426
+trd,hpcc (cloud),9.333,0.9995426
+trd,hpcc (cloud),9.441,0.9995426
+trd,hpcc (cloud),9.55,0.9995427
+trd,hpcc (cloud),9.661,0.9995427
+trd,hpcc (cloud),9.772,0.9995427
+trd,hpcc (cloud),10,0.9995427
+trd,hpcc (cloud),10.35,0.9995427
+trd,hpcc (cloud),12.59,0.9995489
+trd,hpcc (cloud),12.74,0.9995511
+trd,hpcc (cloud),12.88,0.9995633
+trd,hpcc (cloud),13.03,0.9995712
+trd,hpcc (cloud),13.18,0.9995737
+trd,hpcc (cloud),13.34,0.9995755
+trd,hpcc (cloud),13.49,0.9995756
+trd,hpcc (cloud),13.65,0.9995757
+trd,hpcc (cloud),13.8,0.9995757
+trd,hpcc (cloud),13.96,0.9995757
+trd,hpcc (cloud),14.29,0.9995757
+trd,hpcc (cloud),14.62,0.9995758
+trd,hpcc (cloud),16.79,0.9995815
+trd,hpcc (cloud),16.98,0.9995824
+trd,hpcc (cloud),17.18,0.9995894
+trd,hpcc (cloud),17.38,0.9995916
+trd,hpcc (cloud),17.58,0.9995928
+trd,hpcc (cloud),17.78,0.9995933
+trd,hpcc (cloud),17.99,0.9995933
+trd,hpcc (cloud),18.2,0.9995933
+trd,hpcc (cloud),18.41,0.9995933
+trd,hpcc (cloud),18.62,0.9995933
+trd,hpcc (cloud),19.05,0.9995933
+trd,hpcc (cloud),19.5,0.9995933
+trd,hpcc (cloud),21.13,0.9995990
+trd,hpcc (cloud),21.38,0.9996013
+trd,hpcc (cloud),21.63,0.9996061
+trd,hpcc (cloud),21.88,0.9996063
+trd,hpcc (cloud),22.13,0.9996064
+trd,hpcc (cloud),22.39,0.9996065
+trd,hpcc (cloud),22.65,0.9996065
+trd,hpcc (cloud),22.91,0.9996065
+trd,hpcc (cloud),25.41,0.9996118
+trd,hpcc (cloud),25.7,0.9996142
+trd,hpcc (cloud),26,0.9996147
+trd,hpcc (cloud),26.3,0.9996148
+trd,hpcc (cloud),26.61,0.9996149
+trd,hpcc (cloud),26.92,0.9996149
+trd,hpcc (cloud),27.54,0.9996149
+trd,hpcc (cloud),27.86,0.9996149
+trd,hpcc (cloud),29.51,0.9996198
+trd,hpcc (cloud),29.85,0.9996203
+trd,hpcc (cloud),30.2,0.9996207
+trd,hpcc (cloud),30.55,0.9996208
+trd,hpcc (cloud),30.9,0.9996209
+trd,hpcc (cloud),31.26,0.9996209
+trd,hpcc (cloud),31.62,0.9996209
+trd,hpcc (cloud),31.99,0.9996209
+trd,hpcc (cloud),32.73,0.9996209
+trd,hpcc (cloud),33.88,0.9996260
+trd,hpcc (cloud),34.28,0.9996264
+trd,hpcc (cloud),34.67,0.9996266
+trd,hpcc (cloud),35.08,0.9996267
+trd,hpcc (cloud),35.48,0.9996267
+trd,hpcc (cloud),35.89,0.9996267
+trd,hpcc (cloud),36.31,0.9996267
+trd,hpcc (cloud),38.02,0.9996318
+trd,hpcc (cloud),38.46,0.9996321
+trd,hpcc (cloud),38.9,0.9996322
+trd,hpcc (cloud),39.36,0.9996323
+trd,hpcc (cloud),39.81,0.9996323
+trd,hpcc (cloud),40.27,0.9996323
+trd,hpcc (cloud),42.17,0.9996375
+trd,hpcc (cloud),42.66,0.9996380
+trd,hpcc (cloud),43.15,0.9996381
+trd,hpcc (cloud),43.65,0.9996382
+trd,hpcc (cloud),44.16,0.9996382
+trd,hpcc (cloud),44.67,0.9996382
+trd,hpcc (cloud),45.19,0.9996382
+trd,hpcc (cloud),46.24,0.9996432
+trd,hpcc (cloud),46.77,0.9996437
+trd,hpcc (cloud),47.32,0.9996438
+trd,hpcc (cloud),47.86,0.9996439
+trd,hpcc (cloud),48.42,0.9996439
+trd,hpcc (cloud),48.98,0.9996439
+trd,hpcc (cloud),50.7,0.9996492
+trd,hpcc (cloud),51.29,0.9996496
+trd,hpcc (cloud),51.88,0.9996497
+trd,hpcc (cloud),52.48,0.9996497
+trd,hpcc (cloud),53.09,0.9996497
+trd,hpcc (cloud),54.95,0.9996554
+trd,hpcc (cloud),55.59,0.9996557
+trd,hpcc (cloud),56.23,0.9996558
+trd,hpcc (cloud),56.89,0.9996559
+trd,hpcc (cloud),57.54,0.9996559
+trd,hpcc (cloud),58.21,0.9996559
+trd,hpcc (cloud),58.88,0.9996612
+trd,hpcc (cloud),59.57,0.9996617
+trd,hpcc (cloud),60.26,0.9996619
+trd,hpcc (cloud),60.95,0.9996619
+trd,hpcc (cloud),61.66,0.9996620
+trd,hpcc (cloud),62.37,0.9996620
+trd,hpcc (cloud),63.1,0.9996678
+trd,hpcc (cloud),63.83,0.9996683
+trd,hpcc (cloud),64.57,0.9996685
+trd,hpcc (cloud),65.31,0.9996685
+trd,hpcc (cloud),66.07,0.9996685
+trd,hpcc (cloud),66.83,0.9996685
+trd,hpcc (cloud),67.61,0.9996747
+trd,hpcc (cloud),68.39,0.9996753
+trd,hpcc (cloud),69.18,0.9996754
+trd,hpcc (cloud),69.98,0.9996754
+trd,hpcc (cloud),71.61,0.9996819
+trd,hpcc (cloud),72.44,0.9996825
+trd,hpcc (cloud),73.28,0.9996826
+trd,hpcc (cloud),74.13,0.9996827
+trd,hpcc (cloud),74.99,0.9996827
+trd,hpcc (cloud),75.86,0.9996892
+trd,hpcc (cloud),76.74,0.9996898
+trd,hpcc (cloud),77.62,0.9996900
+trd,hpcc (cloud),78.52,0.9996900
+trd,hpcc (cloud),79.43,0.9996900
+trd,hpcc (cloud),80.35,0.9996972
+trd,hpcc (cloud),81.28,0.9996978
+trd,hpcc (cloud),82.22,0.9996979
+trd,hpcc (cloud),83.18,0.9996980
+trd,hpcc (cloud),84.14,0.9997058
+trd,hpcc (cloud),85.11,0.9997065
+trd,hpcc (cloud),86.1,0.9997067
+trd,hpcc (cloud),87.1,0.9997068
+trd,hpcc (cloud),88.1,0.9997135
+trd,hpcc (cloud),89.13,0.9997141
+trd,hpcc (cloud),90.16,0.9997145
+trd,hpcc (cloud),91.2,0.9997145
+trd,hpcc (cloud),92.26,0.9997203
+trd,hpcc (cloud),93.33,0.9997207
+trd,hpcc (cloud),94.41,0.9997211
+trd,hpcc (cloud),95.5,0.9997212
+trd,hpcc (cloud),96.61,0.9997267
+trd,hpcc (cloud),97.72,0.9997271
+trd,hpcc (cloud),98.86,0.9997274
+trd,hpcc (cloud),100,0.9997275
+trd,hpcc (cloud),101.2,0.9997330
+trd,hpcc (cloud),102.3,0.9997336
+trd,hpcc (cloud),103.5,0.9997338
+trd,hpcc (cloud),104.7,0.9997338
+trd,hpcc (cloud),105.9,0.9997392
+trd,hpcc (cloud),107.2,0.9997396
+trd,hpcc (cloud),108.4,0.9997398
+trd,hpcc (cloud),109.6,0.9997446
+trd,hpcc (cloud),110.9,0.9997450
+trd,hpcc (cloud),112.2,0.9997452
+trd,hpcc (cloud),113.5,0.9997501
+trd,hpcc (cloud),114.8,0.9997505
+trd,hpcc (cloud),116.1,0.9997508
+trd,hpcc (cloud),117.5,0.9997553
+trd,hpcc (cloud),118.9,0.9997556
+trd,hpcc (cloud),120.2,0.9997559
+trd,hpcc (cloud),121.6,0.9997605
+trd,hpcc (cloud),123,0.9997609
+trd,hpcc (cloud),124.5,0.9997612
+trd,hpcc (cloud),125.9,0.9997655
+trd,hpcc (cloud),127.4,0.9997658
+trd,hpcc (cloud),128.8,0.9997660
+trd,hpcc (cloud),130.3,0.9997701
+trd,hpcc (cloud),131.8,0.9997705
+trd,hpcc (cloud),133.4,0.9997707
+trd,hpcc (cloud),134.9,0.9997750
+trd,hpcc (cloud),136.5,0.9997754
+trd,hpcc (cloud),138,0.9997756
+trd,hpcc (cloud),139.6,0.9997797
+trd,hpcc (cloud),141.3,0.9997800
+trd,hpcc (cloud),142.9,0.9997841
+trd,hpcc (cloud),144.5,0.9997845
+trd,hpcc (cloud),146.2,0.9997847
+trd,hpcc (cloud),147.9,0.9997887
+trd,hpcc (cloud),149.6,0.9997890
+trd,hpcc (cloud),151.4,0.9997928
+trd,hpcc (cloud),153.1,0.9997932
+trd,hpcc (cloud),154.9,0.9997934
+trd,hpcc (cloud),156.7,0.9997976
+trd,hpcc (cloud),158.5,0.9997979
+trd,hpcc (cloud),160.3,0.9998019
+trd,hpcc (cloud),162.2,0.9998022
+trd,hpcc (cloud),164.1,0.9998062
+trd,hpcc (cloud),166,0.9998066
+trd,hpcc (cloud),167.9,0.9998106
+trd,hpcc (cloud),169.8,0.9998110
+trd,hpcc (cloud),171.8,0.9998151
+trd,hpcc (cloud),173.8,0.9998154
+trd,hpcc (cloud),175.8,0.9998156
+trd,hpcc (cloud),177.8,0.9998195
+trd,hpcc (cloud),179.9,0.9998197
+trd,hpcc (cloud),182,0.9998237
+trd,hpcc (cloud),184.1,0.9998240
+trd,hpcc (cloud),186.2,0.9998278
+trd,hpcc (cloud),188.4,0.9998280
+trd,hpcc (cloud),190.5,0.9998319
+trd,hpcc (cloud),192.8,0.9998355
+trd,hpcc (cloud),195,0.9998357
+trd,hpcc (cloud),197.2,0.9998392
+trd,hpcc (cloud),199.5,0.9998395
+trd,hpcc (cloud),201.8,0.9998430
+trd,hpcc (cloud),204.2,0.9998433
+trd,hpcc (cloud),206.5,0.9998465
+trd,hpcc (cloud),208.9,0.9998467
+trd,hpcc (cloud),211.3,0.9998501
+trd,hpcc (cloud),213.8,0.9998532
+trd,hpcc (cloud),216.3,0.9998535
+trd,hpcc (cloud),218.8,0.9998566
+trd,hpcc (cloud),221.3,0.9998569
+trd,hpcc (cloud),223.9,0.9998600
+trd,hpcc (cloud),226.5,0.9998631
+trd,hpcc (cloud),229.1,0.9998634
+trd,hpcc (cloud),231.7,0.9998665
+trd,hpcc (cloud),234.4,0.9998667
+trd,hpcc (cloud),237.1,0.9998699
+trd,hpcc (cloud),239.9,0.9998730
+trd,hpcc (cloud),242.7,0.9998733
+trd,hpcc (cloud),245.5,0.9998765
+trd,hpcc (cloud),248.3,0.9998795
+trd,hpcc (cloud),251.2,0.9998798
+trd,hpcc (cloud),254.1,0.9998832
+trd,hpcc (cloud),257,0.9998863
+trd,hpcc (cloud),260,0.9998895
+trd,hpcc (cloud),263,0.9998897
+trd,hpcc (cloud),266.1,0.9998929
+trd,hpcc (cloud),269.2,0.9998960
+trd,hpcc (cloud),272.3,0.9998963
+trd,hpcc (cloud),275.4,0.9998995
+trd,hpcc (cloud),278.6,0.9999027
+trd,hpcc (cloud),281.8,0.9999058
+trd,hpcc (cloud),285.1,0.9999090
+trd,hpcc (cloud),288.4,0.9999094
+trd,hpcc (cloud),291.7,0.9999126
+trd,hpcc (cloud),295.1,0.9999157
+trd,hpcc (cloud),298.5,0.9999191
+trd,hpcc (cloud),302,0.9999225
+trd,hpcc (cloud),305.5,0.9999228
+trd,hpcc (cloud),309,0.9999260
+trd,hpcc (cloud),312.6,0.9999292
+trd,hpcc (cloud),316.2,0.9999325
+trd,hpcc (cloud),319.9,0.9999360
+trd,hpcc (cloud),323.6,0.9999392
+trd,hpcc (cloud),327.3,0.9999428
+trd,hpcc (cloud),331.1,0.9999464
+trd,hpcc (cloud),335,0.9999467
+trd,hpcc (cloud),338.8,0.9999503
+trd,hpcc (cloud),342.8,0.9999541
+trd,hpcc (cloud),346.7,0.9999581
+trd,hpcc (cloud),350.8,0.9999623
+trd,hpcc (cloud),354.8,0.9999665
+trd,hpcc (cloud),358.9,0.9999707
+trd,hpcc (cloud),363.1,0.9999749
+trd,hpcc (cloud),367.3,0.9999793
+trd,hpcc (cloud),371.5,0.9999833
+trd,hpcc (cloud),375.8,0.9999872
+trd,hpcc (cloud),380.2,0.9999906
+trd,hpcc (cloud),384.6,0.9999936
+trd,hpcc (cloud),389,0.9999957
+trd,hpcc (cloud),393.6,0.9999974
+trd,hpcc (cloud),398.1,0.9999992
+trd,hpcc (cloud),402.7,0.9999996
+trd,hpcc (cloud),407.4,0.9999997
+trd,hpcc (cloud),412.1,0.9999998
+trd,hpcc (cloud),416.9,0.9999998
+trd,hpcc (cloud),421.7,0.9999998
+trd,hpcc (cloud),426.6,0.9999998
+trd,hpcc (cloud),431.5,0.9999999
+trd,hpcc (cloud),436.5,0.9999999
+trd,hpcc (cloud),441.6,0.9999999
+trd,hpcc (cloud),446.7,0.9999999
+trd,hpcc (cloud),478.6,0.9999999
+trd,hpcc (cloud),484.2,0.9999999
+trd,hpcc (cloud),489.8,0.9999999
+trd,hpcc (cloud),495.5,0.9999999
+trd,hpcc (cloud),512.9,0.9999999
+trd,hpcc (cloud),518.8,0.9999999
+trd,hpcc (cloud),524.8,0.9999999
+trd,hpcc (cloud),530.9,0.9999999
+trd,hpcc (cloud),537,0.9999999
+trd,hpcc (cloud),549.5,0.9999999
+trd,hpcc (cloud),575.4,0.9999999
+trd,hpcc (cloud),582.1,0.9999999
+trd,hpcc (cloud),588.8,0.9999999
+trd,hpcc (cloud),595.7,0.9999999
+trd,hpcc (cloud),609.5,0.9999999
+trd,hpcc (cloud),616.6,0.9999999
+trd,hpcc (cloud),623.7,0.9999999
+trd,hpcc (cloud),638.3,0.9999999
+trd,hpcc (cloud),645.7,0.9999999
+trd,hpcc (cloud),676.1,0.9999999
+trd,hpcc (cloud),683.9,0.9999999
+trd,hpcc (cloud),691.8,0.9999999
+trd,hpcc (cloud),699.8,0.9999999
+trd,hpcc (cloud),707.9,1.0000000
+trd,hpcc (cloud),724.4,1.0000000
+trd,hpcc (cloud),741.3,1.0000000
+trd,hpcc (cloud),749.9,1.0000000
+trd,hpcc (cloud),776.2,1.0000000
+trd,hpcc (cloud),785.2,1.0000000
+trd,hpcc (cloud),794.3,1.0000000
+trd,hpcc (cloud),803.5,1.0000000
+trd,hpcc (cloud),812.8,1.0000000
+trd,hpcc (cloud),822.2,1.0000000
+trd,hpcc (cloud),831.8,1.0000000
+trd,oscar (cloud),0,0.9504765
+trd,oscar (cloud),0.1202,0.9694804
+trd,oscar (cloud),0.182,0.9694845
+trd,oscar (cloud),0.2427,0.9694852
+trd,oscar (cloud),0.302,0.9694853
+trd,oscar (cloud),0.3631,0.9694854
+trd,oscar (cloud),0.4217,0.9694854
+trd,oscar (cloud),0.4842,0.9694854
+trd,oscar (cloud),0.5433,0.9694854
+trd,oscar (cloud),0.6607,0.9694854
+trd,oscar (cloud),0.7244,0.9694854
+trd,oscar (cloud),0.7852,0.9694855
+trd,oscar (cloud),0.8414,0.9694855
+trd,oscar (cloud),4.169,0.9741960
+trd,oscar (cloud),4.217,0.9802281
+trd,oscar (cloud),4.315,0.9831452
+trd,oscar (cloud),4.365,0.9832745
+trd,oscar (cloud),4.416,0.9833129
+trd,oscar (cloud),4.467,0.9833166
+trd,oscar (cloud),4.519,0.9833178
+trd,oscar (cloud),4.571,0.9833180
+trd,oscar (cloud),4.677,0.9833181
+trd,oscar (cloud),4.732,0.9833182
+trd,oscar (cloud),4.786,0.9833182
+trd,oscar (cloud),4.842,0.9833182
+trd,oscar (cloud),4.898,0.9833182
+trd,oscar (cloud),4.955,0.9833182
+trd,oscar (cloud),5.012,0.9833182
+trd,oscar (cloud),5.07,0.9833182
+trd,oscar (cloud),5.129,0.9833182
+trd,oscar (cloud),5.188,0.9833182
+trd,oscar (cloud),5.248,0.9833182
+trd,oscar (cloud),6.31,0.9833182
+trd,oscar (cloud),6.683,0.9833182
+trd,oscar (cloud),8.318,0.9836448
+trd,oscar (cloud),8.414,0.9840555
+trd,oscar (cloud),8.511,0.9883560
+trd,oscar (cloud),8.61,0.9885583
+trd,oscar (cloud),8.71,0.9886075
+trd,oscar (cloud),8.81,0.9886169
+trd,oscar (cloud),8.913,0.9886177
+trd,oscar (cloud),9.016,0.9886177
+trd,oscar (cloud),9.12,0.9886178
+trd,oscar (cloud),9.226,0.9886178
+trd,oscar (cloud),9.441,0.9886178
+trd,oscar (cloud),9.55,0.9886178
+trd,oscar (cloud),12.45,0.9887349
+trd,oscar (cloud),12.59,0.9887872
+trd,oscar (cloud),12.74,0.9888838
+trd,oscar (cloud),12.88,0.9890627
+trd,oscar (cloud),13.03,0.9891020
+trd,oscar (cloud),13.18,0.9891100
+trd,oscar (cloud),13.34,0.9891103
+trd,oscar (cloud),13.49,0.9891105
+trd,oscar (cloud),13.65,0.9891105
+trd,oscar (cloud),14.13,0.9891105
+trd,oscar (cloud),14.45,0.9891105
+trd,oscar (cloud),14.62,0.9891105
+trd,oscar (cloud),16.6,0.9892046
+trd,oscar (cloud),16.79,0.9892516
+trd,oscar (cloud),16.98,0.9892909
+trd,oscar (cloud),17.18,0.9893267
+trd,oscar (cloud),17.38,0.9893431
+trd,oscar (cloud),17.58,0.9893466
+trd,oscar (cloud),17.78,0.9893467
+trd,oscar (cloud),17.99,0.9893467
+trd,oscar (cloud),18.41,0.9893467
+trd,oscar (cloud),18.84,0.9893467
+trd,oscar (cloud),20.89,0.9894656
+trd,oscar (cloud),21.13,0.9895166
+trd,oscar (cloud),21.38,0.9895212
+trd,oscar (cloud),21.63,0.9895231
+trd,oscar (cloud),21.88,0.9895258
+trd,oscar (cloud),22.13,0.9895258
+trd,oscar (cloud),22.39,0.9895258
+trd,oscar (cloud),22.65,0.9895258
+trd,oscar (cloud),25.12,0.9896475
+trd,oscar (cloud),25.41,0.9896969
+trd,oscar (cloud),25.7,0.9897012
+trd,oscar (cloud),26,0.9897015
+trd,oscar (cloud),26.3,0.9897016
+trd,oscar (cloud),26.92,0.9897016
+trd,oscar (cloud),28.18,0.9897016
+trd,oscar (cloud),29.17,0.9898051
+trd,oscar (cloud),29.51,0.9898590
+trd,oscar (cloud),29.85,0.9898771
+trd,oscar (cloud),30.2,0.9898787
+trd,oscar (cloud),30.55,0.9898787
+trd,oscar (cloud),30.9,0.9898787
+trd,oscar (cloud),33.5,0.9899922
+trd,oscar (cloud),33.88,0.9900383
+trd,oscar (cloud),34.28,0.9900433
+trd,oscar (cloud),34.67,0.9900434
+trd,oscar (cloud),35.08,0.9900434
+trd,oscar (cloud),35.48,0.9900434
+trd,oscar (cloud),35.89,0.9900434
+trd,oscar (cloud),37.58,0.9901425
+trd,oscar (cloud),38.02,0.9901843
+trd,oscar (cloud),38.46,0.9901910
+trd,oscar (cloud),38.9,0.9901917
+trd,oscar (cloud),39.36,0.9901917
+trd,oscar (cloud),39.81,0.9901917
+trd,oscar (cloud),41.69,0.9902764
+trd,oscar (cloud),42.17,0.9903222
+trd,oscar (cloud),42.66,0.9903304
+trd,oscar (cloud),43.15,0.9903314
+trd,oscar (cloud),43.65,0.9903314
+trd,oscar (cloud),44.16,0.9903314
+trd,oscar (cloud),44.67,0.9903315
+trd,oscar (cloud),45.19,0.9903315
+trd,oscar (cloud),45.71,0.9903983
+trd,oscar (cloud),46.24,0.9904429
+trd,oscar (cloud),46.77,0.9904647
+trd,oscar (cloud),47.32,0.9904664
+trd,oscar (cloud),47.86,0.9904664
+trd,oscar (cloud),50.12,0.9905479
+trd,oscar (cloud),50.7,0.9905883
+trd,oscar (cloud),51.29,0.9905922
+trd,oscar (cloud),51.88,0.9905923
+trd,oscar (cloud),52.48,0.9905923
+trd,oscar (cloud),53.09,0.9905923
+trd,oscar (cloud),53.7,0.9905923
+trd,oscar (cloud),54.33,0.9906755
+trd,oscar (cloud),54.95,0.9907148
+trd,oscar (cloud),55.59,0.9907171
+trd,oscar (cloud),56.23,0.9907171
+trd,oscar (cloud),56.89,0.9907172
+trd,oscar (cloud),57.54,0.9907172
+trd,oscar (cloud),58.21,0.9907715
+trd,oscar (cloud),58.88,0.9908188
+trd,oscar (cloud),59.57,0.9908296
+trd,oscar (cloud),60.26,0.9908303
+trd,oscar (cloud),60.95,0.9908304
+trd,oscar (cloud),61.66,0.9908304
+trd,oscar (cloud),62.37,0.9908878
+trd,oscar (cloud),63.1,0.9909316
+trd,oscar (cloud),63.83,0.9909385
+trd,oscar (cloud),64.57,0.9909391
+trd,oscar (cloud),65.31,0.9909392
+trd,oscar (cloud),66.83,0.9910089
+trd,oscar (cloud),67.61,0.9910446
+trd,oscar (cloud),68.39,0.9910465
+trd,oscar (cloud),69.18,0.9910465
+trd,oscar (cloud),69.98,0.9910465
+trd,oscar (cloud),70.79,0.9911114
+trd,oscar (cloud),71.61,0.9911527
+trd,oscar (cloud),72.44,0.9911558
+trd,oscar (cloud),73.28,0.9911559
+trd,oscar (cloud),74.13,0.9911559
+trd,oscar (cloud),74.99,0.9912172
+trd,oscar (cloud),75.86,0.9912523
+trd,oscar (cloud),76.74,0.9912550
+trd,oscar (cloud),77.62,0.9912551
+trd,oscar (cloud),78.52,0.9912551
+trd,oscar (cloud),79.43,0.9913197
+trd,oscar (cloud),80.35,0.9913495
+trd,oscar (cloud),81.28,0.9913507
+trd,oscar (cloud),82.22,0.9913507
+trd,oscar (cloud),83.18,0.9913980
+trd,oscar (cloud),84.14,0.9914420
+trd,oscar (cloud),85.11,0.9914456
+trd,oscar (cloud),86.1,0.9914459
+trd,oscar (cloud),87.1,0.9914459
+trd,oscar (cloud),88.1,0.9915135
+trd,oscar (cloud),89.13,0.9915363
+trd,oscar (cloud),90.16,0.9915371
+trd,oscar (cloud),91.2,0.9915371
+trd,oscar (cloud),92.26,0.9916012
+trd,oscar (cloud),93.33,0.9916245
+trd,oscar (cloud),94.41,0.9916253
+trd,oscar (cloud),95.5,0.9916699
+trd,oscar (cloud),96.61,0.9917086
+trd,oscar (cloud),97.72,0.9917127
+trd,oscar (cloud),98.86,0.9917131
+trd,oscar (cloud),100,0.9917659
+trd,oscar (cloud),101.2,0.9917983
+trd,oscar (cloud),102.3,0.9918001
+trd,oscar (cloud),103.5,0.9918001
+trd,oscar (cloud),104.7,0.9918623
+trd,oscar (cloud),105.9,0.9918965
+trd,oscar (cloud),107.2,0.9918973
+trd,oscar (cloud),108.4,0.9919542
+trd,oscar (cloud),109.6,0.9919850
+trd,oscar (cloud),110.9,0.9919867
+trd,oscar (cloud),112.2,0.9920351
+trd,oscar (cloud),113.5,0.9920732
+trd,oscar (cloud),114.8,0.9920760
+trd,oscar (cloud),116.1,0.9921218
+trd,oscar (cloud),117.5,0.9921540
+trd,oscar (cloud),118.9,0.9921651
+trd,oscar (cloud),120.2,0.9921654
+trd,oscar (cloud),121.6,0.9922433
+trd,oscar (cloud),123,0.9922598
+trd,oscar (cloud),124.5,0.9923104
+trd,oscar (cloud),125.9,0.9923509
+trd,oscar (cloud),127.4,0.9923574
+trd,oscar (cloud),128.8,0.9924084
+trd,oscar (cloud),130.3,0.9924521
+trd,oscar (cloud),131.8,0.9924558
+trd,oscar (cloud),133.4,0.9925263
+trd,oscar (cloud),134.9,0.9925620
+trd,oscar (cloud),136.5,0.9925633
+trd,oscar (cloud),138,0.9926460
+trd,oscar (cloud),139.6,0.9926755
+trd,oscar (cloud),141.3,0.9927330
+trd,oscar (cloud),142.9,0.9927807
+trd,oscar (cloud),144.5,0.9927853
+trd,oscar (cloud),146.2,0.9928592
+trd,oscar (cloud),147.9,0.9928905
+trd,oscar (cloud),149.6,0.9929551
+trd,oscar (cloud),151.4,0.9930031
+trd,oscar (cloud),153.1,0.9930075
+trd,oscar (cloud),154.9,0.9930872
+trd,oscar (cloud),156.7,0.9931156
+trd,oscar (cloud),158.5,0.9931935
+trd,oscar (cloud),160.3,0.9932295
+trd,oscar (cloud),162.2,0.9933026
+trd,oscar (cloud),164.1,0.9933492
+trd,oscar (cloud),166,0.9934093
+trd,oscar (cloud),167.9,0.9934690
+trd,oscar (cloud),169.8,0.9934784
+trd,oscar (cloud),171.8,0.9935914
+trd,oscar (cloud),173.8,0.9936126
+trd,oscar (cloud),175.8,0.9937277
+trd,oscar (cloud),177.8,0.9937509
+trd,oscar (cloud),179.9,0.9938647
+trd,oscar (cloud),182,0.9938896
+trd,oscar (cloud),184.1,0.9940078
+trd,oscar (cloud),186.2,0.9940327
+trd,oscar (cloud),188.4,0.9941732
+trd,oscar (cloud),190.5,0.9941979
+trd,oscar (cloud),192.8,0.9943954
+trd,oscar (cloud),195,0.9945207
+trd,oscar (cloud),197.2,0.9946857
+trd,oscar (cloud),199.5,0.9949894
+trd,oscar (cloud),201.8,0.9951651
+trd,oscar (cloud),204.2,0.9958522
+trd,oscar (cloud),206.5,0.9960212
+trd,oscar (cloud),208.9,0.9972927
+trd,oscar (cloud),211.3,0.9973770
+trd,oscar (cloud),213.8,0.9988692
+trd,oscar (cloud),216.3,0.9994145
+trd,oscar (cloud),218.8,0.9995371
+trd,oscar (cloud),221.3,0.9996226
+trd,oscar (cloud),223.9,0.9996280
+trd,oscar (cloud),226.5,0.9996466
+trd,oscar (cloud),229.1,0.9996584
+trd,oscar (cloud),231.7,0.9996607
+trd,oscar (cloud),234.4,0.9996721
+trd,oscar (cloud),237.1,0.9996806
+trd,oscar (cloud),239.9,0.9996829
+trd,oscar (cloud),242.7,0.9996917
+trd,oscar (cloud),245.5,0.9996983
+trd,oscar (cloud),248.3,0.9996998
+trd,oscar (cloud),251.2,0.9997069
+trd,oscar (cloud),254.1,0.9997130
+trd,oscar (cloud),257,0.9997139
+trd,oscar (cloud),260,0.9997198
+trd,oscar (cloud),263,0.9997250
+trd,oscar (cloud),266.1,0.9997298
+trd,oscar (cloud),269.2,0.9997307
+trd,oscar (cloud),272.3,0.9997361
+trd,oscar (cloud),275.4,0.9997408
+trd,oscar (cloud),278.6,0.9997450
+trd,oscar (cloud),281.8,0.9997459
+trd,oscar (cloud),285.1,0.9997504
+trd,oscar (cloud),288.4,0.9997549
+trd,oscar (cloud),291.7,0.9997591
+trd,oscar (cloud),295.1,0.9997635
+trd,oscar (cloud),298.5,0.9997644
+trd,oscar (cloud),302,0.9997692
+trd,oscar (cloud),305.5,0.9997743
+trd,oscar (cloud),309,0.9997789
+trd,oscar (cloud),312.6,0.9997837
+trd,oscar (cloud),316.2,0.9997901
+trd,oscar (cloud),319.9,0.9998013
+trd,oscar (cloud),323.6,0.9998131
+trd,oscar (cloud),327.3,0.9998158
+trd,oscar (cloud),331.1,0.9998231
+trd,oscar (cloud),335,0.9998276
+trd,oscar (cloud),338.8,0.9998313
+trd,oscar (cloud),342.8,0.9998351
+trd,oscar (cloud),346.7,0.9998385
+trd,oscar (cloud),350.8,0.9998421
+trd,oscar (cloud),354.8,0.9998459
+trd,oscar (cloud),358.9,0.9998496
+trd,oscar (cloud),363.1,0.9998532
+trd,oscar (cloud),367.3,0.9998567
+trd,oscar (cloud),371.5,0.9998601
+trd,oscar (cloud),375.8,0.9998637
+trd,oscar (cloud),380.2,0.9998674
+trd,oscar (cloud),384.6,0.9998709
+trd,oscar (cloud),389,0.9998748
+trd,oscar (cloud),393.6,0.9998783
+trd,oscar (cloud),398.1,0.9998817
+trd,oscar (cloud),402.7,0.9998886
+trd,oscar (cloud),407.4,0.9998947
+trd,oscar (cloud),412.1,0.9999055
+trd,oscar (cloud),416.9,0.9999287
+trd,oscar (cloud),421.7,0.9999677
+trd,oscar (cloud),426.6,0.9999903
+trd,oscar (cloud),431.5,0.9999922
+trd,oscar (cloud),436.5,0.9999927
+trd,oscar (cloud),441.6,0.9999929
+trd,oscar (cloud),446.7,0.9999930
+trd,oscar (cloud),451.9,0.9999930
+trd,oscar (cloud),457.1,0.9999931
+trd,oscar (cloud),462.4,0.9999932
+trd,oscar (cloud),467.7,0.9999933
+trd,oscar (cloud),473.2,0.9999934
+trd,oscar (cloud),478.6,0.9999935
+trd,oscar (cloud),484.2,0.9999936
+trd,oscar (cloud),489.8,0.9999937
+trd,oscar (cloud),495.5,0.9999938
+trd,oscar (cloud),501.2,0.9999939
+trd,oscar (cloud),507,0.9999939
+trd,oscar (cloud),512.9,0.9999941
+trd,oscar (cloud),518.8,0.9999941
+trd,oscar (cloud),524.8,0.9999943
+trd,oscar (cloud),530.9,0.9999944
+trd,oscar (cloud),537,0.9999945
+trd,oscar (cloud),543.3,0.9999946
+trd,oscar (cloud),549.5,0.9999947
+trd,oscar (cloud),555.9,0.9999948
+trd,oscar (cloud),562.3,0.9999950
+trd,oscar (cloud),568.9,0.9999951
+trd,oscar (cloud),575.4,0.9999953
+trd,oscar (cloud),582.1,0.9999955
+trd,oscar (cloud),588.8,0.9999956
+trd,oscar (cloud),595.7,0.9999959
+trd,oscar (cloud),602.6,0.9999961
+trd,oscar (cloud),609.5,0.9999963
+trd,oscar (cloud),616.6,0.9999967
+trd,oscar (cloud),623.7,0.9999974
+trd,oscar (cloud),631,0.9999986
+trd,oscar (cloud),638.3,0.9999995
+trd,oscar (cloud),645.7,0.9999996
+trd,oscar (cloud),653.1,0.9999997
+trd,oscar (cloud),660.7,0.9999997
+trd,oscar (cloud),668.3,0.9999997
+trd,oscar (cloud),676.1,0.9999998
+trd,oscar (cloud),683.9,0.9999998
+trd,oscar (cloud),691.8,0.9999998
+trd,oscar (cloud),699.8,0.9999998
+trd,oscar (cloud),707.9,0.9999998
+trd,oscar (cloud),716.1,0.9999998
+trd,oscar (cloud),732.8,0.9999998
+trd,oscar (cloud),741.3,0.9999998
+trd,oscar (cloud),749.9,0.9999998
+trd,oscar (cloud),767.4,0.9999998
+trd,oscar (cloud),776.2,0.9999998
+trd,oscar (cloud),785.2,0.9999999
+trd,oscar (cloud),794.3,0.9999999
+trd,oscar (cloud),803.5,0.9999999
+trd,oscar (cloud),812.8,0.9999999
+trd,oscar (cloud),822.2,0.9999999
+trd,oscar (cloud),831.8,0.9999999
+trd,oscar (cloud),841.4,1.0000000
+trd,oscar (cloud),851.1,1.0000000
+trd,pronoia,0,0.9284065
+trd,pronoia,0.1202,0.9393214
+trd,pronoia,0.182,0.9393248
+trd,pronoia,0.2427,0.9393264
+trd,pronoia,0.302,0.9393272
+trd,pronoia,0.3631,0.9393279
+trd,pronoia,0.4217,0.9393289
+trd,pronoia,0.4842,0.9393293
+trd,pronoia,0.5433,0.9393296
+trd,pronoia,0.6026,0.9393297
+trd,pronoia,0.6607,0.9393299
+trd,pronoia,0.7244,0.9393301
+trd,pronoia,0.7852,0.9393302
+trd,pronoia,0.8414,0.9393306
+trd,pronoia,0.9016,0.9393309
+trd,pronoia,0.9661,0.9393310
+trd,pronoia,1.023,0.9393311
+trd,pronoia,1.084,0.9393311
+trd,pronoia,1.148,0.9393311
+trd,pronoia,1.202,0.9393312
+trd,pronoia,1.274,0.9393312
+trd,pronoia,1.334,0.9393312
+trd,pronoia,1.38,0.9393313
+trd,pronoia,1.445,0.9393313
+trd,pronoia,1.514,0.9393313
+trd,pronoia,1.567,0.9393313
+trd,pronoia,1.622,0.9393313
+trd,pronoia,1.698,0.9393313
+trd,pronoia,1.758,0.9393313
+trd,pronoia,1.82,0.9393313
+trd,pronoia,1.928,0.9393313
+trd,pronoia,1.995,0.9393313
+trd,pronoia,2.042,0.9393313
+trd,pronoia,2.113,0.9393314
+trd,pronoia,2.163,0.9393314
+trd,pronoia,2.239,0.9393314
+trd,pronoia,2.427,0.9393314
+trd,pronoia,4.169,0.9423137
+trd,pronoia,4.217,0.9449947
+trd,pronoia,4.315,0.9464036
+trd,pronoia,4.365,0.9464461
+trd,pronoia,4.416,0.9464549
+trd,pronoia,4.467,0.9464562
+trd,pronoia,4.519,0.9464570
+trd,pronoia,4.571,0.9464579
+trd,pronoia,4.677,0.9464584
+trd,pronoia,4.732,0.9464586
+trd,pronoia,4.786,0.9464588
+trd,pronoia,4.842,0.9464589
+trd,pronoia,4.898,0.9464591
+trd,pronoia,4.955,0.9464592
+trd,pronoia,5.012,0.9464596
+trd,pronoia,5.07,0.9464599
+trd,pronoia,5.129,0.9464600
+trd,pronoia,5.188,0.9464600
+trd,pronoia,5.248,0.9464601
+trd,pronoia,5.309,0.9464601
+trd,pronoia,5.37,0.9464601
+trd,pronoia,5.433,0.9464602
+trd,pronoia,5.495,0.9464602
+trd,pronoia,5.559,0.9464602
+trd,pronoia,5.623,0.9464602
+trd,pronoia,5.754,0.9464602
+trd,pronoia,5.821,0.9464603
+trd,pronoia,5.888,0.9464603
+trd,pronoia,5.957,0.9464603
+trd,pronoia,6.095,0.9464603
+trd,pronoia,6.237,0.9464603
+trd,pronoia,6.31,0.9464603
+trd,pronoia,6.383,0.9464603
+trd,pronoia,6.918,0.9464603
+trd,pronoia,7.079,0.9464603
+trd,pronoia,8.318,0.9492766
+trd,pronoia,8.414,0.9502832
+trd,pronoia,8.511,0.9524798
+trd,pronoia,8.61,0.9525434
+trd,pronoia,8.71,0.9525500
+trd,pronoia,8.81,0.9525523
+trd,pronoia,8.913,0.9525527
+trd,pronoia,9.016,0.9525528
+trd,pronoia,9.12,0.9525531
+trd,pronoia,9.226,0.9525539
+trd,pronoia,9.333,0.9525540
+trd,pronoia,9.441,0.9525541
+trd,pronoia,9.55,0.9525541
+trd,pronoia,9.661,0.9525542
+trd,pronoia,9.772,0.9525542
+trd,pronoia,9.886,0.9525542
+trd,pronoia,10,0.9525543
+trd,pronoia,10.12,0.9525543
+trd,pronoia,10.23,0.9525543
+trd,pronoia,10.47,0.9525543
+trd,pronoia,10.59,0.9525543
+trd,pronoia,10.72,0.9525543
+trd,pronoia,10.84,0.9525543
+trd,pronoia,12.45,0.9551882
+trd,pronoia,12.59,0.9562004
+trd,pronoia,12.74,0.9578351
+trd,pronoia,12.88,0.9579133
+trd,pronoia,13.03,0.9579215
+trd,pronoia,13.18,0.9579229
+trd,pronoia,13.34,0.9579235
+trd,pronoia,13.49,0.9579239
+trd,pronoia,13.65,0.9579240
+trd,pronoia,13.8,0.9579241
+trd,pronoia,13.96,0.9579242
+trd,pronoia,14.13,0.9579242
+trd,pronoia,14.29,0.9579242
+trd,pronoia,14.45,0.9579242
+trd,pronoia,14.62,0.9579242
+trd,pronoia,14.79,0.9579243
+trd,pronoia,14.96,0.9579243
+trd,pronoia,15.14,0.9579243
+trd,pronoia,15.49,0.9579243
+trd,pronoia,16.6,0.9599834
+trd,pronoia,16.79,0.9608133
+trd,pronoia,16.98,0.9621080
+trd,pronoia,17.18,0.9621765
+trd,pronoia,17.38,0.9621922
+trd,pronoia,17.58,0.9621934
+trd,pronoia,17.78,0.9621936
+trd,pronoia,17.99,0.9621937
+trd,pronoia,18.2,0.9621938
+trd,pronoia,18.41,0.9621938
+trd,pronoia,18.62,0.9621938
+trd,pronoia,18.84,0.9621938
+trd,pronoia,19.05,0.9621938
+trd,pronoia,20.89,0.9636658
+trd,pronoia,21.13,0.9653995
+trd,pronoia,21.38,0.9654841
+trd,pronoia,21.63,0.9655295
+trd,pronoia,21.88,0.9655336
+trd,pronoia,22.13,0.9655339
+trd,pronoia,22.39,0.9655340
+trd,pronoia,22.65,0.9655340
+trd,pronoia,22.91,0.9655340
+trd,pronoia,23.17,0.9655341
+trd,pronoia,23.44,0.9655341
+trd,pronoia,25.12,0.9666638
+trd,pronoia,25.41,0.9683246
+trd,pronoia,25.7,0.9683908
+trd,pronoia,26,0.9684074
+trd,pronoia,26.3,0.9684082
+trd,pronoia,26.61,0.9684083
+trd,pronoia,26.92,0.9684083
+trd,pronoia,27.23,0.9684083
+trd,pronoia,28.18,0.9684083
+trd,pronoia,29.17,0.9689124
+trd,pronoia,29.51,0.9699338
+trd,pronoia,29.85,0.9703425
+trd,pronoia,30.2,0.9703620
+trd,pronoia,30.55,0.9703633
+trd,pronoia,30.9,0.9703634
+trd,pronoia,31.26,0.9703634
+trd,pronoia,33.5,0.9712277
+trd,pronoia,33.88,0.9719531
+trd,pronoia,34.28,0.9720040
+trd,pronoia,34.67,0.9720081
+trd,pronoia,35.08,0.9720083
+trd,pronoia,35.48,0.9720084
+trd,pronoia,37.58,0.9725002
+trd,pronoia,38.02,0.9733327
+trd,pronoia,38.46,0.9733808
+trd,pronoia,38.9,0.9733942
+trd,pronoia,39.36,0.9733945
+trd,pronoia,39.81,0.9733946
+trd,pronoia,40.27,0.9733946
+trd,pronoia,41.69,0.9737559
+trd,pronoia,42.17,0.9746146
+trd,pronoia,42.66,0.9746633
+trd,pronoia,43.15,0.9746806
+trd,pronoia,43.65,0.9746813
+trd,pronoia,44.16,0.9746813
+trd,pronoia,45.71,0.9749487
+trd,pronoia,46.24,0.9753834
+trd,pronoia,46.77,0.9758806
+trd,pronoia,47.32,0.9758987
+trd,pronoia,47.86,0.9759001
+trd,pronoia,48.42,0.9759002
+trd,pronoia,48.98,0.9759002
+trd,pronoia,50.12,0.9763763
+trd,pronoia,50.7,0.9771515
+trd,pronoia,51.29,0.9772037
+trd,pronoia,51.88,0.9772143
+trd,pronoia,52.48,0.9772145
+trd,pronoia,53.09,0.9772145
+trd,pronoia,54.33,0.9779822
+trd,pronoia,54.95,0.9789560
+trd,pronoia,55.59,0.9790456
+trd,pronoia,56.23,0.9790753
+trd,pronoia,56.89,0.9790760
+trd,pronoia,57.54,0.9790760
+trd,pronoia,58.21,0.9794308
+trd,pronoia,58.88,0.9818614
+trd,pronoia,59.57,0.9848654
+trd,pronoia,60.26,0.9850580
+trd,pronoia,60.95,0.9850794
+trd,pronoia,61.66,0.9850795
+trd,pronoia,62.37,0.9851644
+trd,pronoia,63.1,0.9861071
+trd,pronoia,63.83,0.9868970
+trd,pronoia,64.57,0.9869417
+trd,pronoia,65.31,0.9869439
+trd,pronoia,66.83,0.9870403
+trd,pronoia,67.61,0.9872432
+trd,pronoia,68.39,0.9872853
+trd,pronoia,69.18,0.9872965
+trd,pronoia,69.98,0.9872967
+trd,pronoia,70.79,0.9874214
+trd,pronoia,71.61,0.9874936
+trd,pronoia,72.44,0.9875003
+trd,pronoia,73.28,0.9875095
+trd,pronoia,74.13,0.9875099
+trd,pronoia,74.99,0.9879242
+trd,pronoia,75.86,0.9881263
+trd,pronoia,76.74,0.9881360
+trd,pronoia,77.62,0.9881378
+trd,pronoia,78.52,0.9881379
+trd,pronoia,79.43,0.9887527
+trd,pronoia,80.35,0.9889680
+trd,pronoia,81.28,0.9890379
+trd,pronoia,82.22,0.9890491
+trd,pronoia,83.18,0.9924389
+trd,pronoia,84.14,0.9944432
+trd,pronoia,85.11,0.9955600
+trd,pronoia,86.1,0.9956206
+trd,pronoia,87.1,0.9956236
+trd,pronoia,88.1,0.9970877
+trd,pronoia,89.13,0.9973198
+trd,pronoia,90.16,0.9973327
+trd,pronoia,91.2,0.9973378
+trd,pronoia,92.26,0.9975741
+trd,pronoia,93.33,0.9976242
+trd,pronoia,94.41,0.9976296
+trd,pronoia,95.5,0.9977916
+trd,pronoia,96.61,0.9978043
+trd,pronoia,97.72,0.9978249
+trd,pronoia,98.86,0.9978299
+trd,pronoia,100,0.9981389
+trd,pronoia,101.2,0.9983217
+trd,pronoia,102.3,0.9983453
+trd,pronoia,103.5,0.9983709
+trd,pronoia,104.7,0.9991117
+trd,pronoia,105.9,0.9993366
+trd,pronoia,107.2,0.9993771
+trd,pronoia,108.4,0.9994524
+trd,pronoia,109.6,0.9994927
+trd,pronoia,110.9,0.9994991
+trd,pronoia,112.2,0.9995378
+trd,pronoia,113.5,0.9995440
+trd,pronoia,114.8,0.9995496
+trd,pronoia,116.1,0.9995831
+trd,pronoia,117.5,0.9995856
+trd,pronoia,118.9,0.9995887
+trd,pronoia,120.2,0.9995899
+trd,pronoia,121.6,0.9996154
+trd,pronoia,123,0.9996177
+trd,pronoia,124.5,0.9996352
+trd,pronoia,125.9,0.9996371
+trd,pronoia,127.4,0.9996387
+trd,pronoia,128.8,0.9996519
+trd,pronoia,130.3,0.9996539
+trd,pronoia,131.8,0.9996545
+trd,pronoia,133.4,0.9996649
+trd,pronoia,134.9,0.9996668
+trd,pronoia,136.5,0.9996670
+trd,pronoia,138,0.9996770
+trd,pronoia,139.6,0.9996782
+trd,pronoia,141.3,0.9996863
+trd,pronoia,142.9,0.9996876
+trd,pronoia,144.5,0.9996881
+trd,pronoia,146.2,0.9996954
+trd,pronoia,147.9,0.9996963
+trd,pronoia,149.6,0.9997024
+trd,pronoia,151.4,0.9997031
+trd,pronoia,153.1,0.9997033
+trd,pronoia,154.9,0.9997092
+trd,pronoia,156.7,0.9997097
+trd,pronoia,158.5,0.9997151
+trd,pronoia,160.3,0.9997158
+trd,pronoia,162.2,0.9997211
+trd,pronoia,164.1,0.9997217
+trd,pronoia,166,0.9997268
+trd,pronoia,167.9,0.9997272
+trd,pronoia,169.8,0.9997275
+trd,pronoia,171.8,0.9997333
+trd,pronoia,173.8,0.9997337
+trd,pronoia,175.8,0.9997389
+trd,pronoia,177.8,0.9997394
+trd,pronoia,179.9,0.9997446
+trd,pronoia,182,0.9997451
+trd,pronoia,184.1,0.9997505
+trd,pronoia,186.2,0.9997510
+trd,pronoia,188.4,0.9997562
+trd,pronoia,190.5,0.9997567
+trd,pronoia,192.8,0.9997620
+trd,pronoia,195,0.9997674
+trd,pronoia,197.2,0.9997678
+trd,pronoia,199.5,0.9997730
+trd,pronoia,201.8,0.9997736
+trd,pronoia,204.2,0.9997789
+trd,pronoia,206.5,0.9997794
+trd,pronoia,208.9,0.9997845
+trd,pronoia,211.3,0.9997850
+trd,pronoia,213.8,0.9997903
+trd,pronoia,216.3,0.9997957
+trd,pronoia,218.8,0.9997964
+trd,pronoia,221.3,0.9998015
+trd,pronoia,223.9,0.9998020
+trd,pronoia,226.5,0.9998075
+trd,pronoia,229.1,0.9998132
+trd,pronoia,231.7,0.9998138
+trd,pronoia,234.4,0.9998197
+trd,pronoia,237.1,0.9998259
+trd,pronoia,239.9,0.9998265
+trd,pronoia,242.7,0.9998324
+trd,pronoia,245.5,0.9998387
+trd,pronoia,248.3,0.9998394
+trd,pronoia,251.2,0.9998457
+trd,pronoia,254.1,0.9998523
+trd,pronoia,257,0.9998530
+trd,pronoia,260,0.9998598
+trd,pronoia,263,0.9998665
+trd,pronoia,266.1,0.9998735
+trd,pronoia,269.2,0.9998742
+trd,pronoia,272.3,0.9998815
+trd,pronoia,275.4,0.9998890
+trd,pronoia,278.6,0.9998966
+trd,pronoia,281.8,0.9998975
+trd,pronoia,285.1,0.9999055
+trd,pronoia,288.4,0.9999138
+trd,pronoia,291.7,0.9999231
+trd,pronoia,295.1,0.9999338
+trd,pronoia,298.5,0.9999350
+trd,pronoia,302,0.9999465
+trd,pronoia,305.5,0.9999565
+trd,pronoia,309,0.9999646
+trd,pronoia,312.6,0.9999710
+trd,pronoia,316.2,0.9999755
+trd,pronoia,319.9,0.9999790
+trd,pronoia,323.6,0.9999817
+trd,pronoia,327.3,0.9999823
+trd,pronoia,331.1,0.9999841
+trd,pronoia,335,0.9999855
+trd,pronoia,338.8,0.9999864
+trd,pronoia,342.8,0.9999868
+trd,pronoia,346.7,0.9999871
+trd,pronoia,350.8,0.9999874
+trd,pronoia,354.8,0.9999877
+trd,pronoia,358.9,0.9999879
+trd,pronoia,363.1,0.9999881
+trd,pronoia,367.3,0.9999883
+trd,pronoia,371.5,0.9999886
+trd,pronoia,375.8,0.9999888
+trd,pronoia,380.2,0.9999890
+trd,pronoia,384.6,0.9999893
+trd,pronoia,389,0.9999896
+trd,pronoia,393.6,0.9999898
+trd,pronoia,398.1,0.9999900
+trd,pronoia,402.7,0.9999905
+trd,pronoia,407.4,0.9999907
+trd,pronoia,412.1,0.9999909
+trd,pronoia,416.9,0.9999912
+trd,pronoia,421.7,0.9999914
+trd,pronoia,426.6,0.9999916
+trd,pronoia,431.5,0.9999922
+trd,pronoia,436.5,0.9999925
+trd,pronoia,441.6,0.9999928
+trd,pronoia,446.7,0.9999930
+trd,pronoia,451.9,0.9999933
+trd,pronoia,457.1,0.9999939
+trd,pronoia,462.4,0.9999942
+trd,pronoia,467.7,0.9999946
+trd,pronoia,473.2,0.9999955
+trd,pronoia,478.6,0.9999961
+trd,pronoia,484.2,0.9999968
+trd,pronoia,489.8,0.9999982
+trd,pronoia,495.5,0.9999988
+trd,pronoia,501.2,0.9999993
+trd,pronoia,507,0.9999997
+trd,pronoia,512.9,0.9999998
+trd,pronoia,518.8,0.9999998
+trd,pronoia,524.8,0.9999998
+trd,pronoia,530.9,0.9999998
+trd,pronoia,537,0.9999998
+trd,pronoia,543.3,0.9999998
+trd,pronoia,549.5,0.9999998
+trd,pronoia,555.9,0.9999998
+trd,pronoia,562.3,0.9999998
+trd,pronoia,568.9,0.9999998
+trd,pronoia,575.4,0.9999998
+trd,pronoia,582.1,0.9999998
+trd,pronoia,588.8,0.9999998
+trd,pronoia,595.7,0.9999999
+trd,pronoia,602.6,0.9999999
+trd,pronoia,609.5,0.9999999
+trd,pronoia,616.6,0.9999999
+trd,pronoia,623.7,0.9999999
+trd,pronoia,631,0.9999999
+trd,pronoia,653.1,0.9999999
+trd,pronoia,676.1,0.9999999
+trd,pronoia,707.9,0.9999999
+trd,pronoia,716.1,0.9999999
+trd,pronoia,732.8,0.9999999
+trd,pronoia,758.6,0.9999999
+trd,pronoia,785.2,0.9999999
+trd,pronoia,803.5,0.9999999
+trd,pronoia,812.8,0.9999999
+trd,pronoia,831.8,1.0000000
+trd,pronoia,851.1,1.0000000
+trd,pronoia,871,1.0000000
+trd,pronoia,881,1.0000000
+trd,pronoia,912,1.0000000
+trd,pronoia,922.6,1.0000000
+trd,pronoia,933.3,1.0000000
+trd,pronoia,955,1.0000000
+trd,pronoia,966.1,1.0000000
+trd,pronoia,977.2,1.0000000
+trd,pronoia,988.6,1.0000000
+trm,dcqcn (cloud),0,0.8839013
+trm,dcqcn (cloud),0.1202,0.9157120
+trm,dcqcn (cloud),0.182,0.9170454
+trm,dcqcn (cloud),0.2427,0.9173774
+trm,dcqcn (cloud),0.302,0.9174607
+trm,dcqcn (cloud),0.3631,0.9174818
+trm,dcqcn (cloud),0.4217,0.9174889
+trm,dcqcn (cloud),0.4842,0.9174919
+trm,dcqcn (cloud),0.5433,0.9174936
+trm,dcqcn (cloud),0.6026,0.9174948
+trm,dcqcn (cloud),0.6607,0.9174956
+trm,dcqcn (cloud),0.7244,0.9174962
+trm,dcqcn (cloud),0.7852,0.9174967
+trm,dcqcn (cloud),0.8414,0.9174971
+trm,dcqcn (cloud),0.9016,0.9174974
+trm,dcqcn (cloud),0.9661,0.9174976
+trm,dcqcn (cloud),1.023,0.9174978
+trm,dcqcn (cloud),1.084,0.9175026
+trm,dcqcn (cloud),1.148,0.9175034
+trm,dcqcn (cloud),1.202,0.9175037
+trm,dcqcn (cloud),1.259,0.9175039
+trm,dcqcn (cloud),1.274,0.9175040
+trm,dcqcn (cloud),1.318,0.9175041
+trm,dcqcn (cloud),1.334,0.9175042
+trm,dcqcn (cloud),1.38,0.9175043
+trm,dcqcn (cloud),1.445,0.9175044
+trm,dcqcn (cloud),1.496,0.9175044
+trm,dcqcn (cloud),1.514,0.9175045
+trm,dcqcn (cloud),1.567,0.9175046
+trm,dcqcn (cloud),1.622,0.9175047
+trm,dcqcn (cloud),1.679,0.9175047
+trm,dcqcn (cloud),1.698,0.9175048
+trm,dcqcn (cloud),1.738,0.9175048
+trm,dcqcn (cloud),1.758,0.9175049
+trm,dcqcn (cloud),1.799,0.9175049
+trm,dcqcn (cloud),1.82,0.9175049
+trm,dcqcn (cloud),1.862,0.9175050
+trm,dcqcn (cloud),1.928,0.9175050
+trm,dcqcn (cloud),1.995,0.9175051
+trm,dcqcn (cloud),2.042,0.9175051
+trm,dcqcn (cloud),2.113,0.9175074
+trm,dcqcn (cloud),2.163,0.9175078
+trm,dcqcn (cloud),2.239,0.9175079
+trm,dcqcn (cloud),2.291,0.9175080
+trm,dcqcn (cloud),2.344,0.9175081
+trm,dcqcn (cloud),2.399,0.9175081
+trm,dcqcn (cloud),2.427,0.9175081
+trm,dcqcn (cloud),2.483,0.9175082
+trm,dcqcn (cloud),2.541,0.9175082
+trm,dcqcn (cloud),2.6,0.9175082
+trm,dcqcn (cloud),2.661,0.9175083
+trm,dcqcn (cloud),2.723,0.9175083
+trm,dcqcn (cloud),2.786,0.9175083
+trm,dcqcn (cloud),2.851,0.9175084
+trm,dcqcn (cloud),2.884,0.9175084
+trm,dcqcn (cloud),2.951,0.9175084
+trm,dcqcn (cloud),3.02,0.9175084
+trm,dcqcn (cloud),3.09,0.9175084
+trm,dcqcn (cloud),3.126,0.9175085
+trm,dcqcn (cloud),3.199,0.9175085
+trm,dcqcn (cloud),3.273,0.9175085
+trm,dcqcn (cloud),3.311,0.9175085
+trm,dcqcn (cloud),3.388,0.9175085
+trm,dcqcn (cloud),3.428,0.9175085
+trm,dcqcn (cloud),3.508,0.9175085
+trm,dcqcn (cloud),3.548,0.9175086
+trm,dcqcn (cloud),3.631,0.9175086
+trm,dcqcn (cloud),3.673,0.9175086
+trm,dcqcn (cloud),3.758,0.9175086
+trm,dcqcn (cloud),3.802,0.9175087
+trm,dcqcn (cloud),3.846,0.9175087
+trm,dcqcn (cloud),3.936,0.9175087
+trm,dcqcn (cloud),3.981,0.9175087
+trm,dcqcn (cloud),4.027,0.9175087
+trm,dcqcn (cloud),4.121,0.9175087
+trm,dcqcn (cloud),4.169,0.9297870
+trm,dcqcn (cloud),4.217,0.9356938
+trm,dcqcn (cloud),4.266,0.9356938
+trm,dcqcn (cloud),4.315,0.9381626
+trm,dcqcn (cloud),4.365,0.9390412
+trm,dcqcn (cloud),4.416,0.9393484
+trm,dcqcn (cloud),4.467,0.9394446
+trm,dcqcn (cloud),4.519,0.9394726
+trm,dcqcn (cloud),4.571,0.9394805
+trm,dcqcn (cloud),4.624,0.9394806
+trm,dcqcn (cloud),4.677,0.9394834
+trm,dcqcn (cloud),4.732,0.9394848
+trm,dcqcn (cloud),4.786,0.9394857
+trm,dcqcn (cloud),4.842,0.9394865
+trm,dcqcn (cloud),4.898,0.9394870
+trm,dcqcn (cloud),4.955,0.9394874
+trm,dcqcn (cloud),5.012,0.9394876
+trm,dcqcn (cloud),5.07,0.9394879
+trm,dcqcn (cloud),5.129,0.9394881
+trm,dcqcn (cloud),5.188,0.9394883
+trm,dcqcn (cloud),5.248,0.9394892
+trm,dcqcn (cloud),5.309,0.9394896
+trm,dcqcn (cloud),5.37,0.9394899
+trm,dcqcn (cloud),5.433,0.9394901
+trm,dcqcn (cloud),5.495,0.9394903
+trm,dcqcn (cloud),5.559,0.9394904
+trm,dcqcn (cloud),5.623,0.9394905
+trm,dcqcn (cloud),5.689,0.9394905
+trm,dcqcn (cloud),5.754,0.9394906
+trm,dcqcn (cloud),5.821,0.9394907
+trm,dcqcn (cloud),5.888,0.9394908
+trm,dcqcn (cloud),5.957,0.9394909
+trm,dcqcn (cloud),6.026,0.9394909
+trm,dcqcn (cloud),6.095,0.9394910
+trm,dcqcn (cloud),6.166,0.9394910
+trm,dcqcn (cloud),6.237,0.9394911
+trm,dcqcn (cloud),6.31,0.9394915
+trm,dcqcn (cloud),6.383,0.9394916
+trm,dcqcn (cloud),6.457,0.9394917
+trm,dcqcn (cloud),6.531,0.9394917
+trm,dcqcn (cloud),6.607,0.9394918
+trm,dcqcn (cloud),6.683,0.9394919
+trm,dcqcn (cloud),6.761,0.9394919
+trm,dcqcn (cloud),6.839,0.9394919
+trm,dcqcn (cloud),6.918,0.9394920
+trm,dcqcn (cloud),6.998,0.9394920
+trm,dcqcn (cloud),7.079,0.9394920
+trm,dcqcn (cloud),7.161,0.9394921
+trm,dcqcn (cloud),7.244,0.9394921
+trm,dcqcn (cloud),7.328,0.9394921
+trm,dcqcn (cloud),7.413,0.9394921
+trm,dcqcn (cloud),7.499,0.9394921
+trm,dcqcn (cloud),7.586,0.9394922
+trm,dcqcn (cloud),7.674,0.9394922
+trm,dcqcn (cloud),7.762,0.9394923
+trm,dcqcn (cloud),7.852,0.9394923
+trm,dcqcn (cloud),7.943,0.9394923
+trm,dcqcn (cloud),8.035,0.9394924
+trm,dcqcn (cloud),8.128,0.9394924
+trm,dcqcn (cloud),8.318,0.9414806
+trm,dcqcn (cloud),8.414,0.9429558
+trm,dcqcn (cloud),8.511,0.9444316
+trm,dcqcn (cloud),8.61,0.9447109
+trm,dcqcn (cloud),8.71,0.9447376
+trm,dcqcn (cloud),8.81,0.9447503
+trm,dcqcn (cloud),8.913,0.9447533
+trm,dcqcn (cloud),9.016,0.9447541
+trm,dcqcn (cloud),9.12,0.9447550
+trm,dcqcn (cloud),9.226,0.9447555
+trm,dcqcn (cloud),9.333,0.9447558
+trm,dcqcn (cloud),9.441,0.9447566
+trm,dcqcn (cloud),9.55,0.9447568
+trm,dcqcn (cloud),9.661,0.9447572
+trm,dcqcn (cloud),9.772,0.9447574
+trm,dcqcn (cloud),9.886,0.9447575
+trm,dcqcn (cloud),10,0.9447577
+trm,dcqcn (cloud),10.12,0.9447578
+trm,dcqcn (cloud),10.23,0.9447579
+trm,dcqcn (cloud),10.35,0.9447580
+trm,dcqcn (cloud),10.47,0.9447584
+trm,dcqcn (cloud),10.59,0.9447585
+trm,dcqcn (cloud),10.72,0.9447586
+trm,dcqcn (cloud),10.84,0.9447587
+trm,dcqcn (cloud),10.96,0.9447588
+trm,dcqcn (cloud),11.09,0.9447589
+trm,dcqcn (cloud),11.22,0.9447589
+trm,dcqcn (cloud),11.35,0.9447590
+trm,dcqcn (cloud),11.48,0.9447591
+trm,dcqcn (cloud),11.61,0.9447591
+trm,dcqcn (cloud),11.75,0.9447591
+trm,dcqcn (cloud),11.89,0.9447592
+trm,dcqcn (cloud),12.02,0.9447592
+trm,dcqcn (cloud),12.16,0.9447593
+trm,dcqcn (cloud),12.3,0.9447593
+trm,dcqcn (cloud),12.45,0.9452000
+trm,dcqcn (cloud),12.59,0.9459853
+trm,dcqcn (cloud),12.74,0.9465005
+trm,dcqcn (cloud),12.88,0.9466136
+trm,dcqcn (cloud),13.03,0.9466226
+trm,dcqcn (cloud),13.18,0.9466262
+trm,dcqcn (cloud),13.34,0.9466270
+trm,dcqcn (cloud),13.49,0.9466278
+trm,dcqcn (cloud),13.65,0.9466286
+trm,dcqcn (cloud),13.8,0.9466291
+trm,dcqcn (cloud),13.96,0.9466293
+trm,dcqcn (cloud),14.13,0.9466296
+trm,dcqcn (cloud),14.29,0.9466297
+trm,dcqcn (cloud),14.45,0.9466299
+trm,dcqcn (cloud),14.62,0.9466302
+trm,dcqcn (cloud),14.79,0.9466305
+trm,dcqcn (cloud),14.96,0.9466306
+trm,dcqcn (cloud),15.14,0.9466307
+trm,dcqcn (cloud),15.31,0.9466308
+trm,dcqcn (cloud),15.49,0.9466309
+trm,dcqcn (cloud),15.67,0.9466310
+trm,dcqcn (cloud),15.85,0.9466310
+trm,dcqcn (cloud),16.03,0.9466311
+trm,dcqcn (cloud),16.22,0.9466312
+trm,dcqcn (cloud),16.41,0.9466313
+trm,dcqcn (cloud),16.6,0.9468274
+trm,dcqcn (cloud),16.79,0.9474141
+trm,dcqcn (cloud),16.98,0.9477812
+trm,dcqcn (cloud),17.18,0.9478227
+trm,dcqcn (cloud),17.38,0.9478302
+trm,dcqcn (cloud),17.58,0.9478317
+trm,dcqcn (cloud),17.78,0.9478327
+trm,dcqcn (cloud),17.99,0.9478335
+trm,dcqcn (cloud),18.2,0.9478339
+trm,dcqcn (cloud),18.41,0.9478342
+trm,dcqcn (cloud),18.62,0.9478345
+trm,dcqcn (cloud),18.84,0.9478348
+trm,dcqcn (cloud),19.05,0.9478351
+trm,dcqcn (cloud),19.28,0.9478352
+trm,dcqcn (cloud),19.5,0.9478353
+trm,dcqcn (cloud),19.72,0.9478355
+trm,dcqcn (cloud),19.95,0.9478356
+trm,dcqcn (cloud),20.18,0.9478357
+trm,dcqcn (cloud),20.42,0.9478358
+trm,dcqcn (cloud),20.65,0.9478358
+trm,dcqcn (cloud),20.89,0.9481839
+trm,dcqcn (cloud),21.13,0.9486577
+trm,dcqcn (cloud),21.38,0.9487243
+trm,dcqcn (cloud),21.63,0.9487328
+trm,dcqcn (cloud),21.88,0.9487349
+trm,dcqcn (cloud),22.13,0.9487361
+trm,dcqcn (cloud),22.39,0.9487367
+trm,dcqcn (cloud),22.65,0.9487371
+trm,dcqcn (cloud),22.91,0.9487377
+trm,dcqcn (cloud),23.17,0.9487380
+trm,dcqcn (cloud),23.44,0.9487383
+trm,dcqcn (cloud),23.71,0.9487385
+trm,dcqcn (cloud),23.99,0.9487386
+trm,dcqcn (cloud),24.27,0.9487387
+trm,dcqcn (cloud),24.55,0.9487389
+trm,dcqcn (cloud),24.83,0.9487390
+trm,dcqcn (cloud),25.12,0.9490759
+trm,dcqcn (cloud),25.41,0.9494302
+trm,dcqcn (cloud),25.7,0.9494658
+trm,dcqcn (cloud),26,0.9494709
+trm,dcqcn (cloud),26.3,0.9494726
+trm,dcqcn (cloud),26.61,0.9494734
+trm,dcqcn (cloud),26.92,0.9494738
+trm,dcqcn (cloud),27.23,0.9494744
+trm,dcqcn (cloud),27.54,0.9494747
+trm,dcqcn (cloud),27.86,0.9494749
+trm,dcqcn (cloud),28.18,0.9494751
+trm,dcqcn (cloud),28.51,0.9494753
+trm,dcqcn (cloud),28.84,0.9494755
+trm,dcqcn (cloud),29.17,0.9496376
+trm,dcqcn (cloud),29.51,0.9499622
+trm,dcqcn (cloud),29.85,0.9500865
+trm,dcqcn (cloud),30.2,0.9500952
+trm,dcqcn (cloud),30.55,0.9500971
+trm,dcqcn (cloud),30.9,0.9500979
+trm,dcqcn (cloud),31.26,0.9500986
+trm,dcqcn (cloud),31.62,0.9500991
+trm,dcqcn (cloud),31.99,0.9500994
+trm,dcqcn (cloud),32.36,0.9500997
+trm,dcqcn (cloud),32.73,0.9500999
+trm,dcqcn (cloud),33.11,0.9501000
+trm,dcqcn (cloud),33.5,0.9503803
+trm,dcqcn (cloud),33.88,0.9506264
+trm,dcqcn (cloud),34.28,0.9506500
+trm,dcqcn (cloud),34.67,0.9506533
+trm,dcqcn (cloud),35.08,0.9506547
+trm,dcqcn (cloud),35.48,0.9506555
+trm,dcqcn (cloud),35.89,0.9506560
+trm,dcqcn (cloud),36.31,0.9506564
+trm,dcqcn (cloud),36.73,0.9506566
+trm,dcqcn (cloud),37.15,0.9506569
+trm,dcqcn (cloud),37.58,0.9508283
+trm,dcqcn (cloud),38.02,0.9510996
+trm,dcqcn (cloud),38.46,0.9511306
+trm,dcqcn (cloud),38.9,0.9511357
+trm,dcqcn (cloud),39.36,0.9511370
+trm,dcqcn (cloud),39.81,0.9511380
+trm,dcqcn (cloud),40.27,0.9511384
+trm,dcqcn (cloud),40.74,0.9511387
+trm,dcqcn (cloud),41.21,0.9511391
+trm,dcqcn (cloud),41.69,0.9512487
+trm,dcqcn (cloud),42.17,0.9514926
+trm,dcqcn (cloud),42.66,0.9515329
+trm,dcqcn (cloud),43.15,0.9515387
+trm,dcqcn (cloud),43.65,0.9515405
+trm,dcqcn (cloud),44.16,0.9515413
+trm,dcqcn (cloud),44.67,0.9515418
+trm,dcqcn (cloud),45.19,0.9515421
+trm,dcqcn (cloud),45.71,0.9515967
+trm,dcqcn (cloud),46.24,0.9517965
+trm,dcqcn (cloud),46.77,0.9519038
+trm,dcqcn (cloud),47.32,0.9519112
+trm,dcqcn (cloud),47.86,0.9519132
+trm,dcqcn (cloud),48.42,0.9519140
+trm,dcqcn (cloud),48.98,0.9519146
+trm,dcqcn (cloud),49.55,0.9519151
+trm,dcqcn (cloud),50.12,0.9520282
+trm,dcqcn (cloud),50.7,0.9522443
+trm,dcqcn (cloud),51.29,0.9522656
+trm,dcqcn (cloud),51.88,0.9522692
+trm,dcqcn (cloud),52.48,0.9522705
+trm,dcqcn (cloud),53.09,0.9522712
+trm,dcqcn (cloud),53.7,0.9522717
+trm,dcqcn (cloud),54.33,0.9523992
+trm,dcqcn (cloud),54.95,0.9525789
+trm,dcqcn (cloud),55.59,0.9525956
+trm,dcqcn (cloud),56.23,0.9525992
+trm,dcqcn (cloud),56.89,0.9526004
+trm,dcqcn (cloud),57.54,0.9526011
+trm,dcqcn (cloud),58.21,0.9526578
+trm,dcqcn (cloud),58.88,0.9528333
+trm,dcqcn (cloud),59.57,0.9529122
+trm,dcqcn (cloud),60.26,0.9529191
+trm,dcqcn (cloud),60.95,0.9529208
+trm,dcqcn (cloud),61.66,0.9529217
+trm,dcqcn (cloud),62.37,0.9529679
+trm,dcqcn (cloud),63.1,0.9531200
+trm,dcqcn (cloud),63.83,0.9531893
+trm,dcqcn (cloud),64.57,0.9531956
+trm,dcqcn (cloud),65.31,0.9531972
+trm,dcqcn (cloud),66.07,0.9531981
+trm,dcqcn (cloud),66.83,0.9532924
+trm,dcqcn (cloud),67.61,0.9534336
+trm,dcqcn (cloud),68.39,0.9534508
+trm,dcqcn (cloud),69.18,0.9534541
+trm,dcqcn (cloud),69.98,0.9534553
+trm,dcqcn (cloud),70.79,0.9535101
+trm,dcqcn (cloud),71.61,0.9536625
+trm,dcqcn (cloud),72.44,0.9536919
+trm,dcqcn (cloud),73.28,0.9536968
+trm,dcqcn (cloud),74.13,0.9536983
+trm,dcqcn (cloud),74.99,0.9537597
+trm,dcqcn (cloud),75.86,0.9539043
+trm,dcqcn (cloud),76.74,0.9539329
+trm,dcqcn (cloud),77.62,0.9539377
+trm,dcqcn (cloud),78.52,0.9539391
+trm,dcqcn (cloud),79.43,0.9540536
+trm,dcqcn (cloud),80.35,0.9541635
+trm,dcqcn (cloud),81.28,0.9541770
+trm,dcqcn (cloud),82.22,0.9541796
+trm,dcqcn (cloud),83.18,0.9542177
+trm,dcqcn (cloud),84.14,0.9543453
+trm,dcqcn (cloud),85.11,0.9544107
+trm,dcqcn (cloud),86.1,0.9544164
+trm,dcqcn (cloud),87.1,0.9544180
+trm,dcqcn (cloud),88.1,0.9545469
+trm,dcqcn (cloud),89.13,0.9546375
+trm,dcqcn (cloud),90.16,0.9546444
+trm,dcqcn (cloud),91.2,0.9546466
+trm,dcqcn (cloud),92.26,0.9547675
+trm,dcqcn (cloud),93.33,0.9548648
+trm,dcqcn (cloud),94.41,0.9548720
+trm,dcqcn (cloud),95.5,0.9548993
+trm,dcqcn (cloud),96.61,0.9550103
+trm,dcqcn (cloud),97.72,0.9550864
+trm,dcqcn (cloud),98.86,0.9550924
+trm,dcqcn (cloud),100,0.9551455
+trm,dcqcn (cloud),101.2,0.9552794
+trm,dcqcn (cloud),102.3,0.9553015
+trm,dcqcn (cloud),103.5,0.9553063
+trm,dcqcn (cloud),104.7,0.9554111
+trm,dcqcn (cloud),105.9,0.9555023
+trm,dcqcn (cloud),107.2,0.9555102
+trm,dcqcn (cloud),108.4,0.9555718
+trm,dcqcn (cloud),109.6,0.9556867
+trm,dcqcn (cloud),110.9,0.9557056
+trm,dcqcn (cloud),112.2,0.9557425
+trm,dcqcn (cloud),113.5,0.9558402
+trm,dcqcn (cloud),114.8,0.9558846
+trm,dcqcn (cloud),116.1,0.9559118
+trm,dcqcn (cloud),117.5,0.9560095
+trm,dcqcn (cloud),118.9,0.9560676
+trm,dcqcn (cloud),120.2,0.9560732
+trm,dcqcn (cloud),121.6,0.9561869
+trm,dcqcn (cloud),123,0.9562497
+trm,dcqcn (cloud),124.5,0.9562769
+trm,dcqcn (cloud),125.9,0.9563604
+trm,dcqcn (cloud),127.4,0.9564207
+trm,dcqcn (cloud),128.8,0.9564512
+trm,dcqcn (cloud),130.3,0.9565401
+trm,dcqcn (cloud),131.8,0.9565853
+trm,dcqcn (cloud),133.4,0.9566348
+trm,dcqcn (cloud),134.9,0.9567429
+trm,dcqcn (cloud),136.5,0.9567593
+trm,dcqcn (cloud),138,0.9568381
+trm,dcqcn (cloud),139.6,0.9569073
+trm,dcqcn (cloud),141.3,0.9569396
+trm,dcqcn (cloud),142.9,0.9570271
+trm,dcqcn (cloud),144.5,0.9570681
+trm,dcqcn (cloud),146.2,0.9571385
+trm,dcqcn (cloud),147.9,0.9572159
+trm,dcqcn (cloud),149.6,0.9572504
+trm,dcqcn (cloud),151.4,0.9573349
+trm,dcqcn (cloud),153.1,0.9573722
+trm,dcqcn (cloud),154.9,0.9574529
+trm,dcqcn (cloud),156.7,0.9575153
+trm,dcqcn (cloud),158.5,0.9575696
+trm,dcqcn (cloud),160.3,0.9576522
+trm,dcqcn (cloud),162.2,0.9576910
+trm,dcqcn (cloud),164.1,0.9577771
+trm,dcqcn (cloud),166,0.9578244
+trm,dcqcn (cloud),167.9,0.9578997
+trm,dcqcn (cloud),169.8,0.9579463
+trm,dcqcn (cloud),171.8,0.9580386
+trm,dcqcn (cloud),173.8,0.9580953
+trm,dcqcn (cloud),175.8,0.9581803
+trm,dcqcn (cloud),177.8,0.9582399
+trm,dcqcn (cloud),179.9,0.9583204
+trm,dcqcn (cloud),182,0.9583811
+trm,dcqcn (cloud),184.1,0.9584587
+trm,dcqcn (cloud),186.2,0.9585176
+trm,dcqcn (cloud),188.4,0.9585942
+trm,dcqcn (cloud),190.5,0.9586500
+trm,dcqcn (cloud),192.8,0.9587297
+trm,dcqcn (cloud),195,0.9588025
+trm,dcqcn (cloud),197.2,0.9588731
+trm,dcqcn (cloud),199.5,0.9589440
+trm,dcqcn (cloud),201.8,0.9590278
+trm,dcqcn (cloud),204.2,0.9590945
+trm,dcqcn (cloud),206.5,0.9591854
+trm,dcqcn (cloud),208.9,0.9592534
+trm,dcqcn (cloud),211.3,0.9593224
+trm,dcqcn (cloud),213.8,0.9594033
+trm,dcqcn (cloud),216.3,0.9594757
+trm,dcqcn (cloud),218.8,0.9595539
+trm,dcqcn (cloud),221.3,0.9596254
+trm,dcqcn (cloud),223.9,0.9596963
+trm,dcqcn (cloud),226.5,0.9597833
+trm,dcqcn (cloud),229.1,0.9598566
+trm,dcqcn (cloud),231.7,0.9599348
+trm,dcqcn (cloud),234.4,0.9600161
+trm,dcqcn (cloud),237.1,0.9600978
+trm,dcqcn (cloud),239.9,0.9601776
+trm,dcqcn (cloud),242.7,0.9602528
+trm,dcqcn (cloud),245.5,0.9603333
+trm,dcqcn (cloud),248.3,0.9604092
+trm,dcqcn (cloud),251.2,0.9604867
+trm,dcqcn (cloud),254.1,0.9605738
+trm,dcqcn (cloud),257,0.9606561
+trm,dcqcn (cloud),260,0.9607359
+trm,dcqcn (cloud),263,0.9608340
+trm,dcqcn (cloud),266.1,0.9609233
+trm,dcqcn (cloud),269.2,0.9609922
+trm,dcqcn (cloud),272.3,0.9610812
+trm,dcqcn (cloud),275.4,0.9611664
+trm,dcqcn (cloud),278.6,0.9612524
+trm,dcqcn (cloud),281.8,0.9613233
+trm,dcqcn (cloud),285.1,0.9614077
+trm,dcqcn (cloud),288.4,0.9614933
+trm,dcqcn (cloud),291.7,0.9615785
+trm,dcqcn (cloud),295.1,0.9616640
+trm,dcqcn (cloud),298.5,0.9617327
+trm,dcqcn (cloud),302,0.9618198
+trm,dcqcn (cloud),305.5,0.9619082
+trm,dcqcn (cloud),309,0.9619965
+trm,dcqcn (cloud),312.6,0.9620884
+trm,dcqcn (cloud),316.2,0.9621837
+trm,dcqcn (cloud),319.9,0.9622778
+trm,dcqcn (cloud),323.6,0.9623682
+trm,dcqcn (cloud),327.3,0.9624466
+trm,dcqcn (cloud),331.1,0.9625380
+trm,dcqcn (cloud),335,0.9626309
+trm,dcqcn (cloud),338.8,0.9627275
+trm,dcqcn (cloud),342.8,0.9628195
+trm,dcqcn (cloud),346.7,0.9629116
+trm,dcqcn (cloud),350.8,0.9630037
+trm,dcqcn (cloud),354.8,0.9630974
+trm,dcqcn (cloud),358.9,0.9631924
+trm,dcqcn (cloud),363.1,0.9632861
+trm,dcqcn (cloud),367.3,0.9633809
+trm,dcqcn (cloud),371.5,0.9634791
+trm,dcqcn (cloud),375.8,0.9635753
+trm,dcqcn (cloud),380.2,0.9636700
+trm,dcqcn (cloud),384.6,0.9637645
+trm,dcqcn (cloud),389,0.9638570
+trm,dcqcn (cloud),393.6,0.9639497
+trm,dcqcn (cloud),398.1,0.9640429
+trm,dcqcn (cloud),402.7,0.9641507
+trm,dcqcn (cloud),407.4,0.9642469
+trm,dcqcn (cloud),412.1,0.9643443
+trm,dcqcn (cloud),416.9,0.9644433
+trm,dcqcn (cloud),421.7,0.9645460
+trm,dcqcn (cloud),426.6,0.9646484
+trm,dcqcn (cloud),431.5,0.9647554
+trm,dcqcn (cloud),436.5,0.9648537
+trm,dcqcn (cloud),441.6,0.9649527
+trm,dcqcn (cloud),446.7,0.9650539
+trm,dcqcn (cloud),451.9,0.9651611
+trm,dcqcn (cloud),457.1,0.9652718
+trm,dcqcn (cloud),462.4,0.9653739
+trm,dcqcn (cloud),467.7,0.9654769
+trm,dcqcn (cloud),473.2,0.9655853
+trm,dcqcn (cloud),478.6,0.9656868
+trm,dcqcn (cloud),484.2,0.9657936
+trm,dcqcn (cloud),489.8,0.9659092
+trm,dcqcn (cloud),495.5,0.9660178
+trm,dcqcn (cloud),501.2,0.9661227
+trm,dcqcn (cloud),507,0.9662332
+trm,dcqcn (cloud),512.9,0.9663389
+trm,dcqcn (cloud),518.8,0.9664542
+trm,dcqcn (cloud),524.8,0.9665632
+trm,dcqcn (cloud),530.9,0.9666761
+trm,dcqcn (cloud),537,0.9667922
+trm,dcqcn (cloud),543.3,0.9669135
+trm,dcqcn (cloud),549.5,0.9670299
+trm,dcqcn (cloud),555.9,0.9671499
+trm,dcqcn (cloud),562.3,0.9672574
+trm,dcqcn (cloud),568.9,0.9673794
+trm,dcqcn (cloud),575.4,0.9674904
+trm,dcqcn (cloud),582.1,0.9676115
+trm,dcqcn (cloud),588.8,0.9677211
+trm,dcqcn (cloud),595.7,0.9678428
+trm,dcqcn (cloud),602.6,0.9679667
+trm,dcqcn (cloud),609.5,0.9680781
+trm,dcqcn (cloud),616.6,0.9682008
+trm,dcqcn (cloud),623.7,0.9683265
+trm,dcqcn (cloud),631,0.9684490
+trm,dcqcn (cloud),638.3,0.9685631
+trm,dcqcn (cloud),645.7,0.9686899
+trm,dcqcn (cloud),653.1,0.9688165
+trm,dcqcn (cloud),660.7,0.9689425
+trm,dcqcn (cloud),668.3,0.9690678
+trm,dcqcn (cloud),676.1,0.9691913
+trm,dcqcn (cloud),683.9,0.9693199
+trm,dcqcn (cloud),691.8,0.9694483
+trm,dcqcn (cloud),699.8,0.9695798
+trm,dcqcn (cloud),707.9,0.9697133
+trm,dcqcn (cloud),716.1,0.9698450
+trm,dcqcn (cloud),724.4,0.9699773
+trm,dcqcn (cloud),732.8,0.9701102
+trm,dcqcn (cloud),741.3,0.9702449
+trm,dcqcn (cloud),749.9,0.9703789
+trm,dcqcn (cloud),758.6,0.9705139
+trm,dcqcn (cloud),767.4,0.9706484
+trm,dcqcn (cloud),776.2,0.9707987
+trm,dcqcn (cloud),785.2,0.9709447
+trm,dcqcn (cloud),794.3,0.9710803
+trm,dcqcn (cloud),803.5,0.9712183
+trm,dcqcn (cloud),812.8,0.9713569
+trm,dcqcn (cloud),822.2,0.9715056
+trm,dcqcn (cloud),831.8,0.9716566
+trm,dcqcn (cloud),841.4,0.9717959
+trm,dcqcn (cloud),851.1,0.9719465
+trm,dcqcn (cloud),861,0.9720903
+trm,dcqcn (cloud),871,0.9722341
+trm,dcqcn (cloud),881,0.9723887
+trm,dcqcn (cloud),891.3,0.9725338
+trm,dcqcn (cloud),901.6,0.9726891
+trm,dcqcn (cloud),912,0.9728384
+trm,dcqcn (cloud),922.6,0.9730009
+trm,dcqcn (cloud),933.3,0.9731577
+trm,dcqcn (cloud),944.1,0.9733241
+trm,dcqcn (cloud),955,0.9734893
+trm,dcqcn (cloud),966.1,0.9736472
+trm,dcqcn (cloud),977.2,0.9738170
+trm,dcqcn (cloud),988.6,0.9739839
+trm,dcqcn (cloud),1000,0.9741554
+trm,dcqcn (cloud),1012,0.9743318
+trm,dcqcn (cloud),1023,0.9745074
+trm,dcqcn (cloud),1035,0.9746843
+trm,dcqcn (cloud),1047,0.9748572
+trm,dcqcn (cloud),1059,0.9750297
+trm,dcqcn (cloud),1072,0.9752039
+trm,dcqcn (cloud),1084,0.9753794
+trm,dcqcn (cloud),1096,0.9755577
+trm,dcqcn (cloud),1109,0.9757377
+trm,dcqcn (cloud),1122,0.9759205
+trm,dcqcn (cloud),1135,0.9761029
+trm,dcqcn (cloud),1148,0.9762884
+trm,dcqcn (cloud),1161,0.9764808
+trm,dcqcn (cloud),1175,0.9766659
+trm,dcqcn (cloud),1189,0.9768550
+trm,dcqcn (cloud),1202,0.9770429
+trm,dcqcn (cloud),1216,0.9772432
+trm,dcqcn (cloud),1230,0.9774363
+trm,dcqcn (cloud),1245,0.9776318
+trm,dcqcn (cloud),1259,0.9778205
+trm,dcqcn (cloud),1274,0.9780210
+trm,dcqcn (cloud),1288,0.9782163
+trm,dcqcn (cloud),1303,0.9784205
+trm,dcqcn (cloud),1318,0.9786190
+trm,dcqcn (cloud),1334,0.9788252
+trm,dcqcn (cloud),1349,0.9790366
+trm,dcqcn (cloud),1365,0.9792374
+trm,dcqcn (cloud),1380,0.9794471
+trm,dcqcn (cloud),1396,0.9796577
+trm,dcqcn (cloud),1413,0.9798690
+trm,dcqcn (cloud),1429,0.9800809
+trm,dcqcn (cloud),1445,0.9802947
+trm,dcqcn (cloud),1462,0.9805091
+trm,dcqcn (cloud),1479,0.9807264
+trm,dcqcn (cloud),1496,0.9809458
+trm,dcqcn (cloud),1514,0.9811683
+trm,dcqcn (cloud),1531,0.9814009
+trm,dcqcn (cloud),1549,0.9816332
+trm,dcqcn (cloud),1567,0.9818836
+trm,dcqcn (cloud),1585,0.9821268
+trm,dcqcn (cloud),1603,0.9823626
+trm,dcqcn (cloud),1622,0.9825999
+trm,dcqcn (cloud),1641,0.9828489
+trm,dcqcn (cloud),1660,0.9830961
+trm,dcqcn (cloud),1679,0.9833357
+trm,dcqcn (cloud),1698,0.9835821
+trm,dcqcn (cloud),1718,0.9838272
+trm,dcqcn (cloud),1738,0.9840637
+trm,dcqcn (cloud),1758,0.9843078
+trm,dcqcn (cloud),1778,0.9845591
+trm,dcqcn (cloud),1799,0.9848119
+trm,dcqcn (cloud),1820,0.9850706
+trm,dcqcn (cloud),1841,0.9853297
+trm,dcqcn (cloud),1862,0.9856316
+trm,dcqcn (cloud),1884,0.9859042
+trm,dcqcn (cloud),1905,0.9861462
+trm,dcqcn (cloud),1928,0.9863847
+trm,dcqcn (cloud),1950,0.9866327
+trm,dcqcn (cloud),1972,0.9868743
+trm,dcqcn (cloud),1995,0.9871206
+trm,dcqcn (cloud),2018,0.9873590
+trm,dcqcn (cloud),2042,0.9876001
+trm,dcqcn (cloud),2065,0.9878337
+trm,dcqcn (cloud),2089,0.9880686
+trm,dcqcn (cloud),2113,0.9882980
+trm,dcqcn (cloud),2138,0.9885226
+trm,dcqcn (cloud),2163,0.9887411
+trm,dcqcn (cloud),2188,0.9889531
+trm,dcqcn (cloud),2213,0.9891581
+trm,dcqcn (cloud),2239,0.9893586
+trm,dcqcn (cloud),2265,0.9895550
+trm,dcqcn (cloud),2291,0.9897542
+trm,dcqcn (cloud),2317,0.9899456
+trm,dcqcn (cloud),2344,0.9901380
+trm,dcqcn (cloud),2371,0.9903238
+trm,dcqcn (cloud),2399,0.9905111
+trm,dcqcn (cloud),2427,0.9906936
+trm,dcqcn (cloud),2455,0.9908760
+trm,dcqcn (cloud),2483,0.9910674
+trm,dcqcn (cloud),2512,0.9912657
+trm,dcqcn (cloud),2541,0.9914574
+trm,dcqcn (cloud),2570,0.9916345
+trm,dcqcn (cloud),2600,0.9917971
+trm,dcqcn (cloud),2630,0.9919513
+trm,dcqcn (cloud),2661,0.9920972
+trm,dcqcn (cloud),2692,0.9922410
+trm,dcqcn (cloud),2723,0.9923860
+trm,dcqcn (cloud),2754,0.9925275
+trm,dcqcn (cloud),2786,0.9926695
+trm,dcqcn (cloud),2818,0.9928107
+trm,dcqcn (cloud),2851,0.9929482
+trm,dcqcn (cloud),2884,0.9930808
+trm,dcqcn (cloud),2917,0.9932114
+trm,dcqcn (cloud),2951,0.9933414
+trm,dcqcn (cloud),2985,0.9934699
+trm,dcqcn (cloud),3020,0.9935985
+trm,dcqcn (cloud),3055,0.9937262
+trm,dcqcn (cloud),3090,0.9938527
+trm,dcqcn (cloud),3126,0.9939761
+trm,dcqcn (cloud),3162,0.9940978
+trm,dcqcn (cloud),3199,0.9942175
+trm,dcqcn (cloud),3236,0.9943346
+trm,dcqcn (cloud),3273,0.9944501
+trm,dcqcn (cloud),3311,0.9945642
+trm,dcqcn (cloud),3350,0.9946781
+trm,dcqcn (cloud),3388,0.9947896
+trm,dcqcn (cloud),3428,0.9948997
+trm,dcqcn (cloud),3467,0.9950079
+trm,dcqcn (cloud),3508,0.9951172
+trm,dcqcn (cloud),3548,0.9952258
+trm,dcqcn (cloud),3589,0.9953318
+trm,dcqcn (cloud),3631,0.9954363
+trm,dcqcn (cloud),3673,0.9955403
+trm,dcqcn (cloud),3715,0.9956439
+trm,dcqcn (cloud),3758,0.9957471
+trm,dcqcn (cloud),3802,0.9958498
+trm,dcqcn (cloud),3846,0.9959517
+trm,dcqcn (cloud),3890,0.9960521
+trm,dcqcn (cloud),3936,0.9961523
+trm,dcqcn (cloud),3981,0.9962524
+trm,dcqcn (cloud),4027,0.9963513
+trm,dcqcn (cloud),4074,0.9964488
+trm,dcqcn (cloud),4121,0.9965429
+trm,dcqcn (cloud),4169,0.9966360
+trm,dcqcn (cloud),4217,0.9967300
+trm,dcqcn (cloud),4266,0.9968230
+trm,dcqcn (cloud),4315,0.9969142
+trm,dcqcn (cloud),4365,0.9970055
+trm,dcqcn (cloud),4416,0.9970954
+trm,dcqcn (cloud),4467,0.9971846
+trm,dcqcn (cloud),4519,0.9972718
+trm,dcqcn (cloud),4571,0.9973571
+trm,dcqcn (cloud),4624,0.9974419
+trm,dcqcn (cloud),4677,0.9975258
+trm,dcqcn (cloud),4732,0.9976100
+trm,dcqcn (cloud),4786,0.9976925
+trm,dcqcn (cloud),4842,0.9977720
+trm,dcqcn (cloud),4898,0.9978495
+trm,dcqcn (cloud),4955,0.9979244
+trm,dcqcn (cloud),5012,0.9979989
+trm,dcqcn (cloud),5070,0.9980731
+trm,dcqcn (cloud),5129,0.9981460
+trm,dcqcn (cloud),5188,0.9982186
+trm,dcqcn (cloud),5248,0.9982896
+trm,dcqcn (cloud),5309,0.9983604
+trm,dcqcn (cloud),5370,0.9984290
+trm,dcqcn (cloud),5433,0.9984950
+trm,dcqcn (cloud),5495,0.9985588
+trm,dcqcn (cloud),5559,0.9986226
+trm,dcqcn (cloud),5623,0.9986839
+trm,dcqcn (cloud),5689,0.9987435
+trm,dcqcn (cloud),5754,0.9988008
+trm,dcqcn (cloud),5821,0.9988581
+trm,dcqcn (cloud),5888,0.9989146
+trm,dcqcn (cloud),5957,0.9989687
+trm,dcqcn (cloud),6026,0.9990209
+trm,dcqcn (cloud),6095,0.9990720
+trm,dcqcn (cloud),6166,0.9991209
+trm,dcqcn (cloud),6237,0.9991689
+trm,dcqcn (cloud),6310,0.9992173
+trm,dcqcn (cloud),6383,0.9992638
+trm,dcqcn (cloud),6457,0.9993089
+trm,dcqcn (cloud),6531,0.9993520
+trm,dcqcn (cloud),6607,0.9993929
+trm,dcqcn (cloud),6683,0.9994316
+trm,dcqcn (cloud),6761,0.9994694
+trm,dcqcn (cloud),6839,0.9995051
+trm,dcqcn (cloud),6918,0.9995376
+trm,dcqcn (cloud),6998,0.9995683
+trm,dcqcn (cloud),7079,0.9995973
+trm,dcqcn (cloud),7161,0.9996247
+trm,dcqcn (cloud),7244,0.9996512
+trm,dcqcn (cloud),7328,0.9996757
+trm,dcqcn (cloud),7413,0.9996995
+trm,dcqcn (cloud),7499,0.9997228
+trm,dcqcn (cloud),7586,0.9997447
+trm,dcqcn (cloud),7674,0.9997656
+trm,dcqcn (cloud),7762,0.9997851
+trm,dcqcn (cloud),7852,0.9998026
+trm,dcqcn (cloud),7943,0.9998197
+trm,dcqcn (cloud),8035,0.9998354
+trm,dcqcn (cloud),8128,0.9998494
+trm,dcqcn (cloud),8222,0.9998617
+trm,dcqcn (cloud),8318,0.9998733
+trm,dcqcn (cloud),8414,0.9998840
+trm,dcqcn (cloud),8511,0.9998938
+trm,dcqcn (cloud),8610,0.9999041
+trm,dcqcn (cloud),8710,0.9999136
+trm,dcqcn (cloud),8810,0.9999222
+trm,dcqcn (cloud),8913,0.9999300
+trm,dcqcn (cloud),9016,0.9999377
+trm,dcqcn (cloud),9120,0.9999448
+trm,dcqcn (cloud),9226,0.9999510
+trm,dcqcn (cloud),9333,0.9999562
+trm,dcqcn (cloud),9441,0.9999606
+trm,dcqcn (cloud),9550,0.9999647
+trm,dcqcn (cloud),9661,0.9999685
+trm,dcqcn (cloud),9772,0.9999718
+trm,dcqcn (cloud),9886,0.9999747
+trm,dcqcn (cloud),1e+04,0.9999771
+trm,dcqcn (cloud),1.012e+04,0.9999798
+trm,dcqcn (cloud),1.023e+04,0.9999821
+trm,dcqcn (cloud),1.035e+04,0.9999841
+trm,dcqcn (cloud),1.047e+04,0.9999860
+trm,dcqcn (cloud),1.059e+04,0.9999878
+trm,dcqcn (cloud),1.072e+04,0.9999894
+trm,dcqcn (cloud),1.084e+04,0.9999908
+trm,dcqcn (cloud),1.096e+04,0.9999923
+trm,dcqcn (cloud),1.109e+04,0.9999934
+trm,dcqcn (cloud),1.122e+04,0.9999945
+trm,dcqcn (cloud),1.135e+04,0.9999953
+trm,dcqcn (cloud),1.148e+04,0.9999960
+trm,dcqcn (cloud),1.161e+04,0.9999967
+trm,dcqcn (cloud),1.175e+04,0.9999972
+trm,dcqcn (cloud),1.189e+04,0.9999976
+trm,dcqcn (cloud),1.202e+04,0.9999980
+trm,dcqcn (cloud),1.216e+04,0.9999983
+trm,dcqcn (cloud),1.23e+04,0.9999985
+trm,dcqcn (cloud),1.245e+04,0.9999987
+trm,dcqcn (cloud),1.259e+04,0.9999989
+trm,dcqcn (cloud),1.274e+04,0.9999992
+trm,dcqcn (cloud),1.288e+04,0.9999993
+trm,dcqcn (cloud),1.303e+04,0.9999994
+trm,dcqcn (cloud),1.318e+04,0.9999995
+trm,dcqcn (cloud),1.334e+04,0.9999995
+trm,dcqcn (cloud),1.349e+04,0.9999996
+trm,dcqcn (cloud),1.365e+04,0.9999997
+trm,dcqcn (cloud),1.38e+04,0.9999998
+trm,dcqcn (cloud),1.396e+04,0.9999999
+trm,dcqcn (cloud),1.413e+04,1.0000000
+trm,hpcc (cloud),0,0.8791827
+trm,hpcc (cloud),0.1841,0.9304532
+trm,hpcc (cloud),0.2786,0.9330520
+trm,hpcc (cloud),0.3715,0.9337808
+trm,hpcc (cloud),0.4624,0.9339728
+trm,hpcc (cloud),0.5559,0.9340216
+trm,hpcc (cloud),0.6457,0.9340348
+trm,hpcc (cloud),0.7413,0.9340386
+trm,hpcc (cloud),0.8318,0.9340399
+trm,hpcc (cloud),0.9226,0.9340405
+trm,hpcc (cloud),1.023,0.9340407
+trm,hpcc (cloud),1.109,0.9340408
+trm,hpcc (cloud),1.122,0.9340464
+trm,hpcc (cloud),1.202,0.9340464
+trm,hpcc (cloud),1.216,0.9340474
+trm,hpcc (cloud),1.288,0.9340474
+trm,hpcc (cloud),1.303,0.9340476
+trm,hpcc (cloud),1.38,0.9340476
+trm,hpcc (cloud),1.396,0.9340477
+trm,hpcc (cloud),1.479,0.9340477
+trm,hpcc (cloud),1.496,0.9340477
+trm,hpcc (cloud),1.567,0.9340477
+trm,hpcc (cloud),1.585,0.9340477
+trm,hpcc (cloud),1.66,0.9340477
+trm,hpcc (cloud),1.679,0.9340477
+trm,hpcc (cloud),1.841,0.9340477
+trm,hpcc (cloud),2.042,0.9340477
+trm,hpcc (cloud),2.163,0.9340505
+trm,hpcc (cloud),2.239,0.9340510
+trm,hpcc (cloud),2.344,0.9340511
+trm,hpcc (cloud),2.427,0.9340511
+trm,hpcc (cloud),2.786,0.9340511
+trm,hpcc (cloud),3.055,0.9340511
+trm,hpcc (cloud),4.217,0.9574269
+trm,hpcc (cloud),4.315,0.9703876
+trm,hpcc (cloud),4.416,0.9765772
+trm,hpcc (cloud),4.467,0.9791905
+trm,hpcc (cloud),4.571,0.9801559
+trm,hpcc (cloud),4.677,0.9804592
+trm,hpcc (cloud),4.786,0.9805402
+trm,hpcc (cloud),4.842,0.9805598
+trm,hpcc (cloud),4.955,0.9805650
+trm,hpcc (cloud),5.07,0.9805664
+trm,hpcc (cloud),5.129,0.9805669
+trm,hpcc (cloud),5.248,0.9805670
+trm,hpcc (cloud),5.309,0.9805675
+trm,hpcc (cloud),5.433,0.9805678
+trm,hpcc (cloud),5.495,0.9805679
+trm,hpcc (cloud),5.623,0.9805680
+trm,hpcc (cloud),5.689,0.9805680
+trm,hpcc (cloud),5.754,0.9805681
+trm,hpcc (cloud),5.821,0.9805681
+trm,hpcc (cloud),5.888,0.9805681
+trm,hpcc (cloud),5.957,0.9805681
+trm,hpcc (cloud),6.166,0.9805681
+trm,hpcc (cloud),6.237,0.9805681
+trm,hpcc (cloud),6.383,0.9805682
+trm,hpcc (cloud),6.457,0.9805682
+trm,hpcc (cloud),6.531,0.9805682
+trm,hpcc (cloud),6.683,0.9805682
+trm,hpcc (cloud),8.414,0.9852780
+trm,hpcc (cloud),8.511,0.9893464
+trm,hpcc (cloud),8.61,0.9920624
+trm,hpcc (cloud),8.71,0.9935310
+trm,hpcc (cloud),8.81,0.9941871
+trm,hpcc (cloud),8.913,0.9944243
+trm,hpcc (cloud),9.016,0.9944941
+trm,hpcc (cloud),9.12,0.9945161
+trm,hpcc (cloud),9.226,0.9945173
+trm,hpcc (cloud),9.333,0.9945176
+trm,hpcc (cloud),9.441,0.9945178
+trm,hpcc (cloud),9.55,0.9945179
+trm,hpcc (cloud),9.661,0.9945180
+trm,hpcc (cloud),9.772,0.9945181
+trm,hpcc (cloud),9.886,0.9945182
+trm,hpcc (cloud),10,0.9945182
+trm,hpcc (cloud),10.12,0.9945182
+trm,hpcc (cloud),10.23,0.9945182
+trm,hpcc (cloud),10.47,0.9945182
+trm,hpcc (cloud),10.59,0.9945182
+trm,hpcc (cloud),10.84,0.9945182
+trm,hpcc (cloud),10.96,0.9945182
+trm,hpcc (cloud),11.09,0.9945182
+trm,hpcc (cloud),11.35,0.9945182
+trm,hpcc (cloud),12.59,0.9952885
+trm,hpcc (cloud),12.74,0.9961529
+trm,hpcc (cloud),12.88,0.9973144
+trm,hpcc (cloud),13.03,0.9976591
+trm,hpcc (cloud),13.18,0.9976958
+trm,hpcc (cloud),13.34,0.9977102
+trm,hpcc (cloud),13.49,0.9977112
+trm,hpcc (cloud),13.65,0.9977117
+trm,hpcc (cloud),13.8,0.9977119
+trm,hpcc (cloud),13.96,0.9977120
+trm,hpcc (cloud),14.13,0.9977120
+trm,hpcc (cloud),14.29,0.9977120
+trm,hpcc (cloud),14.45,0.9977120
+trm,hpcc (cloud),14.62,0.9977121
+trm,hpcc (cloud),14.79,0.9977121
+trm,hpcc (cloud),15.31,0.9977121
+trm,hpcc (cloud),15.49,0.9977121
+trm,hpcc (cloud),15.67,0.9977121
+trm,hpcc (cloud),16.22,0.9977121
+trm,hpcc (cloud),16.41,0.9977121
+trm,hpcc (cloud),16.79,0.9978144
+trm,hpcc (cloud),16.98,0.9980596
+trm,hpcc (cloud),17.18,0.9982161
+trm,hpcc (cloud),17.38,0.9982722
+trm,hpcc (cloud),17.58,0.9982839
+trm,hpcc (cloud),17.78,0.9982859
+trm,hpcc (cloud),17.99,0.9982861
+trm,hpcc (cloud),18.2,0.9982862
+trm,hpcc (cloud),18.41,0.9982863
+trm,hpcc (cloud),18.62,0.9982863
+trm,hpcc (cloud),18.84,0.9982863
+trm,hpcc (cloud),19.05,0.9982863
+trm,hpcc (cloud),19.28,0.9982863
+trm,hpcc (cloud),19.72,0.9982863
+trm,hpcc (cloud),20.89,0.9982863
+trm,hpcc (cloud),21.13,0.9983459
+trm,hpcc (cloud),21.38,0.9983887
+trm,hpcc (cloud),21.63,0.9984324
+trm,hpcc (cloud),21.88,0.9984398
+trm,hpcc (cloud),22.13,0.9984406
+trm,hpcc (cloud),22.39,0.9984409
+trm,hpcc (cloud),22.65,0.9984411
+trm,hpcc (cloud),22.91,0.9984411
+trm,hpcc (cloud),23.17,0.9984411
+trm,hpcc (cloud),23.44,0.9984411
+trm,hpcc (cloud),23.71,0.9984411
+trm,hpcc (cloud),23.99,0.9984411
+trm,hpcc (cloud),24.27,0.9984412
+trm,hpcc (cloud),25.12,0.9984412
+trm,hpcc (cloud),25.41,0.9984663
+trm,hpcc (cloud),25.7,0.9985148
+trm,hpcc (cloud),26,0.9985372
+trm,hpcc (cloud),26.3,0.9985403
+trm,hpcc (cloud),26.61,0.9985410
+trm,hpcc (cloud),26.92,0.9985412
+trm,hpcc (cloud),27.23,0.9985413
+trm,hpcc (cloud),27.54,0.9985413
+trm,hpcc (cloud),27.86,0.9985413
+trm,hpcc (cloud),28.18,0.9985413
+trm,hpcc (cloud),28.51,0.9985413
+trm,hpcc (cloud),29.17,0.9985414
+trm,hpcc (cloud),29.51,0.9985531
+trm,hpcc (cloud),29.85,0.9985809
+trm,hpcc (cloud),30.2,0.9986175
+trm,hpcc (cloud),30.55,0.9986240
+trm,hpcc (cloud),30.9,0.9986248
+trm,hpcc (cloud),31.26,0.9986250
+trm,hpcc (cloud),31.62,0.9986251
+trm,hpcc (cloud),31.99,0.9986251
+trm,hpcc (cloud),32.36,0.9986251
+trm,hpcc (cloud),32.73,0.9986252
+trm,hpcc (cloud),33.11,0.9986252
+trm,hpcc (cloud),33.5,0.9986252
+trm,hpcc (cloud),33.88,0.9986440
+trm,hpcc (cloud),34.28,0.9986800
+trm,hpcc (cloud),34.67,0.9986975
+trm,hpcc (cloud),35.08,0.9986995
+trm,hpcc (cloud),35.48,0.9987000
+trm,hpcc (cloud),35.89,0.9987000
+trm,hpcc (cloud),36.31,0.9987001
+trm,hpcc (cloud),36.73,0.9987001
+trm,hpcc (cloud),37.15,0.9987001
+trm,hpcc (cloud),37.58,0.9987001
+trm,hpcc (cloud),38.02,0.9987156
+trm,hpcc (cloud),38.46,0.9987425
+trm,hpcc (cloud),38.9,0.9987631
+trm,hpcc (cloud),39.36,0.9987668
+trm,hpcc (cloud),39.81,0.9987674
+trm,hpcc (cloud),40.27,0.9987675
+trm,hpcc (cloud),40.74,0.9987675
+trm,hpcc (cloud),41.21,0.9987675
+trm,hpcc (cloud),41.69,0.9987676
+trm,hpcc (cloud),42.17,0.9987775
+trm,hpcc (cloud),42.66,0.9988003
+trm,hpcc (cloud),43.15,0.9988249
+trm,hpcc (cloud),43.65,0.9988284
+trm,hpcc (cloud),44.16,0.9988287
+trm,hpcc (cloud),44.67,0.9988289
+trm,hpcc (cloud),45.19,0.9988289
+trm,hpcc (cloud),45.71,0.9988289
+trm,hpcc (cloud),46.24,0.9988355
+trm,hpcc (cloud),46.77,0.9988513
+trm,hpcc (cloud),47.32,0.9988789
+trm,hpcc (cloud),47.86,0.9988841
+trm,hpcc (cloud),48.42,0.9988847
+trm,hpcc (cloud),48.98,0.9988849
+trm,hpcc (cloud),49.55,0.9988850
+trm,hpcc (cloud),50.12,0.9988850
+trm,hpcc (cloud),50.7,0.9988965
+trm,hpcc (cloud),51.29,0.9989135
+trm,hpcc (cloud),51.88,0.9989339
+trm,hpcc (cloud),52.48,0.9989353
+trm,hpcc (cloud),53.09,0.9989357
+trm,hpcc (cloud),53.7,0.9989357
+trm,hpcc (cloud),54.33,0.9989358
+trm,hpcc (cloud),54.95,0.9989480
+trm,hpcc (cloud),55.59,0.9989676
+trm,hpcc (cloud),56.23,0.9989818
+trm,hpcc (cloud),56.89,0.9989830
+trm,hpcc (cloud),57.54,0.9989832
+trm,hpcc (cloud),58.21,0.9989833
+trm,hpcc (cloud),58.88,0.9989897
+trm,hpcc (cloud),59.57,0.9990005
+trm,hpcc (cloud),60.26,0.9990236
+trm,hpcc (cloud),60.95,0.9990264
+trm,hpcc (cloud),61.66,0.9990271
+trm,hpcc (cloud),62.37,0.9990272
+trm,hpcc (cloud),63.1,0.9990333
+trm,hpcc (cloud),63.83,0.9990438
+trm,hpcc (cloud),64.57,0.9990647
+trm,hpcc (cloud),65.31,0.9990679
+trm,hpcc (cloud),66.07,0.9990683
+trm,hpcc (cloud),66.83,0.9990684
+trm,hpcc (cloud),67.61,0.9990781
+trm,hpcc (cloud),68.39,0.9990912
+trm,hpcc (cloud),69.18,0.9991057
+trm,hpcc (cloud),69.98,0.9991067
+trm,hpcc (cloud),70.79,0.9991069
+trm,hpcc (cloud),71.61,0.9991139
+trm,hpcc (cloud),72.44,0.9991243
+trm,hpcc (cloud),73.28,0.9991411
+trm,hpcc (cloud),74.13,0.9991430
+trm,hpcc (cloud),74.99,0.9991434
+trm,hpcc (cloud),75.86,0.9991502
+trm,hpcc (cloud),76.74,0.9991609
+trm,hpcc (cloud),77.62,0.9991767
+trm,hpcc (cloud),78.52,0.9991783
+trm,hpcc (cloud),79.43,0.9991786
+trm,hpcc (cloud),80.35,0.9991885
+trm,hpcc (cloud),81.28,0.9992020
+trm,hpcc (cloud),82.22,0.9992108
+trm,hpcc (cloud),83.18,0.9992115
+trm,hpcc (cloud),84.14,0.9992176
+trm,hpcc (cloud),85.11,0.9992261
+trm,hpcc (cloud),86.1,0.9992411
+trm,hpcc (cloud),87.1,0.9992433
+trm,hpcc (cloud),88.1,0.9992478
+trm,hpcc (cloud),89.13,0.9992550
+trm,hpcc (cloud),90.16,0.9992698
+trm,hpcc (cloud),91.2,0.9992732
+trm,hpcc (cloud),92.26,0.9992774
+trm,hpcc (cloud),93.33,0.9992836
+trm,hpcc (cloud),94.41,0.9992984
+trm,hpcc (cloud),95.5,0.9993014
+trm,hpcc (cloud),96.61,0.9993058
+trm,hpcc (cloud),97.72,0.9993121
+trm,hpcc (cloud),98.86,0.9993264
+trm,hpcc (cloud),100,0.9993285
+trm,hpcc (cloud),101.2,0.9993342
+trm,hpcc (cloud),102.3,0.9993417
+trm,hpcc (cloud),103.5,0.9993532
+trm,hpcc (cloud),104.7,0.9993543
+trm,hpcc (cloud),105.9,0.9993621
+trm,hpcc (cloud),107.2,0.9993746
+trm,hpcc (cloud),108.4,0.9993783
+trm,hpcc (cloud),109.6,0.9993838
+trm,hpcc (cloud),110.9,0.9993911
+trm,hpcc (cloud),112.2,0.9994016
+trm,hpcc (cloud),113.5,0.9994063
+trm,hpcc (cloud),114.8,0.9994119
+trm,hpcc (cloud),116.1,0.9994231
+trm,hpcc (cloud),117.5,0.9994276
+trm,hpcc (cloud),118.9,0.9994330
+trm,hpcc (cloud),120.2,0.9994441
+trm,hpcc (cloud),121.6,0.9994493
+trm,hpcc (cloud),123,0.9994541
+trm,hpcc (cloud),124.5,0.9994642
+trm,hpcc (cloud),125.9,0.9994700
+trm,hpcc (cloud),127.4,0.9994748
+trm,hpcc (cloud),128.8,0.9994847
+trm,hpcc (cloud),130.3,0.9994900
+trm,hpcc (cloud),131.8,0.9994954
+trm,hpcc (cloud),133.4,0.9995047
+trm,hpcc (cloud),134.9,0.9995101
+trm,hpcc (cloud),136.5,0.9995159
+trm,hpcc (cloud),138,0.9995241
+trm,hpcc (cloud),139.6,0.9995299
+trm,hpcc (cloud),141.3,0.9995383
+trm,hpcc (cloud),142.9,0.9995448
+trm,hpcc (cloud),144.5,0.9995495
+trm,hpcc (cloud),146.2,0.9995579
+trm,hpcc (cloud),147.9,0.9995638
+trm,hpcc (cloud),149.6,0.9995708
+trm,hpcc (cloud),151.4,0.9995784
+trm,hpcc (cloud),153.1,0.9995828
+trm,hpcc (cloud),154.9,0.9995905
+trm,hpcc (cloud),156.7,0.9995963
+trm,hpcc (cloud),158.5,0.9996037
+trm,hpcc (cloud),160.3,0.9996101
+trm,hpcc (cloud),162.2,0.9996152
+trm,hpcc (cloud),164.1,0.9996234
+trm,hpcc (cloud),166,0.9996278
+trm,hpcc (cloud),167.9,0.9996370
+trm,hpcc (cloud),169.8,0.9996412
+trm,hpcc (cloud),171.8,0.9996501
+trm,hpcc (cloud),173.8,0.9996541
+trm,hpcc (cloud),175.8,0.9996610
+trm,hpcc (cloud),177.8,0.9996672
+trm,hpcc (cloud),179.9,0.9996733
+trm,hpcc (cloud),182,0.9996794
+trm,hpcc (cloud),184.1,0.9996853
+trm,hpcc (cloud),186.2,0.9996916
+trm,hpcc (cloud),188.4,0.9996971
+trm,hpcc (cloud),190.5,0.9997034
+trm,hpcc (cloud),192.8,0.9997112
+trm,hpcc (cloud),195,0.9997154
+trm,hpcc (cloud),197.2,0.9997226
+trm,hpcc (cloud),199.5,0.9997268
+trm,hpcc (cloud),201.8,0.9997340
+trm,hpcc (cloud),204.2,0.9997380
+trm,hpcc (cloud),206.5,0.9997451
+trm,hpcc (cloud),208.9,0.9997490
+trm,hpcc (cloud),211.3,0.9997554
+trm,hpcc (cloud),213.8,0.9997611
+trm,hpcc (cloud),216.3,0.9997654
+trm,hpcc (cloud),218.8,0.9997716
+trm,hpcc (cloud),221.3,0.9997752
+trm,hpcc (cloud),223.9,0.9997812
+trm,hpcc (cloud),226.5,0.9997864
+trm,hpcc (cloud),229.1,0.9997903
+trm,hpcc (cloud),231.7,0.9997961
+trm,hpcc (cloud),234.4,0.9997995
+trm,hpcc (cloud),237.1,0.9998050
+trm,hpcc (cloud),239.9,0.9998102
+trm,hpcc (cloud),242.7,0.9998136
+trm,hpcc (cloud),245.5,0.9998188
+trm,hpcc (cloud),248.3,0.9998237
+trm,hpcc (cloud),251.2,0.9998269
+trm,hpcc (cloud),254.1,0.9998320
+trm,hpcc (cloud),257,0.9998365
+trm,hpcc (cloud),260,0.9998408
+trm,hpcc (cloud),263,0.9998445
+trm,hpcc (cloud),266.1,0.9998492
+trm,hpcc (cloud),269.2,0.9998535
+trm,hpcc (cloud),272.3,0.9998568
+trm,hpcc (cloud),275.4,0.9998613
+trm,hpcc (cloud),278.6,0.9998657
+trm,hpcc (cloud),281.8,0.9998698
+trm,hpcc (cloud),285.1,0.9998740
+trm,hpcc (cloud),288.4,0.9998772
+trm,hpcc (cloud),291.7,0.9998814
+trm,hpcc (cloud),295.1,0.9998853
+trm,hpcc (cloud),298.5,0.9998891
+trm,hpcc (cloud),302,0.9998930
+trm,hpcc (cloud),305.5,0.9998960
+trm,hpcc (cloud),309,0.9999000
+trm,hpcc (cloud),312.6,0.9999039
+trm,hpcc (cloud),316.2,0.9999076
+trm,hpcc (cloud),319.9,0.9999112
+trm,hpcc (cloud),323.6,0.9999149
+trm,hpcc (cloud),327.3,0.9999187
+trm,hpcc (cloud),331.1,0.9999226
+trm,hpcc (cloud),335,0.9999252
+trm,hpcc (cloud),338.8,0.9999290
+trm,hpcc (cloud),342.8,0.9999326
+trm,hpcc (cloud),346.7,0.9999365
+trm,hpcc (cloud),350.8,0.9999402
+trm,hpcc (cloud),354.8,0.9999439
+trm,hpcc (cloud),358.9,0.9999476
+trm,hpcc (cloud),363.1,0.9999511
+trm,hpcc (cloud),367.3,0.9999546
+trm,hpcc (cloud),371.5,0.9999580
+trm,hpcc (cloud),375.8,0.9999611
+trm,hpcc (cloud),380.2,0.9999639
+trm,hpcc (cloud),384.6,0.9999665
+trm,hpcc (cloud),389,0.9999687
+trm,hpcc (cloud),393.6,0.9999708
+trm,hpcc (cloud),398.1,0.9999727
+trm,hpcc (cloud),402.7,0.9999740
+trm,hpcc (cloud),407.4,0.9999751
+trm,hpcc (cloud),412.1,0.9999762
+trm,hpcc (cloud),416.9,0.9999772
+trm,hpcc (cloud),421.7,0.9999781
+trm,hpcc (cloud),426.6,0.9999789
+trm,hpcc (cloud),431.5,0.9999798
+trm,hpcc (cloud),436.5,0.9999807
+trm,hpcc (cloud),441.6,0.9999815
+trm,hpcc (cloud),446.7,0.9999823
+trm,hpcc (cloud),451.9,0.9999830
+trm,hpcc (cloud),457.1,0.9999837
+trm,hpcc (cloud),462.4,0.9999843
+trm,hpcc (cloud),467.7,0.9999849
+trm,hpcc (cloud),473.2,0.9999855
+trm,hpcc (cloud),478.6,0.9999861
+trm,hpcc (cloud),484.2,0.9999867
+trm,hpcc (cloud),489.8,0.9999873
+trm,hpcc (cloud),495.5,0.9999878
+trm,hpcc (cloud),501.2,0.9999883
+trm,hpcc (cloud),507,0.9999888
+trm,hpcc (cloud),512.9,0.9999893
+trm,hpcc (cloud),518.8,0.9999899
+trm,hpcc (cloud),524.8,0.9999903
+trm,hpcc (cloud),530.9,0.9999908
+trm,hpcc (cloud),537,0.9999913
+trm,hpcc (cloud),543.3,0.9999918
+trm,hpcc (cloud),549.5,0.9999922
+trm,hpcc (cloud),555.9,0.9999926
+trm,hpcc (cloud),562.3,0.9999930
+trm,hpcc (cloud),568.9,0.9999933
+trm,hpcc (cloud),575.4,0.9999937
+trm,hpcc (cloud),582.1,0.9999940
+trm,hpcc (cloud),588.8,0.9999943
+trm,hpcc (cloud),595.7,0.9999945
+trm,hpcc (cloud),602.6,0.9999948
+trm,hpcc (cloud),609.5,0.9999950
+trm,hpcc (cloud),616.6,0.9999952
+trm,hpcc (cloud),623.7,0.9999954
+trm,hpcc (cloud),631,0.9999956
+trm,hpcc (cloud),638.3,0.9999957
+trm,hpcc (cloud),645.7,0.9999959
+trm,hpcc (cloud),653.1,0.9999961
+trm,hpcc (cloud),660.7,0.9999963
+trm,hpcc (cloud),668.3,0.9999965
+trm,hpcc (cloud),676.1,0.9999967
+trm,hpcc (cloud),683.9,0.9999968
+trm,hpcc (cloud),691.8,0.9999970
+trm,hpcc (cloud),699.8,0.9999971
+trm,hpcc (cloud),707.9,0.9999973
+trm,hpcc (cloud),716.1,0.9999974
+trm,hpcc (cloud),724.4,0.9999976
+trm,hpcc (cloud),732.8,0.9999977
+trm,hpcc (cloud),741.3,0.9999978
+trm,hpcc (cloud),749.9,0.9999979
+trm,hpcc (cloud),758.6,0.9999980
+trm,hpcc (cloud),767.4,0.9999981
+trm,hpcc (cloud),776.2,0.9999983
+trm,hpcc (cloud),785.2,0.9999984
+trm,hpcc (cloud),794.3,0.9999985
+trm,hpcc (cloud),803.5,0.9999986
+trm,hpcc (cloud),812.8,0.9999987
+trm,hpcc (cloud),822.2,0.9999988
+trm,hpcc (cloud),831.8,0.9999989
+trm,hpcc (cloud),841.4,0.9999991
+trm,hpcc (cloud),851.1,0.9999991
+trm,hpcc (cloud),861,0.9999993
+trm,hpcc (cloud),871,0.9999993
+trm,hpcc (cloud),881,0.9999994
+trm,hpcc (cloud),891.3,0.9999994
+trm,hpcc (cloud),901.6,0.9999995
+trm,hpcc (cloud),912,0.9999996
+trm,hpcc (cloud),922.6,0.9999996
+trm,hpcc (cloud),933.3,0.9999997
+trm,hpcc (cloud),944.1,0.9999997
+trm,hpcc (cloud),955,0.9999998
+trm,hpcc (cloud),966.1,0.9999998
+trm,hpcc (cloud),977.2,0.9999998
+trm,hpcc (cloud),988.6,0.9999999
+trm,hpcc (cloud),1000,0.9999999
+trm,hpcc (cloud),1012,0.9999999
+trm,hpcc (cloud),1023,0.9999999
+trm,hpcc (cloud),1035,0.9999999
+trm,hpcc (cloud),1059,0.9999999
+trm,hpcc (cloud),1072,0.9999999
+trm,hpcc (cloud),1096,0.9999999
+trm,hpcc (cloud),1109,0.9999999
+trm,hpcc (cloud),1122,0.9999999
+trm,hpcc (cloud),1135,0.9999999
+trm,hpcc (cloud),1148,0.9999999
+trm,hpcc (cloud),1161,1.0000000
+trm,hpcc (cloud),1175,1.0000000
+trm,hpcc (cloud),1202,1.0000000
+trm,hpcc (cloud),1216,1.0000000
+trm,hpcc (cloud),1245,1.0000000
+trm,hpcc (cloud),1259,1.0000000
+trm,hpcc (cloud),1288,1.0000000
+trm,hpcc (cloud),1303,1.0000000
+trm,hpcc (cloud),1334,1.0000000
+trm,hpcc (cloud),1349,1.0000000
+trm,hpcc (cloud),1365,1.0000000
+trm,hpcc (cloud),1380,1.0000000
+trm,hpcc (cloud),1396,1.0000000
+trm,oscar (cloud),0,0.8498650
+trm,oscar (cloud),0.1202,0.8901859
+trm,oscar (cloud),0.182,0.8919392
+trm,oscar (cloud),0.2427,0.8924470
+trm,oscar (cloud),0.302,0.8925915
+trm,oscar (cloud),0.3631,0.8926297
+trm,oscar (cloud),0.4217,0.8926398
+trm,oscar (cloud),0.4842,0.8926429
+trm,oscar (cloud),0.5433,0.8926439
+trm,oscar (cloud),0.6026,0.8926441
+trm,oscar (cloud),0.6607,0.8926442
+trm,oscar (cloud),0.7244,0.8926442
+trm,oscar (cloud),0.7852,0.8926442
+trm,oscar (cloud),0.9016,0.8926442
+trm,oscar (cloud),0.9661,0.8926442
+trm,oscar (cloud),1.084,0.8926492
+trm,oscar (cloud),1.148,0.8926502
+trm,oscar (cloud),1.202,0.8926505
+trm,oscar (cloud),1.259,0.8926506
+trm,oscar (cloud),1.318,0.8926506
+trm,oscar (cloud),1.38,0.8926506
+trm,oscar (cloud),1.445,0.8926506
+trm,oscar (cloud),1.622,0.8926506
+trm,oscar (cloud),1.928,0.8926506
+trm,oscar (cloud),2.113,0.8926531
+trm,oscar (cloud),2.163,0.8926538
+trm,oscar (cloud),2.239,0.8926539
+trm,oscar (cloud),2.291,0.8926540
+trm,oscar (cloud),2.344,0.8926540
+trm,oscar (cloud),2.427,0.8926540
+trm,oscar (cloud),2.541,0.8926540
+trm,oscar (cloud),2.6,0.8926540
+trm,oscar (cloud),2.661,0.8926540
+trm,oscar (cloud),2.786,0.8926540
+trm,oscar (cloud),2.951,0.8926540
+trm,oscar (cloud),4.169,0.9068820
+trm,oscar (cloud),4.217,0.9154618
+trm,oscar (cloud),4.315,0.9198496
+trm,oscar (cloud),4.365,0.9215850
+trm,oscar (cloud),4.416,0.9222729
+trm,oscar (cloud),4.467,0.9225137
+trm,oscar (cloud),4.519,0.9225860
+trm,oscar (cloud),4.571,0.9226048
+trm,oscar (cloud),4.677,0.9226097
+trm,oscar (cloud),4.732,0.9226111
+trm,oscar (cloud),4.786,0.9226115
+trm,oscar (cloud),4.842,0.9226116
+trm,oscar (cloud),4.898,0.9226117
+trm,oscar (cloud),4.955,0.9226117
+trm,oscar (cloud),5.012,0.9226117
+trm,oscar (cloud),5.248,0.9226122
+trm,oscar (cloud),5.309,0.9226126
+trm,oscar (cloud),5.37,0.9226129
+trm,oscar (cloud),5.433,0.9226130
+trm,oscar (cloud),5.495,0.9226130
+trm,oscar (cloud),5.559,0.9226130
+trm,oscar (cloud),5.623,0.9226131
+trm,oscar (cloud),5.689,0.9226131
+trm,oscar (cloud),5.888,0.9226131
+trm,oscar (cloud),6.166,0.9226131
+trm,oscar (cloud),6.31,0.9226134
+trm,oscar (cloud),6.383,0.9226136
+trm,oscar (cloud),6.457,0.9226136
+trm,oscar (cloud),6.531,0.9226136
+trm,oscar (cloud),6.607,0.9226137
+trm,oscar (cloud),6.683,0.9226137
+trm,oscar (cloud),6.761,0.9226137
+trm,oscar (cloud),6.839,0.9226137
+trm,oscar (cloud),6.918,0.9226137
+trm,oscar (cloud),8.318,0.9252828
+trm,oscar (cloud),8.414,0.9276132
+trm,oscar (cloud),8.511,0.9308922
+trm,oscar (cloud),8.61,0.9317850
+trm,oscar (cloud),8.71,0.9319085
+trm,oscar (cloud),8.81,0.9319649
+trm,oscar (cloud),8.913,0.9319730
+trm,oscar (cloud),9.016,0.9319739
+trm,oscar (cloud),9.12,0.9319743
+trm,oscar (cloud),9.226,0.9319743
+trm,oscar (cloud),9.333,0.9319743
+trm,oscar (cloud),9.441,0.9319746
+trm,oscar (cloud),9.55,0.9319747
+trm,oscar (cloud),9.661,0.9319748
+trm,oscar (cloud),9.772,0.9319749
+trm,oscar (cloud),9.886,0.9319749
+trm,oscar (cloud),10,0.9319749
+trm,oscar (cloud),10.12,0.9319749
+trm,oscar (cloud),10.23,0.9319750
+trm,oscar (cloud),10.35,0.9319750
+trm,oscar (cloud),10.47,0.9319752
+trm,oscar (cloud),10.59,0.9319753
+trm,oscar (cloud),10.72,0.9319753
+trm,oscar (cloud),10.84,0.9319754
+trm,oscar (cloud),10.96,0.9319754
+trm,oscar (cloud),11.09,0.9319754
+trm,oscar (cloud),11.22,0.9319754
+trm,oscar (cloud),11.35,0.9319754
+trm,oscar (cloud),11.48,0.9319754
+trm,oscar (cloud),12.45,0.9327094
+trm,oscar (cloud),12.59,0.9341606
+trm,oscar (cloud),12.74,0.9352466
+trm,oscar (cloud),12.88,0.9357725
+trm,oscar (cloud),13.03,0.9358261
+trm,oscar (cloud),13.18,0.9358464
+trm,oscar (cloud),13.34,0.9358486
+trm,oscar (cloud),13.49,0.9358491
+trm,oscar (cloud),13.65,0.9358494
+trm,oscar (cloud),13.8,0.9358495
+trm,oscar (cloud),13.96,0.9358496
+trm,oscar (cloud),14.13,0.9358497
+trm,oscar (cloud),14.29,0.9358497
+trm,oscar (cloud),14.45,0.9358497
+trm,oscar (cloud),14.62,0.9358499
+trm,oscar (cloud),14.79,0.9358500
+trm,oscar (cloud),14.96,0.9358500
+trm,oscar (cloud),15.14,0.9358500
+trm,oscar (cloud),15.31,0.9358500
+trm,oscar (cloud),15.49,0.9358501
+trm,oscar (cloud),15.67,0.9358501
+trm,oscar (cloud),15.85,0.9358501
+trm,oscar (cloud),16.03,0.9358501
+trm,oscar (cloud),16.6,0.9362698
+trm,oscar (cloud),16.79,0.9373266
+trm,oscar (cloud),16.98,0.9381930
+trm,oscar (cloud),17.18,0.9383608
+trm,oscar (cloud),17.38,0.9383946
+trm,oscar (cloud),17.58,0.9384037
+trm,oscar (cloud),17.78,0.9384066
+trm,oscar (cloud),17.99,0.9384070
+trm,oscar (cloud),18.2,0.9384071
+trm,oscar (cloud),18.41,0.9384071
+trm,oscar (cloud),18.62,0.9384072
+trm,oscar (cloud),18.84,0.9384074
+trm,oscar (cloud),19.05,0.9384075
+trm,oscar (cloud),19.28,0.9384075
+trm,oscar (cloud),19.5,0.9384075
+trm,oscar (cloud),19.72,0.9384076
+trm,oscar (cloud),19.95,0.9384076
+trm,oscar (cloud),20.89,0.9392447
+trm,oscar (cloud),21.13,0.9403090
+trm,oscar (cloud),21.38,0.9406050
+trm,oscar (cloud),21.63,0.9406247
+trm,oscar (cloud),21.88,0.9406350
+trm,oscar (cloud),22.13,0.9406376
+trm,oscar (cloud),22.39,0.9406378
+trm,oscar (cloud),22.65,0.9406379
+trm,oscar (cloud),22.91,0.9406382
+trm,oscar (cloud),23.17,0.9406383
+trm,oscar (cloud),23.44,0.9406384
+trm,oscar (cloud),23.71,0.9406384
+trm,oscar (cloud),23.99,0.9406384
+trm,oscar (cloud),24.27,0.9406384
+trm,oscar (cloud),24.55,0.9406384
+trm,oscar (cloud),25.12,0.9415219
+trm,oscar (cloud),25.41,0.9425641
+trm,oscar (cloud),25.7,0.9427170
+trm,oscar (cloud),26,0.9427294
+trm,oscar (cloud),26.3,0.9427313
+trm,oscar (cloud),26.61,0.9427319
+trm,oscar (cloud),26.92,0.9427326
+trm,oscar (cloud),27.23,0.9427339
+trm,oscar (cloud),27.54,0.9427340
+trm,oscar (cloud),27.86,0.9427341
+trm,oscar (cloud),28.18,0.9427341
+trm,oscar (cloud),28.51,0.9427341
+trm,oscar (cloud),29.17,0.9433002
+trm,oscar (cloud),29.51,0.9441774
+trm,oscar (cloud),29.85,0.9446643
+trm,oscar (cloud),30.2,0.9446896
+trm,oscar (cloud),30.55,0.9446921
+trm,oscar (cloud),30.9,0.9446926
+trm,oscar (cloud),31.26,0.9446938
+trm,oscar (cloud),31.62,0.9446949
+trm,oscar (cloud),31.99,0.9446950
+trm,oscar (cloud),32.36,0.9446950
+trm,oscar (cloud),32.73,0.9446950
+trm,oscar (cloud),33.5,0.9455530
+trm,oscar (cloud),33.88,0.9464933
+trm,oscar (cloud),34.28,0.9465902
+trm,oscar (cloud),34.67,0.9465964
+trm,oscar (cloud),35.08,0.9465984
+trm,oscar (cloud),35.48,0.9465992
+trm,oscar (cloud),35.89,0.9465994
+trm,oscar (cloud),36.31,0.9465995
+trm,oscar (cloud),36.73,0.9465995
+trm,oscar (cloud),37.15,0.9465995
+trm,oscar (cloud),37.58,0.9472567
+trm,oscar (cloud),38.02,0.9482685
+trm,oscar (cloud),38.46,0.9484269
+trm,oscar (cloud),38.9,0.9484379
+trm,oscar (cloud),39.36,0.9484409
+trm,oscar (cloud),39.81,0.9484427
+trm,oscar (cloud),40.27,0.9484429
+trm,oscar (cloud),40.74,0.9484430
+trm,oscar (cloud),41.21,0.9484430
+trm,oscar (cloud),41.69,0.9489445
+trm,oscar (cloud),42.17,0.9499574
+trm,oscar (cloud),42.66,0.9502183
+trm,oscar (cloud),43.15,0.9502307
+trm,oscar (cloud),43.65,0.9502352
+trm,oscar (cloud),44.16,0.9502369
+trm,oscar (cloud),44.67,0.9502370
+trm,oscar (cloud),45.19,0.9502371
+trm,oscar (cloud),45.71,0.9504827
+trm,oscar (cloud),46.24,0.9513482
+trm,oscar (cloud),46.77,0.9518981
+trm,oscar (cloud),47.32,0.9519125
+trm,oscar (cloud),47.86,0.9519162
+trm,oscar (cloud),48.42,0.9519175
+trm,oscar (cloud),48.98,0.9519179
+trm,oscar (cloud),49.55,0.9519180
+trm,oscar (cloud),50.12,0.9524387
+trm,oscar (cloud),50.7,0.9534493
+trm,oscar (cloud),51.29,0.9535331
+trm,oscar (cloud),51.88,0.9535376
+trm,oscar (cloud),52.48,0.9535393
+trm,oscar (cloud),53.09,0.9535402
+trm,oscar (cloud),53.7,0.9535403
+trm,oscar (cloud),54.33,0.9540985
+trm,oscar (cloud),54.95,0.9550881
+trm,oscar (cloud),55.59,0.9551386
+trm,oscar (cloud),56.23,0.9551426
+trm,oscar (cloud),56.89,0.9551433
+trm,oscar (cloud),57.54,0.9551438
+trm,oscar (cloud),58.21,0.9554458
+trm,oscar (cloud),58.88,0.9562616
+trm,oscar (cloud),59.57,0.9567521
+trm,oscar (cloud),60.26,0.9567600
+trm,oscar (cloud),60.95,0.9567619
+trm,oscar (cloud),61.66,0.9567621
+trm,oscar (cloud),62.37,0.9570407
+trm,oscar (cloud),63.1,0.9578765
+trm,oscar (cloud),63.83,0.9583451
+trm,oscar (cloud),64.57,0.9583525
+trm,oscar (cloud),65.31,0.9583558
+trm,oscar (cloud),66.07,0.9583560
+trm,oscar (cloud),66.83,0.9589117
+trm,oscar (cloud),67.61,0.9598730
+trm,oscar (cloud),68.39,0.9599229
+trm,oscar (cloud),69.18,0.9599288
+trm,oscar (cloud),69.98,0.9599296
+trm,oscar (cloud),70.79,0.9602788
+trm,oscar (cloud),71.61,0.9612447
+trm,oscar (cloud),72.44,0.9614537
+trm,oscar (cloud),73.28,0.9614593
+trm,oscar (cloud),74.13,0.9614608
+trm,oscar (cloud),74.99,0.9618314
+trm,oscar (cloud),75.86,0.9627396
+trm,oscar (cloud),76.74,0.9629399
+trm,oscar (cloud),77.62,0.9629444
+trm,oscar (cloud),78.52,0.9629451
+trm,oscar (cloud),79.43,0.9635113
+trm,oscar (cloud),80.35,0.9643450
+trm,oscar (cloud),81.28,0.9643687
+trm,oscar (cloud),82.22,0.9643708
+trm,oscar (cloud),83.18,0.9646010
+trm,oscar (cloud),84.14,0.9653889
+trm,oscar (cloud),85.11,0.9657437
+trm,oscar (cloud),86.1,0.9657486
+trm,oscar (cloud),87.1,0.9657495
+trm,oscar (cloud),88.1,0.9664749
+trm,oscar (cloud),89.13,0.9670801
+trm,oscar (cloud),90.16,0.9670879
+trm,oscar (cloud),91.2,0.9670894
+trm,oscar (cloud),92.26,0.9677809
+trm,oscar (cloud),93.33,0.9683879
+trm,oscar (cloud),94.41,0.9683968
+trm,oscar (cloud),95.5,0.9685398
+trm,oscar (cloud),96.61,0.9692468
+trm,oscar (cloud),97.72,0.9696697
+trm,oscar (cloud),98.86,0.9696772
+trm,oscar (cloud),100,0.9700505
+trm,oscar (cloud),101.2,0.9708253
+trm,oscar (cloud),102.3,0.9709103
+trm,oscar (cloud),103.5,0.9709138
+trm,oscar (cloud),104.7,0.9715324
+trm,oscar (cloud),105.9,0.9720892
+trm,oscar (cloud),107.2,0.9721007
+trm,oscar (cloud),108.4,0.9725143
+trm,oscar (cloud),109.6,0.9731948
+trm,oscar (cloud),110.9,0.9732433
+trm,oscar (cloud),112.2,0.9734622
+trm,oscar (cloud),113.5,0.9741376
+trm,oscar (cloud),114.8,0.9743628
+trm,oscar (cloud),116.1,0.9744568
+trm,oscar (cloud),117.5,0.9750266
+trm,oscar (cloud),118.9,0.9753633
+trm,oscar (cloud),120.2,0.9753690
+trm,oscar (cloud),121.6,0.9759797
+trm,oscar (cloud),123,0.9762985
+trm,oscar (cloud),124.5,0.9763754
+trm,oscar (cloud),125.9,0.9769164
+trm,oscar (cloud),127.4,0.9771697
+trm,oscar (cloud),128.8,0.9773141
+trm,oscar (cloud),130.3,0.9778514
+trm,oscar (cloud),131.8,0.9779956
+trm,oscar (cloud),133.4,0.9783051
+trm,oscar (cloud),134.9,0.9787541
+trm,oscar (cloud),136.5,0.9787764
+trm,oscar (cloud),138,0.9792540
+trm,oscar (cloud),139.6,0.9795308
+trm,oscar (cloud),141.3,0.9796773
+trm,oscar (cloud),142.9,0.9801636
+trm,oscar (cloud),144.5,0.9802713
+trm,oscar (cloud),146.2,0.9806892
+trm,oscar (cloud),147.9,0.9809669
+trm,oscar (cloud),149.6,0.9811492
+trm,oscar (cloud),151.4,0.9816106
+trm,oscar (cloud),153.1,0.9816803
+trm,oscar (cloud),154.9,0.9822121
+trm,oscar (cloud),156.7,0.9823929
+trm,oscar (cloud),158.5,0.9827553
+trm,oscar (cloud),160.3,0.9830416
+trm,oscar (cloud),162.2,0.9832613
+trm,oscar (cloud),164.1,0.9836670
+trm,oscar (cloud),166,0.9837822
+trm,oscar (cloud),167.9,0.9842977
+trm,oscar (cloud),169.8,0.9843810
+trm,oscar (cloud),171.8,0.9849400
+trm,oscar (cloud),173.8,0.9850636
+trm,oscar (cloud),175.8,0.9855977
+trm,oscar (cloud),177.8,0.9857370
+trm,oscar (cloud),179.9,0.9862687
+trm,oscar (cloud),182,0.9864167
+trm,oscar (cloud),184.1,0.9869919
+trm,oscar (cloud),186.2,0.9871343
+trm,oscar (cloud),188.4,0.9877799
+trm,oscar (cloud),190.5,0.9879120
+trm,oscar (cloud),192.8,0.9886384
+trm,oscar (cloud),195,0.9888885
+trm,oscar (cloud),197.2,0.9895762
+trm,oscar (cloud),199.5,0.9902065
+trm,oscar (cloud),201.8,0.9907294
+trm,oscar (cloud),204.2,0.9919999
+trm,oscar (cloud),206.5,0.9923626
+trm,oscar (cloud),208.9,0.9945798
+trm,oscar (cloud),211.3,0.9947502
+trm,oscar (cloud),213.8,0.9972887
+trm,oscar (cloud),216.3,0.9983060
+trm,oscar (cloud),218.8,0.9986967
+trm,oscar (cloud),221.3,0.9990691
+trm,oscar (cloud),223.9,0.9991262
+trm,oscar (cloud),226.5,0.9993094
+trm,oscar (cloud),229.1,0.9993776
+trm,oscar (cloud),231.7,0.9994324
+trm,oscar (cloud),234.4,0.9995030
+trm,oscar (cloud),237.1,0.9995325
+trm,oscar (cloud),239.9,0.9995695
+trm,oscar (cloud),242.7,0.9996087
+trm,oscar (cloud),245.5,0.9996297
+trm,oscar (cloud),248.3,0.9996524
+trm,oscar (cloud),251.2,0.9996799
+trm,oscar (cloud),254.1,0.9996977
+trm,oscar (cloud),257,0.9997103
+trm,oscar (cloud),260,0.9997318
+trm,oscar (cloud),263,0.9997484
+trm,oscar (cloud),266.1,0.9997599
+trm,oscar (cloud),269.2,0.9997714
+trm,oscar (cloud),272.3,0.9997856
+trm,oscar (cloud),275.4,0.9997972
+trm,oscar (cloud),278.6,0.9998062
+trm,oscar (cloud),281.8,0.9998138
+trm,oscar (cloud),285.1,0.9998245
+trm,oscar (cloud),288.4,0.9998342
+trm,oscar (cloud),291.7,0.9998417
+trm,oscar (cloud),295.1,0.9998480
+trm,oscar (cloud),298.5,0.9998527
+trm,oscar (cloud),302,0.9998595
+trm,oscar (cloud),305.5,0.9998654
+trm,oscar (cloud),309,0.9998705
+trm,oscar (cloud),312.6,0.9998754
+trm,oscar (cloud),316.2,0.9998806
+trm,oscar (cloud),319.9,0.9998864
+trm,oscar (cloud),323.6,0.9998919
+trm,oscar (cloud),327.3,0.9998955
+trm,oscar (cloud),331.1,0.9998998
+trm,oscar (cloud),335,0.9999034
+trm,oscar (cloud),338.8,0.9999064
+trm,oscar (cloud),342.8,0.9999093
+trm,oscar (cloud),346.7,0.9999120
+trm,oscar (cloud),350.8,0.9999150
+trm,oscar (cloud),354.8,0.9999175
+trm,oscar (cloud),358.9,0.9999200
+trm,oscar (cloud),363.1,0.9999223
+trm,oscar (cloud),367.3,0.9999248
+trm,oscar (cloud),371.5,0.9999272
+trm,oscar (cloud),375.8,0.9999295
+trm,oscar (cloud),380.2,0.9999319
+trm,oscar (cloud),384.6,0.9999343
+trm,oscar (cloud),389,0.9999364
+trm,oscar (cloud),393.6,0.9999385
+trm,oscar (cloud),398.1,0.9999407
+trm,oscar (cloud),402.7,0.9999441
+trm,oscar (cloud),407.4,0.9999464
+trm,oscar (cloud),412.1,0.9999492
+trm,oscar (cloud),416.9,0.9999544
+trm,oscar (cloud),421.7,0.9999648
+trm,oscar (cloud),426.6,0.9999730
+trm,oscar (cloud),431.5,0.9999753
+trm,oscar (cloud),436.5,0.9999767
+trm,oscar (cloud),441.6,0.9999776
+trm,oscar (cloud),446.7,0.9999784
+trm,oscar (cloud),451.9,0.9999792
+trm,oscar (cloud),457.1,0.9999802
+trm,oscar (cloud),462.4,0.9999811
+trm,oscar (cloud),467.7,0.9999817
+trm,oscar (cloud),473.2,0.9999826
+trm,oscar (cloud),478.6,0.9999834
+trm,oscar (cloud),484.2,0.9999840
+trm,oscar (cloud),489.8,0.9999848
+trm,oscar (cloud),495.5,0.9999855
+trm,oscar (cloud),501.2,0.9999861
+trm,oscar (cloud),507,0.9999868
+trm,oscar (cloud),512.9,0.9999874
+trm,oscar (cloud),518.8,0.9999881
+trm,oscar (cloud),524.8,0.9999887
+trm,oscar (cloud),530.9,0.9999891
+trm,oscar (cloud),537,0.9999900
+trm,oscar (cloud),543.3,0.9999904
+trm,oscar (cloud),549.5,0.9999911
+trm,oscar (cloud),555.9,0.9999917
+trm,oscar (cloud),562.3,0.9999922
+trm,oscar (cloud),568.9,0.9999928
+trm,oscar (cloud),575.4,0.9999935
+trm,oscar (cloud),582.1,0.9999941
+trm,oscar (cloud),588.8,0.9999946
+trm,oscar (cloud),595.7,0.9999952
+trm,oscar (cloud),602.6,0.9999958
+trm,oscar (cloud),609.5,0.9999962
+trm,oscar (cloud),616.6,0.9999968
+trm,oscar (cloud),623.7,0.9999974
+trm,oscar (cloud),631,0.9999986
+trm,oscar (cloud),638.3,0.9999993
+trm,oscar (cloud),645.7,0.9999995
+trm,oscar (cloud),653.1,0.9999995
+trm,oscar (cloud),660.7,0.9999996
+trm,oscar (cloud),668.3,0.9999996
+trm,oscar (cloud),676.1,0.9999996
+trm,oscar (cloud),683.9,0.9999997
+trm,oscar (cloud),691.8,0.9999997
+trm,oscar (cloud),699.8,0.9999997
+trm,oscar (cloud),707.9,0.9999998
+trm,oscar (cloud),716.1,0.9999998
+trm,oscar (cloud),724.4,0.9999998
+trm,oscar (cloud),732.8,0.9999998
+trm,oscar (cloud),741.3,0.9999998
+trm,oscar (cloud),749.9,0.9999999
+trm,oscar (cloud),758.6,0.9999999
+trm,oscar (cloud),767.4,0.9999999
+trm,oscar (cloud),776.2,0.9999999
+trm,oscar (cloud),785.2,0.9999999
+trm,oscar (cloud),794.3,0.9999999
+trm,oscar (cloud),803.5,0.9999999
+trm,oscar (cloud),812.8,0.9999999
+trm,oscar (cloud),822.2,0.9999999
+trm,oscar (cloud),831.8,0.9999999
+trm,oscar (cloud),841.4,0.9999999
+trm,oscar (cloud),851.1,0.9999999
+trm,oscar (cloud),861,0.9999999
+trm,oscar (cloud),871,1.0000000
+trm,oscar (cloud),881,1.0000000
+trm,oscar (cloud),891.3,1.0000000
+trm,oscar (cloud),901.6,1.0000000
+trm,oscar (cloud),922.6,1.0000000
+trm,oscar (cloud),933.3,1.0000000
+trm,oscar (cloud),944.1,1.0000000
+trm,oscar (cloud),955,1.0000000
+trm,oscar (cloud),966.1,1.0000000
+trm,oscar (cloud),977.2,1.0000000
+trm,oscar (cloud),988.6,1.0000000
+trm,pronoia,0,0.8342263
+trm,pronoia,0.1202,0.8758998
+trm,pronoia,0.182,0.8777546
+trm,pronoia,0.2427,0.8782789
+trm,pronoia,0.302,0.8784239
+trm,pronoia,0.3631,0.8784622
+trm,pronoia,0.4217,0.8784719
+trm,pronoia,0.4842,0.8784747
+trm,pronoia,0.5433,0.8784757
+trm,pronoia,0.6026,0.8784761
+trm,pronoia,0.6607,0.8784763
+trm,pronoia,0.7244,0.8784764
+trm,pronoia,0.7852,0.8784765
+trm,pronoia,0.8414,0.8784765
+trm,pronoia,0.9016,0.8784766
+trm,pronoia,0.9661,0.8784766
+trm,pronoia,1.023,0.8784767
+trm,pronoia,1.084,0.8784817
+trm,pronoia,1.148,0.8784825
+trm,pronoia,1.202,0.8784828
+trm,pronoia,1.259,0.8784830
+trm,pronoia,1.274,0.8784830
+trm,pronoia,1.318,0.8784831
+trm,pronoia,1.334,0.8784831
+trm,pronoia,1.38,0.8784832
+trm,pronoia,1.445,0.8784832
+trm,pronoia,1.496,0.8784833
+trm,pronoia,1.567,0.8784833
+trm,pronoia,1.622,0.8784833
+trm,pronoia,1.679,0.8784833
+trm,pronoia,1.738,0.8784833
+trm,pronoia,1.799,0.8784834
+trm,pronoia,1.862,0.8784834
+trm,pronoia,1.928,0.8784835
+trm,pronoia,1.995,0.8784835
+trm,pronoia,2.042,0.8784835
+trm,pronoia,2.113,0.8784862
+trm,pronoia,2.163,0.8784867
+trm,pronoia,2.239,0.8784868
+trm,pronoia,2.291,0.8784869
+trm,pronoia,2.344,0.8784869
+trm,pronoia,2.427,0.8784869
+trm,pronoia,2.483,0.8784870
+trm,pronoia,2.541,0.8784870
+trm,pronoia,2.6,0.8784870
+trm,pronoia,2.661,0.8784870
+trm,pronoia,2.723,0.8784871
+trm,pronoia,2.786,0.8784871
+trm,pronoia,2.818,0.8784871
+trm,pronoia,2.851,0.8784871
+trm,pronoia,2.884,0.8784871
+trm,pronoia,2.951,0.8784873
+trm,pronoia,3.02,0.8784873
+trm,pronoia,3.09,0.8784874
+trm,pronoia,3.126,0.8784874
+trm,pronoia,3.388,0.8784874
+trm,pronoia,3.428,0.8784874
+trm,pronoia,3.631,0.8784874
+trm,pronoia,3.673,0.8784874
+trm,pronoia,4.169,0.8919134
+trm,pronoia,4.217,0.9004002
+trm,pronoia,4.315,0.9046915
+trm,pronoia,4.365,0.9063988
+trm,pronoia,4.416,0.9070761
+trm,pronoia,4.467,0.9073071
+trm,pronoia,4.519,0.9073747
+trm,pronoia,4.571,0.9073921
+trm,pronoia,4.677,0.9073960
+trm,pronoia,4.732,0.9073971
+trm,pronoia,4.786,0.9073975
+trm,pronoia,4.842,0.9073976
+trm,pronoia,4.898,0.9073977
+trm,pronoia,4.955,0.9073977
+trm,pronoia,5.012,0.9073977
+trm,pronoia,5.07,0.9073977
+trm,pronoia,5.129,0.9073977
+trm,pronoia,5.188,0.9073978
+trm,pronoia,5.248,0.9073983
+trm,pronoia,5.309,0.9073987
+trm,pronoia,5.37,0.9073990
+trm,pronoia,5.433,0.9073991
+trm,pronoia,5.495,0.9073993
+trm,pronoia,5.559,0.9073993
+trm,pronoia,5.623,0.9073994
+trm,pronoia,5.689,0.9073994
+trm,pronoia,5.754,0.9073994
+trm,pronoia,5.821,0.9073994
+trm,pronoia,5.888,0.9073994
+trm,pronoia,5.957,0.9073995
+trm,pronoia,6.026,0.9073995
+trm,pronoia,6.095,0.9073996
+trm,pronoia,6.166,0.9073996
+trm,pronoia,6.237,0.9073996
+trm,pronoia,6.31,0.9074000
+trm,pronoia,6.383,0.9074001
+trm,pronoia,6.457,0.9074002
+trm,pronoia,6.531,0.9074002
+trm,pronoia,6.607,0.9074003
+trm,pronoia,6.683,0.9074004
+trm,pronoia,6.761,0.9074004
+trm,pronoia,6.839,0.9074004
+trm,pronoia,6.918,0.9074004
+trm,pronoia,6.998,0.9074004
+trm,pronoia,7.079,0.9074005
+trm,pronoia,7.161,0.9074006
+trm,pronoia,7.244,0.9074006
+trm,pronoia,7.328,0.9074006
+trm,pronoia,7.413,0.9074006
+trm,pronoia,7.499,0.9074006
+trm,pronoia,7.586,0.9074006
+trm,pronoia,7.852,0.9074006
+trm,pronoia,7.943,0.9074006
+trm,pronoia,8.035,0.9074006
+trm,pronoia,8.128,0.9074007
+trm,pronoia,8.318,0.9102391
+trm,pronoia,8.414,0.9127734
+trm,pronoia,8.511,0.9158909
+trm,pronoia,8.61,0.9166677
+trm,pronoia,8.71,0.9167695
+trm,pronoia,8.81,0.9168106
+trm,pronoia,8.913,0.9168141
+trm,pronoia,9.016,0.9168145
+trm,pronoia,9.12,0.9168146
+trm,pronoia,9.226,0.9168146
+trm,pronoia,9.333,0.9168146
+trm,pronoia,9.441,0.9168151
+trm,pronoia,9.55,0.9168154
+trm,pronoia,9.661,0.9168159
+trm,pronoia,9.772,0.9168160
+trm,pronoia,9.886,0.9168160
+trm,pronoia,10,0.9168161
+trm,pronoia,10.12,0.9168161
+trm,pronoia,10.23,0.9168162
+trm,pronoia,10.35,0.9168162
+trm,pronoia,10.47,0.9168165
+trm,pronoia,10.59,0.9168167
+trm,pronoia,10.72,0.9168168
+trm,pronoia,10.84,0.9168169
+trm,pronoia,10.96,0.9168170
+trm,pronoia,11.09,0.9168170
+trm,pronoia,11.22,0.9168171
+trm,pronoia,11.35,0.9168172
+trm,pronoia,11.48,0.9168172
+trm,pronoia,11.61,0.9168173
+trm,pronoia,11.75,0.9168173
+trm,pronoia,11.89,0.9168173
+trm,pronoia,12.02,0.9168173
+trm,pronoia,12.45,0.9175926
+trm,pronoia,12.59,0.9190735
+trm,pronoia,12.74,0.9201689
+trm,pronoia,12.88,0.9205461
+trm,pronoia,13.03,0.9205793
+trm,pronoia,13.18,0.9205895
+trm,pronoia,13.34,0.9205900
+trm,pronoia,13.49,0.9205900
+trm,pronoia,13.65,0.9205905
+trm,pronoia,13.8,0.9205908
+trm,pronoia,13.96,0.9205909
+trm,pronoia,14.13,0.9205910
+trm,pronoia,14.29,0.9205910
+trm,pronoia,14.45,0.9205912
+trm,pronoia,14.62,0.9205915
+trm,pronoia,14.79,0.9205917
+trm,pronoia,14.96,0.9205918
+trm,pronoia,15.14,0.9205919
+trm,pronoia,15.31,0.9205919
+trm,pronoia,15.49,0.9205922
+trm,pronoia,15.67,0.9205922
+trm,pronoia,16.41,0.9205922
+trm,pronoia,16.6,0.9209566
+trm,pronoia,16.79,0.9218995
+trm,pronoia,16.98,0.9226972
+trm,pronoia,17.18,0.9228347
+trm,pronoia,17.38,0.9228595
+trm,pronoia,17.58,0.9228640
+trm,pronoia,17.78,0.9228644
+trm,pronoia,17.99,0.9228648
+trm,pronoia,18.2,0.9228649
+trm,pronoia,18.41,0.9228650
+trm,pronoia,18.62,0.9228651
+trm,pronoia,18.84,0.9228654
+trm,pronoia,19.05,0.9228656
+trm,pronoia,19.28,0.9228657
+trm,pronoia,19.5,0.9228658
+trm,pronoia,19.72,0.9228660
+trm,pronoia,19.95,0.9228660
+trm,pronoia,20.42,0.9228660
+trm,pronoia,20.65,0.9228660
+trm,pronoia,20.89,0.9233804
+trm,pronoia,21.13,0.9243568
+trm,pronoia,21.38,0.9246276
+trm,pronoia,21.63,0.9246553
+trm,pronoia,21.88,0.9246588
+trm,pronoia,22.13,0.9246593
+trm,pronoia,22.39,0.9246594
+trm,pronoia,22.65,0.9246595
+trm,pronoia,22.91,0.9246599
+trm,pronoia,23.17,0.9246601
+trm,pronoia,23.44,0.9246603
+trm,pronoia,23.71,0.9246604
+trm,pronoia,23.99,0.9246605
+trm,pronoia,24.27,0.9246606
+trm,pronoia,24.55,0.9246606
+trm,pronoia,24.83,0.9246606
+trm,pronoia,25.12,0.9252367
+trm,pronoia,25.41,0.9262104
+trm,pronoia,25.7,0.9263568
+trm,pronoia,26,0.9263744
+trm,pronoia,26.3,0.9263754
+trm,pronoia,26.61,0.9263757
+trm,pronoia,26.92,0.9263758
+trm,pronoia,27.23,0.9263762
+trm,pronoia,27.54,0.9263765
+trm,pronoia,27.86,0.9263767
+trm,pronoia,28.18,0.9263768
+trm,pronoia,28.51,0.9263768
+trm,pronoia,28.84,0.9263768
+trm,pronoia,29.17,0.9266586
+trm,pronoia,29.51,0.9274978
+trm,pronoia,29.85,0.9279908
+trm,pronoia,30.2,0.9280047
+trm,pronoia,30.55,0.9280062
+trm,pronoia,30.9,0.9280065
+trm,pronoia,31.26,0.9280069
+trm,pronoia,31.62,0.9280071
+trm,pronoia,31.99,0.9280074
+trm,pronoia,32.36,0.9280075
+trm,pronoia,32.73,0.9280075
+trm,pronoia,33.11,0.9280076
+trm,pronoia,33.5,0.9286358
+trm,pronoia,33.88,0.9295538
+trm,pronoia,34.28,0.9296840
+trm,pronoia,34.67,0.9296887
+trm,pronoia,35.08,0.9296894
+trm,pronoia,35.48,0.9296899
+trm,pronoia,35.89,0.9296902
+trm,pronoia,36.31,0.9296905
+trm,pronoia,36.73,0.9296906
+trm,pronoia,37.15,0.9296906
+trm,pronoia,37.58,0.9301461
+trm,pronoia,38.02,0.9311580
+trm,pronoia,38.46,0.9313385
+trm,pronoia,38.9,0.9313527
+trm,pronoia,39.36,0.9313536
+trm,pronoia,39.81,0.9313542
+trm,pronoia,40.27,0.9313544
+trm,pronoia,40.74,0.9313546
+trm,pronoia,41.21,0.9313546
+trm,pronoia,41.69,0.9317175
+trm,pronoia,42.17,0.9326738
+trm,pronoia,42.66,0.9329428
+trm,pronoia,43.15,0.9329586
+trm,pronoia,43.65,0.9329627
+trm,pronoia,44.16,0.9329631
+trm,pronoia,44.67,0.9329635
+trm,pronoia,45.19,0.9329635
+trm,pronoia,45.71,0.9332746
+trm,pronoia,46.24,0.9339617
+trm,pronoia,46.77,0.9346000
+trm,pronoia,47.32,0.9346242
+trm,pronoia,47.86,0.9346261
+trm,pronoia,48.42,0.9346265
+trm,pronoia,48.98,0.9346269
+trm,pronoia,49.55,0.9346270
+trm,pronoia,50.12,0.9351642
+trm,pronoia,50.7,0.9362901
+trm,pronoia,51.29,0.9364258
+trm,pronoia,51.88,0.9364316
+trm,pronoia,52.48,0.9364325
+trm,pronoia,53.09,0.9364332
+trm,pronoia,53.7,0.9364332
+trm,pronoia,54.33,0.9371798
+trm,pronoia,54.95,0.9384992
+trm,pronoia,55.59,0.9386098
+trm,pronoia,56.23,0.9386226
+trm,pronoia,56.89,0.9386248
+trm,pronoia,57.54,0.9386256
+trm,pronoia,58.21,0.9390053
+trm,pronoia,58.88,0.9405134
+trm,pronoia,59.57,0.9424630
+trm,pronoia,60.26,0.9426991
+trm,pronoia,60.95,0.9427259
+trm,pronoia,61.66,0.9427298
+trm,pronoia,62.37,0.9431472
+trm,pronoia,63.1,0.9441739
+trm,pronoia,63.83,0.9450198
+trm,pronoia,64.57,0.9450651
+trm,pronoia,65.31,0.9450675
+trm,pronoia,66.07,0.9450680
+trm,pronoia,66.83,0.9458463
+trm,pronoia,67.61,0.9470259
+trm,pronoia,68.39,0.9471305
+trm,pronoia,69.18,0.9471463
+trm,pronoia,69.98,0.9471588
+trm,pronoia,70.79,0.9476628
+trm,pronoia,71.61,0.9488779
+trm,pronoia,72.44,0.9491588
+trm,pronoia,73.28,0.9491911
+trm,pronoia,74.13,0.9491931
+trm,pronoia,74.99,0.9498453
+trm,pronoia,75.86,0.9509963
+trm,pronoia,76.74,0.9512976
+trm,pronoia,77.62,0.9513278
+trm,pronoia,78.52,0.9513294
+trm,pronoia,79.43,0.9524640
+trm,pronoia,80.35,0.9536133
+trm,pronoia,81.28,0.9537295
+trm,pronoia,82.22,0.9537449
+trm,pronoia,83.18,0.9566368
+trm,pronoia,84.14,0.9592909
+trm,pronoia,85.11,0.9607317
+trm,pronoia,86.1,0.9608315
+trm,pronoia,87.1,0.9608427
+trm,pronoia,88.1,0.9629369
+trm,pronoia,89.13,0.9639419
+trm,pronoia,90.16,0.9639908
+trm,pronoia,91.2,0.9639944
+trm,pronoia,92.26,0.9650286
+trm,pronoia,93.33,0.9659148
+trm,pronoia,94.41,0.9659506
+trm,pronoia,95.5,0.9662291
+trm,pronoia,96.61,0.9669382
+trm,pronoia,97.72,0.9676742
+trm,pronoia,98.86,0.9676937
+trm,pronoia,100,0.9684342
+trm,pronoia,101.2,0.9697219
+trm,pronoia,102.3,0.9699592
+trm,pronoia,103.5,0.9699854
+trm,pronoia,104.7,0.9717176
+trm,pronoia,105.9,0.9728367
+trm,pronoia,107.2,0.9728857
+trm,pronoia,108.4,0.9734937
+trm,pronoia,109.6,0.9745973
+trm,pronoia,110.9,0.9747433
+trm,pronoia,112.2,0.9749971
+trm,pronoia,113.5,0.9757356
+trm,pronoia,114.8,0.9763390
+trm,pronoia,116.1,0.9766350
+trm,pronoia,117.5,0.9772466
+trm,pronoia,118.9,0.9780553
+trm,pronoia,120.2,0.9780901
+trm,pronoia,121.6,0.9790242
+trm,pronoia,123,0.9798457
+trm,pronoia,124.5,0.9800268
+trm,pronoia,125.9,0.9805829
+trm,pronoia,127.4,0.9813606
+trm,pronoia,128.8,0.9815302
+trm,pronoia,130.3,0.9821383
+trm,pronoia,131.8,0.9828214
+trm,pronoia,133.4,0.9832004
+trm,pronoia,134.9,0.9842808
+trm,pronoia,136.5,0.9843666
+trm,pronoia,138,0.9848465
+trm,pronoia,139.6,0.9857982
+trm,pronoia,141.3,0.9859167
+trm,pronoia,142.9,0.9864956
+trm,pronoia,144.5,0.9872499
+trm,pronoia,146.2,0.9876183
+trm,pronoia,147.9,0.9886536
+trm,pronoia,149.6,0.9887831
+trm,pronoia,151.4,0.9894331
+trm,pronoia,153.1,0.9901017
+trm,pronoia,154.9,0.9905934
+trm,pronoia,156.7,0.9914570
+trm,pronoia,158.5,0.9917367
+trm,pronoia,160.3,0.9926989
+trm,pronoia,162.2,0.9928654
+trm,pronoia,164.1,0.9935899
+trm,pronoia,166,0.9939465
+trm,pronoia,167.9,0.9944925
+trm,pronoia,169.8,0.9949056
+trm,pronoia,171.8,0.9953901
+trm,pronoia,173.8,0.9957799
+trm,pronoia,175.8,0.9961807
+trm,pronoia,177.8,0.9965221
+trm,pronoia,179.9,0.9968723
+trm,pronoia,182,0.9971635
+trm,pronoia,184.1,0.9974914
+trm,pronoia,186.2,0.9977172
+trm,pronoia,188.4,0.9980298
+trm,pronoia,190.5,0.9981932
+trm,pronoia,192.8,0.9984929
+trm,pronoia,195,0.9986369
+trm,pronoia,197.2,0.9988711
+trm,pronoia,199.5,0.9989951
+trm,pronoia,201.8,0.9991567
+trm,pronoia,204.2,0.9992770
+trm,pronoia,206.5,0.9993685
+trm,pronoia,208.9,0.9994812
+trm,pronoia,211.3,0.9995219
+trm,pronoia,213.8,0.9996008
+trm,pronoia,216.3,0.9996361
+trm,pronoia,218.8,0.9996721
+trm,pronoia,221.3,0.9997038
+trm,pronoia,223.9,0.9997201
+trm,pronoia,226.5,0.9997516
+trm,pronoia,229.1,0.9997681
+trm,pronoia,231.7,0.9997817
+trm,pronoia,234.4,0.9997957
+trm,pronoia,237.1,0.9998057
+trm,pronoia,239.9,0.9998162
+trm,pronoia,242.7,0.9998259
+trm,pronoia,245.5,0.9998342
+trm,pronoia,248.3,0.9998425
+trm,pronoia,251.2,0.9998510
+trm,pronoia,254.1,0.9998585
+trm,pronoia,257,0.9998649
+trm,pronoia,260,0.9998729
+trm,pronoia,263,0.9998798
+trm,pronoia,266.1,0.9998866
+trm,pronoia,269.2,0.9998915
+trm,pronoia,272.3,0.9998978
+trm,pronoia,275.4,0.9999036
+trm,pronoia,278.6,0.9999097
+trm,pronoia,281.8,0.9999135
+trm,pronoia,285.1,0.9999195
+trm,pronoia,288.4,0.9999253
+trm,pronoia,291.7,0.9999311
+trm,pronoia,295.1,0.9999375
+trm,pronoia,298.5,0.9999409
+trm,pronoia,302,0.9999478
+trm,pronoia,305.5,0.9999542
+trm,pronoia,309,0.9999596
+trm,pronoia,312.6,0.9999639
+trm,pronoia,316.2,0.9999676
+trm,pronoia,319.9,0.9999708
+trm,pronoia,323.6,0.9999739
+trm,pronoia,327.3,0.9999756
+trm,pronoia,331.1,0.9999779
+trm,pronoia,335,0.9999799
+trm,pronoia,338.8,0.9999817
+trm,pronoia,342.8,0.9999831
+trm,pronoia,346.7,0.9999846
+trm,pronoia,350.8,0.9999858
+trm,pronoia,354.8,0.9999871
+trm,pronoia,358.9,0.9999884
+trm,pronoia,363.1,0.9999896
+trm,pronoia,367.3,0.9999906
+trm,pronoia,371.5,0.9999917
+trm,pronoia,375.8,0.9999926
+trm,pronoia,380.2,0.9999934
+trm,pronoia,384.6,0.9999942
+trm,pronoia,389,0.9999949
+trm,pronoia,393.6,0.9999954
+trm,pronoia,398.1,0.9999958
+trm,pronoia,402.7,0.9999964
+trm,pronoia,407.4,0.9999967
+trm,pronoia,412.1,0.9999970
+trm,pronoia,416.9,0.9999972
+trm,pronoia,421.7,0.9999975
+trm,pronoia,426.6,0.9999977
+trm,pronoia,431.5,0.9999980
+trm,pronoia,436.5,0.9999981
+trm,pronoia,441.6,0.9999983
+trm,pronoia,446.7,0.9999984
+trm,pronoia,451.9,0.9999985
+trm,pronoia,457.1,0.9999986
+trm,pronoia,462.4,0.9999987
+trm,pronoia,467.7,0.9999988
+trm,pronoia,473.2,0.9999989
+trm,pronoia,478.6,0.9999990
+trm,pronoia,484.2,0.9999991
+trm,pronoia,489.8,0.9999993
+trm,pronoia,495.5,0.9999994
+trm,pronoia,501.2,0.9999995
+trm,pronoia,507,0.9999996
+trm,pronoia,512.9,0.9999996
+trm,pronoia,518.8,0.9999997
+trm,pronoia,524.8,0.9999997
+trm,pronoia,530.9,0.9999997
+trm,pronoia,537,0.9999997
+trm,pronoia,543.3,0.9999998
+trm,pronoia,549.5,0.9999998
+trm,pronoia,555.9,0.9999998
+trm,pronoia,562.3,0.9999998
+trm,pronoia,568.9,0.9999998
+trm,pronoia,575.4,0.9999998
+trm,pronoia,582.1,0.9999998
+trm,pronoia,588.8,0.9999998
+trm,pronoia,595.7,0.9999999
+trm,pronoia,602.6,0.9999999
+trm,pronoia,609.5,0.9999999
+trm,pronoia,616.6,0.9999999
+trm,pronoia,623.7,0.9999999
+trm,pronoia,631,0.9999999
+trm,pronoia,638.3,0.9999999
+trm,pronoia,645.7,0.9999999
+trm,pronoia,653.1,1.0000000
+trm,pronoia,660.7,1.0000000
+trm,pronoia,668.3,1.0000000
+trm,pronoia,676.1,1.0000000
+trm,pronoia,683.9,1.0000000
+trm,pronoia,691.8,1.0000000
+trm,pronoia,699.8,1.0000000
+trm,pronoia,707.9,1.0000000
