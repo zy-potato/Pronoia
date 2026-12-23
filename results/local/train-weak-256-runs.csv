@@ -129,6 +129,126 @@ trm256,hpcc,5,cct DP ReduceScatter mean_ms,6.08701825
 trm256,hpcc,5,cct DP_EP AllGather mean_ms,43.720853859375
 trm256,hpcc,5,cct DP_EP ReduceScatter mean_ms,30.7383058125
 trm256,hpcc,5,cct EP AllToAll mean_ms,8.54287177734375
+trd256,dcqcn,1,peak_MB,3.904428
+trd256,dcqcn,1,pfc,0
+trd256,dcqcn,1,iteration_ms,199.773509
+trd256,dcqcn,1,fct_p99_ms,0.792699
+trd256,dcqcn,1,fct_mean_ms,0.09052536531803158
+trd256,dcqcn,1,cct_mean_ms,1.775907107638889
+trd256,dcqcn,1,cct_p99_ms,23.482514
+trd256,dcqcn,1,cct_max_ms,25.077278
+trd256,dcqcn,1,cct DP AllGather mean_ms,15.143283828125
+trd256,dcqcn,1,cct DP ReduceScatter mean_ms,11.150227109375
+trd256,dcqcn,1,cct TP AllGather mean_ms,0.35564925000000003
+trd256,dcqcn,1,cct TP ReduceScatter mean_ms,0.353452875
+trd256,dcqcn,2,peak_MB,3.758088
+trd256,dcqcn,2,pfc,0
+trd256,dcqcn,2,iteration_ms,188.552703
+trd256,dcqcn,2,fct_p99_ms,0.727693
+trd256,dcqcn,2,fct_mean_ms,0.08789391837678923
+trd256,dcqcn,2,cct_mean_ms,1.6964437552083333
+trd256,dcqcn,2,cct_p99_ms,21.268315
+trd256,dcqcn,2,cct_max_ms,22.813068
+trd256,dcqcn,2,cct DP AllGather mean_ms,14.355087265625
+trd256,dcqcn,2,cct DP ReduceScatter mean_ms,10.508083328125
+trd256,dcqcn,2,cct TP AllGather mean_ms,0.35564925000000003
+trd256,dcqcn,2,cct TP ReduceScatter mean_ms,0.353452875
+trd256,dcqcn,3,peak_MB,3.923808
+trd256,dcqcn,3,pfc,0
+trd256,dcqcn,3,iteration_ms,225.426855
+trd256,dcqcn,3,fct_p99_ms,0.713943
+trd256,dcqcn,3,fct_mean_ms,0.09311619356424826
+trd256,dcqcn,3,cct_mean_ms,1.9861801440972222
+trd256,dcqcn,3,cct_p99_ms,26.520877
+trd256,dcqcn,3,cct_max_ms,34.514159
+trd256,dcqcn,3,cct DP AllGather mean_ms,17.07013340625
+trd256,dcqcn,3,cct DP ReduceScatter mean_ms,13.0082921875
+trd256,dcqcn,3,cct TP AllGather mean_ms,0.35564925000000003
+trd256,dcqcn,3,cct TP ReduceScatter mean_ms,0.353452875
+trd256,dcqcn,4,peak_MB,3.785936
+trd256,dcqcn,4,pfc,0
+trd256,dcqcn,4,iteration_ms,187.22949
+trd256,dcqcn,4,fct_p99_ms,0.893954
+trd256,dcqcn,4,fct_mean_ms,0.08922565526831568
+trd256,dcqcn,4,cct_mean_ms,1.6652916875000001
+trd256,dcqcn,4,cct_p99_ms,21.610572
+trd256,dcqcn,4,cct_max_ms,22.62611
+trd256,dcqcn,4,cct DP AllGather mean_ms,14.080305796875
+trd256,dcqcn,4,cct DP ReduceScatter mean_ms,10.222127578125
+trd256,dcqcn,4,cct TP AllGather mean_ms,0.35564925000000003
+trd256,dcqcn,4,cct TP ReduceScatter mean_ms,0.353452875
+trd256,dcqcn,5,peak_MB,4.547684
+trd256,dcqcn,5,pfc,0
+trd256,dcqcn,5,iteration_ms,189.624817
+trd256,dcqcn,5,fct_p99_ms,0.848141
+trd256,dcqcn,5,fct_mean_ms,0.09066597879732571
+trd256,dcqcn,5,cct_mean_ms,1.7899345598958334
+trd256,dcqcn,5,cct_p99_ms,21.962721
+trd256,dcqcn,5,cct_max_ms,22.993
+trd256,dcqcn,5,cct DP AllGather mean_ms,15.330799296875
+trd256,dcqcn,5,cct DP ReduceScatter mean_ms,11.21520578125
+trd256,dcqcn,5,cct TP AllGather mean_ms,0.35564925000000003
+trd256,dcqcn,5,cct TP ReduceScatter mean_ms,0.353452875
+trd256,hpcc,1,peak_MB,0.822294
+trd256,hpcc,1,pfc,0
+trd256,hpcc,1,iteration_ms,201.694763
+trd256,hpcc,1,fct_p99_ms,0.74068
+trd256,hpcc,1,fct_mean_ms,0.0885020383471509
+trd256,hpcc,1,cct_mean_ms,1.643032671875
+trd256,hpcc,1,cct_p99_ms,23.120331
+trd256,hpcc,1,cct_max_ms,26.3779
+trd256,hpcc,1,cct DP AllGather mean_ms,13.832325890625
+trd256,hpcc,1,cct DP ReduceScatter mean_ms,10.079623203125
+trd256,hpcc,1,cct TP AllGather mean_ms,0.3543543125
+trd256,hpcc,1,cct TP ReduceScatter mean_ms,0.3534755625
+trd256,hpcc,2,peak_MB,0.833108
+trd256,hpcc,2,pfc,0
+trd256,hpcc,2,iteration_ms,198.650791
+trd256,hpcc,2,fct_p99_ms,0.680749
+trd256,hpcc,2,fct_mean_ms,0.08535431963812555
+trd256,hpcc,2,cct_mean_ms,1.5768433168402778
+trd256,hpcc,2,cct_p99_ms,23.223847
+trd256,hpcc,2,cct_max_ms,25.783837
+trd256,hpcc,2,cct DP AllGather mean_ms,13.22540396875
+trd256,hpcc,2,cct DP ReduceScatter mean_ms,9.495136734375
+trd256,hpcc,2,cct TP AllGather mean_ms,0.3543543125
+trd256,hpcc,2,cct TP ReduceScatter mean_ms,0.3534755625
+trd256,hpcc,3,peak_MB,0.80867
+trd256,hpcc,3,pfc,0
+trd256,hpcc,3,iteration_ms,207.877313
+trd256,hpcc,3,fct_p99_ms,0.633214
+trd256,hpcc,3,fct_mean_ms,0.09186680652282289
+trd256,hpcc,3,cct_mean_ms,1.9480011458333333
+trd256,hpcc,3,cct_p99_ms,24.094454
+trd256,hpcc,3,cct_max_ms,28.925618
+trd256,hpcc,3,cct DP AllGather mean_ms,16.685757953124998
+trd256,hpcc,3,cct DP ReduceScatter mean_ms,12.715623671874999
+trd256,hpcc,3,cct TP AllGather mean_ms,0.3543543125
+trd256,hpcc,3,cct TP ReduceScatter mean_ms,0.3534755625
+trd256,hpcc,4,peak_MB,0.807282
+trd256,hpcc,4,pfc,0
+trd256,hpcc,4,iteration_ms,198.407746
+trd256,hpcc,4,fct_p99_ms,0.874695
+trd256,hpcc,4,fct_mean_ms,0.08715812288126912
+trd256,hpcc,4,cct_mean_ms,1.579218454861111
+trd256,hpcc,4,cct_p99_ms,24.027206
+trd256,hpcc,4,cct_max_ms,26.134608
+trd256,hpcc,4,cct DP AllGather mean_ms,13.312172953125
+trd256,hpcc,4,cct DP ReduceScatter mean_ms,9.451120234375
+trd256,hpcc,4,cct TP AllGather mean_ms,0.3543543125
+trd256,hpcc,4,cct TP ReduceScatter mean_ms,0.3534755625
+trd256,hpcc,5,peak_MB,0.80029
+trd256,hpcc,5,pfc,0
+trd256,hpcc,5,iteration_ms,198.531085
+trd256,hpcc,5,fct_p99_ms,0.646522
+trd256,hpcc,5,fct_mean_ms,0.08943121482326268
+trd256,hpcc,5,cct_mean_ms,1.8064544618055554
+trd256,hpcc,5,cct_p99_ms,23.208687
+trd256,hpcc,5,cct_max_ms,25.986946
+trd256,hpcc,5,cct DP AllGather mean_ms,15.5537925
+trd256,hpcc,5,cct DP ReduceScatter mean_ms,11.2997488125
+trd256,hpcc,5,cct TP AllGather mean_ms,0.3543543125
+trd256,hpcc,5,cct TP ReduceScatter mean_ms,0.3534755625
 trm256,oscar,1,peak_MB,1.104552
 trm256,oscar,1,pfc,0
 trm256,oscar,1,iteration_ms,268.236475
@@ -194,6 +314,66 @@ trm256,oscar,5,cct DP ReduceScatter mean_ms,10.33853525
 trm256,oscar,5,cct DP_EP AllGather mean_ms,39.6844949375
 trm256,oscar,5,cct DP_EP ReduceScatter mean_ms,23.6604419765625
 trm256,oscar,5,cct EP AllToAll mean_ms,9.24310168359375
+trd256,oscar,1,peak_MB,0.843716
+trd256,oscar,1,pfc,0
+trd256,oscar,1,iteration_ms,210.539166
+trd256,oscar,1,fct_p99_ms,0.443551
+trd256,oscar,1,fct_mean_ms,0.085374481855059
+trd256,oscar,1,cct_mean_ms,1.6604216171875
+trd256,oscar,1,cct_p99_ms,22.998155
+trd256,oscar,1,cct_max_ms,51.419965
+trd256,oscar,1,cct DP AllGather mean_ms,13.902125109375
+trd256,oscar,1,cct DP ReduceScatter mean_ms,10.3262755
+trd256,oscar,1,cct TP AllGather mean_ms,0.35357025
+trd256,oscar,1,cct TP ReduceScatter mean_ms,0.3538283125
+trd256,oscar,2,peak_MB,0.852304
+trd256,oscar,2,pfc,0
+trd256,oscar,2,iteration_ms,221.019025
+trd256,oscar,2,fct_p99_ms,0.346379
+trd256,oscar,2,fct_mean_ms,0.08557445476740057
+trd256,oscar,2,cct_mean_ms,1.7741710651041667
+trd256,oscar,2,cct_p99_ms,22.862539
+trd256,oscar,2,cct_max_ms,102.698251
+trd256,oscar,2,cct DP AllGather mean_ms,14.750682953125
+trd256,oscar,2,cct DP ReduceScatter mean_ms,11.52520771875
+trd256,oscar,2,cct TP AllGather mean_ms,0.35357025
+trd256,oscar,2,cct TP ReduceScatter mean_ms,0.3538283125
+trd256,oscar,3,peak_MB,0.842576
+trd256,oscar,3,pfc,0
+trd256,oscar,3,iteration_ms,205.4059
+trd256,oscar,3,fct_p99_ms,0.474617
+trd256,oscar,3,fct_mean_ms,0.0854039787392783
+trd256,oscar,3,cct_mean_ms,1.6905692899305556
+trd256,oscar,3,cct_p99_ms,21.573879
+trd256,oscar,3,cct_max_ms,99.655114
+trd256,oscar,3,cct DP AllGather mean_ms,14.17441475
+trd256,oscar,3,cct DP ReduceScatter mean_ms,10.59664396875
+trd256,oscar,3,cct TP AllGather mean_ms,0.35357025
+trd256,oscar,3,cct TP ReduceScatter mean_ms,0.3538283125
+trd256,oscar,4,peak_MB,0.839268
+trd256,oscar,4,pfc,0
+trd256,oscar,4,iteration_ms,186.481711
+trd256,oscar,4,fct_p99_ms,0.71577
+trd256,oscar,4,fct_mean_ms,0.08541264592097356
+trd256,oscar,4,cct_mean_ms,1.5651804105902778
+trd256,oscar,4,cct_p99_ms,21.785409
+trd256,oscar,4,cct_max_ms,24.463375
+trd256,oscar,4,cct DP AllGather mean_ms,13.064501
+trd256,oscar,4,cct DP ReduceScatter mean_ms,9.449557890625
+trd256,oscar,4,cct TP AllGather mean_ms,0.35357025
+trd256,oscar,4,cct TP ReduceScatter mean_ms,0.3538283125
+trd256,oscar,5,peak_MB,0.837896
+trd256,oscar,5,pfc,0
+trd256,oscar,5,iteration_ms,217.609461
+trd256,oscar,5,fct_p99_ms,0.482618
+trd256,oscar,5,fct_mean_ms,0.08503111494243062
+trd256,oscar,5,cct_mean_ms,1.6929715286458333
+trd256,oscar,5,cct_p99_ms,24.054415
+trd256,oscar,5,cct_max_ms,76.288566
+trd256,oscar,5,cct DP AllGather mean_ms,14.023114421875
+trd256,oscar,5,cct DP ReduceScatter mean_ms,10.79118459375
+trd256,oscar,5,cct TP AllGather mean_ms,0.35357025
+trd256,oscar,5,cct TP ReduceScatter mean_ms,0.3538283125
 trm256,pronoia,1,peak_MB,0.680272
 trm256,pronoia,1,pfc,0
 trm256,pronoia,1,iteration_ms,262.430795
@@ -259,3 +439,63 @@ trm256,pronoia,5,cct DP ReduceScatter mean_ms,7.2016664375
 trm256,pronoia,5,cct DP_EP AllGather mean_ms,38.6227315234375
 trm256,pronoia,5,cct DP_EP ReduceScatter mean_ms,28.272902421875
 trm256,pronoia,5,cct EP AllToAll mean_ms,7.44831657421875
+trd256,pronoia,1,peak_MB,0.613904
+trd256,pronoia,1,pfc,0
+trd256,pronoia,1,iteration_ms,183.742882
+trd256,pronoia,1,fct_p99_ms,0.664756
+trd256,pronoia,1,fct_mean_ms,0.08447859413243007
+trd256,pronoia,1,cct_mean_ms,1.4614603802083335
+trd256,pronoia,1,cct_p99_ms,21.34143
+trd256,pronoia,1,cct_max_ms,21.874761
+trd256,pronoia,1,cct DP AllGather mean_ms,12.053753484375
+trd256,pronoia,1,cct DP ReduceScatter mean_ms,8.567698359375001
+trd256,pronoia,1,cct TP AllGather mean_ms,0.3557673125
+trd256,pronoia,1,cct TP ReduceScatter mean_ms,0.3548370625
+trd256,pronoia,2,peak_MB,0.58978
+trd256,pronoia,2,pfc,0
+trd256,pronoia,2,iteration_ms,184.453625
+trd256,pronoia,2,fct_p99_ms,0.582079
+trd256,pronoia,2,fct_mean_ms,0.08162924421233063
+trd256,pronoia,2,cct_mean_ms,1.436652123263889
+trd256,pronoia,2,cct_p99_ms,21.423972
+trd256,pronoia,2,cct_max_ms,23.290234
+trd256,pronoia,2,cct DP AllGather mean_ms,11.75701290625
+trd256,pronoia,2,cct DP ReduceScatter mean_ms,8.4178903125
+trd256,pronoia,2,cct TP AllGather mean_ms,0.3557673125
+trd256,pronoia,2,cct TP ReduceScatter mean_ms,0.3548370625
+trd256,pronoia,3,peak_MB,0.713568
+trd256,pronoia,3,pfc,0
+trd256,pronoia,3,iteration_ms,183.898222
+trd256,pronoia,3,fct_p99_ms,0.596333
+trd256,pronoia,3,fct_mean_ms,0.0875909242020187
+trd256,pronoia,3,cct_mean_ms,1.7726295885416665
+trd256,pronoia,3,cct_p99_ms,21.715686
+trd256,pronoia,3,cct_max_ms,22.382935
+trd256,pronoia,3,cct DP AllGather mean_ms,14.954022
+trd256,pronoia,3,cct DP ReduceScatter mean_ms,11.26847559375
+trd256,pronoia,3,cct TP AllGather mean_ms,0.3557673125
+trd256,pronoia,3,cct TP ReduceScatter mean_ms,0.3548370625
+trd256,pronoia,4,peak_MB,0.622672
+trd256,pronoia,4,pfc,0
+trd256,pronoia,4,iteration_ms,183.929406
+trd256,pronoia,4,fct_p99_ms,0.691646
+trd256,pronoia,4,fct_mean_ms,0.08292843535736724
+trd256,pronoia,4,cct_mean_ms,1.4284542309027777
+trd256,pronoia,4,cct_p99_ms,21.779901
+trd256,pronoia,4,cct_max_ms,23.497429
+trd256,pronoia,4,cct DP AllGather mean_ms,11.74251578125
+trd256,pronoia,4,cct DP ReduceScatter mean_ms,8.284825375
+trd256,pronoia,4,cct TP AllGather mean_ms,0.3557673125
+trd256,pronoia,4,cct TP ReduceScatter mean_ms,0.3548370625
+trd256,pronoia,5,peak_MB,0.97478
+trd256,pronoia,5,pfc,0
+trd256,pronoia,5,iteration_ms,183.728738
+trd256,pronoia,5,fct_p99_ms,0.605436
+trd256,pronoia,5,fct_mean_ms,0.08657880453725961
+trd256,pronoia,5,cct_mean_ms,1.7009384800347223
+trd256,pronoia,5,cct_p99_ms,21.712722
+trd256,pronoia,5,cct_max_ms,21.840651
+trd256,pronoia,5,cct DP AllGather mean_ms,14.43364246875
+trd256,pronoia,5,cct DP ReduceScatter mean_ms,10.498415171875
+trd256,pronoia,5,cct TP AllGather mean_ms,0.3557673125
+trd256,pronoia,5,cct TP ReduceScatter mean_ms,0.3548370625

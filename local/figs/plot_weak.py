@@ -115,7 +115,7 @@ def fig4(d):
     fig, ax = plt.subplots(1, 4, figsize=(W, 2.05), gridspec_kw=dict(width_ratios=[1.12, 1.1, 1.08, 1]))
     fig.subplots_adjust(left=.062, right=.982, top=.87, bottom=.265, wspace=.34)
     whole = lambda v: f"{v:.0f}" if v >= 10 else f"{v:.1f}"
-    big = lambda c, a: (d.size.get((c, a, ">=64 MiB")) or d.size[c, a, "16-64 MiB"])[0]
+    big = lambda c, a: next(d.size[c, a, k][0] for k in (">=64 MiB", "16-64 MiB", "4-16 MiB") if (c, a, k) in d.size)
     for i, (lab, f) in enumerate([("Iteration time (ms)", lambda c, a: d.stat[c, a, "iteration_ms"][:2]),
                                   ("P99 CCT (ms)", lambda c, a: d.stat[c, a, "cct_p99_ms"][:2]),
                                   ("P99 FCT (ms)", lambda c, a: (big(c, a), 0))]):
@@ -189,6 +189,7 @@ def tradeoff(d):
             x.scatter([t[s] for s in t], [q[s] for s in t], s=9, marker=MARK[a], color=LINE[a], alpha=.35, linewidths=0, zorder=3)
             x.scatter(d.stat[c, a, "iteration_ms"][0], d.stat[c, a, "peak_MB"][0], s=42, marker=MARK[a], color=LINE[a],
                       edgecolors="black", linewidths=.6, zorder=6 if a == "pronoia" else 5)
+        x.margins(x=.1)
         x.set(yscale="log", ylim=(.3, 25), xlabel="Iteration time (ms)")
         x.set_title(d.model(c), fontsize=8, pad=3)
         x.grid(True, axis="both")
