@@ -1,0 +1,14 @@
+scenario,algorithm,metric,mean,ci95,runs,runs_without_value
+trm-strong512,pronoia,peak_MB,0.778676,,1,0
+trm-strong512,pronoia,pfc,0,,1,0
+trm-strong512,pronoia,iteration_ms,277.902,,1,0
+trm-strong512,pronoia,fct_p99_ms,8.54677,,1,0
+trm-strong512,pronoia,fct_mean_ms,1.03815,,1,0
+trm-strong512,pronoia,cct_mean_ms,18.9627,,1,0
+trm-strong512,pronoia,cct_p99_ms,72.9473,,1,0
+trm-strong512,pronoia,cct_max_ms,85.9099,,1,0
+trm-strong512,pronoia,cct DP AllGather mean_ms,45.8086,,1,0
+trm-strong512,pronoia,cct DP ReduceScatter mean_ms,8.05526,,1,0
+trm-strong512,pronoia,cct DP_EP AllGather mean_ms,48.7816,,1,0
+trm-strong512,pronoia,cct DP_EP ReduceScatter mean_ms,30.626,,1,0
+trm-strong512,pronoia,cct EP AllToAll mean_ms,8.09404,,1,0

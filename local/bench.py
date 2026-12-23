@@ -312,7 +312,7 @@ def rows(group):
 
 def mean_ci(v):
     t = {1: 12.71, 2: 4.30, 3: 3.18, 4: 2.78, 9: 2.26, 14: 2.14}
-    h = t.get(len(v) - 1, 2.0) * st.stdev(v) / math.sqrt(len(v)) if len(v) > 1 else 0.0
+    h = t.get(len(v) - 1, 2.0) * st.stdev(v) / math.sqrt(len(v)) if len(v) > 1 else math.nan    # one run: no interval
     return st.fmean(v), h
 
 
@@ -348,7 +348,7 @@ def table(group):
             for k, v in ms.items():
                 x = [i for i in v if i is not None]
                 if x:
-                    w.writerow([scen, label, k, *(f"{y:.6g}" for y in mean_ci(x)), len(x), len(v) - len(x)])
+                    w.writerow([scen, label, k, *("" if math.isnan(y) else f"{y:.6g}" for y in mean_ci(x)), len(x), len(v) - len(x)])
                 else:
                     w.writerow([scen, label, k, "", "", 0, len(v)])
     text = [f"# {stem}: {GROUPS[group][0]}", "", "Mean ± 95% interval over the runs, measured values. “–”: not reached in any run (convergence, recovery) or not measured.", ""]
@@ -362,7 +362,7 @@ def table(group):
             for k in cols:
                 x = [i for i in ms.get(k, []) if i is not None]
                 a, h = mean_ci(x) if x else (None, None)
-                cells.append("–" if a is None else f"{a:.4g} ± {h:.2g}" + (f" ({len(x)} of {len(ms[k])})" if len(x) < len(ms[k]) else ""))
+                cells.append("–" if a is None else f"{a:.4g}" + (f" ± {h:.2g}" if len(x) > 1 else " (1 run)") + (f" ({len(x)} of {len(ms[k])})" if len(x) < len(ms[k]) else ""))
             text.append(f"| {label} | {max(len(v) for v in ms.values())} | " + " | ".join(cells) + " |")
         text.append("")
         diff = defaultdict(lambda: defaultdict(list))
@@ -375,7 +375,7 @@ def table(group):
             text += ["Difference from pronoia in the same case and seed (positive: pronoia is lower), mean ± 95% interval:", "",
                      "| algorithm | " + " | ".join(cols) + " |", "|---" * (len(cols) + 1) + "|"]
             for label, ms in sorted(diff.items()):
-                text.append(f"| {label} | " + " | ".join("–" if not ms.get(k) else "{:+.4g} ± {:.2g}".format(*mean_ci(ms[k])) for k in cols) + " |")
+                text.append(f"| {label} | " + " | ".join("–" if not ms.get(k) else ("{:+.4g} ± {:.2g}" if len(ms[k]) > 1 else "{:+.4g} (1 run)").format(*mean_ci(ms[k])) for k in cols) + " |")
             text.append("")
     if group.startswith(FIGURES):
         text += train_figures(stem, series)

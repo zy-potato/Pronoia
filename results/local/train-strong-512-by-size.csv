@@ -1,0 +1,7 @@
+case,algorithm,flow_size,flows,fct_p99_ms,slowdown_p99
+trm-strong512,pronoia,<1 MiB,64512,0.9964,37.061
+trm-strong512,pronoia,1-4 MiB,64512,1.5027,33.716
+trm-strong512,pronoia,4-16 MiB,7168,3.7191,11.940
+trm-strong512,pronoia,16-64 MiB,28672,10.2477,14.882
+trm-strong512,pronoia,>=64 MiB,7168,27.7360,15.475
+trm-strong512,pronoia,all,172032,8.5468,29.324

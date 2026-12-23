@@ -1,0 +1,101 @@
+scenario,algorithm,metric,mean,ci95,runs,runs_without_value
+trd-strong256,dcqcn,peak_MB,3.81616,,1,0
+trd-strong256,dcqcn,pfc,0,,1,0
+trd-strong256,dcqcn,iteration_ms,234.096,,1,0
+trd-strong256,dcqcn,fct_p99_ms,0.774675,,1,0
+trd-strong256,dcqcn,fct_mean_ms,0.128494,,1,0
+trd-strong256,dcqcn,cct_mean_ms,2.07941,,1,0
+trd-strong256,dcqcn,cct_p99_ms,23.5637,,1,0
+trd-strong256,dcqcn,cct_max_ms,27.0259,,1,0
+trd-strong256,dcqcn,cct DP AllGather mean_ms,15.1654,,1,0
+trd-strong256,dcqcn,cct DP ReduceScatter mean_ms,11.2426,,1,0
+trd-strong256,dcqcn,cct TP AllGather mean_ms,0.688929,,1,0
+trd-strong256,dcqcn,cct TP ReduceScatter mean_ms,0.688749,,1,0
+trd-strong256,hpcc,peak_MB,0.843152,,1,0
+trd-strong256,hpcc,pfc,0,,1,0
+trd-strong256,hpcc,iteration_ms,233.155,,1,0
+trd-strong256,hpcc,fct_p99_ms,0.714668,,1,0
+trd-strong256,hpcc,fct_mean_ms,0.126061,,1,0
+trd-strong256,hpcc,cct_mean_ms,1.94942,,1,0
+trd-strong256,hpcc,cct_p99_ms,24.0709,,1,0
+trd-strong256,hpcc,cct_max_ms,26.7163,,1,0
+trd-strong256,hpcc,cct DP AllGather mean_ms,13.955,,1,0
+trd-strong256,hpcc,cct DP ReduceScatter mean_ms,10.084,,1,0
+trd-strong256,hpcc,cct TP AllGather mean_ms,0.690698,,1,0
+trd-strong256,hpcc,cct TP ReduceScatter mean_ms,0.690608,,1,0
+trd-strong256,oscar,peak_MB,0.843896,,1,0
+trd-strong256,oscar,pfc,0,,1,0
+trd-strong256,oscar,iteration_ms,240.805,,1,0
+trd-strong256,oscar,fct_p99_ms,0.434443,,1,0
+trd-strong256,oscar,fct_mean_ms,0.122936,,1,0
+trd-strong256,oscar,cct_mean_ms,1.93644,,1,0
+trd-strong256,oscar,cct_p99_ms,22.1217,,1,0
+trd-strong256,oscar,cct_max_ms,46.4749,,1,0
+trd-strong256,oscar,cct DP AllGather mean_ms,13.697,,1,0
+trd-strong256,oscar,cct DP ReduceScatter mean_ms,10.1375,,1,0
+trd-strong256,oscar,cct TP AllGather mean_ms,0.688929,,1,0
+trd-strong256,oscar,cct TP ReduceScatter mean_ms,0.688749,,1,0
+trd-strong256,pronoia,peak_MB,0.530808,,1,0
+trd-strong256,pronoia,pfc,0,,1,0
+trd-strong256,pronoia,iteration_ms,215.326,,1,0
+trd-strong256,pronoia,fct_p99_ms,0.668435,,1,0
+trd-strong256,pronoia,fct_mean_ms,0.122508,,1,0
+trd-strong256,pronoia,cct_mean_ms,1.75591,,1,0
+trd-strong256,pronoia,cct_p99_ms,21.3341,,1,0
+trd-strong256,pronoia,cct_max_ms,21.8106,,1,0
+trd-strong256,pronoia,cct DP AllGather mean_ms,12.0303,,1,0
+trd-strong256,pronoia,cct DP ReduceScatter mean_ms,8.55474,,1,0
+trd-strong256,pronoia,cct TP AllGather mean_ms,0.688929,,1,0
+trd-strong256,pronoia,cct TP ReduceScatter mean_ms,0.688749,,1,0
+trm-strong256,dcqcn,peak_MB,13.4078,,1,0
+trm-strong256,dcqcn,pfc,623834,,1,0
+trm-strong256,dcqcn,iteration_ms,394.846,,1,0
+trm-strong256,dcqcn,fct_p99_ms,20.5472,,1,0
+trm-strong256,dcqcn,fct_mean_ms,3.17806,,1,0
+trm-strong256,dcqcn,cct_mean_ms,32.773,,1,0
+trm-strong256,dcqcn,cct_p99_ms,92.4548,,1,0
+trm-strong256,dcqcn,cct_max_ms,104.537,,1,0
+trm-strong256,dcqcn,cct DP AllGather mean_ms,60.9947,,1,0
+trm-strong256,dcqcn,cct DP ReduceScatter mean_ms,6.46739,,1,0
+trm-strong256,dcqcn,cct DP_EP AllGather mean_ms,50.7335,,1,0
+trm-strong256,dcqcn,cct DP_EP ReduceScatter mean_ms,43.2665,,1,0
+trm-strong256,dcqcn,cct EP AllToAll mean_ms,18.4263,,1,0
+trm-strong256,hpcc,peak_MB,1.4901,,1,0
+trm-strong256,hpcc,pfc,0,,1,0
+trm-strong256,hpcc,iteration_ms,363.627,,1,0
+trm-strong256,hpcc,fct_p99_ms,16.7687,,1,0
+trm-strong256,hpcc,fct_mean_ms,2.95199,,1,0
+trm-strong256,hpcc,cct_mean_ms,27.0122,,1,0
+trm-strong256,hpcc,cct_p99_ms,75.6096,,1,0
+trm-strong256,hpcc,cct_max_ms,83.0391,,1,0
+trm-strong256,hpcc,cct DP AllGather mean_ms,60.4599,,1,0
+trm-strong256,hpcc,cct DP ReduceScatter mean_ms,9.6854,,1,0
+trm-strong256,hpcc,cct DP_EP AllGather mean_ms,41.9253,,1,0
+trm-strong256,hpcc,cct DP_EP ReduceScatter mean_ms,29.3725,,1,0
+trm-strong256,hpcc,cct EP AllToAll mean_ms,17.3679,,1,0
+trm-strong256,oscar,peak_MB,1.10846,,1,0
+trm-strong256,oscar,pfc,0,,1,0
+trm-strong256,oscar,iteration_ms,346.645,,1,0
+trm-strong256,oscar,fct_p99_ms,16.4286,,1,0
+trm-strong256,oscar,fct_mean_ms,2.84116,,1,0
+trm-strong256,oscar,cct_mean_ms,25.7182,,1,0
+trm-strong256,oscar,cct_p99_ms,76.188,,1,0
+trm-strong256,oscar,cct_max_ms,89.2251,,1,0
+trm-strong256,oscar,cct DP AllGather mean_ms,59.2571,,1,0
+trm-strong256,oscar,cct DP ReduceScatter mean_ms,10.8582,,1,0
+trm-strong256,oscar,cct DP_EP AllGather mean_ms,42.3289,,1,0
+trm-strong256,oscar,cct DP_EP ReduceScatter mean_ms,24.0707,,1,0
+trm-strong256,oscar,cct EP AllToAll mean_ms,17.0692,,1,0
+trm-strong256,pronoia,peak_MB,0.794908,,1,0
+trm-strong256,pronoia,pfc,0,,1,0
+trm-strong256,pronoia,iteration_ms,339.798,,1,0
+trm-strong256,pronoia,fct_p99_ms,14.8495,,1,0
+trm-strong256,pronoia,fct_mean_ms,2.80299,,1,0
+trm-strong256,pronoia,cct_mean_ms,24.0634,,1,0
+trm-strong256,pronoia,cct_p99_ms,69.8928,,1,0
+trm-strong256,pronoia,cct_max_ms,79.2737,,1,0
+trm-strong256,pronoia,cct DP AllGather mean_ms,55.7021,,1,0
+trm-strong256,pronoia,cct DP ReduceScatter mean_ms,9.49107,,1,0
+trm-strong256,pronoia,cct DP_EP AllGather mean_ms,37.8857,,1,0
+trm-strong256,pronoia,cct DP_EP ReduceScatter mean_ms,25.7492,,1,0
+trm-strong256,pronoia,cct EP AllToAll mean_ms,15.2427,,1,0

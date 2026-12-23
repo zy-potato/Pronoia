@@ -1,0 +1,14 @@
+case,algorithm,seed,metric,value
+trm-strong512,pronoia,1,peak_MB,0.778676
+trm-strong512,pronoia,1,pfc,0
+trm-strong512,pronoia,1,iteration_ms,277.901679
+trm-strong512,pronoia,1,fct_p99_ms,8.546765
+trm-strong512,pronoia,1,fct_mean_ms,1.0381518072626024
+trm-strong512,pronoia,1,cct_mean_ms,18.96266895125
+trm-strong512,pronoia,1,cct_p99_ms,72.947314
+trm-strong512,pronoia,1,cct_max_ms,85.909878
+trm-strong512,pronoia,1,cct DP AllGather mean_ms,45.8085906875
+trm-strong512,pronoia,1,cct DP ReduceScatter mean_ms,8.055258625
+trm-strong512,pronoia,1,cct DP_EP AllGather mean_ms,48.781566046875
+trm-strong512,pronoia,1,cct DP_EP ReduceScatter mean_ms,30.625979703125
+trm-strong512,pronoia,1,cct EP AllToAll mean_ms,8.0940385078125
