@@ -5,11 +5,13 @@
 # Everything stays in the directory that holds this repository (~/SimAI-Pronoia): network-sim/ (SimAI-E2E, SimAI-Sender,
 # ns-3), bin/<name>-<commits>/ (simulators; bin/pronoia and bin/oscar link to the current ones), runs/ (results).
 # ~/SimAI is never touched; nothing is installed or changed in the system. This script deletes nothing of yours.
+# --clock: only bin/pronoia-clock, the final Pronoia + patches/pronoia-clock.patch (local/small_extra.py); nothing else is touched.
 # Safe to run again: finished steps are skipped. The first build takes 10-25 minutes, the second a few. --rebuild builds again.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(dirname "$HERE")"; ROOT="$(dirname "$REPO")"
 . "$HERE/versions.env"
 REBUILD=0; [ "${1:-}" = "--rebuild" ] && REBUILD=1
+CLOCK=0; [ "${1:-}" = "--clock" ] && CLOCK=1
 die() { echo "error: $*" >&2; exit 1; }
 case "$ROOT/" in "$HOME/SimAI/"*) die "this repository is inside ~/SimAI; clone it into ~/SimAI-Pronoia instead" ;; esac
 
@@ -19,13 +21,14 @@ python3 -c "import yaml, numpy" 2>/dev/null || missing="$missing python3-yaml py
 free_gb=$(df -BG --output=avail "$ROOT" | tail -1 | tr -dc 0-9)
 [ "$free_gb" -ge 15 ] || die "only $free_gb GB free under $ROOT; 15 GB needed (about 40 GB with every full training run)"
 
-E2E="$ROOT/network-sim"
+E2E="$ROOT/network-sim"; SIMAI="$E2E/SimAI"; NS3="$SIMAI/ns-3-alibabacloud"
+if [ "$CLOCK" = 0 ]; then
 if [ ! -d "$E2E/.git" ]; then echo "== cloning SimAI-E2E into $E2E"; git clone -q "$E2E_REPO" "$E2E"; fi
 git -C "$E2E" checkout -q "$E2E_COMMIT"
-SIMAI="$E2E/SimAI"; NS3="$SIMAI/ns-3-alibabacloud"
 [ -e "$SIMAI/.git" ] || git -C "$E2E" submodule update -q --init SimAI
 [ -e "$NS3/.git" ] && [ -e "$SIMAI/SimCCL/.git" ] || git -C "$SIMAI" submodule update -q --init ns-3-alibabacloud SimCCL
 for r in "$E2E" "$SIMAI" "$NS3" "$SIMAI/SimCCL"; do git -C "$r" remote set-url --push origin DISABLED; done   # read only here
+fi
 
 # memory cap for the build where systemd --user is available
 cap() {
@@ -55,7 +58,9 @@ build() {   # <name> <branch> <SimAI commit> <ns-3 commit> [<patch for the ns-3 
     echo "== building $1: SimAI-Sender $3, ns-3 $4 (branch $2); log $log"
     git -C "$SIMAI" cat-file -e "$3^{commit}" 2>/dev/null || git -C "$SIMAI" fetch -q origin "$2"
     git -C "$NS3" cat-file -e "$4^{commit}" 2>/dev/null || git -C "$NS3" fetch -q origin "$2"
-    git -C "$NS3" checkout -q "$4"; git -C "$SIMAI" checkout -q "$3"
+    # a checkout that is already at the commit keeps its branch
+    [ "$(git -C "$NS3" rev-parse HEAD)" = "$(git -C "$NS3" rev-parse "$4^{commit}")" ] || git -C "$NS3" checkout -q "$4"
+    [ "$(git -C "$SIMAI" rev-parse HEAD)" = "$(git -C "$SIMAI" rev-parse "$3^{commit}")" ] || git -C "$SIMAI" checkout -q "$3"
     local tree="$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation" b
     b="$tree/build"
     if [ -f "$ROOT/.built_once" ] && [ -d "$tree/cmake-cache" ]; then   # the tree is built: refresh changed files only
@@ -78,6 +83,11 @@ build() {   # <name> <branch> <SimAI commit> <ns-3 commit> [<patch for the ns-3 
   ln -sfn "$(basename "$out")" "$ROOT/bin/$1"
 }
 mkdir -p "$ROOT/bin"
+if [ "$CLOCK" = 1 ]; then
+  build pronoia-clock pronoia-closed-loop "$PRONOIA_SIMAI" "$PRONOIA_NS3" "$HERE/patches/pronoia-clock.patch"
+  sync_tree "$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation"     # take the patch out of the build tree again
+  exit 0
+fi
 build pronoia pronoia-closed-loop "$PRONOIA_SIMAI" "$PRONOIA_NS3"
 build oscar pronoia-oscar-swift "$OSCAR_SIMAI" "$OSCAR_NS3" "$HERE/patches/oscar-shared-target.patch"
 echo "== done. Next:  python3 $HERE/bench.py selftest"

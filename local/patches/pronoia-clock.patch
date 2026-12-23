@@ -1,0 +1,159 @@
+diff -u -r a/scratch/common.h b/scratch/common.h
+--- a/scratch/common.h	2026-12-24 00:48:06.655193478 +0800
++++ b/scratch/common.h	2026-12-24 00:48:06.694219560 +0800
+@@ -828,6 +828,12 @@
+         conf >> switch_ack_prio;
+       } else if (key.compare("PRONOIA_WIN") == 0) {
+         conf >> RdmaHw::s_pn.win;
++      } else if (key.compare("PRONOIA_CLOCK") == 0) {
++        conf >> RdmaHw::s_pn.clock;
++      } else if (key.compare("PRONOIA_CLOCK_EPS") == 0) {
++        conf >> RdmaHw::s_pn.clock_eps;
++      } else if (key.compare("PRONOIA_CLOCK_SEED") == 0) {
++        conf >> RdmaHw::s_pn.clock_seed;
+       } else if (key.compare("PRONOIA_START") == 0) {
+         conf >> RdmaHw::s_pn.start;
+       } else if (key.compare("PRONOIA_P") == 0) {
+@@ -887,6 +893,10 @@
+   }
+   if (cc_mode == 12)
+     std::cout << "Pronoia: N " << RdmaHw::s_pn.N << ", D " << RdmaHw::s_pn.d << " x RTT_max, T " << RdmaHw::s_pn.loops << " loops (0: t - x1), start " << RdmaHw::s_pn.start << " BDP (0: N packets), p " << RdmaHw::s_pn.p << ", once " << RdmaHw::s_pn.once << ", win " << RdmaHw::s_pn.win << " BDP (0: C (T0 + D))" << std::endl;
++  if (cc_mode == 12 && RdmaHw::s_pn.clock) {
++    RdmaHw::s_pn.clock_seed = 1000 * RdmaHw::s_pn.clock_seed + seed;
++    std::cout << "clock error: mode " << RdmaHw::s_pn.clock << " (1 fixed per host, 2 per time stamp), eps " << RdmaHw::s_pn.clock_eps << " ns, clock seed " << RdmaHw::s_pn.clock_seed << std::endl;
++  }
+   if (init_rate_n && cc_mode != 1 && cc_mode != 3) {
+     std::cerr << "INIT_RATE_N needs CC_MODE 1 (DCQCN) or 3 (HPCC)" << std::endl;
+     exit(-1);
+diff -u -r a/src/point-to-point/model/rdma-hw.cc b/src/point-to-point/model/rdma-hw.cc
+--- a/src/point-to-point/model/rdma-hw.cc	2026-12-24 00:48:06.653192140 +0800
++++ b/src/point-to-point/model/rdma-hw.cc	2026-12-24 00:48:06.693218891 +0800
+@@ -460,6 +460,29 @@
+ 	m_sendCompleteCallback(qp);
+ }
+ 
++RdmaHw::PronoiaConfig RdmaHw::s_pn;
++static std::mutex s_pnTraceMutex;  // the trace files are shared by the MTP threads
++
++// trial, clock error (s_pn.clock). The errors come from a hash and not from the simulator's random numbers, so nothing else
++// changes, and the same seed gives the same draws, scaled, for every eps
++static const int64_t s_clockBase = 1000000;  // ns, the same for every host: keeps every reading positive
++static uint64_t ClockMix(uint64_t h, uint64_t v){            // splitmix64
++	h += 0x9E3779B97F4A7C15ull + v;
++	h = (h ^ (h >> 30)) * 0xBF58476D1CE4E5B9ull;
++	h = (h ^ (h >> 27)) * 0x94D049BB133111EBull;
++	return h ^ (h >> 31);
++}
++int64_t RdmaHw::PronoiaClockError(uint32_t node, uint64_t flow, uint64_t packet){
++	uint64_t h = ClockMix(ClockMix(0, s_pn.clock_seed), node);
++	if (s_pn.clock == 2)
++		h = ClockMix(ClockMix(h, flow), packet);
++	return std::llround(((h >> 11) * 0x1p-52 - 1) * s_pn.clock_eps);
++}
++// the host's clock now, without the error of a single reading
++static uint64_t PronoiaOwnClock(uint32_t node){
++	return Simulator::Now().GetTimeStep() + s_clockBase + (RdmaHw::s_pn.clock == 1 ? RdmaHw::PronoiaClockError(node, 0, 0) : 0);
++}
++
+ int RdmaHw::ReceiveUdp(Ptr<Packet> p, CustomHeader &ch){
+ 	uint8_t ecnbits = ch.GetIpv4EcnBits();
+ 	
+@@ -482,7 +505,8 @@
+ 		seqh.SetDport(ch.udp.sport);
+ 		seqh.SetIntHeader(ch.udp.ih);
+ 		if (CustomHeader::ackCarriesRxTime)  // Pronoia one-way delay: when the data packet reached the receiver
+-			seqh.SetRxTime((uint32_t)Simulator::Now().GetTimeStep());
++			seqh.SetRxTime((uint32_t)(Simulator::Now().GetTimeStep() + (s_pn.clock ? s_clockBase + PronoiaClockError(m_node->GetId(),
++				(uint64_t)ch.sip << 16 | ch.udp.sport, 2 * (uint64_t)ch.udp.seq + 1) : 0)));
+ 		if (ecnbits)
+ 			seqh.SetCnp();
+ 
+@@ -799,7 +823,8 @@
+ 
+ 	// update state
+ 	if (m_cc_mode == 12)  // Pronoia: the sender records the send time (the moment SimpleSeqTsHeader stamps ih.ts)
+-		qp->pn.tx.emplace_back(qp->snd_nxt + payload_size, Simulator::Now().GetTimeStep());
++		qp->pn.tx.emplace_back(qp->snd_nxt + payload_size, Simulator::Now().GetTimeStep() + (s_pn.clock ? s_clockBase +
++			PronoiaClockError(m_node->GetId(), (uint64_t)qp->sip.Get() << 16 | qp->sport, 2 * (uint64_t)qp->snd_nxt) : 0));
+ 	qp->snd_nxt += payload_size;
+ 	// std::cout << "current snd_nxt is: " << qp->snd_nxt << ", the window is: " << qp->m_win << std::endl;
+ 	qp->m_ipid++;
+@@ -1399,12 +1424,15 @@
+  *   R  = mu (1 + (q - y) / T)        close the gap within T, the time since the batch began to be sent
+  * Pronoia repository: docs/design-overview.md, reference src/reference/pronoia.py
+  *****************************/
+-RdmaHw::PronoiaConfig RdmaHw::s_pn;
+-static std::mutex s_pnTraceMutex;  // the trace files are shared by the MTP threads
+ 
+ void RdmaHw::PronoiaStart(Ptr<RdmaQueuePair> qp){
+ 	double C = qp->m_max_rate.GetBitRate();
+ 	uint64_t now = qp->pn.t_new = Simulator::Now().GetTimeStep();
++	if (s_pn.clock){
++		qp->pn.t_new = PronoiaOwnClock(m_node->GetId()) - (s_pn.clock == 2 ? (uint64_t)s_pn.clock_eps : 0);  // no error may make a packet look older
++		if (s_pn.clock == 1)
++			printf("clock offset ns: host %u %ld, host %u %ld\n", qp->m_src, PronoiaClockError(qp->m_src, 0, 0), qp->m_dest, PronoiaClockError(qp->m_dest, 0, 0));
++	}
+ 	qp->pn.n = 0;
+ 	// the first batch at line rate and nothing more until it is measured
+ 	qp->m_win = s_pn.start ? s_pn.start * C * qp->m_baseRtt / 8e9 : s_pn.N * m_mtu;
+@@ -1418,6 +1446,8 @@
+ // a message is posted to a QP that had sent everything: start a new batch, so that none spans the pause
+ void RdmaHw::PronoiaResume(Ptr<RdmaQueuePair> qp){
+ 	qp->pn.t_new = Simulator::Now().GetTimeStep();
++	if (s_pn.clock)
++		qp->pn.t_new = PronoiaOwnClock(m_node->GetId()) - (s_pn.clock == 2 ? (uint64_t)s_pn.clock_eps : 0);
+ 	qp->pn.n = 0;
+ 	if (s_pn.acks){
+ 		std::lock_guard<std::mutex> lk(s_pnTraceMutex);
+@@ -1441,17 +1471,19 @@
+ 
+ void RdmaHw::HandleAckPronoia(Ptr<RdmaQueuePair> qp, CustomHeader &ch){
+ 	auto &s = qp->pn;
+-	uint64_t now = Simulator::Now().GetTimeStep();
++	uint64_t now = s_pn.clock ? PronoiaOwnClock(m_node->GetId()) : Simulator::Now().GetTimeStep();
+ 	if (ch.l3Prot == 0xFD)       // a NACK: RecoverQueue cleared the send record; not a sample
+ 		return;
+ 	uint64_t seq = ch.ack.seq, x = PronoiaSendTime(qp, seq);
+ 	uint64_t rx = x + (uint32_t)(ch.ackRxTime - (uint32_t)x);     // receiver time: the ACK carries its low 32 bits
++	if (s_pn.clock)              // with clock error a packet may seem to arrive before it was sent
++		rx = x + (int64_t)(int32_t)(ch.ackRxTime - (uint32_t)x);
+ 	if (s_pn.acks){
+ 		std::lock_guard<std::mutex> lk(s_pnTraceMutex);
+ 		fprintf(s_pn.acks, "A %lu %u %u %u %lu %lu %lu\n", now, m_node->GetId(), qp->dip.Get(), qp->sport, x, rx, seq);
+ 	}
+ 	double F0 = s_pn.fwd_base.at({qp->m_src, qp->m_dest}), T0 = qp->m_baseRtt;
+-	double y = std::max(0.0, (double)(rx - x) - F0);              // its queueing delay
++	double y = std::max(0.0, (double)(int64_t)(rx - x) - F0);     // its queueing delay
+ 	if (x < s.t_new)                                              // sent before the pause
+ 		return;
+ 	if (s.n++ == 0){
+@@ -1464,6 +1496,8 @@
+ 	double C = qp->m_max_rate.GetBitRate(), Rmin = m_minRate.GetBitRate(), D = s_pn.d * s_pn.rtt_max;
+ 	// 1. measure: the rate at which the bottleneck delivers this flow
+ 	double mu = std::min(C, (seq - s.s1 + (s.n - 1) * hdr) * 8e9 / (rx - s.rx1));
++	if (s_pn.clock && (int64_t)(rx - s.rx1) <= 0)                 // the last packet seems to arrive no later than the first: as for any
++		mu = C;                                               // interval shorter than at line rate, mu is C
+ 	// 2. target: the queueing delay this flow aims at, lower for a flow with a larger share
+ 	double q = D * (s_pn.p == 0.5 ? std::sqrt(C / mu) : std::pow(C / mu, s_pn.p));
+ 	// 3. rate: close the gap q - y within T, the time since the batch began to be sent: its length plus one loop
+diff -u -r a/src/point-to-point/model/rdma-hw.h b/src/point-to-point/model/rdma-hw.h
+--- a/src/point-to-point/model/rdma-hw.h	2026-12-24 00:48:06.653192140 +0800
++++ b/src/point-to-point/model/rdma-hw.h	2026-12-24 00:48:06.687214878 +0800
+@@ -201,12 +201,17 @@
+ 		uint32_t once = 0;         // 1: at most one update per loop (a batch holds only packets sent after the last update)
+ 		double win = 0;            // window after the start in BDP; 0: C (T0 + D)
+ 		uint64_t rtt_max = 0;      // the network's largest base RTT (ns)
++		// trial, clock error: 0 off (the algorithm as it is); 1 one fixed offset per host; 2 an own error for every time stamp
++		uint32_t clock = 0;
++		double clock_eps = 0;      // ns; uniform in [-eps, eps]
++		uint64_t clock_seed = 0;
+ 		std::map<std::pair<uint32_t, uint32_t>, uint64_t> fwd_base;  // (src, dst) -> forward base one-way delay (ns)
+ 		FILE *trace = nullptr;     // PRONOIA_TRACE 1: one line per rate update
+ 		FILE *acks = nullptr;      // PRONOIA_TRACE 2: also every flow start and ACK (simai/tests/ref_vs_trace.py)
+ 	};
+ 	static PronoiaConfig s_pn;
+ 	static uint32_t s_initRateN;   // RC1 control: DCQCN / HPCC start at C / n (0 = line rate)
++	static int64_t PronoiaClockError(uint32_t node, uint64_t flow, uint64_t packet);  // of the clock of this host (ns)
+ 	void PronoiaStart(Ptr<RdmaQueuePair> qp);
+ 	void PronoiaResume(Ptr<RdmaQueuePair> qp);
+ 	uint64_t PronoiaSendTime(Ptr<RdmaQueuePair> qp, uint64_t seq);
