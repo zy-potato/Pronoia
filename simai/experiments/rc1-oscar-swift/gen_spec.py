@@ -54,6 +54,10 @@ def cases():
         out.append({"name": f"{load}-tor{n}-oscar", "conf_files": files("oscar", ""), "topology": f"topo/s1/T-ToR_{n}g",
                     "workload": f"workloads/generated/s3-train/tr-{load[2]}_{n}g/workload.txt", "threads": 4,
                     "timeout_s": 172800, "conf": dict(bs.MON_TRAIN)})
+    for n in (128, 256):   # strong scaling (user 2026-12-23): total = the 512-GPU load; 128 GPUs 4 sequences per GPU, 256 GPUs 2
+        out.append({"name": f"trm-strong{n}-oscar", "conf_files": files("oscar", ""), "topology": f"topo/s1/T-ToR_{n}g",
+                    "workload": f"workloads/generated/s3-train/tr-m-strong_{n}g/workload.txt", "threads": 4,
+                    "timeout_s": 172800, "conf": {**bs.MON_TRAIN, "MON_END": 3000000}})
     for cc in CCS:
         for ecn in fx.ECNS:
             out.append({"name": f"mb2rr-ro51-{cc}{ecn}", "conf_files": files(cc, ecn), "topology": "topo/s1/T-RO51_128g",
@@ -65,7 +69,7 @@ def cases():
 GROUPS = {"incast": lambda n: n.startswith("inc"), "trm-tor": lambda n: n.startswith("trm-tor-"),
           "trd-tor": lambda n: n.startswith("trd-tor-"), "trm-ro51": lambda n: n.startswith("trm-ro51-"),
           "infer": lambda n: n.startswith("mb2rr-"),
-          "scale": lambda n: "-tor256-" in n or "-tor512-" in n}
+          "scale": lambda n: "-tor256-" in n or "-tor512-" in n or "-strong" in n}
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()

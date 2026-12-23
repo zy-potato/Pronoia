@@ -1360,6 +1360,32 @@ cases:
     QLEN_MON_INTERVAL: 1
     BW_MON_INTERVAL: 100
     QP_MON_INTERVAL: 1000
+- name: trm-strong128-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_128g
+  workload: workloads/generated/s3-train/tr-m-strong_128g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 3000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
+- name: trm-strong256-oscar
+  conf_files:
+  - configs/cc/oscar.conf
+  topology: topo/s1/T-ToR_256g
+  workload: workloads/generated/s3-train/tr-m-strong_256g/workload.txt
+  threads: 4
+  timeout_s: 172800
+  conf:
+    MON_START: 0
+    MON_END: 3000000
+    QLEN_MON_INTERVAL: 1
+    BW_MON_INTERVAL: 100
+    QP_MON_INTERVAL: 1000
 - name: mb2rr-ro51-oscar
   conf_files:
   - configs/cc/oscar.conf
