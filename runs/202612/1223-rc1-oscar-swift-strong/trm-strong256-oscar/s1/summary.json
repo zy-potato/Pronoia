@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1223-rc1-oscar-swift-strong/trm-strong256-oscar/s1",
+ "exp_id": "rc1-oscar-swift",
+ "case": "trm-strong256-oscar",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 346644749,
+ "pfc_pauses": 0,
+ "cnps": 0,
+ "peak_qlen_bytes": 1108460,
+ "links": {
+  "switches": 32,
+  "max_over_mean_max": 2.558685260348984,
+  "max_over_mean_mean": 1.9311383337683083
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 44760.392,
+   "exposed_us": 44760.392
+  },
+  "ig": {
+   "total_us": 61986.138999999996,
+   "exposed_us": 61986.138999999996
+  },
+  "wg": {
+   "total_us": 534199.469,
+   "exposed_us": 69484.902
+  }
+ },
+ "train_end_ns": 346644649
+}
