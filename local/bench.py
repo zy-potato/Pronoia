@@ -73,6 +73,7 @@ GROUPS = {
                    cross(["trm", "trd"], ("dcqcn", "hpcc"))),
     "scale": ("WEAK scaling, DeepSeek-V3 and Llama 3 on 256 GPUs, 1 sequence per GPU, 4 threads a run", cross(["trm256", "trd256"], ALGOS)),
     "scale512": ("DeepSeek-V3 on 512 GPUs, 4 threads a run (use --seeds 1)", cross(["trm512"], ALGOS)),
+    "scale1024": ("WEAK scaling, DeepSeek-V3 on 1024 GPUs, 1 sequence per GPU, 4 threads a run (use --seeds 1)", cross(["trm1024"], ALGOS)),
     "scale-check": ("HPCC on 128 GPUs with 4 threads, to compare with 1 thread (use --seeds 1)", cross(["trm4t"], ("hpcc",))),
     # strong scaling (user, 2026-12-23): the total training work is fixed, 4, 2, 1 sequences per GPU on 128, 256, 512 GPUs.
     # Everything above is weak scaling: 1 sequence per GPU at every size.
@@ -84,7 +85,7 @@ GROUPS = {
 }
 # names of the result files of the training groups: weak or strong scaling, GPUs
 STEM = {"train": "train-weak-128", "scale": "train-weak-256",
-        "scale512": "train-weak-512", "strong128": "train-strong-128", "strong256": "train-strong-256", "strong512": "train-strong-512",
+        "scale512": "train-weak-512", "scale1024": "train-weak-1024", "strong128": "train-strong-128", "strong256": "train-strong-256", "strong512": "train-strong-512",
         "strong-ablation": "train-strong-256-ablation", "strong-sens": "train-strong-256-sens"}
 FIGURES = ("train", "scale", "strong")      # groups with the training figures (flow sizes, queue distribution, busiest ports)
 __doc__ += "\n".join(f"  {g:18s} {d}, {sum(len(seeds_for(x[0], range(5))) for x in c)} runs" for g, (d, c) in GROUPS.items())

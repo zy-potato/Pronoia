@@ -56,6 +56,11 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 
 负载在 SimAI-E2E 的 `workloads/generated/s3-train/tr-{m,d}-strong_{128,256}g`（不提交到那边）：`tr-m` 取自 `e2-e3-specs` 提交 `7a073e73`；`tr-d` 用 `train_workload.py tr-d --layers 4 --seed 1 --gpus 128 --mbs 4` 和 `--gpus 256 --mbs 2` 生成。四个 `workload.txt` 的 sha256 都核对过。监控窗口 3 秒。结果文件名写明 `train-weak-<卡数>` 或 `train-strong-<卡数>`，运行目录分别在 `*-rc1-local-train-*` 和 `*-rc1-local-strong-*`。
 
+**1024 卡**（用户 2026-12-23：尝试跑一下）。`scale1024`：DeepSeek-V3，每张卡 1 条序列，四种算法，SEED 1，共 4 次，排在 strong 之后。它属于 weak scaling；strong 的总训练量在 512 卡已经是每张卡 1 条，不能再分。拓扑和负载在 SimAI-E2E 里生成，不提交到那边：
+
+- 拓扑 `topo/s1/T-ToR_1024g`：`gen_Topo_Template.py -g 1024 -gt H100 -l 0.001ms -topo DCN+ -bw 400Gbps -npa 16 -psn 16 -app 64`。64 台 ToR、16 台 spine，每台 ToR 16 上 16 下，1:1。同一生成器能逐字节重现 `T-ToR_512g`。sha256 `ea4ebcbdae5e605ba63f8d3922db8f90b572d493166ccea2e822211dd541496e`。
+- 负载 `tr-m_1024g`：`train_workload.py tr-m --gpus 1024 --layers 2 --mbs 1 --seed 1`。sha256 `e67f5a85027c73308900f8746846f16f5f7378a2597af7b38942ab4fefcbd8e9`。
+
 **集合通信完成时间怎么算**（`simai/analysis/collectives.py`）：一次集合通信是一个通信组的一次操作，从组内第一条流开始，到最后一条流结束，统计全部通信组。DeepSeek-V3 一次迭代 416 次，Llama 3 是 640 次。只看 0 号卡的旧口径不再使用。
 
 **多线程**：HPCC、128 卡、SEED 1 用 4 线程和 1 线程跑，流完成时间、队列、吞吐、PFC 完全相同，所以 `scale` 组用 4 线程。
