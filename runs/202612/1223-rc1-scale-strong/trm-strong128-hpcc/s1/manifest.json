@@ -1,28 +1,28 @@
 {
   "exp_id": "rc1-scale",
-  "run_id": "202612/1223-rc1-scale-trd/trd-tor256-hpcc/s4",
-  "case": "trd-tor256-hpcc",
-  "repeat": 4,
-  "seed": 4,
-  "tag": "trd",
-  "status": "prepared",
-  "started": "2026-12-23T01:32:39",
+  "run_id": "202612/1223-rc1-scale-strong/trm-strong128-hpcc/s1",
+  "case": "trm-strong128-hpcc",
+  "repeat": 1,
+  "seed": 1,
+  "tag": "strong",
+  "status": "running",
+  "started": "2026-12-23T02:23:16",
   "host": "vm",
   "command": [
     "/home/claude/work2/network-sim/SimAI/bin/SimAI_simulator",
     "-t",
     "4",
     "-w",
-    "/home/claude/work2/network-sim/SimAI-exp/workloads/generated/s3-train/tr-d_256g/workload.txt",
+    "/home/claude/work2/network-sim/SimAI-exp/workloads/generated/s3-train/tr-m-strong_128g/workload.txt",
     "-n",
-    "/home/claude/work2/network-sim/SimAI-exp/topo/s1/T-ToR_256g",
+    "/home/claude/work2/network-sim/SimAI-exp/topo/s1/T-ToR_128g",
     "-c",
-    "/home/claude/pronoia/runs/202612/1223-rc1-scale-trd/trd-tor256-hpcc/s4/run.conf"
+    "/home/claude/pronoia/runs/202612/1223-rc1-scale-strong/trm-strong128-hpcc/s1/run.conf"
   ],
   "env": {
     "AS_SEND_LAT": "3000"
   },
-  "cwd": "/home/claude/pronoia/runs/202612/1223-rc1-scale-trd/trd-tor256-hpcc/s4/raw",
+  "cwd": "/home/claude/pronoia/runs/202612/1223-rc1-scale-strong/trm-strong128-hpcc/s1/raw",
   "timeout_s": 172800,
   "allow_dirty": true,
   "repos": {
@@ -30,7 +30,9 @@
       "commit": "bf94a61305b63a534bc2992c986fa502a19df181",
       "dirty": true,
       "changes": [
-        " M SimAI"
+        " M SimAI",
+        "?? SimAI-exp/workloads/generated/s3-train/tr-m-strong_128g/",
+        "?? SimAI-exp/workloads/generated/s3-train/tr-m-strong_256g/"
       ]
     },
     "simai": {
@@ -50,8 +52,8 @@
     }
   },
   "simulator_sha256": "274726964a45bbdc54078962bed5f0a574e6fc47c259f7374dc409511062901d",
-  "topology_sha256": "e461ae78e3bbdf4edeaffff8986dc78cc630a1561a49860204d5917a74724b11",
-  "workload_sha256": "9fb1c4a9303bb999e4d88e7c48cb71b2ec07bbdbb3031a5b6190a6fee3003314",
+  "topology_sha256": "5f6b1f02ca27546b2d3274be86a75d1ab4072e7c34ca87d03d0fa433536ad28f",
+  "workload_sha256": "f1df3ba6c547e58a767c83fe382676d43b4794f31b310fea52d2407af0144a33",
   "conf_template_sha256": "3e0457df508dcc90059783f334461c53fcfae1fb01402ce2c9068fabc00d9046",
   "flow_file": null,
   "flow_file_sha256": null,
@@ -334,21 +336,89 @@
           "BW_MON_INTERVAL": 100,
           "QP_MON_INTERVAL": 1000
         }
+      },
+      {
+        "name": "trm-strong128-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m-strong_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 172800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 3000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-strong128-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_128g",
+        "workload": "workloads/generated/s3-train/tr-m-strong_128g/workload.txt",
+        "threads": 4,
+        "timeout_s": 172800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 3000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-strong256-dcqcn",
+        "conf_files": [
+          "configs/cc/dcqcn.conf"
+        ],
+        "topology": "topo/s1/T-ToR_256g",
+        "workload": "workloads/generated/s3-train/tr-m-strong_256g/workload.txt",
+        "threads": 4,
+        "timeout_s": 172800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 3000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
+      },
+      {
+        "name": "trm-strong256-hpcc",
+        "conf_files": [
+          "configs/cc/hpcc.conf"
+        ],
+        "topology": "topo/s1/T-ToR_256g",
+        "workload": "workloads/generated/s3-train/tr-m-strong_256g/workload.txt",
+        "threads": 4,
+        "timeout_s": 172800,
+        "conf": {
+          "MON_START": 0,
+          "MON_END": 3000000,
+          "QLEN_MON_INTERVAL": 1,
+          "BW_MON_INTERVAL": 100,
+          "QP_MON_INTERVAL": 1000
+        }
       }
     ]
   },
   "case_settings": {
-    "name": "trd-tor256-hpcc",
+    "name": "trm-strong128-hpcc",
     "conf_files": [
       "configs/cc/hpcc.conf"
     ],
-    "topology": "topo/s1/T-ToR_256g",
-    "workload": "workloads/generated/s3-train/tr-d_256g/workload.txt",
+    "topology": "topo/s1/T-ToR_128g",
+    "workload": "workloads/generated/s3-train/tr-m-strong_128g/workload.txt",
     "threads": 4,
     "timeout_s": 172800,
     "conf": {
       "MON_START": 0,
-      "MON_END": 1000000,
+      "MON_END": 3000000,
       "QLEN_MON_INTERVAL": 1,
       "BW_MON_INTERVAL": 100,
       "QP_MON_INTERVAL": 1000
