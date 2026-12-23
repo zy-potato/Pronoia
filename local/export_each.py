@@ -78,6 +78,9 @@ def main(group):
     table = defaultdict(dict)    # what the published tables hold: (case, algorithm, seed) -> metric -> value
     for r in csv.DictReader(open(f"{out}-runs.csv")):
         table[r["case"][:3], r["algorithm"].split()[0], int(r["seed"])][r["metric"]] = float(r["value"])
+    if group == "weak-128":      # the stored results of its baselines, rounded to 6 digits
+        for r in csv.DictReader(open(bench.HERE / "ref/train-baselines.csv")):
+            table[r["case"], r["algo"], int(r["seed"])].setdefault(r["metric"], float(r["value"]))
     fct, count, bad, lines = [], {}, [], []
     with gz(f"{out}-cct-each.csv.gz") as h:
         w = csv.writer(h, lineterminator="\n"); w.writerow("model algorithm seed collective name start_ms cct_ms".split())
@@ -102,17 +105,16 @@ def main(group):
             count.setdefault(m, (len(col), size))
             if count[m] != (len(col), size) or EXPECT.get((group, m), count[m]) != (len(col), size):
                 err.append(f"{len(col)} collectives, flows {size}")
-            # against the published table: DeepSeek-V3 over all collectives and flows, both models by kind
+            # against the published table: by kind, and over everything the run holds (Llama 3: with TP, as in the table)
             t = table[m, a, s]; mean = defaultdict(list); far = 0; checked = 0
             for k, x, n, y in col:
                 mean[f"cct {k} mean_ms"].append((y - x) / 1e6)
-            if m == "trm":
-                mean["cct_mean_ms"] = [(y - x) / 1e6 for _, x, _, y in col]
-                mean["fct_mean_ms"] = [(y - x) / 1e6 for _, _, x, y in net]
+            mean["cct_mean_ms"] = [(y - x) / 1e6 for *_, x, y in c]
+            mean["fct_mean_ms"] = [(y - x) / 1e6 for _, _, x, y, _ in fl]
             for k, v in mean.items():
                 if k in t:
                     checked += 1; d = abs(sum(v) / len(v) / t[k] - 1); far = max(far, d)
-            if not checked or far > 1e-5:              # the tables hold at least 6 digits
+            if not checked or far > 3e-5:              # the stored values are rounded
                 err.append(f"{checked} means compared with the table, off by up to {far:.2g}")
             bad += [f"{m}-{a}/s{s}: {e}" for e in err]
             lines.append(f"| {MODELS[m]} | {a} | {s} | {len(col)} | {len(net)} | {checked} | {far:.1e} | {'; '.join(err) or 'ok'} | `{run.relative_to(Path.home() / 'research/projects')}` |")
@@ -129,7 +131,7 @@ def main(group):
     md += [f"- {MODELS[k[0]]} {k[1]} SEED {k[2]}：{v}" for k, v in missing.items()] or ["没有缺，两个模型、四种算法、SEED 1–5 共 40 次都在。"]
     md += ["", "## 自检", "", "**全部通过。**" if not bad else "**没有通过：** " + "；".join(bad), ""]
     md += [f"- {MODELS[m]}：每次 {c} 个集合通信；流数 " + "，".join(f"{z / 2**20:.2f} MiB {k}" for z, k in v.items()) for m, (c, v) in count.items()]
-    md += ["- “与表比较”：由逐条数据重算的平均值，与 `train-%s-runs.csv` 同一次运行的值比较。DeepSeek-V3 比总平均 CCT、总平均 FCT 和各类别的平均 CCT；Llama 3 去掉了 TP，只比各类别的平均 CCT。表里没有的项不比。" % group, "",
+    md += ["- “与表比较”：由逐条数据重算的平均值，与 `train-%s-runs.csv`%s 同一次运行的值比较：各类别的平均 CCT，以及这次运行全部集合通信、全部流的总平均。Llama 3 的总平均按表的口径含 TP 和机内流，只用来核对，不在导出的文件里。表里没有的项不比。" % (group, "（云端基线：`local/ref/train-baselines.csv`，只有总平均，存的是舍入后的值）" if group == "weak-128" else ""), "",
            "| 模型 | 算法 | SEED | 集合通信 | 流 | 与表比较的项数 | 最大相对差 | 自检 | 运行目录 |", "|---|---|---|---|---|---|---|---|---|", *lines, ""]
     Path(f"{out}-each.md").write_text("\n".join(md))
     print(f"\n{mb(f'{out}-cct-each.csv.gz')}, {mb(path)}, {n} flows{', only four sizes of DeepSeek-V3' if keep else ''}; missing {len(missing)}; self-check:", bad or "ok")
