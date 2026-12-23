@@ -29,6 +29,13 @@ def cases():
                  "conf": {**sc.MON_TRAIN, "PRONOIA_COLL_PRIOR": 2, "PRONOIA_PRIOR": 0}}]
         for cc in ("dcqcn", "timely", "hpcc"):
             out.append({"name": f"tr{load}-tor{n}-{cc}", "conf_files": [f"configs/cc/{cc}.conf"], **B, "conf": dict(sc.MON_TRAIN)})
+    # Strong scaling (user 2026-12-23: total training work fixed). Total = the 512-GPU load (2,097,152 tokens):
+    # 128 GPUs 4 sequences per GPU, 256 GPUs 2, 512 unchanged (tr-m_512g). Workloads committed in simai/workloads/.
+    # Monitor window 3 s (the 128-GPU iteration can pass 1 s); monitors only record.
+    for n in (128, 256):
+        B = {**base("m", n), "workload": f"workloads/generated/s3-train/tr-m-strong_{n}g/workload.txt"}
+        for cc in ("dcqcn", "hpcc"):
+            out.append({"name": f"trm-strong{n}-{cc}", "conf_files": [f"configs/cc/{cc}.conf"], **B, "conf": {**sc.MON_TRAIN, "MON_END": 3000000}})
     return out
 
 
