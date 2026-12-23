@@ -1,0 +1,31 @@
+{
+ "run_id": "202612/1223-rc1-scale-strong/trm-strong128-dcqcn/s1",
+ "exp_id": "rc1-scale",
+ "case": "trm-strong128-dcqcn",
+ "seed": 1,
+ "status": "finished",
+ "end_ns": 576479458,
+ "pfc_pauses": 708466,
+ "cnps": 3210168,
+ "peak_qlen_bytes": 12366996,
+ "links": {
+  "switches": 24,
+  "max_over_mean_max": 1.906346079629595,
+  "max_over_mean_mean": 1.575522121767717
+ },
+ "collectives_by_column": {
+  "fwd": {
+   "total_us": 83327.148,
+   "exposed_us": 83327.148
+  },
+  "ig": {
+   "total_us": 126305.179,
+   "exposed_us": 126305.179
+  },
+  "wg": {
+   "total_us": 286616.02,
+   "exposed_us": 23994.091
+  }
+ },
+ "train_end_ns": 576479358
+}
