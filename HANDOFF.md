@@ -2,7 +2,7 @@
 
 > **本分支 `pronoia-closed-loop`**（2026-12-22）：只有闭环的 Pronoia，面向 AI 训练，没有先验。算法见 [docs/design-overview.md](docs/design-overview.md)，代码见 [docs/code-map.md](docs/code-map.md)，精简过程和数据见 [simai/experiments/rc1-loop-steps/README.md](simai/experiments/rc1-loop-steps/README.md)。本地实验的清单、命令和调参方向见 [docs/local-experiments.md](docs/local-experiments.md)，给本地 Claude Code 的提示词见 [docs/local-claude-code-prompt.md](docs/local-claude-code-prompt.md)。C++ 在 SimAI-Sender 与 ns-3-alibabacloud-e2e 的同名分支。下文写的是带先验的主线版本，未随本分支改。
 
-> **2026-12-23，本地：已定稿**（SimAI-Sender `6ee64c5`、ns-3 `21f3f20`；三个仓库都已推送到 `pronoia-closed-loop`）。小场景、weak 128 卡和 weak 256 卡（两模型、四算法、SEED 1–5）的正式数据已完成（`results/local/`），weak 的图在 `results/local/figs/`。后台按顺序在跑：strong SEED 1（`logs/strong-seed1.done`）→ strong 其余种子、消融、敏感性（`logs/strong-all.done`）→ weak 1024 卡 SEED 1（`logs/scale1024.done`）。范围和分组见 [docs/local-experiments.md](docs/local-experiments.md)。
+> **2026-12-23，本地：已定稿**（SimAI-Sender `6ee64c5`、ns-3 `21f3f20`；三个仓库都已推送到 `pronoia-closed-loop`）。小场景、weak 128 卡和 weak 256 卡（两模型、四算法、SEED 1–5）的正式数据已完成（`results/local/`），weak 的图在 `results/local/figs/`。后台按顺序在跑：strong SEED 1（`logs/strong-seed1.done`）→ strong 其余种子、消融、敏感性（`logs/strong-all.done`）→ strong 512 卡 SEED 2、3，四种算法（`logs/strong512.done`）。1024 卡不跑。范围和分组见 [docs/local-experiments.md](docs/local-experiments.md)。
 
 > 先读 [CLAUDE.md](CLAUDE.md)（规则、最小验证集、实验清单、命名），再读本页；文档用途见 [docs/README.md](docs/README.md)，用户的决定见 [docs/decisions.md](docs/decisions.md)（U9 起为 2026-12-20 以后）。会话在 `~/research/projects/SimAI-Pronoia` 启动（主环境 `~/research/projects/network-sim` 只读，`--add-dir` 加入）。
 > **本页在分支 `e2-e3-specs`**（`main` 停在 2026-12-19 的 `7c680a6a`）。OSCAR、Swift 相关的实验和结果在审核分支 **`pronoia-oscar-swift`**（同一仓库）。读之前先 `git fetch && git checkout <分支>`；两个分支都没有合并进 `main`。
@@ -39,7 +39,7 @@
 - **正在跑**：0.5 BDP 基线训练 `1221-rc1-t5-base-e05`（30 次，约 1/3）；审核分支 OSCAR/Swift 对比 `rc1-oscar-swift`：TR-M × T-ToR 约一半，其后 TR-D × T-ToR、TR-M × T-RO51（SEED 1）。推理对比暂不跑（U14），已跑完的推理数据保留。
 - **排队**：`rc1-scale` 512 卡计时一次，用 HPCC（基线不受精简影响），在 0.5 BDP 基线之后。
 - **压后（U12）**：只闭环补齐 `rc1-t5-ablate2`（22 次）、敏感性训练 `rc1-sens` 的 train（9 次），等精简后的公式定稿。`rc1-t5-ablate2` 里含推理用例，开跑前先和用户确认是否保留。
-- **还没做**：最终中英文两套图（U11），训练数据齐了以后扩展 `simai/analysis/e2_figs.py` 出图；1024 卡（还没有拓扑和负载）。
+- **还没做**：最终中英文两套图（U11），训练数据齐了以后扩展 `simai/analysis/e2_figs.py` 出图。
 
 ## 4. 注意
 

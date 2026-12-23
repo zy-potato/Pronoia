@@ -51,15 +51,23 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 |---|---|---|---|
 | `strong128` | 4 | 两种模型 × 4 种算法 × SEED 1–5 | 40 |
 | `strong256` | 2 | 同上，4 线程 | 40 |
-| `strong512` | 1，负载与 weak 相同（`tr-m_512g`） | DeepSeek-V3，Pronoia SEED 1；三个基线用云端结果（`local/ref/train-512-baselines.csv`，取自 `e2-e3-specs` 的 `rc1-scale/README.md`） | 1 |
+| `strong512`、`strong512-base` | 1，负载与 weak 相同（`tr-m_512g`） | DeepSeek-V3，四种算法 SEED 1–3；SEED 1 的三个基线用云端结果（`local/ref/train-512-baselines.csv`，取自 `e2-e3-specs` 的 `rc1-scale/README.md`） | 9 |
 | `strong-ablation`、`strong-sens` | 2，256 卡 | DeepSeek-V3，版本和取值同第 3 节，完整版与 `strong256` 共用 | 20 + 20 |
 
 负载在 SimAI-E2E 的 `workloads/generated/s3-train/tr-{m,d}-strong_{128,256}g`（不提交到那边）：`tr-m` 取自 `e2-e3-specs` 提交 `7a073e73`；`tr-d` 用 `train_workload.py tr-d --layers 4 --seed 1 --gpus 128 --mbs 4` 和 `--gpus 256 --mbs 2` 生成。四个 `workload.txt` 的 sha256 都核对过。监控窗口 3 秒。结果文件名写明 `train-weak-<卡数>` 或 `train-strong-<卡数>`，运行目录分别在 `*-rc1-local-train-*` 和 `*-rc1-local-strong-*`。
 
-**1024 卡**（用户 2026-12-23：尝试跑一下）。`scale1024`：DeepSeek-V3，每张卡 1 条序列，四种算法，SEED 1，共 4 次，排在 strong 之后。它属于 weak scaling；strong 的总训练量在 512 卡已经是每张卡 1 条，不能再分。拓扑和负载在 SimAI-E2E 里生成，不提交到那边：
+**1024 卡不跑**（用户 2026-12-23）。strong 的总训练量是 512 条序列，1024 卡每张卡只剩半条；DeepSeek-V3 的注意力按数据并行，一条序列不能分给两张卡，改短序列又会改变负载。
 
-- 拓扑 `topo/s1/T-ToR_1024g`：`gen_Topo_Template.py -g 1024 -gt H100 -l 0.001ms -topo DCN+ -bw 400Gbps -npa 16 -psn 16 -app 64`。64 台 ToR、16 台 spine，每台 ToR 16 上 16 下，1:1。同一生成器能逐字节重现 `T-ToR_512g`。sha256 `ea4ebcbdae5e605ba63f8d3922db8f90b572d493166ccea2e822211dd541496e`。
-- 负载 `tr-m_1024g`：`train_workload.py tr-m --gpus 1024 --layers 2 --mbs 1 --seed 1`。sha256 `e67f5a85027c73308900f8746846f16f5f7378a2597af7b38942ab4fefcbd8e9`。
+**各实验的口径**（用户 2026-12-23）：
+
+| 实验 | 口径 | 卡数 | 种子 |
+|---|---|---|---|
+| 图 4、5 主实验 | weak、strong 各一组 | 128、256 | 1–5 |
+| 训练消融（消融表）、敏感性（图 8(a)） | strong | 256，每张卡 2 条序列 | 1–5 |
+| 加卡（图 8(b)），DeepSeek-V3，Iteration time | strong，总量 512 条序列 | 128、256、512，每张卡 4、2、1 条 | 128、256 卡 1–5；512 卡 1–3 |
+| 多打一、收敛、小场景消融 | 没有训练负载，不分 | 128 卡拓扑 | 每格 15 次 |
+
+512 卡三个基线的 SEED 1 用云端结果，SEED 2、3 由 `strong512-base` 在本地跑；Pronoia 的 SEED 1–3 都在本地跑（`strong512`）。
 
 **集合通信完成时间怎么算**（`simai/analysis/collectives.py`）：一次集合通信是一个通信组的一次操作，从组内第一条流开始，到最后一条流结束，统计全部通信组。DeepSeek-V3 一次迭代 416 次，Llama 3 是 640 次。只看 0 号卡的旧口径不再使用。
 
