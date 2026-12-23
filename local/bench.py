@@ -51,6 +51,7 @@ NEW = [f"{s}-j{j}" for s in ("inc8x4m", "inc16x4m", "inc32x4m", "inc8x16m", "inc
        for j in (3, 4, 5)]
 ROBUST = [f"inc{n}x4m-j0" for n in (4, 12, 24, 48, 64, 112)] + ["mj-share", "mj-burst", "dyn-tor-seq", "dyn-tor-ovl"]
 ABLATION = {"start1bdp": {"PRONOIA_START": 1}, "onceperloop": {"PRONOIA_ONCE": 1}, "sametarget": {"PRONOIA_P": 0}, "twoloops": {"PRONOIA_LOOPS": 2}}
+SENS = {"n6": {"PRONOIA_N": 6}, "n12": {"PRONOIA_N": 12}, "d010": {"PRONOIA_D_FRAC": 0.1}, "d025": {"PRONOIA_D_FRAC": 0.25}}
 
 
 def cross(cases, algos, variants=None):
@@ -70,10 +71,11 @@ GROUPS = {
     "train-oscar-llama": ("Llama 3, OSCAR", cross(["trd"], ("oscar",))),
     "train-base": ("DCQCN and HPCC, both models, again: only for the time of all collectives, the rest is in ref/train-baselines.csv",
                    cross(["trm", "trd"], ("dcqcn", "hpcc"))),
-    "scale": ("DeepSeek-V3 on 256 GPUs, 4 threads a run (use --seeds 1-3)", cross(["trm256"], ALGOS)),
+    "scale": ("DeepSeek-V3 and Llama 3 on 256 GPUs, 4 threads a run", cross(["trm256", "trd256"], ALGOS)),
     "scale512": ("DeepSeek-V3 on 512 GPUs, 4 threads a run (use --seeds 1)", cross(["trm512"], ALGOS)),
     "scale-check": ("HPCC on 128 GPUs with 4 threads, to compare with 1 thread (use --seeds 1)", cross(["trm4t"], ("hpcc",))),
     "train-ablation": ("DeepSeek-V3, ablation variants", cross(["trm"], ("pronoia",), {"": {}, **ABLATION})),
+    "train-sens": ("DeepSeek-V3, both constants around their defaults", cross(["trm"], ("pronoia",), {"": {}, **SENS})),
 }
 __doc__ += "\n".join(f"  {g:18s} {d}, {sum(len(seeds_for(x[0], range(5))) for x in c)} runs" for g, (d, c) in GROUPS.items())
 
@@ -358,7 +360,7 @@ def table(group):
             for label, ms in sorted(diff.items()):
                 text.append(f"| {label} | " + " | ".join("–" if not ms.get(k) else "{:+.4g} ± {:.2g}".format(*mean_ci(ms[k])) for k in cols) + " |")
             text.append("")
-    if group.startswith("train"):
+    if group.startswith(("train", "scale")):
         text += train_figures(group, series)
     (OUT / f"{group}.md").write_text("\n".join(text) + "\n")
     if group == "convergence" and series:                    # rate of every sender over time, for the convergence figure

@@ -28,7 +28,11 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 
 ## 2. 最终实验清单
 
-范围和顺序以用户的《论文实验清单 v2》为准。基线是 DCQCN、HPCC、OSCAR，参数不调。**定稿前 Pronoia 只能用 `--debug <bin 目录>` 跑**，结果在 `results-调试/`，不进 `results/local/`；用户说“定稿”后把 `local/versions.env` 的 `PRONOIA_FINAL` 改为 1。
+范围和顺序以用户的《论文实验清单 v2》为准。基线是 DCQCN、HPCC、OSCAR，参数不调。
+
+**用户 2026-12-23 定稿。** SimAI-Sender `6ee64c5`、ns-3 `21f3f20`、Pronoia `926725c1`；$N=8$，$D=RTT_{max}/7$（`simai/configs/pronoia.conf`）。`local/versions.env` 的 `PRONOIA_FINAL` 已改为 1，出表时逐次核对每个运行的提交号和参数。定稿前的数据（`--debug`，`results-调试/`、`results/simai/2026-12-23-round3-调试-*`）不进论文。如果再改公式、代码或默认参数，Pronoia 全部重跑，基线不用。
+
+用户同时决定：主实验 128 卡和 256 卡都跑；消融表和敏感性取值按第 3 节；交换机的 ACK 优先级缺陷不修（记录在 rc1-loop-steps/README.md 第三轮）。
 
 | 组 | 内容 | 对应 | Pronoia | 基线 |
 |---|---|---|---|---|
@@ -37,8 +41,8 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 | `convergence` | 四流先后加入、两种 RTT、长流遇到突发 | E3，图 6 | 45，定稿后 | 135，已跑完 |
 | `ablation` | 每次去掉一个设计，小场景 | E4 | 每个版本 90，定稿后 | 无 |
 | `train-ablation` | 同上，DeepSeek-V3 | E4 | 每个版本 5，定稿后 | 无 |
-| `train-sens`（还没写） | 敏感性，DeepSeek-V3 | E5，图 8(a) | 取值待用户确认 | 无 |
-| `scale` | DeepSeek-V3，256 卡，SEED 1–3，4 线程 | E6，图 8(b) | 3，定稿后 | SEED 1 云端已有；SEED 2、3 共 6 次 |
+| `train-sens` | 敏感性，DeepSeek-V3 | E5，图 8(a) | 20，定稿后 | 无 |
+| `scale` | DeepSeek-V3 和 Llama 3，256 卡，SEED 1–5，4 线程 | 主实验、E6，图 8(b) | 10，定稿后 | 30，其中 DeepSeek-V3 SEED 2、3 的 6 次已跑完 |
 | `scale512` | 512 卡，SEED 1 | E6 | 等用户通知 | 等用户通知 |
 
 `robust` 组（其余并发数、两任务共用链路、流数随波次变化）等用户说要再跑；调试时跑过 Pronoia。`train-base`、`train-oscar-llama` 不用跑。
@@ -47,9 +51,9 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 
 **多线程**：HPCC、128 卡、SEED 1 用 4 线程和 1 线程跑，流完成时间、队列、吞吐、PFC 完全相同，所以 `scale` 组用 4 线程。
 
-## 3. 常数和待确认的取值
+## 3. 常数、消融和敏感性取值（用户 2026-12-23 同意）
 
-常数的依据见 [design-overview.md](design-overview.md) 第 4 节。下面是提案，定稿时由用户确认。
+常数的依据见 [design-overview.md](design-overview.md) 第 4 节。
 
 | 消融版本 | 去掉了什么 | 键 |
 |---|---|---|
