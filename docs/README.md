@@ -7,6 +7,7 @@
 | [decisions.md](decisions.md) | 用户决定 U1–U8 | 改方向、定默认值之前 | 用户做决定时 |
 | [platform.md](platform.md) | 平台、参数、拓扑、负载、指标、Pronoia 在哪里（一页） | 新读者；写论文实验设置 | 平台或指标变化时 |
 | [topo.md](topo.md) | T-ToR_128g、T-RO51_128g 的结构、路径数、基础 RTT、ECN、用途（附 draw.io 图） | 设计实验、写论文拓扑一节 | 拓扑变化时 |
+| [small-scenarios.md](small-scenarios.md) | 多打一、收敛、突发、小场景消融：拓扑、流、流程、为什么拥塞（对照实测曲线） | 写论文图 6、7 和消融表 | 小场景重跑时 |
 | [workload.md](workload.md) | TR-M、TR-D、TR-μ、IN-128、长流的生成方式、通信结构、对应 4.4 节与 p0-s5 批次；流量矩阵、消息大小、每步 $B$ 的图 | 设计实验、解释结果 | 负载或先验定义变化时 |
 | [experiments.md](experiments.md) | 设计实验前读哪些主环境文档；RC1 场景与对照批次；实验清单格式与规则 | 每次设计实验之前（CLAUDE.md 规则 9） | 规则变化时 |
 | [naming.md](naming.md) | 实验、批次、用例怎么命名；旧缩写的含义与新旧对照 | 新建实验时；读旧批次时 | 加新缩写时 |
