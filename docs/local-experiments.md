@@ -117,9 +117,9 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 - 每批包数同时是起步时线速发出的包数。每批包数扫描 120 次，2026-12-24 完成，没有失败。
 - 时钟误差的种子 = 1000 × (起步组号 + 1) + SEED，记在 `clock-runs.csv`；各个 ε 用同一组随机数按比例放大。逐个时间戳的误差加在发送时刻和到达时刻上，读当前时刻 t 时不加；两个到达时刻颠倒时 μ 取 C。
 
-**逐条 CCT、FCT**（用户 2026-12-24，画 CDF 用）：`local/export_each.py weak-256|weak-128|strong-256|strong-128` 从已有原始结果导出 `results/local/train-<组>-{cct,fct}-each.csv.gz`，自检和缺的运行写在同名 `-each.md`。weak 256 四种算法 SEED 1–5 齐全；weak 128 缺 OSCAR 的 10 次（原始数据只在云端），DCQCN、HPCC 取自主环境 `1212-p0-s5-train`（只读），与表里存的云端结果逐次一致；strong 两组等 5 个种子齐了再导。
+**逐条 CCT、FCT**（用户 2026-12-24，画 CDF 用）：`local/export_each.py weak-256|weak-128|strong-256|strong-128` 从已有原始结果导出 `results/local/train-<组>-{cct,fct}-each.csv.gz`，自检和缺的运行写在同名 `-each.md`。weak 256 四种算法 SEED 1–5 齐全；weak 128 缺 OSCAR 的 10 次（原始数据只在云端），DCQCN、HPCC 取自主环境 `1212-p0-s5-train`（只读），与表里存的云端结果逐次一致；strong 128 和 strong 256 各 40 次齐全（2026-12-25）。strong 下每条流更大：All-to-All 在 128 卡是 57.10、110.73 MiB，256 卡是 28.55、55.37 MiB（weak 是 14.27、27.68 MiB）。
 
-**全部链路的吞吐**（用户 2026-12-24）：`local/export_ports.py` 从 strong 256 的原始结果导出 `results/local/train-strong-256-port-throughput.csv.gz`，每个有流量的交换机端口一行：总字节、发送时间（0.1 ms 采样里超过 1 Gb/s 的时间）、发送时的平均速率。含包头和 ACK；HPCC 的包多带 INT 头，字节数比另外三种多约 1.8%。种子没跑齐时先导出已完成的，跑齐后重跑同一脚本。
+**全部链路的吞吐**（用户 2026-12-24）：`local/export_ports.py` 从 strong 256 的原始结果导出 `results/local/train-strong-256-port-throughput.csv.gz`，每个有流量的交换机端口一行：总字节、发送时间（0.1 ms 采样里超过 1 Gb/s 的时间）、发送时的平均速率。含包头和 ACK；HPCC 的包多带 INT 头，字节数比另外三种多约 1.8%。40 次已齐（2026-12-25）。
 
 **台阶场景和 256 卡拓扑抽查**（用户 2026-12-24）：`local/extra_runs.py`，四种算法各 1 次，SEED 1。台阶场景的流在 `local/flows/stair4.txt`；抽查用 128 卡的流文件，只换拓扑。
 
