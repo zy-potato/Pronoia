@@ -6,7 +6,7 @@
 writes results/local/train-<group>-{cct,fct}-each.csv.gz and train-<group>-each.md (sources, missing runs, self-check).
 
 CCT: simai/analysis/collectives.py, from the start of the group's first flow to the end of its last one; without the TP collectives of
-Llama 3, which stay inside a server. FCT: flows between servers only, that is without the 2 MiB NVLink flows of those collectives.
+Llama 3, which stay inside a server. FCT: flows between servers only, that is without the NVLink flows of those collectives.
 Four algorithms, SEED 1-5; a run without raw data is listed as missing and nothing replaces it. The strong groups are written only
 once all their runs have finished.
 """
@@ -81,7 +81,7 @@ def main(group):
     if group == "weak-128":      # the stored results of its baselines, rounded to 6 digits
         for r in csv.DictReader(open(bench.HERE / "ref/train-baselines.csv")):
             table[r["case"], r["algo"], int(r["seed"])].setdefault(r["metric"], float(r["value"]))
-    fct, count, bad, lines = [], {}, [], []
+    fct, count, bad, lines, tp = [], {}, [], [], set()
     with gz(f"{out}-cct-each.csv.gz") as h:
         w = csv.writer(h, lineterminator="\n"); w.writerow("model algorithm seed collective name start_ms cct_ms".split())
         for (m, a, s), run in src.items():
@@ -93,11 +93,13 @@ def main(group):
             for n, _, x, y, _ in fl:
                 t = span.get(n, (x, y)); span[n] = min(t[0], x), max(t[1], y)
             err = [] if span == {n: (x, y) for _, n, _, x, y in c} else ["flows and collectives do not match"]
-            if m == "trd" and not {(z == 2 << 20, kind[n].startswith("TP")) for n, z, *_, same in fl if same} == {(True, True)}:
-                err.append("a flow inside a server that is not a 2 MiB TP flow")
+            inside = {(z, kind[n].startswith("TP")) for n, z, *_, same in fl if same}   # Llama 3: TP flows of one size; DeepSeek-V3: none
+            tp.update(z for z, _ in inside)
+            if [t for _, t in inside] != ([True] if m == "trd" else []):
+                err.append("the flows inside a server are not the TP flows of one size")
             net = [(n, z, x, y) for n, z, x, y, same in fl if not same]
-            if any(z == 2 << 20 or kind[n].startswith("TP") for n, z, *_ in net):
-                err.append("a 2 MiB or TP flow between servers")
+            if any(kind[n].startswith("TP") for n, *_ in net):
+                err.append("a TP flow between servers")
             col = sorted((k, x, n, y) for k, n, _, x, y in c if m != "trd" or not k.startswith("TP"))
             w.writerows([MODELS[m], a, s, k, n, f"{x / 1e6:.6f}", f"{(y - x) / 1e6:.6f}"] for k, x, n, y in col)
             fct += sorted((MODELS[m], a, s, z, kind[n], y - x) for n, z, x, y in net)
@@ -126,7 +128,7 @@ def main(group):
     mb = lambda p: f"{Path(p).stat().st_size / 1e6:.1f} MB"
     md = [f"# train-{group}: 逐条 CCT 和 FCT", "", f"由 `local/export_each.py {group}` 从已有的原始结果导出，没有重跑仿真。", "",
           f"- `train-{group}-cct-each.csv.gz`（{mb(f'{out}-cct-each.csv.gz')}）：每个集合通信一行，组内第一条流开始到最后一条流结束（`simai/analysis/collectives.py`）。Llama 3 不含 TP 类。`start_ms` 从仿真开始算。",
-          f"- `train-{group}-fct-each.csv.gz`（{mb(path)}，{n} 行）：每条跨服务器的流一行，不含 Llama 3 的 2 MiB 机内流。" + ("**DeepSeek-V3 只留 14.27、27.68、84、168 MiB 四种大小**，因为全部流超过 40 MB。" if keep else "全部大小都在。"),
+          f"- `train-{group}-fct-each.csv.gz`（{mb(path)}，{n} 行）：每条跨服务器的流一行，不含 Llama 3 的 {'、'.join(f'{z / 2**20:g}' for z in sorted(tp))} MiB 机内流。" + ("**DeepSeek-V3 只留 14.27、27.68、84、168 MiB 四种大小**，因为全部流超过 40 MB。" if keep else "全部大小都在。"),
           "- 类别：DeepSeek-V3 的 `EP AllToAll` 是 All-to-All，`DP_EP` 是专家参数同步，`DP` 是其余参数同步；Llama 3 的 `DP` 是参数同步。", "", "## 缺的运行", ""]
     md += [f"- {MODELS[k[0]]} {k[1]} SEED {k[2]}：{v}" for k, v in missing.items()] or ["没有缺，两个模型、四种算法、SEED 1–5 共 40 次都在。"]
     md += ["", "## 自检", "", "**全部通过。**" if not bad else "**没有通过：** " + "；".join(bad), ""]
