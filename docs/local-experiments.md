@@ -100,6 +100,7 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 | 实验 | 取值 | 仿真器 | 结果 |
 |---|---|---|---|
 | 目标队列扫描 | `PRONOIA_D_FRAC` = 0、0.02、0.05、0.1、1/7（默认）、0.25、0.5、1；N = 8 | `bin/pronoia`（定稿版，不动） | `results/local/dscan.csv`、`dscan-runs.csv` |
+| 每批包数扫描（inc32x16m 代替 inc16x16m） | `PRONOIA_N` = 4、6、12、16；N = 8 用已有的定稿版小场景结果 | `bin/pronoia` | `results/local/nscan.csv`、`nscan-runs.csv` |
 | 时钟误差 | ε = 0、50、100、200、400、1000 ns；每台主机固定偏移（`fixed`）、每个时间戳独立误差（`noise`） | `bin/pronoia-clock`（`setup.sh --clock`，定稿版加 `local/patches/pronoia-clock.patch`，开关 `PRONOIA_CLOCK` 默认 0） | `results/local/clock.csv`、`clock-runs.csv` |
 
 **平稳段**，所有取值同一个规则（与 `simai/analysis/conv.py` 相同）：W 从最后一条流开始算，到最先结束的那条流结束前 50 µs 为止，两端取整到 10 µs；平稳段是 W 的后一半，每次的起止时间记在 `-runs.csv`。瓶颈是通往 0 号卡的交换机端口（节点 144，端口 1）。吞吐按线上字节算（含包头），队列是时间平均。完成时间从第一条流开始到最后一条流结束。PFC 次数是全网发出的暂停帧数，监控到 100 ms 为止。
@@ -112,9 +113,15 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 - F0 取拓扑算出的真值，不用带偏差的时钟去量，所以固定偏差全部留在 y 里。
 - 两个场景只有一个接收端，它的偏移对所有流相同；一条流的误差是接收端偏移减发送端偏移，范围 ±2ε。
 - 完成情况（2026-12-24）：扫描 240 次、时钟误差 360 次，每个取值 15 次，全部正常结束，没有失败。`pronoia-clock` 在开关关闭时，7 个用例（含缩短训练）的逐 ACK 记录、速率更新、流完成时间、队列、吞吐、PFC 与定稿版逐项相同；ε = 0 的 60 次也与定稿版的小场景结果相同。
+- `converge_ms`（只有 join4）、`peak_MB`、最快和最慢流的 FCT 与 `convergence.csv`、`incast.csv` 用同一个函数。收敛：从某一刻起到最先结束的流结束前 50 µs，每 50 µs 内最快流与最慢流的速率之比都不超过 1.1。均值只算收敛的运行，没收敛的次数在 `runs_not_converged`。
+- 每批包数同时是起步时线速发出的包数。每批包数扫描 120 次，2026-12-24 完成，没有失败。
 - 时钟误差的种子 = 1000 × (起步组号 + 1) + SEED，记在 `clock-runs.csv`；各个 ε 用同一组随机数按比例放大。逐个时间戳的误差加在发送时刻和到达时刻上，读当前时刻 t 时不加；两个到达时刻颠倒时 μ 取 C。
 
 **逐条 CCT、FCT**（用户 2026-12-24，画 CDF 用）：`local/export_each.py weak-256|weak-128|strong-256|strong-128` 从已有原始结果导出 `results/local/train-<组>-{cct,fct}-each.csv.gz`，自检和缺的运行写在同名 `-each.md`。weak 256 四种算法 SEED 1–5 齐全；weak 128 缺 OSCAR 的 10 次（原始数据只在云端），DCQCN、HPCC 取自主环境 `1212-p0-s5-train`（只读），与表里存的云端结果逐次一致；strong 两组等 5 个种子齐了再导。
+
+**全部链路的吞吐**（用户 2026-12-24）：`local/export_ports.py` 从 strong 256 的原始结果导出 `results/local/train-strong-256-port-throughput.csv.gz`，每个有流量的交换机端口一行：总字节、发送时间（0.1 ms 采样里超过 1 Gb/s 的时间）、发送时的平均速率。含包头和 ACK；HPCC 的包多带 INT 头，字节数比另外三种多约 1.8%。种子没跑齐时先导出已完成的，跑齐后重跑同一脚本。
+
+**台阶场景和 256 卡拓扑抽查**（用户 2026-12-24）：`local/extra_runs.py`，四种算法各 1 次，SEED 1。台阶场景的流在 `local/flows/stair4.txt`；抽查用 128 卡的流文件，只换拓扑。
 
 ## 5. 规则
 
