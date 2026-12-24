@@ -1,4 +1,13 @@
 scenario,algorithm,metric,mean,ci95,runs,runs_without_value
+trm-strong512,dcqcn,iteration_ms,315.9,,1,0
+trm-strong512,dcqcn,peak_MB,13.47,,1,0
+trm-strong512,dcqcn,pfc,541076,,1,0
+trm-strong512,hpcc,iteration_ms,298,,1,0
+trm-strong512,hpcc,peak_MB,2,,1,0
+trm-strong512,hpcc,pfc,0,,1,0
+trm-strong512,oscar,iteration_ms,266.7,,1,0
+trm-strong512,oscar,peak_MB,1.63,,1,0
+trm-strong512,oscar,pfc,0,,1,0
 trm-strong512,pronoia,peak_MB,0.778676,,1,0
 trm-strong512,pronoia,pfc,0,,1,0
 trm-strong512,pronoia,iteration_ms,277.902,,1,0

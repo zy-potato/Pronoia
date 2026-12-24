@@ -12,3 +12,12 @@ trm-strong512,pronoia,1,cct DP ReduceScatter mean_ms,8.055258625
 trm-strong512,pronoia,1,cct DP_EP AllGather mean_ms,48.781566046875
 trm-strong512,pronoia,1,cct DP_EP ReduceScatter mean_ms,30.625979703125
 trm-strong512,pronoia,1,cct EP AllToAll mean_ms,8.0940385078125
+trm-strong512,dcqcn,1,iteration_ms,315.9
+trm-strong512,dcqcn,1,peak_MB,13.47
+trm-strong512,dcqcn,1,pfc,541076.0
+trm-strong512,hpcc,1,iteration_ms,298.0
+trm-strong512,hpcc,1,peak_MB,2.0
+trm-strong512,hpcc,1,pfc,0.0
+trm-strong512,oscar,1,iteration_ms,266.7
+trm-strong512,oscar,1,peak_MB,1.63
+trm-strong512,oscar,1,pfc,0.0

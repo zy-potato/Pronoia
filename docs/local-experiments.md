@@ -51,7 +51,7 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 |---|---|---|---|
 | `strong128` | 4 | 两种模型 × 4 种算法 × SEED 1–5 | 40 |
 | `strong256` | 2 | 同上，4 线程 | 40 |
-| `strong512`、`strong512-base` | 1，负载与 weak 相同（`tr-m_512g`） | DeepSeek-V3，四种算法 SEED 1–3；SEED 1 的三个基线用云端结果（`local/ref/train-512-baselines.csv`，取自 `e2-e3-specs` 的 `rc1-scale/README.md`） | 9 |
+| `strong512`、`strong512-base` | 1，负载与 weak 相同（`tr-m_512g`） | DeepSeek-V3，四种算法 SEED 1–5；SEED 1 的三个基线用云端结果（`local/ref/train-512-baselines.csv`，取自 `e2-e3-specs` 的 `rc1-scale/README.md`） | 9 |
 | `strong-ablation`、`strong-sens` | 2，256 卡 | DeepSeek-V3，版本和取值同第 3 节，完整版与 `strong256` 共用 | 20 + 20 |
 
 负载在 SimAI-E2E 的 `workloads/generated/s3-train/tr-{m,d}-strong_{128,256}g`（不提交到那边）：`tr-m` 取自 `e2-e3-specs` 提交 `7a073e73`；`tr-d` 用 `train_workload.py tr-d --layers 4 --seed 1 --gpus 128 --mbs 4` 和 `--gpus 256 --mbs 2` 生成。四个 `workload.txt` 的 sha256 都核对过。监控窗口 3 秒。结果文件名写明 `train-weak-<卡数>` 或 `train-strong-<卡数>`，运行目录分别在 `*-rc1-local-train-*` 和 `*-rc1-local-strong-*`。
@@ -64,10 +64,10 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 |---|---|---|---|
 | 图 4、5 主实验 | weak、strong 各一组 | 128、256 | 1–5 |
 | 训练消融（消融表）、敏感性（图 8(a)） | strong | 256，每张卡 2 条序列 | 1–5 |
-| 加卡（图 8(b)），DeepSeek-V3，Iteration time | strong，总量 512 条序列 | 128、256、512，每张卡 4、2、1 条 | 128、256 卡 1–5；512 卡 1–3 |
+| 加卡（图 8(b)），DeepSeek-V3，Iteration time | strong，总量 512 条序列 | 128、256、512，每张卡 4、2、1 条 | 都是 1–5 |
 | 多打一、收敛、小场景消融 | 没有训练负载，不分 | 128 卡拓扑 | 每格 15 次 |
 
-512 卡三个基线的 SEED 1 用云端结果，SEED 2、3 由 `strong512-base` 在本地跑；Pronoia 的 SEED 1–3 都在本地跑（`strong512`）。
+512 卡三个基线的 SEED 1 用云端结果，SEED 2–5 由 `strong512-base` 在本地跑；Pronoia 的 SEED 1–5 都在本地跑（`strong512`）。SEED 4、5 是用户 2026-12-24 补的。四种算法合在一起的表用 `bench.py table strong512-all`。云端结果只有迭代时间、峰值队列和 PFC，所以基线的 CCT、FCT 只有 SEED 2–5。口径核对：256 卡 weak 两边都跑过的 12 次基线，迭代时间、峰值队列、DCQCN 的 PFC 都相同；512 卡的设置只有监控上限不同（1 s 和 3 s，迭代不到 0.4 s）。
 
 **集合通信完成时间怎么算**（`simai/analysis/collectives.py`）：一次集合通信是一个通信组的一次操作，从组内第一条流开始，到最后一条流结束，统计全部通信组。DeepSeek-V3 一次迭代 416 次，Llama 3 是 640 次。只看 0 号卡的旧口径不再使用。
 
