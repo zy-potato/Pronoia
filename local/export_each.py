@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Every collective and every network flow of the training runs, for the CDFs of CCT and FCT. Reads raw results only.
 
-    nice -n 19 python3 local/export_each.py weak-256|weak-128|strong-256|strong-128
+    nice -n 19 python3 local/export_each.py weak-256|weak-128|strong-256|strong-128|strong-512
 
 writes results/local/train-<group>-{cct,fct}-each.csv.gz and train-<group>-each.md (sources, missing runs, self-check).
 
 CCT: simai/analysis/collectives.py, from the start of the group's first flow to the end of its last one; without the TP collectives of
 Llama 3, which stay inside a server. FCT: flows between servers only, that is without the NVLink flows of those collectives.
-Four algorithms, SEED 1-5; a run without raw data is listed as missing and nothing replaces it. The strong groups are written only
+Four algorithms, SEED 1-5, both models (strong-512: DeepSeek-V3 only); a run without raw data is listed as missing and nothing replaces it. The strong groups are written only
 once all their runs have finished.
 """
 import csv, gzip, io, json, sys
@@ -18,7 +18,7 @@ import bench
 import collectives as C
 
 MODELS = {"trm": "DeepSeek-V3", "trd": "Llama 3"}
-CASE = {"weak-128": "", "weak-256": "256", "strong-128": "-strong128", "strong-256": "-strong256"}
+CASE = {"weak-128": "", "weak-256": "256", "strong-128": "-strong128", "strong-256": "-strong256", "strong-512": "-strong512"}
 # DCQCN and HPCC of weak 128: the raw data in the main environment; every mean, P99 and maximum equals local/ref/train-baselines.csv
 MAIN = Path.home() / "research/projects/network-sim/SimAI-runs/202612/1212-p0-s5-train"
 SERVER = 8                       # GPUs of one server
@@ -70,7 +70,7 @@ def write_fct(path, rows, keep):
 
 def main(group):
     out = bench.OUT / f"train-{group}"
-    want = [(m, a, s) for m in MODELS for a in ("dcqcn", "hpcc", "oscar", "pronoia") for s in range(1, 6)]
+    want = [(m, a, s) for m in MODELS if (group, m) != ("strong-512", "trd") for a in ("dcqcn", "hpcc", "oscar", "pronoia") for s in range(1, 6)]
     src = {k: source(group, *k) for k in want}
     missing = {k: v for k, v in src.items() if isinstance(v, str)}
     if missing and group.startswith("strong"):
@@ -128,9 +128,9 @@ def main(group):
     mb = lambda p: f"{Path(p).stat().st_size / 1e6:.1f} MB"
     md = [f"# train-{group}: 逐条 CCT 和 FCT", "", f"由 `local/export_each.py {group}` 从已有的原始结果导出，没有重跑仿真。", "",
           f"- `train-{group}-cct-each.csv.gz`（{mb(f'{out}-cct-each.csv.gz')}）：每个集合通信一行，组内第一条流开始到最后一条流结束（`simai/analysis/collectives.py`）。Llama 3 不含 TP 类。`start_ms` 从仿真开始算。",
-          f"- `train-{group}-fct-each.csv.gz`（{mb(path)}，{n} 行）：每条跨服务器的流一行，不含 Llama 3 的 {'、'.join(f'{z / 2**20:g}' for z in sorted(tp))} MiB 机内流。" + ("**DeepSeek-V3 只留 14.27、27.68、84、168 MiB 四种大小**，因为全部流超过 40 MB。" if keep else "全部大小都在。"),
+          f"- `train-{group}-fct-each.csv.gz`（{mb(path)}，{n} 行）：每条跨服务器的流一行{'，不含 Llama 3 的 ' + '、'.join(f'{z / 2**20:g}' for z in sorted(tp)) + ' MiB 机内流' if tp else ''}。" + ("**DeepSeek-V3 只留 14.27、27.68、84、168 MiB 四种大小**，因为全部流超过 40 MB。" if keep else "全部大小都在。"),
           "- 类别：DeepSeek-V3 的 `EP AllToAll` 是 All-to-All，`DP_EP` 是专家参数同步，`DP` 是其余参数同步；Llama 3 的 `DP` 是参数同步。", "", "## 缺的运行", ""]
-    md += [f"- {MODELS[k[0]]} {k[1]} SEED {k[2]}：{v}" for k, v in missing.items()] or ["没有缺，两个模型、四种算法、SEED 1–5 共 40 次都在。"]
+    md += [f"- {MODELS[k[0]]} {k[1]} SEED {k[2]}：{v}" for k, v in missing.items()] or [f"没有缺，{'两个模型' if len(want) == 40 else 'DeepSeek-V3'}、四种算法、SEED 1–5 共 {len(want)} 次都在。"]
     md += ["", "## 自检", "", "**全部通过。**" if not bad else "**没有通过：** " + "；".join(bad), ""]
     md += [f"- {MODELS[m]}：每次 {c} 个集合通信；流数 " + "，".join(f"{z / 2**20:.2f} MiB {k}" for z, k in v.items()) for m, (c, v) in count.items()]
     md += ["- “与表比较”：由逐条数据重算的平均值，与 `train-%s-runs.csv`%s 同一次运行的值比较：各类别的平均 CCT，以及这次运行全部集合通信、全部流的总平均。Llama 3 的总平均按表的口径含 TP 和机内流，只用来核对，不在导出的文件里。表里没有的项不比。" % (group, "（云端基线：`local/ref/train-baselines.csv`，只有总平均，存的是舍入后的值）" if group == "weak-128" else ""), "",

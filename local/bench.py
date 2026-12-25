@@ -79,9 +79,9 @@ GROUPS = {
     "strong128": ("STRONG scaling, 128 GPUs, 4 sequences per GPU", cross(["trm-strong128", "trd-strong128"], ALGOS)),
     "strong256": ("STRONG scaling, 256 GPUs, 2 sequences per GPU, 4 threads a run", cross(["trm-strong256", "trd-strong256"], ALGOS)),
     "strong512": ("STRONG scaling, DeepSeek-V3, 512 GPUs, 1 sequence per GPU, 4 threads a run (use --seeds 1-5)", cross(["trm-strong512"], ("pronoia",))),
-    "strong512-base": ("STRONG scaling, the baselines on 512 GPUs (use --seeds 2-5; SEED 1: ref/train-512-baselines.csv)", cross(["trm-strong512"], ALGOS[:3])),
-    "strong512-all": ("STRONG scaling, DeepSeek-V3, 512 GPUs, 1 sequence per GPU, four algorithms; only for `table`. SEED 1 of DCQCN, HPCC and OSCAR: "
-                      "cloud results, which hold iteration time, peak queue and PFC only", cross(["trm-strong512"], ALGOS)),
+    "strong512-base": ("STRONG scaling, the baselines on 512 GPUs, 4 threads a run (use --seeds 1-5)", cross(["trm-strong512"], ALGOS[:3])),
+    "strong512-all": ("STRONG scaling, DeepSeek-V3, 512 GPUs, 1 sequence per GPU, four algorithms; only for `table`",
+                      cross(["trm-strong512"], ALGOS)),
     "strong-ablation": ("STRONG scaling, DeepSeek-V3 on 256 GPUs, ablation variants", cross(["trm-strong256"], ("pronoia",), {"": {}, **ABLATION})),
     "strong-sens": ("STRONG scaling, DeepSeek-V3 on 256 GPUs, both constants around their defaults", cross(["trm-strong256"], ("pronoia",), {"": {}, **SENS})),
 }
@@ -340,7 +340,10 @@ def table(group):
                     one[x["case"], x["metric"], (x["case"], int(x["seed"]))][x["algo"] + " (cloud)"] = float(x["value"])
     if group == "strong512-all":           # SEED 1 of the baselines ran in the cloud (same settings; on 256 GPUs both gave the same results)
         with open(HERE / "ref/train-512-baselines.csv") as f:
+            here = {(a, s) for _, a, s, *_ in raw}
             for x in csv.DictReader(f):
+                if (x["algo"], int(x["seed"])) in here:      # run here since: the local result, which holds every metric
+                    continue
                 v = float(x["value"])
                 raw.append(["trm-strong512", x["algo"], int(x["seed"]), x["metric"], v])
                 data["trm-strong512", x["algo"]][x["metric"]].append(v)
