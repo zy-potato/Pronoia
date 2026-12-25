@@ -1,0 +1,66 @@
+scenario,algorithm,metric,mean,ci95,runs,runs_without_value
+trm-strong256,pronoia,peak_MB,0.667405,0.114864,5,0
+trm-strong256,pronoia,pfc,0,0,5,0
+trm-strong256,pronoia,iteration_ms,333.091,17.5139,5,0
+trm-strong256,pronoia,fct_p99_ms,14.9008,0.360405,5,0
+trm-strong256,pronoia,fct_mean_ms,2.80639,0.0241579,5,0
+trm-strong256,pronoia,cct_mean_ms,24.4615,1.10945,5,0
+trm-strong256,pronoia,cct_p99_ms,67.9323,8.79699,5,0
+trm-strong256,pronoia,cct_max_ms,76.1555,7.69284,5,0
+trm-strong256,pronoia,cct DP AllGather mean_ms,53.7743,8.92731,5,0
+trm-strong256,pronoia,cct DP ReduceScatter mean_ms,8.48495,1.02192,5,0
+trm-strong256,pronoia,cct DP_EP AllGather mean_ms,39.2532,1.78447,5,0
+trm-strong256,pronoia,cct DP_EP ReduceScatter mean_ms,26.8793,3.14088,5,0
+trm-strong256,pronoia,cct EP AllToAll mean_ms,15.0231,0.861214,5,0
+trm-strong256,pronoia_d010,peak_MB,0.587606,0.0550638,5,0
+trm-strong256,pronoia_d010,pfc,0,0,5,0
+trm-strong256,pronoia_d010,iteration_ms,332.96,16.6696,5,0
+trm-strong256,pronoia_d010,fct_p99_ms,14.8924,0.358142,5,0
+trm-strong256,pronoia_d010,fct_mean_ms,2.80811,0.0253485,5,0
+trm-strong256,pronoia_d010,cct_mean_ms,24.4323,1.05708,5,0
+trm-strong256,pronoia_d010,cct_p99_ms,68.1805,8.26651,5,0
+trm-strong256,pronoia_d010,cct_max_ms,75.7134,7.22946,5,0
+trm-strong256,pronoia_d010,cct DP AllGather mean_ms,53.9231,8.14396,5,0
+trm-strong256,pronoia_d010,cct DP ReduceScatter mean_ms,8.62064,1.12342,5,0
+trm-strong256,pronoia_d010,cct DP_EP AllGather mean_ms,39.2166,1.58164,5,0
+trm-strong256,pronoia_d010,cct DP_EP ReduceScatter mean_ms,26.7932,2.97448,5,0
+trm-strong256,pronoia_d010,cct EP AllToAll mean_ms,15.0047,0.857367,5,0
+trm-strong256,pronoia_d025,peak_MB,0.828215,0.05208,5,0
+trm-strong256,pronoia_d025,pfc,0,0,5,0
+trm-strong256,pronoia_d025,iteration_ms,332.915,18.9304,5,0
+trm-strong256,pronoia_d025,fct_p99_ms,14.8561,0.348241,5,0
+trm-strong256,pronoia_d025,fct_mean_ms,2.8081,0.023839,5,0
+trm-strong256,pronoia_d025,cct_mean_ms,24.4011,1.13894,5,0
+trm-strong256,pronoia_d025,cct_p99_ms,67.4023,10.2085,5,0
+trm-strong256,pronoia_d025,cct_max_ms,76.599,8.29153,5,0
+trm-strong256,pronoia_d025,cct DP AllGather mean_ms,53.8044,9.07466,5,0
+trm-strong256,pronoia_d025,cct DP ReduceScatter mean_ms,8.49139,0.878512,5,0
+trm-strong256,pronoia_d025,cct DP_EP AllGather mean_ms,39.1396,1.71448,5,0
+trm-strong256,pronoia_d025,cct DP_EP ReduceScatter mean_ms,26.7521,3.01773,5,0
+trm-strong256,pronoia_d025,cct EP AllToAll mean_ms,15.0129,0.837122,5,0
+trm-strong256,pronoia_n12,peak_MB,0.682015,0.0597581,5,0
+trm-strong256,pronoia_n12,pfc,0,0,5,0
+trm-strong256,pronoia_n12,iteration_ms,332.476,17.426,5,0
+trm-strong256,pronoia_n12,fct_p99_ms,14.8628,0.359046,5,0
+trm-strong256,pronoia_n12,fct_mean_ms,2.80547,0.023582,5,0
+trm-strong256,pronoia_n12,cct_mean_ms,24.3665,1.06312,5,0
+trm-strong256,pronoia_n12,cct_p99_ms,68.4092,9.51305,5,0
+trm-strong256,pronoia_n12,cct_max_ms,76.3846,7.81718,5,0
+trm-strong256,pronoia_n12,cct DP AllGather mean_ms,53.597,9.01691,5,0
+trm-strong256,pronoia_n12,cct DP ReduceScatter mean_ms,8.35814,1.07614,5,0
+trm-strong256,pronoia_n12,cct DP_EP AllGather mean_ms,39.1175,1.59614,5,0
+trm-strong256,pronoia_n12,cct DP_EP ReduceScatter mean_ms,26.7077,2.93559,5,0
+trm-strong256,pronoia_n12,cct EP AllToAll mean_ms,14.9941,0.846997,5,0
+trm-strong256,pronoia_n6,peak_MB,0.669655,0.0404284,5,0
+trm-strong256,pronoia_n6,pfc,0,0,5,0
+trm-strong256,pronoia_n6,iteration_ms,333.617,17.0377,5,0
+trm-strong256,pronoia_n6,fct_p99_ms,14.8794,0.358736,5,0
+trm-strong256,pronoia_n6,fct_mean_ms,2.80744,0.0250669,5,0
+trm-strong256,pronoia_n6,cct_mean_ms,24.4464,1.10074,5,0
+trm-strong256,pronoia_n6,cct_p99_ms,68.0672,8.67359,5,0
+trm-strong256,pronoia_n6,cct_max_ms,76.8676,8.17904,5,0
+trm-strong256,pronoia_n6,cct DP AllGather mean_ms,54.213,8.04558,5,0
+trm-strong256,pronoia_n6,cct DP ReduceScatter mean_ms,8.65457,1.26034,5,0
+trm-strong256,pronoia_n6,cct DP_EP AllGather mean_ms,39.2073,1.75135,5,0
+trm-strong256,pronoia_n6,cct DP_EP ReduceScatter mean_ms,26.7799,3.00177,5,0
+trm-strong256,pronoia_n6,cct EP AllToAll mean_ms,15.0257,0.869568,5,0
