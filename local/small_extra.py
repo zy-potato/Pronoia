@@ -25,7 +25,7 @@ import bench
 
 DFRAC = {"d0": 0, "d002": 0.02, "d005": 0.05, "d010": 0.1, "d1_7": "0.142857142857142857", "d025": 0.25, "d050": 0.5, "d100": 1}
 NPKT = (4, 6, 8, 12, 16)                                # 8: the default, already run
-EPS = (0, 50, 100, 200, 400, 1000)
+EPS = {"fixed": (0, 50, 100, 200, 400, 1000), "noise": (0, 50, 100, 200, 400, 600, 800, 1000)}      # noise 600, 800: user, 2026-12-25
 MODE = {"fixed": 1, "noise": 2}
 SCEN = {"dscan": {"join4": 15, "inc16x16m": 3}, "nscan": {"join4": 15, "inc32x16m": 3}, "clock": {"join4": 15, "inc16x16m": 3}}    # sets of starts
 FIELDS = "start_us end_us throughput_gbps queue_KB fastest_gbps slowest_gbps completion_ms pfc".split()
@@ -43,7 +43,7 @@ def cases(exp):
         for j in range(n):
             var = {v: {"PRONOIA_D_FRAC": d} for v, d in DFRAC.items()} if exp == "dscan" else \
                   {("" if n == 8 else f"n{n}"): {} if n == 8 else {"PRONOIA_N": n} for n in NPKT} if exp == "nscan" else \
-                  {f"{m}{e}": {"PRONOIA_CLOCK": k, "PRONOIA_CLOCK_EPS": e, "PRONOIA_CLOCK_SEED": j + 1} for m, k in MODE.items() for e in EPS}
+                  {f"{m}{e}": {"PRONOIA_CLOCK": k, "PRONOIA_CLOCK_EPS": e, "PRONOIA_CLOCK_SEED": j + 1} for m, k in MODE.items() for e in EPS[m]}
             out += [bench.settings(f"{s}-j{j}", "pronoia", v, k) for v, k in var.items()]
     return out
 
