@@ -1,0 +1,21 @@
+case,algorithm,flow_size,flows,fct_p99_ms,slowdown_p99
+trm-strong256,pronoia,1-4 MiB,158720,2.5467,38.285
+trm-strong256,pronoia,16-64 MiB,71680,13.9297,12.079
+trm-strong256,pronoia,>=64 MiB,15360,29.7230,13.684
+trm-strong256,pronoia,all,245760,14.8637,28.752
+trm-strong256,pronoia_onceperloop,1-4 MiB,158720,2.5573,38.872
+trm-strong256,pronoia_onceperloop,16-64 MiB,71680,14.0273,12.146
+trm-strong256,pronoia_onceperloop,>=64 MiB,15360,29.3876,13.614
+trm-strong256,pronoia_onceperloop,all,245760,14.9748,29.789
+trm-strong256,pronoia_sametarget,1-4 MiB,158720,3.0010,45.935
+trm-strong256,pronoia_sametarget,16-64 MiB,71680,39.9127,33.705
+trm-strong256,pronoia_sametarget,>=64 MiB,15360,39.1780,11.352
+trm-strong256,pronoia_sametarget,all,245760,19.5217,39.277
+trm-strong256,pronoia_start1bdp,1-4 MiB,158720,2.5661,39.527
+trm-strong256,pronoia_start1bdp,16-64 MiB,71680,13.9515,12.091
+trm-strong256,pronoia_start1bdp,>=64 MiB,15360,29.8797,13.824
+trm-strong256,pronoia_start1bdp,all,245760,14.8527,29.575
+trm-strong256,pronoia_twoloops,1-4 MiB,158720,2.5933,38.999
+trm-strong256,pronoia_twoloops,16-64 MiB,71680,13.9492,12.108
+trm-strong256,pronoia_twoloops,>=64 MiB,15360,29.9410,13.741
+trm-strong256,pronoia_twoloops,all,245760,14.8566,29.264
