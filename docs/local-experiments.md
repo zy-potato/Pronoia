@@ -123,6 +123,8 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 
 **台阶场景和 256 卡拓扑抽查**（用户 2026-12-24）：`local/extra_runs.py`，四种算法各 1 次，SEED 1。台阶场景的流在 `local/flows/stair4.txt`；抽查用 128 卡的流文件，只换拓扑。
 
+**台阶场景补到 15 次**（用户 2026-12-28）：每种算法再跑 `stair4-j1`–`j14`，起步时刻的扰动与 `join4` 同法（每条流各加 0–1 µs，SEED 1），原来的 `stair4` 是不加扰动的第 0 组。56 次全部正常结束。每次四条流的 FCT 和最大减最小在 `results/local/stair4-fct-gap.csv`；曲线文件 `stair4-{rates,queue,runs}.csv` 仍是第 0 组单次，没有变。流大小按“均分带宽时每条流都约 8 ms”设计，所以这个差反映公平性。
+
 **按拥塞窗口设目标**（用户 2026-12-28）：只把目标队列换成 q\* = D√(C·RTT_max/(μ·RTT))，RTT 是本批最后一个包从发送到收到 ACK 的时间（含排队），其余不变。开关 `PRONOIA_TARGET`（默认 0），补丁 `local/patches/pronoia-window-target.patch`，`setup.sh --window-target` 编成 `bin/pronoia-window-target`，定稿的模拟器没有动。`local/window_target.py run|table` 跑 `rtt4`、`join4` 各 15 次，批次 `rc1-local-wtarget`，结果 `results/local/window-target.csv`；起步时刻和 SEED 与定稿版的 15 次相同，30 次全部正常结束。
 - 开关为 0 时跑 `rtt4-j0`、`rtt4-j3`、`join4-j0`，流完成时间、速率、队列、逐次更新记录都与定稿版逐字节相同。不同的只有 `stdout.log` 的耗时一行，和 `mix.tr` 开头端口速率表的记录顺序（同样 768 条；代码按指针地址排序，重新编译后顺序就变，与开关无关）。
 - 开关为 0、为 1 各 3 次，参考实现逐 ACK 对照全部一致；另手算核对 3 次更新，也一致。

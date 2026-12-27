@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Two small sets of runs for the figures (user, 2026-12-24): four algorithms, SEED 1, simulators and parameters as in bench.py.
+"""Two small sets of runs for the figures (user, 2026-12-24, 2026-12-28): four algorithms, SEED 1, simulators and parameters as in bench.py.
 
-    python3 local/extra_runs.py run stair4|topo256 [--jobs N] [--dry-run]
+    python3 local/extra_runs.py run stair4|topo256 [--jobs N] [--only SIMULATOR] [--dry-run]
     python3 local/extra_runs.py table stair4|topo256
 
 stair4    T-ToR_128g, local/flows/stair4.txt: four flows into GPU 0 start 2 ms apart; the sizes are such that with equal shares they also
@@ -9,6 +9,8 @@ stair4    T-ToR_128g, local/flows/stair4.txt: four flows into GPU 0 start 2 ms a
             rates   every sender, bins of 10 us (time_ms = end of the bin) from its start to its end; bins without traffic are 0
             queue   the port to GPU 0, mean over time and largest value in the 10 us before time_ms
             runs    start, end and completion time of every flow
+          stair4-j1..j14: the same with moved start times (as join4). Writes results/local/stair4-fct-gap.csv, 15 runs of each algorithm
+          (stair4 = start set 0): completion times of the four flows, and the largest minus the smallest.
 topo256   join4-j0, inc32x16m-j0, burst-j0 with the same flow files on T-ToR_256g, next to the runs of bench.py on T-ToR_128g.
           Writes results/local/topo256-check.csv, the metrics of convergence.csv and incast.csv; empty: not reached.
 """
@@ -17,7 +19,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bench
 
-CASES = {"stair4": ["stair4"], "topo256": ["join4-j0", "inc32x16m-j0", "burst-j0"]}
+CASES = {"stair4": ["stair4"] + [f"stair4-j{j}" for j in range(1, 15)], "topo256": ["join4-j0", "inc32x16m-j0", "burst-j0"]}
 BIN = 10_000
 
 
@@ -65,6 +67,27 @@ def stair4():
         with open(bench.OUT / f"stair4-{name}.csv", "w", newline="") as h:
             w = csv.writer(h); w.writerow(head.split()); w.writerows(rows)
     print(*(",".join(map(str, x)) for x in runs), sep="\n")
+    stair4_gap()
+
+
+def stair4_gap():
+    out, gap = [], {}
+    for a in bench.ALGOS:
+        for j, c in enumerate(CASES["stair4"]):
+            r = run_dir("stair4", c, a)
+            fa = bench.tools()[0].fa
+            f = {fa.node(x[0]): (int(x[4]), int(x[5]), int(x[6])) for x in map(str.split, open(r / "raw/fct.txt"))}
+            want = {int(x[0]): (int(x[4]), round(float(x[5]) * 1e9)) for x in map(str.split, open(bench.FLOWS / f"{c}.txt")) if len(x) == 6}
+            assert {s: x[:2] for s, x in f.items()} == want and len(f) == 4, r
+            t = [f[s][2] / 1e6 for s in want]
+            gap.setdefault(a, []).append(max(t) - min(t))
+            out.append([a, 1, j, ";".join(f"{x[1] / 1e3:.3f}" for x in want.values()), *(f"{x:.6f}" for x in t), f"{gap[a][-1]:.6f}"])
+    with open(bench.OUT / "stair4-fct-gap.csv", "w", newline="") as h:
+        w = csv.writer(h); w.writerow("algorithm seed start_set start_us fct_ms_8 fct_ms_16 fct_ms_9 fct_ms_32 fct_gap_ms".split()); w.writerows(out)
+    for a, v in gap.items():
+        print(f"{a:8} mean %.3f ± %.3f ms" % bench.mean_ci(v), f"min {min(v):.3f} max {max(v):.3f} |", *(f"{x:.3f}" for x in v))
+    for a in bench.ALGOS[:-1]:
+        print(f"{a} - pronoia, same starts: %.3f ± %.3f ms" % bench.mean_ci([x - y for x, y in zip(gap[a], gap["pronoia"])]))
 
 
 def topo256():
@@ -82,10 +105,11 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("what", choices=["run", "table"]); p.add_argument("exp", choices=list(CASES))
     p.add_argument("--jobs", type=int, default=1); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--only", choices=list(dict.fromkeys(bench.SITE.values())))
     a = p.parse_args()
     if a.what == "table":
         return globals()[a.exp]()
-    for site in dict.fromkeys(bench.SITE.values()):
+    for site in [a.only] if a.only else dict.fromkeys(bench.SITE.values()):
         bench.runner(f"rc1-local-{a.exp}", site, [settings(a.exp, c, g) for c in CASES[a.exp] for g in bench.ALGOS if bench.SITE[g] == site], [1], a.jobs, a.dry_run)
 
 
