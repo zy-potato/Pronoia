@@ -6,12 +6,13 @@
 # ns-3), bin/<name>-<commits>/ (simulators; bin/pronoia and bin/oscar link to the current ones), runs/ (results).
 # ~/SimAI is never touched; nothing is installed or changed in the system. This script deletes nothing of yours.
 # --clock: only bin/pronoia-clock, the final Pronoia + patches/pronoia-clock.patch (local/small_extra.py); nothing else is touched.
+# --window-target: the same with patches/pronoia-window-target.patch, bin/pronoia-window-target (local/window_target.py).
 # Safe to run again: finished steps are skipped. The first build takes 10-25 minutes, the second a few. --rebuild builds again.
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; REPO="$(dirname "$HERE")"; ROOT="$(dirname "$REPO")"
 . "$HERE/versions.env"
 REBUILD=0; [ "${1:-}" = "--rebuild" ] && REBUILD=1
-CLOCK=0; [ "${1:-}" = "--clock" ] && CLOCK=1
+TRIAL=; case "${1:-}" in --clock|--window-target) TRIAL="pronoia-${1#--}" ;; esac
 die() { echo "error: $*" >&2; exit 1; }
 case "$ROOT/" in "$HOME/SimAI/"*) die "this repository is inside ~/SimAI; clone it into ~/SimAI-Pronoia instead" ;; esac
 
@@ -22,7 +23,7 @@ free_gb=$(df -BG --output=avail "$ROOT" | tail -1 | tr -dc 0-9)
 [ "$free_gb" -ge 15 ] || die "only $free_gb GB free under $ROOT; 15 GB needed (about 40 GB with every full training run)"
 
 E2E="$ROOT/network-sim"; SIMAI="$E2E/SimAI"; NS3="$SIMAI/ns-3-alibabacloud"
-if [ "$CLOCK" = 0 ]; then
+if [ -z "$TRIAL" ]; then
 if [ ! -d "$E2E/.git" ]; then echo "== cloning SimAI-E2E into $E2E"; git clone -q "$E2E_REPO" "$E2E"; fi
 git -C "$E2E" checkout -q "$E2E_COMMIT"
 [ -e "$SIMAI/.git" ] || git -C "$E2E" submodule update -q --init SimAI
@@ -83,8 +84,8 @@ build() {   # <name> <branch> <SimAI commit> <ns-3 commit> [<patch for the ns-3 
   ln -sfn "$(basename "$out")" "$ROOT/bin/$1"
 }
 mkdir -p "$ROOT/bin"
-if [ "$CLOCK" = 1 ]; then
-  build pronoia-clock pronoia-closed-loop "$PRONOIA_SIMAI" "$PRONOIA_NS3" "$HERE/patches/pronoia-clock.patch"
+if [ -n "$TRIAL" ]; then
+  build "$TRIAL" pronoia-closed-loop "$PRONOIA_SIMAI" "$PRONOIA_NS3" "$HERE/patches/$TRIAL.patch"
   sync_tree "$SIMAI/astra-sim-alibabacloud/extern/network_backend/ns3-interface/simulation"     # take the patch out of the build tree again
   exit 0
 fi

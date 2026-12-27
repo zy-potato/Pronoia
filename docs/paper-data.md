@@ -22,6 +22,7 @@
 | 9(d) | 时间戳噪声 | `clock.csv`（`noise`，含 0.6、0.8 µs） | 15 次 |
 | 加卡（待画） | strong 128、256、512 卡 | `train-strong-scaling.csv`、`.md`（`local/scaling.py`） | 5 个种子 |
 | 消融表 | 训练、小场景 | `train-strong-256-ablation.md`、`ablation.md` | 5 个种子、15 次 |
+| 4.3 节一句话 | 按拥塞窗口设目标 | `window-target.csv`（`rtt4`）；定稿版对照 `convergence.csv` | 15 次 |
 
 每次运行的原值在同名 `-runs.csv`。逐条 CCT、FCT：`train-{weak,strong}-{128,256}`、`train-strong-512` 的 `-{cct,fct}-each.csv.gz`；weak 128 缺 OSCAR 的 10 次，原始数据只在云端。
 

@@ -123,6 +123,11 @@ python3 Pronoia/local/bench.py table                 # 只出表，不跑
 
 **台阶场景和 256 卡拓扑抽查**（用户 2026-12-24）：`local/extra_runs.py`，四种算法各 1 次，SEED 1。台阶场景的流在 `local/flows/stair4.txt`；抽查用 128 卡的流文件，只换拓扑。
 
+**按拥塞窗口设目标**（用户 2026-12-28）：只把目标队列换成 q\* = D√(C·RTT_max/(μ·RTT))，RTT 是本批最后一个包从发送到收到 ACK 的时间（含排队），其余不变。开关 `PRONOIA_TARGET`（默认 0），补丁 `local/patches/pronoia-window-target.patch`，`setup.sh --window-target` 编成 `bin/pronoia-window-target`，定稿的模拟器没有动。`local/window_target.py run|table` 跑 `rtt4`、`join4` 各 15 次，批次 `rc1-local-wtarget`，结果 `results/local/window-target.csv`；起步时刻和 SEED 与定稿版的 15 次相同，30 次全部正常结束。
+- 开关为 0 时跑 `rtt4-j0`、`rtt4-j3`、`join4-j0`，流完成时间、速率、队列、逐次更新记录都与定稿版逐字节相同。不同的只有 `stdout.log` 的耗时一行，和 `mix.tr` 开头端口速率表的记录顺序（同样 768 条；代码按指针地址排序，重新编译后顺序就变，与开关无关）。
+- 开关为 0、为 1 各 3 次，参考实现逐 ACK 对照全部一致；另手算核对 3 次更新，也一致。
+- `join4` 的发送端 8、9 与接收端同机架，16、32 跨机架，基础 RTT 并不相同（4.162、8.324 µs）。它与 `rtt4` 的差别是四条流依次起步，不能当 RTT 相同的对照。RTT 相同的对照没跑。
+
 ## 5. 规则
 
 - 不改公式和代码结构，不改基线参数。要改先问用户。

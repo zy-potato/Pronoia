@@ -1,0 +1,44 @@
+diff -u -r a/scratch/common.h b/scratch/common.h
+--- a/scratch/common.h	2026-12-28 00:55:40.204645463 +0800
++++ b/scratch/common.h	2026-12-28 00:55:40.230645651 +0800
+@@ -828,6 +828,8 @@
+         conf >> switch_ack_prio;
+       } else if (key.compare("PRONOIA_WIN") == 0) {
+         conf >> RdmaHw::s_pn.win;
++      } else if (key.compare("PRONOIA_TARGET") == 0) {
++        conf >> RdmaHw::s_pn.target;
+       } else if (key.compare("PRONOIA_START") == 0) {
+         conf >> RdmaHw::s_pn.start;
+       } else if (key.compare("PRONOIA_P") == 0) {
+@@ -887,6 +889,8 @@
+   }
+   if (cc_mode == 12)
+     std::cout << "Pronoia: N " << RdmaHw::s_pn.N << ", D " << RdmaHw::s_pn.d << " x RTT_max, T " << RdmaHw::s_pn.loops << " loops (0: t - x1), start " << RdmaHw::s_pn.start << " BDP (0: N packets), p " << RdmaHw::s_pn.p << ", once " << RdmaHw::s_pn.once << ", win " << RdmaHw::s_pn.win << " BDP (0: C (T0 + D))" << std::endl;
++  if (cc_mode == 12 && RdmaHw::s_pn.target)
++    std::cout << "Pronoia trial: target from the congestion window, q = D sqrt(C RTT_max / (mu RTT))" << std::endl;
+   if (init_rate_n && cc_mode != 1 && cc_mode != 3) {
+     std::cerr << "INIT_RATE_N needs CC_MODE 1 (DCQCN) or 3 (HPCC)" << std::endl;
+     exit(-1);
+diff -u -r a/src/point-to-point/model/rdma-hw.cc b/src/point-to-point/model/rdma-hw.cc
+--- a/src/point-to-point/model/rdma-hw.cc	2026-12-28 00:55:40.205645470 +0800
++++ b/src/point-to-point/model/rdma-hw.cc	2026-12-28 00:55:40.230645651 +0800
+@@ -1466,6 +1466,8 @@
+ 	double mu = std::min(C, (seq - s.s1 + (s.n - 1) * hdr) * 8e9 / (rx - s.rx1));
+ 	// 2. target: the queueing delay this flow aims at, lower for a flow with a larger share
+ 	double q = D * (s_pn.p == 0.5 ? std::sqrt(C / mu) : std::pow(C / mu, s_pn.p));
++	if (s_pn.target)             // trial: from the congestion window; RTT: of the last packet of the batch, queueing included
++		q = D * std::sqrt(C * s_pn.rtt_max / (mu * (now - x)));
+ 	// 3. rate: close the gap q - y within T, the time since the batch began to be sent: its length plus one loop
+ 	double T = s_pn.loops ? s_pn.loops * (now - x) : now - s.x1;
+ 	double u = 1 + (q - y) / T;
+diff -u -r a/src/point-to-point/model/rdma-hw.h b/src/point-to-point/model/rdma-hw.h
+--- a/src/point-to-point/model/rdma-hw.h	2026-12-28 00:55:40.205645470 +0800
++++ b/src/point-to-point/model/rdma-hw.h	2026-12-28 00:55:40.230645651 +0800
+@@ -201,6 +201,7 @@
+ 		uint32_t once = 0;         // 1: at most one update per loop (a batch holds only packets sent after the last update)
+ 		double win = 0;            // window after the start in BDP; 0: C (T0 + D)
+ 		uint64_t rtt_max = 0;      // the network's largest base RTT (ns)
++		uint32_t target = 0;       // trial, 1: the target follows the congestion window mu RTT, not the rate mu
+ 		std::map<std::pair<uint32_t, uint32_t>, uint64_t> fwd_base;  // (src, dst) -> forward base one-way delay (ns)
+ 		FILE *trace = nullptr;     // PRONOIA_TRACE 1: one line per rate update
+ 		FILE *acks = nullptr;      // PRONOIA_TRACE 2: also every flow start and ACK (simai/tests/ref_vs_trace.py)

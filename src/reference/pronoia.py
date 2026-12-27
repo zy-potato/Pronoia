@@ -13,11 +13,12 @@ import math
 
 
 class Pronoia:
-    def __init__(self, C, T0, F0, rtt_max, hdr=52, mtu=4096, r_min=1e9, N=8, d=1 / 7, loops=0):
+    def __init__(self, C, T0, F0, rtt_max, hdr=52, mtu=4096, r_min=1e9, N=8, d=1 / 7, loops=0, target=0):
         self.C, self.T0, self.F0, self.hdr, self.r_min = C, T0, F0, hdr, r_min
         self.N = N                          # packets in a batch
         self.D = d * rtt_max                # target queueing delay of a flow alone
         self.loops = loops                  # ablation: close the gap within this many loops; 0: T = t - x1, the algorithm
+        self.target, self.rtt_max = target, rtt_max   # trial, 1: the target follows the congestion window mu RTT, not the rate mu
         self.R = C                          # start at line rate, with the first batch only
         self.win = N * mtu
         self.t_new = self.n = 0             # packets sent before t_new are not sampled; ACKs in the batch
@@ -41,7 +42,7 @@ class Pronoia:
         B = seq - self.s1 + (self.n - 1) * self.hdr
         mu = min(self.C, 8e9 * B / (rx - self.rx1))
         # 2. target: the queueing delay this flow aims at, lower for a flow with a larger share
-        q = self.D * math.sqrt(self.C / mu)
+        q = self.D * math.sqrt(self.C * self.rtt_max / (mu * (t - x)) if self.target else self.C / mu)
         # 3. rate: close the gap q - y within T, the time since the batch began to be sent: its length plus one loop
         T = self.loops * (t - x) if self.loops else t - self.x1
         u = 1 + (q - y) / T
