@@ -9,7 +9,7 @@
 | 图 | 内容 | 文件 | 次数 |
 |---|---|---|---|
 | 1 | 16 打 1、每流 16 MiB 的队列 | `incast-series.csv`（`inc16x16m-j0`，`queue_KB`） | 单次运行的曲线 |
-| 2、7(a) | 4 条流依次加入、离开 | `stair4-rates.csv`、`stair4-queue.csv`、`stair4-runs.csv`；四条流 FCT 最大减最小 `stair4-fct-gap.csv` | 曲线单次（第 0 组），FCT 差 15 次 |
+| 2、7(a) | 4 条流依次加入、离开 | `stair4-rates.csv`、`stair4-queue.csv`、`stair4-runs.csv`；15 组的速率和起止时刻 `stair4-rates-each.csv.gz`、`stair4-runs-each.csv`；四条流 FCT 最大减最小 `stair4-fct-gap.csv` | 曲线单次（第 0 组），FCT 差 15 次 |
 | 5(a)–(c) | strong 256 卡：迭代时间、CCT | `train-strong-256.csv`、`-runs.csv`；Llama 3 不含机内 TP 的 CCT 由 `train-strong-256-cct-each.csv.gz` 算 | 5 个种子 |
 | 5(d)(e) | strong 256 卡 FCT 的 CDF | `train-strong-256-fct-each.csv.gz` | 5 个种子合并 |
 | 6 | 突发流量 | 曲线 `burst-series.csv`；统计 `convergence.csv`（`burst`） | 曲线单次，统计 15 次 |
