@@ -3,7 +3,7 @@
 由 `local/export_each.py strong-256` 从已有的原始结果导出，没有重跑仿真。
 
 - `train-strong-256-cct-each.csv.gz`（0.2 MB）：每个集合通信一行，组内第一条流开始到最后一条流结束（`simai/analysis/collectives.py`）。Llama 3 不含 TP 类。`start_ms` 从仿真开始算。
-- `train-strong-256-fct-each.csv.gz`（5.2 MB，3522560 行）：每条跨服务器的流一行，不含 Llama 3 的 4 MiB 机内流。全部大小都在。
+- `train-strong-256-fct-each.csv.gz`（5.3 MB，3522560 行）：每条跨服务器的流一行，不含 Llama 3 的 4 MiB 机内流。全部大小都在。
 - 类别：DeepSeek-V3 的 `EP AllToAll` 是 All-to-All，`DP_EP` 是专家参数同步，`DP` 是其余参数同步；Llama 3 的 `DP` 是参数同步。
 
 ## 缺的运行

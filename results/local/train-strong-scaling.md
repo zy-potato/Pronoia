@@ -34,7 +34,7 @@ Mean ± 95% interval; in brackets the difference from Pronoia in the same seed (
 | 256 | 15.02 ± 0.86 | 17.01 ± 0.96 [+1.98 ± 0.35] | 16.84 ± 0.64 [+1.82 ± 0.47] | 17.64 ± 1.4 [+2.61 ± 1.1] |
 | 512 | 7.938 ± 0.52 | 9.514 ± 0.26 [+1.58 ± 0.6] | 8.853 ± 0.32 [+0.915 ± 0.27] | 9.129 ± 0.4 [+1.19 ± 0.21] |
 
-## mean CCT of AllGather (experts), ms
+## mean CCT of ReduceScatter (experts), ms
 
 | GPUs | pronoia | oscar | hpcc | dcqcn |
 |---|---|---|---|---|
@@ -42,7 +42,7 @@ Mean ± 95% interval; in brackets the difference from Pronoia in the same seed (
 | 256 | 39.25 ± 1.8 | 44.03 ± 1.4 [+4.78 ± 1.3] | 42.59 ± 2.1 [+3.34 ± 1.3] | 50.36 ± 1.4 [+11.1 ± 1.7] |
 | 512 | 50.26 ± 2.4 | 49.8 ± 0.93 [-0.463 ± 2.9 ~] | 54.72 ± 2.9 [+4.46 ± 0.89] | 70.04 ± 2.1 [+19.8 ± 1.1] |
 
-## mean CCT of ReduceScatter (experts), ms
+## mean CCT of AllGather (experts), ms
 
 | GPUs | pronoia | oscar | hpcc | dcqcn |
 |---|---|---|---|---|
@@ -50,7 +50,7 @@ Mean ± 95% interval; in brackets the difference from Pronoia in the same seed (
 | 256 | 26.88 ± 3.1 | 23.55 ± 3.3 [-3.32 ± 2] | 30.04 ± 2.9 [+3.16 ± 0.63] | 42.27 ± 2.7 [+15.4 ± 2.1] |
 | 512 | 35.17 ± 3.9 | 33.37 ± 1.8 [-1.8 ± 3.2 ~] | 38.28 ± 3.9 [+3.11 ± 0.45] | 42.89 ± 3.2 [+7.72 ± 1.6] |
 
-## mean CCT of AllGather (other parameters), ms
+## mean CCT of ReduceScatter (other parameters), ms
 
 | GPUs | pronoia | oscar | hpcc | dcqcn |
 |---|---|---|---|---|
@@ -58,7 +58,7 @@ Mean ± 95% interval; in brackets the difference from Pronoia in the same seed (
 | 256 | 53.77 ± 8.9 | 54.96 ± 5.5 [+1.19 ± 4.8 ~] | 57.91 ± 7.8 [+4.13 ± 3.3] | 60.01 ± 2 [+6.23 ± 10 ~] |
 | 512 | 60.33 ± 15 | 57.04 ± 12 [-3.29 ± 11 ~] | 64.21 ± 15 [+3.88 ± 2.1] | 55.61 ± 9.9 [-4.72 ± 6.2 ~] |
 
-## mean CCT of ReduceScatter (other parameters), ms
+## mean CCT of AllGather (other parameters), ms
 
 | GPUs | pronoia | oscar | hpcc | dcqcn |
 |---|---|---|---|---|

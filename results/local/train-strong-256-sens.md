@@ -4,7 +4,7 @@ Mean ± 95% interval over the runs, measured values. “–”: not reached in a
 
 ## trm-strong256
 
-| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct EP AllToAll mean_ms |
+| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct EP AllToAll mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | pronoia | 5 | 0.6674 ± 0.11 | 0 ± 0 | 333.1 ± 18 | 14.9 ± 0.36 | 2.806 ± 0.024 | 24.46 ± 1.1 | 67.93 ± 8.8 | 76.16 ± 7.7 | 53.77 ± 8.9 | 8.485 ± 1 | 39.25 ± 1.8 | 26.88 ± 3.1 | 15.02 ± 0.86 |
 | pronoia_d010 | 5 | 0.5876 ± 0.055 | 0 ± 0 | 333 ± 17 | 14.89 ± 0.36 | 2.808 ± 0.025 | 24.43 ± 1.1 | 68.18 ± 8.3 | 75.71 ± 7.2 | 53.92 ± 8.1 | 8.621 ± 1.1 | 39.22 ± 1.6 | 26.79 ± 3 | 15 ± 0.86 |
@@ -14,7 +14,7 @@ Mean ± 95% interval over the runs, measured values. “–”: not reached in a
 
 Difference from pronoia in the same case and seed (positive: pronoia is lower), mean ± 95% interval:
 
-| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct EP AllToAll mean_ms |
+| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct EP AllToAll mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | pronoia_d010 | -0.0798 ± 0.11 | +0 ± 0 | -0.131 ± 1.6 | -0.008468 ± 0.019 | +0.001725 ± 0.0017 | -0.0292 ± 0.16 | +0.2481 ± 0.71 | -0.4421 ± 0.64 | +0.1488 ± 0.87 | +0.1357 ± 0.35 | -0.03661 ± 0.33 | -0.08614 ± 0.29 | -0.01846 ± 0.078 |
 | pronoia_d025 | +0.1608 ± 0.16 | +0 ± 0 | -0.176 ± 1.6 | -0.04469 ± 0.051 | +0.001713 ± 0.0023 | -0.06037 ± 0.14 | -0.53 ± 1.4 | +0.4435 ± 0.96 | +0.0301 ± 0.65 | +0.006437 ± 0.27 | -0.1136 ± 0.19 | -0.1272 ± 0.3 | -0.0102 ± 0.086 |

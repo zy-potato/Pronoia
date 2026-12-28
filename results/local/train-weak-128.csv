@@ -31,10 +31,10 @@ trd,pronoia,fct_mean_ms,0.0877095,0.0015215,5,0
 trd,pronoia,cct_mean_ms,2.17029,0.266579,5,0
 trd,pronoia,cct_p99_ms,19.7693,4.04242,5,0
 trd,pronoia,cct_max_ms,20.4987,4.56132,5,0
-trd,pronoia,cct DP AllGather mean_ms,10.9324,1.29029,5,0
-trd,pronoia,cct DP ReduceScatter mean_ms,7.92809,1.39154,5,0
-trd,pronoia,cct TP AllGather mean_ms,0.355767,0,5,0
-trd,pronoia,cct TP ReduceScatter mean_ms,0.354837,0,5,0
+trd,pronoia,cct DP ReduceScatter mean_ms,10.9324,1.29029,5,0
+trd,pronoia,cct DP AllGather mean_ms,7.92809,1.39154,5,0
+trd,pronoia,cct TP ReduceScatter mean_ms,0.355767,0,5,0
+trd,pronoia,cct TP AllGather mean_ms,0.354837,0,5,0
 trm,dcqcn (cloud),iteration_ms,230.693,8.46335,5,0
 trm,dcqcn (cloud),peak_MB,13.0825,1.01128,5,0
 trm,dcqcn (cloud),pfc,240347,23798.8,5,0
@@ -59,10 +59,10 @@ trm,oscar (cloud),fct_mean_ms,2.36567,0.0422087,5,0
 trm,oscar (cloud),cct_mean_ms,13.4944,0.665431,5,0
 trm,oscar (cloud),cct_p99_ms,51.5673,4.68053,5,0
 trm,oscar (cloud),cct_max_ms,71.3486,3.09928,5,0
-trm,oscar (cloud),cct DP AllGather mean_ms,36.393,2.55334,5,0
-trm,oscar (cloud),cct DP ReduceScatter mean_ms,7.91276,1.25836,5,0
-trm,oscar (cloud),cct DP_EP AllGather mean_ms,21.4015,1.39528,5,0
-trm,oscar (cloud),cct DP_EP ReduceScatter mean_ms,7.87054,0.442017,5,0
+trm,oscar (cloud),cct DP ReduceScatter mean_ms,36.393,2.55334,5,0
+trm,oscar (cloud),cct DP AllGather mean_ms,7.91276,1.25836,5,0
+trm,oscar (cloud),cct DP_EP ReduceScatter mean_ms,21.4015,1.39528,5,0
+trm,oscar (cloud),cct DP_EP AllGather mean_ms,7.87054,0.442017,5,0
 trm,oscar (cloud),cct EP AllToAll mean_ms,9.04653,0.556814,5,0
 trm,pronoia,peak_MB,0.644546,0.0742877,5,0
 trm,pronoia,pfc,0,0,5,0
@@ -72,8 +72,8 @@ trm,pronoia,fct_mean_ms,2.32044,0.0103794,5,0
 trm,pronoia,cct_mean_ms,13.0205,0.612726,5,0
 trm,pronoia,cct_p99_ms,43.5729,4.02277,5,0
 trm,pronoia,cct_max_ms,51.0822,7.84497,5,0
-trm,pronoia,cct DP AllGather mean_ms,35.3263,4.11217,5,0
-trm,pronoia,cct DP ReduceScatter mean_ms,5.77202,0.866796,5,0
-trm,pronoia,cct DP_EP AllGather mean_ms,20.2517,1.16276,5,0
-trm,pronoia,cct DP_EP ReduceScatter mean_ms,9.55802,0.340123,5,0
+trm,pronoia,cct DP ReduceScatter mean_ms,35.3263,4.11217,5,0
+trm,pronoia,cct DP AllGather mean_ms,5.77202,0.866796,5,0
+trm,pronoia,cct DP_EP ReduceScatter mean_ms,20.2517,1.16276,5,0
+trm,pronoia,cct DP_EP AllGather mean_ms,9.55802,0.340123,5,0
 trm,pronoia,cct EP AllToAll mean_ms,7.36951,0.340948,5,0

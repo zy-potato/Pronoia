@@ -24,6 +24,8 @@
 | 消融表 | 训练、小场景 | `train-strong-256-ablation.md`、`ablation.md` | 5 个种子、15 次 |
 | 4.3 节一句话 | 按拥塞窗口设目标 | `window-target.csv`（`rtt4`）；定稿版对照 `convergence.csv` | 15 次 |
 
+**2026-12-28 更正：** 此前所有训练结果里 AllGather 和 ReduceScatter 的名称写反了（`simai/analysis/collectives.py` 的编号对应错误），脚本、结果表和逐条 CCT、FCT 都已改正，数值没有变。专家参数每条流的大小（ReduceScatter 传 fp32 梯度，AllGather 传 bf16 参数，正好差一倍）：128 卡 336、168 MiB，256 卡 168、84 MiB，512 卡 84、42 MiB。这之前取走的数据和画的图要把两个名称对调。
+
 每次运行的原值在同名 `-runs.csv`。逐条 CCT、FCT：`train-{weak,strong}-{128,256}`、`train-strong-512` 的 `-{cct,fct}-each.csv.gz`；weak 128 缺 OSCAR 的 10 次，原始数据只在云端。
 
 ## 2. 总结
@@ -55,8 +57,8 @@
 
 **分不出或比不过的**
 - 对 OSCAR 的迭代时间：DeepSeek-V3 的 weak 256、strong 256、strong 512 分不出；strong 512 的 5 个种子里 4 个是 OSCAR 更快。
-- 专家参数的 ReduceScatter：weak 128、weak 256、strong 128、strong 256 不如 OSCAR（strong 256 是 26.88 对 23.55 ms），strong 512 分不出。
-- 其余参数的同步：weak 128、strong 256 的 ReduceScatter 和 strong 128 的 AllGather 不如 DCQCN。
+- 专家参数的 AllGather：weak 128、weak 256、strong 128、strong 256 不如 OSCAR（strong 256 是 26.88 对 23.55 ms），strong 512 分不出。
+- 其余参数的同步：weak 128、strong 256 的 AllGather 和 strong 128 的 ReduceScatter 不如 DCQCN。
 - Llama 3、strong 256 的 FCT P99（含机内流）不如 OSCAR：0.629 对 0.490 ms。
 - 多打一的完成时间与 OSCAR 几乎相同（32 打 1 都是 10.91 ms），差别在队列。
 - 突发：突发流完成 0.417 ms，慢于 OSCAR 的 0.385 和 DCQCN 的 0.377 ms；结束后吞吐恢复 0.050 ms，慢于 HPCC 的 0.029 ms。

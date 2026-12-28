@@ -4,7 +4,7 @@ Mean ± 95% interval over the runs, measured values. “–”: not reached in a
 
 ## trd-strong256
 
-| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct TP AllGather mean_ms | cct TP ReduceScatter mean_ms |
+| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct TP ReduceScatter mean_ms | cct TP AllGather mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn | 5 | 4.108 ± 0.32 | 0 ± 0 | 229.6 ± 19 | 0.7926 ± 0.088 | 0.1285 ± 0.0027 | 2.088 ± 0.16 | 23.11 ± 2.7 | 25.91 ± 6 | 15.27 ± 1.5 | 11.29 ± 1.4 | 0.6889 ± 0 | 0.6887 ± 0 |
 | hpcc | 5 | 0.8458 ± 0.0052 | 0 ± 0 | 232.2 ± 4 | 0.6956 ± 0.11 | 0.126 ± 0.0029 | 2.009 ± 0.19 | 23.58 ± 0.75 | 27.25 ± 2.5 | 14.53 ± 1.8 | 10.59 ± 1.6 | 0.6907 ± 0 | 0.6906 ± 0 |
@@ -13,7 +13,7 @@ Mean ± 95% interval over the runs, measured values. “–”: not reached in a
 
 Difference from pronoia in the same case and seed (positive: pronoia is lower), mean ± 95% interval:
 
-| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct TP AllGather mean_ms | cct TP ReduceScatter mean_ms |
+| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct TP ReduceScatter mean_ms | cct TP AllGather mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn | +3.587 ± 0.33 | +0 ± 0 | +14.03 ± 19 | +0.1636 ± 0.055 | +0.005837 ± 0.0012 | +0.2321 ± 0.11 | +1.544 ± 2.7 | +3.332 ± 6.4 | +2.295 ± 1 | +1.883 ± 0.99 | +0 ± 0 | +0 ± 0 |
 | hpcc | +0.3255 ± 0.0094 | +0 ± 0 | +16.64 ± 4.1 | +0.06648 ± 0.059 | +0.003319 ± 0.00062 | +0.1539 ± 0.037 | +2.016 ± 0.73 | +4.679 ± 2.7 | +1.56 ± 0.35 | +1.181 ± 0.32 | +0.001769 ± 0 | +0.001859 ± 0 |
@@ -21,7 +21,7 @@ Difference from pronoia in the same case and seed (positive: pronoia is lower), 
 
 ## trm-strong256
 
-| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct EP AllToAll mean_ms |
+| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct EP AllToAll mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn | 5 | 14.01 ± 2.2 | 5.851e+05 ± 1.1e+05 | 380.1 ± 12 | 19.93 ± 1.6 | 3.179 ± 0.058 | 32.05 ± 1.5 | 95.81 ± 12 | 112.5 ± 17 | 60.01 ± 2 | 6.55 ± 0.43 | 50.36 ± 1.4 | 42.27 ± 2.7 | 17.64 ± 1.4 |
 | hpcc | 5 | 1.513 ± 0.23 | 0 ± 0 | 352.8 ± 21 | 16.52 ± 0.49 | 2.952 ± 0.024 | 26.98 ± 1.3 | 74.47 ± 7.4 | 81.28 ± 8.2 | 57.91 ± 7.8 | 8.829 ± 1.8 | 42.59 ± 2.1 | 30.04 ± 2.9 | 16.84 ± 0.64 |
@@ -30,7 +30,7 @@ Difference from pronoia in the same case and seed (positive: pronoia is lower), 
 
 Difference from pronoia in the same case and seed (positive: pronoia is lower), mean ± 95% interval:
 
-| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct EP AllToAll mean_ms |
+| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct EP AllToAll mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn | +13.34 ± 2.2 | +5.851e+05 ± 1.1e+05 | +47.02 ± 14 | +5.03 ± 1.3 | +0.373 ± 0.05 | +7.591 ± 0.89 | +27.88 ± 14 | +36.31 ± 19 | +6.235 ± 10 | -1.935 ± 1 | +11.11 ± 1.7 | +15.39 ± 2.1 | +2.613 ± 1.1 |
 | hpcc | +0.8451 ± 0.2 | +0 ± 0 | +19.74 ± 7.4 | +1.616 ± 0.24 | +0.1455 ± 0.014 | +2.515 ± 0.43 | +6.541 ± 2.5 | +5.129 ± 2.6 | +4.133 ± 3.3 | +0.3442 ± 1.7 | +3.337 ± 1.3 | +3.159 ± 0.63 | +1.816 ± 0.47 |

@@ -170,7 +170,7 @@ python3 simai/analysis/loop_steps.py compare results/simai/2026-12-22-loop-steps
 | DCQCN | −42.22 ± 9.51 | | | | −4.40 ± 1.55 | −11.96 ± 1.10 |
 | 第一轮 | −0.95 ± 4.72 | −0.25 ± 0.36 | +0.98 ± 2.66 | +2.72 ± 3.03 | −0.47 ± 0.79 | +0.04 ± 0.28 |
 
-按类型看集合通信均值（推荐 / OSCAR，ms）：专家并行 AllToAll 7.35 / 9.05；专家参数 AllGather 20.13 / 21.40，ReduceScatter 9.45 / 7.87；其余参数 AllGather 34.90 / 36.39，ReduceScatter 5.82 / 7.91。只有专家参数的 ReduceScatter 比 OSCAR 慢（+1.58 ± 0.60）。
+按类型看集合通信均值（推荐 / OSCAR，ms）：专家并行 AllToAll 7.35 / 9.05；专家参数 ReduceScatter 20.13 / 21.40，AllGather 9.45 / 7.87；其余参数 ReduceScatter 34.90 / 36.39，AllGather 5.82 / 7.91。只有专家参数的 AllGather 比 OSCAR 慢（+1.58 ± 0.60）。
 
 - 训练的峰值队列没有降下来：推荐版 1.13 MB，第一轮 1.08，差别在波动之内；HPCC 1.12，OSCAR 0.83。
 - 早先的“集合通信平均时间”（第一轮 35.5 ms，OSCAR 34.4 ms）是 0 号卡看到的 16 次，含排在别的操作后面等待的时间，不再使用。

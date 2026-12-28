@@ -39,7 +39,7 @@ def load(run):
         for name, (a, b) in zip(named[k], sorted(v)):
             n, t0, t1 = c.get(name, (0, a, b))
             c[name] = (n + 1, min(t0, a), max(t1, b))
-    op = {"1": "AllGather", "2": "ReduceScatter", "3": "AllReduce", "4": "AllToAll"}
+    op = {"1": "ReduceScatter", "2": "AllGather", "3": "AllReduce", "4": "AllToAll"}      # ComType, SimCCL/src/mock/*/MockNcclChannel.h
     out = []
     for name, (n, a, b) in c.items():
         p = name.split("_")                       # <kind, one or two words>_<group>_<layer>_<pass>_<operation>_<bytes>

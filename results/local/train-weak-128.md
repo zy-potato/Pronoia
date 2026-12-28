@@ -4,7 +4,7 @@ Mean ± 95% interval over the runs, measured values. “–”: not reached in a
 
 ## trd
 
-| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct TP AllGather mean_ms | cct TP ReduceScatter mean_ms |
+| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct TP ReduceScatter mean_ms | cct TP AllGather mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn (cloud) | 5 | 3.816 ± 0.14 | 9.4 ± 26 | 179.8 ± 9.9 | 0.831 ± 0.22 | 0.09358 ± 0.0024 | 2.58 ± 0.17 | 20.95 ± 1.7 | 22.36 ± 1.2 | – | – | – | – |
 | hpcc (cloud) | 5 | 0.7467 ± 0.21 | 0 ± 0 | 181.4 ± 27 | 0.6913 ± 0.23 | 0.09106 ± 0.0018 | 2.358 ± 0.26 | 21.7 ± 4.2 | 22.82 ± 4.7 | – | – | – | – |
@@ -13,7 +13,7 @@ Mean ± 95% interval over the runs, measured values. “–”: not reached in a
 
 Difference from pronoia in the same case and seed (positive: pronoia is lower), mean ± 95% interval:
 
-| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct TP AllGather mean_ms | cct TP ReduceScatter mean_ms |
+| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct TP ReduceScatter mean_ms | cct TP AllGather mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn (cloud) | +3.151 ± 0.24 | +9.4 ± 26 | +10.54 ± 17 | +0.2056 ± 0.15 | +0.005871 ± 0.0012 | +0.4093 ± 0.16 | +1.179 ± 2.4 | +1.863 ± 3.6 | – | – | – | – |
 | hpcc (cloud) | +0.08109 ± 0.23 | +0 ± 0 | +12.16 ± 2.3 | +0.06585 ± 0.041 | +0.003347 ± 0.00054 | +0.1876 ± 0.023 | +1.926 ± 0.23 | +2.326 ± 0.4 | – | – | – | – |
@@ -21,7 +21,7 @@ Difference from pronoia in the same case and seed (positive: pronoia is lower), 
 
 ## trm
 
-| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct EP AllToAll mean_ms |
+| algorithm | runs | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct EP AllToAll mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn (cloud) | 5 | 13.08 ± 1 | 2.403e+05 ± 2.4e+04 | 230.7 ± 8.5 | 18.52 ± 1.1 | 2.64 ± 0.015 | 17.79 ± 0.64 | 76.84 ± 3.3 | 83.07 ± 7.4 | – | – | – | – | – |
 | hpcc (cloud) | 5 | 1.124 ± 0.23 | 0 ± 0 | 203.3 ± 11 | 15.55 ± 0.76 | 2.46 ± 0.026 | 14.45 ± 0.65 | 48.68 ± 4.1 | 56.39 ± 11 | – | – | – | – | – |
@@ -30,7 +30,7 @@ Difference from pronoia in the same case and seed (positive: pronoia is lower), 
 
 Difference from pronoia in the same case and seed (positive: pronoia is lower), mean ± 95% interval:
 
-| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP AllGather mean_ms | cct DP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct EP AllToAll mean_ms |
+| algorithm | peak_MB | pfc | iteration_ms | fct_p99_ms | fct_mean_ms | cct_mean_ms | cct_p99_ms | cct_max_ms | cct DP ReduceScatter mean_ms | cct DP AllGather mean_ms | cct DP_EP ReduceScatter mean_ms | cct DP_EP AllGather mean_ms | cct EP AllToAll mean_ms |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | dcqcn (cloud) | +12.44 ± 0.98 | +2.403e+05 ± 2.4e+04 | +41.51 ± 8.4 | +4.407 ± 1.4 | +0.3191 ± 0.018 | +4.772 ± 0.8 | +33.27 ± 4 | +31.99 ± 12 | – | – | – | – | – |
 | hpcc (cloud) | +0.4791 ± 0.29 | +0 ± 0 | +14.07 ± 3.6 | +1.443 ± 0.51 | +0.1397 ± 0.025 | +1.434 ± 0.24 | +5.104 ± 1.6 | +5.312 ± 3.6 | – | – | – | – | – |
