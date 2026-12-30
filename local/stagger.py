@@ -38,9 +38,17 @@ VAR = {                                        # Tally with ...
     "delay100us": dict(GROUP_DELAY_NS=100000, **OURS), "delay1ms": dict(GROUP_DELAY_NS=1000000, **OURS), "delay10ms": dict(GROUP_DELAY_NS=10000000, **OURS),
     "err5": dict(GROUP_ERR=0.05, **OURS), "err20": dict(GROUP_ERR=0.2, **OURS), "err100": dict(GROUP_ERR=1, **OURS),
     "size2": dict(GROUP_SIZE_F=2, **OURS), "sizehalf": dict(GROUP_SIZE_F=0.5, **OURS), "size0": dict(GROUP_SIZE_F=0, **OURS),
+    # the design: a place in line by (operation, group), one notice per finished operation (GROUP_WEIGHT 4)
+    "line": dict(GROUP_WEIGHT=4), "line-norestart": dict(GROUP_WEIGHT=4, GROUP_RESTART=0),
+    **{f"line-{n}": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=int(d * 1000)) for n, d in (("10us", 10), ("100us", 100), ("1ms", 1000), ("3ms", 3000), ("10ms", 10000))},
+    "line-real": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_JITTER_NS=50000),      # 50-100 us, different at every server
+    "line-jit1ms": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_JITTER_NS=1000000),
+    "line-loss10": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_LOSS=0.1), "line-loss100": dict(GROUP_WEIGHT=4, GROUP_LOSS=1),
+    "line-err5": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_ERR=0.05), "line-err20": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_ERR=0.2),
+    "line-shift1": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_SHIFT=1),
     "dcqcn": "dcqcn", "hpcc": "hpcc", "oscar": "oscar",
 }
-MAIN = ["tally", "start", "change", "ideal", "ours", "id", "prog", "queue", "dcqcn", "hpcc", "oscar"]
+MAIN = ["tally", "start", "change", "ideal", "line", "line-real", "ours", "id", "prog", "queue", "dcqcn", "hpcc", "oscar"]
 ROUNDS = 8
 
 
@@ -109,7 +117,7 @@ def spec(case, var, seed):
 
 
 def site(var):
-    return "oscar" if var == "oscar" else SITE
+    return "oscar" if var == "oscar" else "stagger3" if var.startswith("line") else SITE
 
 
 def measure(a):
