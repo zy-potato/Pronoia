@@ -24,7 +24,7 @@ W = 8 * wire(SIZE) * 8 / 400e9                 # s
 CASE = {
     "m1": dict(z=1.0), "m2": dict(z=2.0), "m3": dict(z=0.5), "m4": dict(z=3.0, g=4),
     "c1": dict(z=1.0, own=1), "c2": dict(z=1.5, overlap=1), "c2b": dict(z=1.0, overlap=1), "c3": dict(z=0.0), "c4": dict(z=1.0, off=1.0),
-    "m1j": dict(z=1.0, jit=50),
+    "m1j": dict(z=1.0, jit=50), "c5": dict(z=2.0, g=4, overlap=1), "c5b": dict(z=3.0, g=4, overlap=1),
 }
 FCFS = dict(PRIOR_POLICY=12)
 OURS = dict(GROUP_WEIGHT=1)
@@ -46,6 +46,10 @@ VAR = {                                        # Tally with ...
     "line-loss10": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_LOSS=0.1), "line-loss100": dict(GROUP_WEIGHT=4, GROUP_LOSS=1),
     "line-err5": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_ERR=0.05), "line-err20": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_ERR=0.2),
     "line-shift1": dict(GROUP_WEIGHT=4, GROUP_DELAY_NS=50000, GROUP_SHIFT=1),
+    # the same order without touching the congestion control: post late (5, 6) or a switch priority per operation (7)
+    "wait": dict(GROUP_WEIGHT=5, GROUP_DELAY_NS=50000, GROUP_JITTER_NS=50000), "wait0": dict(GROUP_WEIGHT=5),
+    "waitbegun": dict(GROUP_WEIGHT=6, GROUP_DELAY_NS=50000), "class7": dict(GROUP_WEIGHT=7, PRIORITY_SCHED=1),
+    "wait-1ms": dict(GROUP_WEIGHT=5, GROUP_DELAY_NS=1000000),
     "dcqcn": "dcqcn", "hpcc": "hpcc", "oscar": "oscar",
 }
 MAIN = ["tally", "start", "change", "ideal", "line", "line-real", "ours", "id", "prog", "queue", "dcqcn", "hpcc", "oscar"]
@@ -117,7 +121,7 @@ def spec(case, var, seed):
 
 
 def site(var):
-    return "oscar" if var == "oscar" else "stagger3" if var.startswith("line") else SITE
+    return "oscar" if var == "oscar" else "stagger3" if var.startswith("line") else "stagger5" if var == "class7" else "stagger4" if var.startswith("wait") else SITE
 
 
 def measure(a):

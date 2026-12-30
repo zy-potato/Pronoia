@@ -17,7 +17,7 @@ import stagger as s
 
 CASE = {"w128": ("trm", 128), "s128": ("trm-strong128", 128), "s256": ("trm-strong256", 256), "w256": ("trm256", 256)}
 BARRIER = 5000
-BG = 1 / 16                                    # weight of the gradient synchronisation in the variants with weights
+BG = 1 / 4                                     # weight of the gradient synchronisation in the variants with weights
 VAR = {k: v for k, v in s.VAR.items() if k != "queue"}
 for k in list(VAR):
     if isinstance(VAR[k], dict) and "GROUP_WEIGHT" in VAR[k]:
@@ -42,9 +42,7 @@ def spec(case, place, var, threads):
     c.update(name=f"{case}-{place}-{var}", topology=topology(CASE[case][1], place))
     if case.startswith("s"):
         c["workload"] = str(b.STRONG / f"tr-m-strong_{CASE[case][1]}g/workload.txt")
-    if algo == "oscar" and not place.endswith("0"):
-        c["conf"]["EP_BARRIER_NS"] = BARRIER
-    elif not place.endswith("0"):
+    if not place.endswith("0"):
         c["conf"]["EP_BARRIER_NS"] = BARRIER
     c["conf"]["BW_MON_INTERVAL"] = 1000
     if threads:
@@ -53,7 +51,7 @@ def spec(case, place, var, threads):
 
 
 def site(var):
-    return SITE_OSCAR if var == "oscar" else SITE
+    return SITE_OSCAR if var == "oscar" else "stagger5" if var == "class7" else "stagger4" if var.startswith("wait") else SITE
 
 
 def measure(a):
@@ -77,7 +75,7 @@ def table(keys):
         cct = [x for x in ms[0][1] if x.startswith("cct")]
         col = lambda w: next((f"{st.fmean(m[x] for _, m in ms):.2f}" for x in cct if w in x.lower() and "mean" in x), "–")
         print(f"| {case} | {place} | {var} | {len(ms)} | {', '.join('%.1f' % m['iteration_ms'] for _, m in ms)} | "
-              f"{'%+.1f%% (%s)' % (st.fmean(d), ', '.join('%+.1f' % x for x in d)) if d else '–'} | {col('all-to-all')} | {col('sync')} | "
+              f"{'%+.1f%% (%s)' % (st.fmean(d), ', '.join('%+.1f' % x for x in d)) if d else '–'} | {col('ep alltoall')} | {col('dp_ep reduce')} | "
               f"{max(m['peak_MB'] for _, m in ms):.1f} | {sum(m['pfc'] for _, m in ms)} |")
     if data:
         print("\nmetrics:", ", ".join(next(iter(data.values()))))
@@ -92,8 +90,8 @@ if __name__ == "__main__":
     ap.add_argument("--seeds", default="1-5")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--threads", type=int, default=1)
-    ap.add_argument("--site", default="stagger2")
-    ap.add_argument("--site-oscar", default="oscar")
+    ap.add_argument("--site", default="stagger3")
+    ap.add_argument("--site-oscar", default="oscar-barrier")
     a = ap.parse_args()
     SITE, SITE_OSCAR = a.site, a.site_oscar
     keys = [(c, p, v, k) for c in a.cases.split(",") for p in a.place.split(",") for v in a.var.split(",") for k in b.seeds_of(a.seeds)]
