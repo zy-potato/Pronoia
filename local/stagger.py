@@ -29,7 +29,7 @@ CASE = {
 FCFS = dict(PRIOR_POLICY=12)
 OURS = dict(GROUP_WEIGHT=1)
 VAR = {                                        # Tally with ...
-    "tally": {}, "start": dict(PRIOR_MODE=1, **FCFS), "change": dict(PRIOR_MODE=4, **FCFS), "ideal": dict(PRIOR_MODE=3, **FCFS),
+    "tally": {}, "start": dict(PRIOR_MODE=1, **FCFS), "start5": dict(PRIOR_MODE=5, **FCFS), "change": dict(PRIOR_MODE=4, **FCFS), "ideal": dict(PRIOR_MODE=3, **FCFS),
     "ours": OURS, "id": dict(GROUP_WEIGHT=2, GROUP_BASE=1, GROUP_ROT=0), "prog": dict(GROUP_WEIGHT=3, GROUP_BASE=0.25),
     "queue": dict(PRIORITY_SCHED=1),           # Tally unchanged, group g in switch priority 1 + g
     # what the library can give, late or wrong
@@ -121,7 +121,7 @@ def spec(case, var, seed):
 
 
 def site(var):
-    return "oscar" if var == "oscar" else "stagger3" if var.startswith("line") else "stagger5" if var == "class7" else "stagger4" if var.startswith("wait") else SITE
+    return "oscar" if var == "oscar" else "stagger3" if var.startswith("line") else "stagger5" if var == "class7" else "stagger4" if var.startswith("wait") else "stagger6" if var == "start5" else SITE
 
 
 def measure(a):
