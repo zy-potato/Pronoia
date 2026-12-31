@@ -49,6 +49,8 @@ VAR = {                                        # Tally with ...
     # the same order without touching the congestion control: post late (5, 6) or a switch priority per operation (7)
     "wait": dict(GROUP_WEIGHT=5, GROUP_DELAY_NS=50000, GROUP_JITTER_NS=50000), "wait0": dict(GROUP_WEIGHT=5),
     "waitbegun": dict(GROUP_WEIGHT=6, GROUP_DELAY_NS=50000), "class7": dict(GROUP_WEIGHT=7, PRIORITY_SCHED=1),
+    # collectives that are no All-to-All go in the last class. class7 leaves them in class 3, so with more than two groups they overtake groups 3 and 4
+    "class7last": dict(GROUP_WEIGHT=7, PRIORITY_SCHED=1, COLL_PG=7),
     "wait-1ms": dict(GROUP_WEIGHT=5, GROUP_DELAY_NS=1000000),
     "dcqcn": "dcqcn", "hpcc": "hpcc", "oscar": "oscar",
 }
@@ -121,7 +123,7 @@ def spec(case, var, seed):
 
 
 def site(var):
-    return "oscar" if var == "oscar" else "stagger3" if var.startswith("line") else "stagger5" if var == "class7" else "stagger4" if var.startswith("wait") else "stagger6" if var == "start5" else SITE
+    return "oscar" if var == "oscar" else "stagger3" if var.startswith("line") else "stagger5" if var.startswith("class7") else "stagger4" if var.startswith("wait") else "stagger6" if var == "start5" else SITE
 
 
 def measure(a):

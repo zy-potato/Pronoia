@@ -51,7 +51,7 @@ def spec(case, place, var, threads):
 
 
 def site(var):
-    return SITE_OSCAR if var == "oscar" else "stagger5" if var == "class7" else "stagger4" if var.startswith("wait") else SITE
+    return SITE_OSCAR if var == "oscar" else "stagger5" if var.startswith("class7") else "stagger4" if var.startswith("wait") else SITE
 
 
 def measure(a):
